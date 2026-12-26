@@ -85,6 +85,11 @@ export function gridScaleForViewDistance(distancePc: number, unit: DistanceUnit)
 
 const distanceFormatters = new Map<number, Intl.NumberFormat>()
 
+/** Why a distance is a model value rather than a measurement. */
+export const distanceModelNote = (star: Pick<Star, 'compact'>): string | undefined =>
+  star.compact?.distance_method === 'Dispersion measure model'
+    ? 'Modelled, not measured. Estimated from the delay of its radio pulses; it can be off by a factor of two or more.' : undefined
+
 export function formatDistance(distancePc: number, unit: DistanceUnit, digits = 2): string {
   const converted = distancePc * (unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1)
   const value = Math.abs(converted) < 0.5 * 10 ** -digits ? 0 : converted
@@ -149,7 +154,7 @@ export function rawAstrometryVelocityToWorld(raw: RawAstrometry, includeRadial =
 }
 
 export function displayMotionForStar(
-  star: Pick<Star, 'id' | 'vx_kms' | 'vy_kms' | 'vz_kms' | 'raw_astrometry'>,
+  star: Pick<Star, 'id' | 'vx_kms' | 'vy_kms' | 'vz_kms' | 'raw_astrometry'> & Partial<Pick<Star, 'x_pc' | 'y_pc' | 'z_pc'>>,
   frame: MotionFrame = 'galactic',
 ): DisplayMotion | null {
   const hasStoredMotion = [star.vx_kms, star.vy_kms, star.vz_kms]
@@ -160,7 +165,9 @@ export function displayMotionForStar(
   }
   const raw = star.raw_astrometry
   if (!raw) return null
-  const velocity = rawAstrometryVelocityToWorld(raw)
+  // Proper motion turns into speed at the plotted distance, which can rest on better data than this parallax.
+  const distancePc = Math.hypot(star.x_pc ?? 0, star.y_pc ?? 0, star.z_pc ?? 0)
+  const velocity = rawAstrometryVelocityToWorld(raw.parallax_mas > 0 && distancePc > 0 ? { ...raw, parallax_mas: 1000 / distancePc } : raw)
   if (!velocity) return null
   const mode = raw.radial_velocity_kms === null ? 'transverse' : 'full'
   if (frame === 'solar') return { velocity, mode }

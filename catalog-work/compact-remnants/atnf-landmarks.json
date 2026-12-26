@@ -1,7 +1,27 @@
 {
-  "reviewed": "2026-11-18",
+  "reviewed": "2026-12-26",
   "policy": "ATNF pulsars beyond the 10000-light-year radius that the overlay holds as landmarks, each with its reason. Their verbatim records are frozen in atnf-landmarks.db from the same package and rendered like the pulsars inside the radius.",
   "landmarks": {
-    "J1748-2446ad": "PSR J1748-2446ad, the fastest-spinning pulsar known, in Terzan 5"
+    "J1748-2446ad": "PSR J1748-2446ad, the fastest-spinning pulsar known, in Terzan 5",
+    "J1915+1606": "PSR J1915+1606, the Hulse-Taylor pulsar, whose shrinking orbit gave the first evidence of gravitational waves",
+    "J1745-2900": "PSR J1745-2900, the magnetar beside Sagittarius A*",
+    "J0540-6919": "PSR J0540-6919, the Crab-like pulsar of SNR 0540-69.3 in the Large Magellanic Cloud",
+    "J0537-6910": "PSR J0537-6910, the fastest-spinning young pulsar and most prolific glitcher, in the Large Magellanic Cloud",
+    "J0045-7319": "PSR J0045-7319, orbits a B star in the Small Magellanic Cloud",
+    "J1513-5908": "PSR J1513-5908, powers the hand-shaped nebula MSH 15-52",
+    "J1833-1034": "PSR J1833-1034, the young pulsar of G21.5-0.9",
+    "J1124-5916": "PSR J1124-5916, the pulsar of the oxygen-rich remnant G292.0+1.8",
+    "J1846-0258": "PSR J1846-0258, the young pulsar of Kes 75 with magnetar-like outbursts",
+    "J1119-6127": "PSR J1119-6127, the radio pulsar that behaved like a magnetar in 2016",
+    "J1841-0456": "PSR J1841-0456, the magnetar of Kes 73",
+    "J1550-5418": "PSR J1550-5418, a radio-emitting magnetar with X-ray rings",
+    "J1903+0327": "PSR J1903+0327, a millisecond pulsar with a Sun-like companion",
+    "J1141-6545": "PSR J1141-6545, its white dwarf companion drags spacetime around",
+    "J1906+0746": "PSR J1906+0746, a young pulsar in a tight relativistic orbit",
+    "J0514-4002E": "PSR J0514-4002E, its companion lies between the heaviest neutron stars and lightest black holes",
+    "J2129+1210C": "PSR J2129+1210C, a double neutron star in the globular cluster M15",
+    "J1824-2452A": "PSR J1824-2452A, the first millisecond pulsar found in a globular cluster",
+    "J1824-2452I": "PSR J1824-2452I, switches between X-ray and radio pulsar",
+    "J0952-0607": "PSR J0952-0607, among the fastest-spinning and heaviest neutron stars known"
   }
 }

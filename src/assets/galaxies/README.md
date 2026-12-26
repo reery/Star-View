@@ -46,3 +46,7 @@ Thirty-three more were added on the same day (562,243 bytes), 600 px wide, Lancz
 - NOIRLab: M49 (noao-m49), M58 (noao-m58), M59 (noao-m59), M60 (noao-m60), M61 (noao-m61block), M85 (noao-m85), M88 (noao-m88quinn), M89 (noao-m89), M90 (noao-m90koblas), M91 (noao-m91haynes), M95 (noao-m95mcguiggan), M96 (noao-m96block), M99 (noao-m99block), M105 (noao-m105), M108 (noao-m108), M109 (noao-m109hatfield), NGC 3109 (iotw2508a), NGC 4214 (noao-ngc4214), NGC 4449 (noirlab2416a), NGC 7793 (iotw2136a), Pegasus Dwarf (noao-peg), Sextans A (iotw2126a), Sextans B (noirlab2115a), and the constellation Antlia for Antlia II, which no photograph shows (antlia).
 - ESO: M98 (potw1636a), NGC 247 (eso1107a), NGC 1313 (eso0643a), NGC 4945 (eso0931a), Circinus Galaxy (eso0832b), Phoenix Dwarf (ann11075a, ESA/Hubble and NASA).
 - [SDSS](https://www.sdss.org) DR18: NGC 4244. Wikimedia Commons: NGC 4236 (Matt Smith). [Legacy Surveys](https://www.legacysurvey.org/acknowledgment/) DR10: the field of Crater II.
+
+## Spindle and Antennae Galaxies added on 2026-12-26
+
+Both 600 px wide, Lanczos-3 resize, encoded with sips. NGC 3115: a 1000 × 670 crop of the 1280 px rendition of [Caldwell 53](https://commons.wikimedia.org/wiki/File:Caldwell_53_(50291843072).jpg) (NASA, ESA, and J. Erwin; processing Gladys Kober; CC BY 2.0; 7,151 bytes). Antennae Galaxies: [potw1345a](https://esahubble.org/images/potw1345a/) (ESA/Hubble & NASA, CC BY 4.0; 38,355 bytes).

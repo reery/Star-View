@@ -1066,11 +1066,11 @@
       "designations": [
         "LS 2883"
       ],
-      "note": "The Be star LS 2883, oblate from fast rotation: its equator is near 27,500 K and its poles near 34,000 K, with an equatorial radius of 9.7 R_sun and a polar radius of 8.1 R_sun.",
-      "mass_solar": 30.0,
+      "note": "The Be star LS 2883, oblate from fast rotation: its equator is near 27,500 K and its poles near 34,000 K, with an equatorial radius of 9.7 R_sun and a polar radius of 8.1 R_sun. Its mass comes from its Gaia DR4 orbit and supersedes the 30 M_sun that Negueruela et al. 2011 derived from its spectrum.",
+      "mass_solar": 14.4,
       "mass_source": {
-        "label": "Negueruela et al. 2011",
-        "url": "https://arxiv.org/abs/1103.4636"
+        "label": "Müller-Horn et al. 2026",
+        "url": "https://arxiv.org/abs/2612.35671"
       },
       "radius_solar": 9.7,
       "radius_note": "equatorial 9.7 R_sun",
@@ -1079,7 +1079,8 @@
       "atmosphere_source": {
         "label": "Negueruela et al. 2011",
         "url": "https://arxiv.org/abs/1103.4636"
-      }
+      },
+      "mass_error_solar": 1.3
     },
     "psr-j2032p4127-b": {
       "hostId": "psr-j2032p4127",
@@ -1089,12 +1090,13 @@
       "designations": [
         "MT91 213"
       ],
-      "note": "The Be star MT91 213 in the Cygnus OB2 association.",
-      "mass_solar": 15.0,
+      "note": "The Be star MT91 213 in the Cygnus OB2 association. Its mass comes from its Gaia DR4 orbit; the published interval is +4.3/-2.6 M_sun and the larger side is stored. It supersedes the 15 M_sun of Lyne et al. 2015.",
+      "mass_solar": 16.6,
       "mass_source": {
-        "label": "Lyne et al. 2015",
-        "url": "https://arxiv.org/abs/1502.01465"
-      }
+        "label": "Müller-Horn et al. 2026",
+        "url": "https://arxiv.org/abs/2612.35671"
+      },
+      "mass_error_solar": 4.3
     },
     "psr-j1431m4715-b": {
       "hostId": "psr-j1431m4715",
@@ -1371,6 +1373,76 @@
         "V1521 Cyg"
       ],
       "note": "The Wolf–Rayet star whose dense wind feeds the compact object; spectral type from van Kerkwijk et al. 1996. Its mass, 10.3 +3.9/−2.8 M_sun in Zdziarski et al. 2013 (https://arxiv.org/abs/1208.5455), rests on a wind model and is not adopted."
+    },
+    "psr-j0045m7319-b": {
+      "hostId": "psr-j0045m7319",
+      "host": "psr-j0045m7319",
+      "type": "star",
+      "spectral_type": "B1V",
+      "designations": [],
+      "note": "A hot blue star in the Small Magellanic Cloud. Its mass follows from the measured mass ratio of 6.3 ± 1.2 and an assumed 1.4 M_sun pulsar.",
+      "mass_solar": 8.8,
+      "mass_error_solar": 1.8,
+      "mass_source": {
+        "label": "Bell et al. 1995",
+        "url": "https://arxiv.org/abs/astro-ph/9505044"
+      }
+    },
+    "psr-j1903p0327-b": {
+      "hostId": "psr-j1903p0327",
+      "host": "psr-j1903p0327",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [],
+      "note": "A main-sequence star much like the Sun, on an eccentric orbit unusual for the partner of a millisecond pulsar. The mass uncertainty is the published 99.7% confidence limit.",
+      "mass_solar": 1.029,
+      "mass_error_solar": 0.008,
+      "mass_source": {
+        "label": "Freire et al. 2011",
+        "url": "https://arxiv.org/abs/1011.5809"
+      },
+      "temperature_k": 5825,
+      "temperature_error_k": 200,
+      "atmosphere_source": {
+        "label": "Freire et al. 2011",
+        "url": "https://arxiv.org/abs/1011.5809"
+      }
+    },
+    "psr-j1141m6545-b": {
+      "hostId": "psr-j1141m6545",
+      "host": "psr-j1141m6545",
+      "type": "white_dwarf",
+      "spectral_type": null,
+      "designations": [],
+      "note": "A massive white dwarf older than its pulsar, turning at least once every 200 seconds (Venkatraman Krishnan et al. 2020, https://arxiv.org/abs/2001.11405).",
+      "mass_solar": 1.02,
+      "mass_error_solar": 0.01,
+      "mass_source": {
+        "label": "Bhat et al. 2008",
+        "url": "https://arxiv.org/abs/0804.0956"
+      }
+    },
+    "psr-j0952m0607-b": {
+      "hostId": "psr-j0952m0607",
+      "host": "psr-j0952m0607",
+      "type": "brown_dwarf",
+      "spectral_type": null,
+      "designations": [],
+      "note": "A black-widow companion, heated by the pulsar; its night side is near 3040 K.",
+      "mass_solar": 0.032,
+      "mass_error_solar": 0.001,
+      "mass_source": {
+        "label": "Romani et al. 2025",
+        "url": "https://arxiv.org/abs/2512.05099"
+      }
+    },
+    "psr-j1824m2452i-b": {
+      "hostId": "psr-j1824m2452i",
+      "host": "psr-j1824m2452i",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [],
+      "note": "A faint main-sequence star in Messier 28 that brightened by about two magnitudes during the 2013 outburst (Pallanca et al. 2013, https://arxiv.org/abs/1306.6416)."
     },
     "s2": {
       "hostId": "sgr-a-star",

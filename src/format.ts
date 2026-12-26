@@ -38,13 +38,22 @@ export function measurement(value: number | null, error: number | null, unit: st
   return `${formatNumber(value, maximumFractionDigits)}${uncertainty} ${unit}`
 }
 
-export function preciseMeasurement(value: number | null, unit: string): string {
+export function preciseMeasurement(value: number | null, unit: string, digits = 8): string {
   if (value === null) return MISSING_VALUE
   const absolute = Math.abs(value)
   const formatted = absolute > 0 && (absolute < 1e-6 || absolute >= 1e9)
-    ? scientificPlanetValue(value, 8)
-    : value.toLocaleString('en-US', { maximumSignificantDigits: 8 })
+    ? scientificPlanetValue(value, digits)
+    : value.toLocaleString('en-US', { maximumSignificantDigits: digits })
   return `${formatted} ${unit}`
+}
+
+/** Rounds to the last digit of the uncertainty (at most two digits), so 2.9766 ± 0.07 reads 2.98. */
+export function measuredValue(value: number | null, error: number | null, unit: string): string {
+  if (!value || !error) return preciseMeasurement(value, unit)
+  const [mantissa, exponent] = error.toExponential(1).split('e')
+  const lastPlace = Number(exponent) - (mantissa!.endsWith('0') ? 0 : 1)
+  const digits = Math.floor(Math.log10(Math.abs(value))) - lastPlace + 1
+  return preciseMeasurement(value, unit, Math.min(8, Math.max(1, digits)))
 }
 
 export function scientificQuantity(value: number | null, unit: string): string {

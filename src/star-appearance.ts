@@ -185,6 +185,8 @@ export function createStarAppearance(starViewDistance: { value: number }, select
         // would, so stars about as far from the camera as from the base keep their brightness at any zoom.
         float heldFlux = ${ratedDistance} > 0.0 && litFlux > ${glsl(PSF.heldKneeFlux)}
           ? ${glsl(PSF.heldKneeFlux)} * pow(litFlux / ${glsl(PSF.heldKneeFlux)}, mix(1.0, ${glsl(PSF.heldSqueeze)}, starClusterCrowd)) : litFlux;
+        // Nor does it hold more than Sirius from Earth: beyond that, a hot neighbor fades with its distance from the camera.
+        if (${ratedDistance} > 0.0) heldFlux = min(heldFlux, ${glsl(PSF.farFlux)});
         float farCap = min(1.0, ${glsl(PSF.farCapRate)} * (1.0 - starFade));
         float psfFlux = max(heldFlux * coreViewScale * coreViewScale, litFlux * min(1.0, distanceGain))
           * pow(min(1.0, ${glsl(PSF.farFlux)} / max(litFlux, 1e-30)), farCap) * starZoomGain * starExposure;

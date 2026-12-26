@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-22",
+  "reviewedAt": "2026-12-26",
   "articles": {
     "milky-way": {
       "name": "Milky Way",
@@ -3375,6 +3375,117 @@
           "id": "2",
           "title": "Unusually calm",
           "text": "The stars of Crater II move remarkably slowly. It may have formed in a thin halo of dark matter, or the tides of the Milky Way may have pulled most of the dark matter away."
+        }
+      ]
+    },
+    "spindle-galaxy": {
+      "name": "Spindle Galaxy",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3115",
+      "introduction": "is a lens-shaped galaxy about 33 million light-years away in Sextans, seen almost exactly from the side. In the heart of NGC 3115 sits the nearest known black hole with more than a billion times the mass of the Sun.",
+      "image": {
+        "width": 600,
+        "height": 402,
+        "credit": "NASA, ESA, and J. Erwin (University of Alabama); processing: Gladys Kober (NASA/Catholic University of America). Cropped, resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Caldwell 53 | Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Caldwell_53_(50291843072).jpg"
+        },
+        "license": {
+          "title": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "file": "spindle-galaxy.avif",
+        "alt": "A soft, pale oval glow crossed by a thin, bright line of stars with a brilliant center.",
+        "caption": "NASA, ESA, and J. Erwin (University of Alabama); processing: Gladys Kober (NASA/Catholic University of America) · The Spindle Galaxy"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A giant next door",
+          "text": "The motions of stars and hot gas around the center reveal a black hole of one to two billion solar masses. That is some 350 times the mass of Sagittarius A*, the one in the middle of the Milky Way. No other black hole this heavy is known to be closer.",
+          "source": {
+            "title": "Wrobel et al. (2025) · Inside the Stagnation Radius of the Nearest Billion-Solar-Mass Black Hole",
+            "url": "https://arxiv.org/abs/2508.07042"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Watching gas fall in",
+          "text": "In 2011 NASA’s Chandra X-ray Observatory saw gas grow hotter on its way toward the black hole, starting about 700 light-years out. Astronomers had never resolved such an inflow before. Yet hardly any light comes from the center: the X-rays are at least a million times fainter than so much falling gas could produce.",
+          "source": {
+            "title": "Wong et al. (2011) · Resolving the Bondi Accretion Flow toward the Supermassive Black Hole of NGC 3115 with Chandra",
+            "url": "https://arxiv.org/abs/1106.3069"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A galaxy past its prime",
+          "text": "The Spindle Galaxy has used up most of its gas, so almost no new stars form. Nearly all of its stars are very old. In its youth it may have been a quasar, blazing as gas poured into the black hole."
+        },
+        {
+          "id": "4",
+          "title": "Two galaxies, one nickname",
+          "text": "William Herschel found this galaxy on 22 February 1787. It was once classified as an elliptical galaxy, but it has a disk without spiral arms, which makes it a lenticular one. Another lenticular galaxy, NGC 5866, is sometimes called the Spindle Galaxy too."
+        }
+      ]
+    },
+    "antennae-galaxies": {
+      "name": "Antennae Galaxies",
+      "wikipedia": "https://en.wikipedia.org/wiki/Antennae_Galaxies",
+      "introduction": "are two spiral galaxies in the middle of a collision, about 68 million light-years away in Corvus. NGC 4038 and NGC 4039 have flung out two long tails of stars that look like the antennae of an insect.",
+      "image": {
+        "width": 600,
+        "height": 596,
+        "credit": "ESA/Hubble & NASA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Antennae Galaxies reloaded | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw1345a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "antennae-galaxies.avif",
+        "alt": "Two tangled galaxies with yellowish centers, joined by brown dust and arcs of blue stars and pink gas.",
+        "caption": "ESA/Hubble & NASA · The two colliding galaxies; their long tails reach far beyond the picture"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Tails far wider than the Milky Way",
+          "text": "From tip to tip the tails span about 400,000 light-years, more than four times the Milky Way’s diameter. They formed when the two galaxies first met, 200–300 million years ago, and drew stars, gas and dust out of each other.",
+          "source": {
+            "title": "The Far-Flung Antennae Galaxies | NOIRLab",
+            "url": "https://noirlab.edu/public/images/iotw2648a/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Caught at the right moment",
+          "text": "A computer simulation matches the pair best about 40 million years after their second encounter, and only 50 million years before they merge for good. In between, gas piles up where the galaxies overlap and bursts into new stars. In the simulation that burst looks as it does today for just 20 million years.",
+          "source": {
+            "title": "Karl et al. (2010) · One moment in time: modeling star formation in the Antennae",
+            "url": "https://arxiv.org/abs/1003.0685"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Newborn globular clusters",
+          "text": "Most globular clusters are around 12 billion years old. The Antennae are making new ones: the collision squeezes giant clouds of gas until they collapse into massive, tightly packed clusters of young stars."
+        },
+        {
+          "id": "4",
+          "title": "A supernova settles the distance",
+          "text": "In 2008 a study of red giant stars put the Antennae at only 43 million light-years. Then the Type Ia supernova SN 2007sr, which had exploded in the southern tail, gave about 73 million. A second look at the red giants showed that the first study had probably picked out the wrong stars.",
+          "source": {
+            "title": "Schweizer et al. (2008) · A New Distance to the Antennae Galaxies",
+            "url": "https://arxiv.org/abs/0807.3955"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A preview of our future?",
+          "text": "The two centers will probably join within 400 million years, leaving a single elliptical galaxy. The Milky Way may meet the same fate: it has about a 50 percent chance of colliding with the Andromeda Galaxy."
         }
       ]
     }

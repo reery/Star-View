@@ -8,7 +8,7 @@
       "reference": "Hunt & Reffert (2024), A&A 686, A42",
       "doi": "https://doi.org/10.1051/0004-6361/202348662",
       "query": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2BA/686/A42/clusters&-out.all&-c=<center>&-c.rd=3",
-      "selection": "Rows Melotte_22 (Pleiades) and Melotte_25 (Hyades); all published columns. The CWNU_1242 row on the Hyades sightline is a distinct group 290 pc away and is not used. Rows NGC_2632 (Beehive Cluster), NGC_869, NGC_884 (Double Cluster), NGC_2682 (M67) and NGC_3532 were added on 2026-11-18 while every VizieR mirror was unreachable, from the full clusters table redistributed as hunt24.csv with Zenodo record 19177686 (https://zenodo.org/records/19177686). That copy matches the two VizieR rows above in every shared column. It lacks the VizieR recno and computed _RA.icrs/_DE.icrs, which stay empty in the added rows. The NGC_869 radial velocity (6 stars) and NGC_884 radial velocity (2 stars) are not adopted; both use Dalessandro et al. (2021). Row Trumpler_14 was added on 2026-11-19 from the same Zenodo copy (hunt24.csv, record 19177686), with RAdeg and DEdeg written as RA_ICRS and DE_ICRS; its distance is not used (Maíz Apellániz et al. 2022 instead)."
+      "selection": "Rows Melotte_22 (Pleiades) and Melotte_25 (Hyades); all published columns. The CWNU_1242 row on the Hyades sightline is a distinct group 290 pc away and is not used. Rows NGC_2632 (Beehive Cluster), NGC_869, NGC_884 (Double Cluster), NGC_2682 (M67) and NGC_3532 were added on 2026-11-18 while every VizieR mirror was unreachable, from the full clusters table redistributed as hunt24.csv with Zenodo record 19177686 (https://zenodo.org/records/19177686). That copy matches the two VizieR rows above in every shared column. It lacks the VizieR recno and computed _RA.icrs/_DE.icrs, which stay empty in the added rows. The NGC_869 radial velocity (6 stars) and NGC_884 radial velocity (2 stars) are not adopted; both use Dalessandro et al. (2021). Row Trumpler_14 was added on 2026-11-19 from the same Zenodo copy (hunt24.csv, record 19177686), with RAdeg and DEdeg written as RA_ICRS and DE_ICRS; its distance is not used (Maíz Apellániz et al. 2022 instead). Row NGC_4755 (Jewel Box) was added on 2026-12-26 from VizieR (CfA mirror); its radial velocity (−11.7 ± 7.3 km/s from 10 stars) is not adopted."
     },
     {
       "file": "netopil-2016.tsv",
@@ -32,7 +32,23 @@
       "reference": "Baumgardt & Vasiliev (2021), MNRAS 505, 5957; Vasiliev & Baumgardt (2021), MNRAS 505, 5978",
       "doi": "https://doi.org/10.1093/mnras/stab1474",
       "query": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html and https://people.smp.uq.edu.au/HolgerBaumgardt/globular/orbits.html",
-      "selection": "Rows NGC 104, NGC 5139, NGC 6121, NGC 6205, NGC 6656, NGC 7078 and Ter 5, retrieved 2026-11-18. Center (Goldsbury et al. 2010; Lanzoni et al. 2010 for Ter 5), distance (Baumgardt & Vasiliev 2021), mass, core radius (Spitzer 1987 definition), projected half-light radius, 3D half-mass radius and tidal radius from parameter.html; radial velocity and Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) from orbits.html. Masses are written out from the page's ‘a ± b · 10^n’ notation."
+      "selection": "Rows NGC 104, NGC 5139, NGC 6121, NGC 6205, NGC 6656, NGC 7078 and Ter 5, retrieved 2026-11-18. Center (Goldsbury et al. 2010; Lanzoni et al. 2010 for Ter 5), distance (Baumgardt & Vasiliev 2021), mass, core radius (Spitzer 1987 definition), projected half-light radius, 3D half-mass radius and tidal radius from parameter.html; radial velocity and Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) from orbits.html. Masses are written out from the page's ‘a ± b · 10^n’ notation. Vmag and e_Vmag, the integrated apparent V magnitude of Baumgardt, Sollima & Hilker (2020, https://doi.org/10.1017/pasa.2020.38), were added from parameter.html on 2026-12-26. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same two pages; the center of NGC 6402 is that of Shawl & White (1986)."
+    },
+    {
+      "file": "harris-2010.tsv",
+      "catalog": "Catalog of Parameters for Milky Way Globular Clusters, December 2010 revision (part II)",
+      "reference": "Harris (1996), AJ 112, 1487 (2010 edition)",
+      "doi": "https://doi.org/10.1086/118116",
+      "query": "https://physics.mcmaster.ca/~harris/mwgc.dat and mwgc.ref, retrieved 2026-12-26",
+      "selection": "Foreground reddening E(B-V), integrated V magnitude and absolute magnitude of the seven globular clusters. Only E(B-V) is adopted, for five clusters, with the error the bibliography states: 10 percent, at least 0.01 mag. V_t and M_V,t are kept for comparison; V_t agrees with Baumgardt et al. (2020) within 0.18 mag except for Terzan 5 (13.85 against 12.36), whose older value is superseded by star-by-star photometry. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26."
+    },
+    {
+      "file": null,
+      "catalog": "Literature values in scripts/author-star-clusters.py",
+      "reference": "Hendricks et al. (2012), AJ 144, 25; Massari et al. (2012), ApJL 755, L32",
+      "doi": "https://doi.org/10.1088/0004-6256/144/1/25",
+      "query": "arXiv:1204.5719 and arXiv:1209.0990",
+      "selection": "Messier 4: E(B-V) = 0.37 ± 0.01 and A_V/E(B-V) = 3.76 ± 0.07 (Hendricks et al. 2012), as its dust does not follow the standard law. Terzan 5: average E(B-V) = 2.38 as quoted by Massari et al. (2012, https://doi.org/10.1088/2041-8205/755/2/L32) from earlier work; their map runs from 2.15 to 2.82, and the 10 percent error is an assumption."
     },
     {
       "file": "carretta-2009.tsv",
@@ -40,7 +56,7 @@
       "reference": "Carretta et al. (2009), A&A 508, 695",
       "doi": "https://doi.org/10.1051/0004-6361/200913003",
       "query": "arXiv:0910.0675v1 source, table ‘Compilation of cluster metallicities on the present scale’ (VizieR mirrors lacked J/A+A/508/695 on 2026-11-18)",
-      "selection": "Rows NGC104, NGC5139, NGC6121, NGC6205, NGC6656, NGC7078 and Ter5. Note 1: weighted average of UVES, GC97, KI03, Q39 and W′ metallicities; note 2: Harris (1996) value plus 0.025 dex. The Ter5 row (+0.16, note 2) blends the two main populations of Terzan 5 and is not adopted; Origlia et al. (2011) gives −0.25 (rms 0.07) for the dominant metal-poor population."
+      "selection": "Rows NGC104, NGC5139, NGC6121, NGC6205, NGC6656, NGC7078 and Ter5. Note 1: weighted average of UVES, GC97, KI03, Q39 and W′ metallicities; note 2: Harris (1996) value plus 0.025 dex. The Ter5 row (+0.16, note 2) blends the two main populations of Terzan 5 and is not adopted; Origlia et al. (2011) gives −0.25 (rms 0.07) for the dominant metal-poor population. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same table; the NGC6402 value (note 2, −1.39) is not adopted, as Johnson et al. (2019) measured 41 of its stars."
     },
     {
       "file": "vandenberg-2013.tsv",
@@ -48,7 +64,7 @@
       "reference": "VandenBerg et al. (2013), ApJ 775, 134",
       "doi": "https://doi.org/10.1088/0004-637X/775/2/134",
       "query": "arXiv:1308.2257 source, table ‘Ages and Other Properties of the Globular Cluster Sample’",
-      "selection": "Rows 104 (47 Tuc), 6121 (M 4), 6205 (M 13), 6656 (M 22) and 7078 (M 15): [Fe/H], age, its error and method (V vertical, H horizontal, A average). NGC 5139 and Terzan 5 are not in the sample."
+      "selection": "Rows 104 (47 Tuc), 6121 (M 4), 6205 (M 13), 6656 (M 22) and 7078 (M 15): [Fe/H], age, its error and method (V vertical, H horizontal, A average). NGC 5139 and Terzan 5 are not in the sample. Rows NGC 5272, NGC 5904, NGC 6218, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same table; NGC 6402 is not in the sample."
     },
     {
       "file": null,
@@ -73,6 +89,14 @@
       "doi": "https://doi.org/10.1051/0004-6361/202142364",
       "query": "arXiv:2110.01464 source (table of group distances); arXiv:0711.4757 source, Sect. 4; abstracts of arXiv:0903.1754, arXiv:1603.04994 and arXiv:2309.14168",
       "selection": "Villafranca distances (Gaia EDR3, zero-point corrected): O-001 NGC 3603 7130 (+590/−500) pc, O-002 Trumpler 14 2363 (+61/−58) pc, O-004 Westerlund 2 4440 (+230/−210) pc; the larger side is the error. Westerlund 1: 4230 (+230/−210) pc (Negueruela et al. 2022). RSGC1: kinematic distance 6.60 ± 0.89 kpc and age 12 ± 2 Myr (Davies et al. 2008). Stephenson 2: 5.83 (+1.91/−0.78) kpc (Davies et al. 2007), adopted as 5800 ± 1000 pc as for the Stephenson 2-18 record. RSGC3: 6 ± 1 kpc and 16–20 Myr (Clark et al. 2009). R136: 1.5 (+0.3/−0.7) Myr (Crowther et al. 2016) and the LMC distance 49.59 kpc (Pietrzyński et al. 2019). Arches and Quintuplet: the Sagittarius A* distance 8277 ± 9 ± 30 pc (GRAVITY Collaboration 2022). Trumpler 14: 0.9 (+1.4/−0.6) Myr, adopted as about 1 Myr (Itrich et al. 2024). Centers of the super star clusters: SIMBAD (CfA mirror), 2026-11-19."
+    },
+    {
+      "file": null,
+      "catalog": "Literature values in scripts/author-star-clusters.py",
+      "reference": "Evans et al. (2005), A&A 437, 467; Bonatto et al. (2006), A&A 453, 121; Johnson et al. (2019), MNRAS 485, 4311; Arellano Ferro et al. (2022), MNRAS 511, 1285",
+      "doi": "https://doi.org/10.1093/mnras/stz587",
+      "query": "arXiv:astro-ph/0503655 (table of mean velocities), arXiv:astro-ph/0603394, arXiv:1903.01951 and arXiv:2201.02160",
+      "selection": "Jewel Box: mean radial velocity −20 km/s, dispersion 5 km/s, of 56 stars (Evans et al. 2005); age 14 ± 2 Myr (Bonatto et al. 2006). Messier 14: mean [Fe/H] −1.13, dispersion 0.05 dex, of 41 red giants (Johnson et al. 2019); age about 12.5 Gyr from the 12.0, 12.5 and 13.0 Gyr isochrones compared with its color–magnitude diagram, whose half-range is given as the error (Arellano Ferro et al. 2022)."
     }
   ]
 }

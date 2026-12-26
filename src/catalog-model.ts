@@ -284,6 +284,8 @@ export interface GalaxyDetails {
     feh_error?: number
     source: GalaxySource
   }
+  /** Integrated V magnitude as seen in the sky, dimmed by the Milky Way's dust; absent without a reliable one. */
+  apparent_v?: { value: number; error: number | null; source: GalaxySource }
   /** Approximate orientation of the modelled disk, including the dust disk of Centaurus A. */
   disk?: { position_angle_deg: number; inclination_deg: number }
   /** Model radius: the drawn disk and the sky area that selects the galaxy. */
@@ -347,6 +349,14 @@ export interface StarClusterDetails {
   radial_velocity_kms: number | null
   radial_velocity_error_kms: number | null
   radial_velocity_source: GalaxySource | null
+  /** Integrated V magnitude as seen from Earth, dimmed by dust; all null where none is adopted. */
+  apparent_v: number | null
+  apparent_v_error: number | null
+  apparent_v_source: GalaxySource | null
+  /** Integrated absolute V magnitude, corrected for dust; the cluster is no point source, so `absolute_mag` stays null. */
+  absolute_v: number | null
+  absolute_v_error: number | null
+  absolute_v_source: GalaxySource | null
   /** Reviewed members that a bundled catalog holds. */
   notable_members: { catalog: string; id: string; name: string }[]
   palette: { real: string; exaggerated: string }

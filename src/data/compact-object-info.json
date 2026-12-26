@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-12",
+  "reviewedAt": "2026-12-26",
   "articles": {
     "psr-j0835m4510": {
       "name": "Vela Pulsar",
@@ -35,7 +35,7 @@
     "psr-j0633p1746": {
       "name": "Geminga",
       "wikipedia": "https://en.wikipedia.org/wiki/Geminga",
-      "introduction": "is a neutron star in Gemini, roughly 600–800 light-years away, that was discovered as a puzzling source of gamma rays. It is the core of a star that exploded about 300,000 years ago and one of the nearest pulsars to the Sun. It is also known as PSR B0633+17 and PSR J0633+1746.",
+      "introduction": "is a neutron star in Gemini, roughly 800 light-years away, that was discovered as a puzzling source of gamma rays. It is the core of a star that exploded about 300,000 years ago and one of the nearest pulsars to the Sun. It is also known as PSR B0633+17 and PSR J0633+1746.",
       "sections": [
         {
           "id": "1",
@@ -2795,6 +2795,550 @@
         }
       ],
       "reviewedAt": "2026-12-26"
+    },
+    "psr-j1915p1606-system": {
+      "name": "Hulse–Taylor Pulsar",
+      "wikipedia": "https://en.wikipedia.org/wiki/Hulse%E2%80%93Taylor_pulsar",
+      "introduction": "is the first pulsar found in orbit around another star, about 13,000 light-years away in Aquila. Its orbit shrinks just as Einstein’s theory demands of two stars losing energy to gravitational waves, and that discovery won a Nobel Prize. It is also known as PSR B1913+16.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A clock that ran early and late",
+          "text": "In 1974, Russell Hulse and Joseph Taylor found a pulsar with the giant Arecibo dish that spins 17 times a second. Its pulses came sometimes a little early and sometimes a little late, in a smooth pattern repeating every 7.75 hours. The pulsar was circling an unseen partner, later confirmed as a second neutron star. The two men received the 1993 Nobel Prize in Physics."
+        },
+        {
+          "id": "2",
+          "title": "Two stars falling together",
+          "text": "At their closest, the two neutron stars are only about 1.1 times the Sun’s radius apart. The orbit shrinks by 3.5 meters a year, and each lap gets shorter by 76.5 millionths of a second every year. In about 300 million years the stars will collide."
+        },
+        {
+          "id": "3",
+          "title": "Right to a fraction of a percent",
+          "text": "After 35 years and 9,257 timed pulse arrivals, the orbit was shrinking at 0.9983 ± 0.0016 times the rate predicted by general relativity. The same measurements weigh both stars to a thousandth of the Sun’s mass: 1.438 for the pulsar and 1.390 for its partner.",
+          "source": {
+            "title": "Weisberg & Huang 2016",
+            "url": "https://arxiv.org/abs/1606.02744"
+          }
+        }
+      ]
+    },
+    "psr-j1745m2900": {
+      "name": "PSR J1745-2900",
+      "wikipedia": "https://en.wikipedia.org/wiki/SGR_J1745%E2%88%922900",
+      "introduction": "is a magnetar only about a third of a light-year from Sagittarius A*, the black hole at the center of the Milky Way, about 27,000 light-years away. It turns once every 3.76 seconds and is also known as SGR J1745-2900.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A burst beside the black hole",
+          "text": "In 2013, NASA’s NuSTAR telescope examined a new source of X-ray bursts near Sagittarius A* and found it pulsing every 3.76 seconds. Its magnetic field is about 160 trillion gauss. Earlier X-ray surveys had recorded nothing at that spot: the magnetar had been too faint to see until it erupted.",
+          "source": {
+            "title": "Mori et al. 2013",
+            "url": "https://arxiv.org/abs/1305.1945"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A magnetic field worth watching",
+          "text": "The magnetar’s radio waves are strongly twisted by magnetized gas on their way out. That twist shows a strong field in the hot gas around the black hole. If the gas carries the field inward, it could supply enough magnetism to explain the glow of Sagittarius A* from radio waves to X-rays.",
+          "source": {
+            "title": "Eatough et al. 2013",
+            "url": "https://arxiv.org/abs/1308.3147"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Where are all the others?",
+          "text": "Astronomers had blamed turbulent gas for smearing out the pulses of pulsars at the galaxy’s center. This magnetar’s pulses are smeared far less than predicted. If that is typical, earlier searches should have found many pulsars there, so there may be fewer than expected.",
+          "source": {
+            "title": "Spitler et al. 2013",
+            "url": "https://arxiv.org/abs/1309.4673"
+          }
+        }
+      ]
+    },
+    "psr-j0540m6919": {
+      "name": "PSR B0540-69",
+      "source": {
+        "title": "Mignani et al. 2010",
+        "url": "https://arxiv.org/abs/1003.0786"
+      },
+      "introduction": "is the second-brightest pulsar in visible light, even though it lies in another galaxy, the Large Magellanic Cloud, about 162,000 light-years away in Dorado. It spins about 20 times a second.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "An explosion in three dimensions",
+          "text": "The Very Large Telescope mapped the debris around the pulsar in 3D. Clumpy rings surround it, and faint glowing oxygen races outward at up to about 3,000 km/s. Tracing the clumps back in time gives an age of about 1,150 years.",
+          "source": {
+            "title": "Larsson et al. 2021",
+            "url": "https://arxiv.org/abs/2109.03683"
+          }
+        },
+        {
+          "id": "2",
+          "title": "An older cousin of Supernova 1987A",
+          "text": "The chemical mix of the debris fits the explosion of a star of 13 to 20 solar masses. It resembles that of Supernova 1987A, which exploded in the same galaxy, including the way hydrogen and helium were stirred into the center.",
+          "source": {
+            "title": "Lundqvist et al. 2021",
+            "url": "https://arxiv.org/abs/2109.03287"
+          }
+        }
+      ]
+    },
+    "psr-j0537m6910": {
+      "name": "PSR J0537-6910",
+      "source": {
+        "title": "Ferdman et al. 2017",
+        "url": "https://arxiv.org/abs/1708.08876"
+      },
+      "introduction": "is the fastest-spinning and most energetic young pulsar known, turning 62 times a second in the Large Magellanic Cloud, about 162,000 light-years away in Dorado. No other pulsar suffers sudden jumps in its spin as often.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Found while looking at something else",
+          "text": "The Rossi X-ray Timing Explorer was pointed at the region around Supernova 1987A when it picked up a rapid X-ray pulse. The signal came from a neighboring supernova remnant, N157B. The pulsar’s slowdown suggests an age of about 5,000 years, which matches the remnant.",
+          "source": {
+            "title": "Marshall et al. 1998",
+            "url": "https://arxiv.org/abs/astro-ph/9803214"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The Big Glitcher",
+          "text": "Pulsars slow down steadily, but now and then one suddenly speeds up, a glitch. Most do so rarely. In 13 years of observations this one glitched 42 times, about three times a year."
+        },
+        {
+          "id": "3",
+          "title": "Starquakes with a timetable",
+          "text": "The bigger the glitch, the longer the wait until the next one. The link is so tight that the next glitch can be predicted to within a few days, something never seen before in any other pulsar.",
+          "source": {
+            "title": "Middleditch et al. 2006",
+            "url": "https://arxiv.org/abs/astro-ph/0605007"
+          }
+        }
+      ]
+    },
+    "psr-j0045m7319-system": {
+      "name": "PSR J0045-7319",
+      "source": {
+        "title": "Bell et al. 1995",
+        "url": "https://arxiv.org/abs/astro-ph/9505044"
+      },
+      "introduction": "is a pulsar that circles a hot blue star in another galaxy, the Small Magellanic Cloud, about 204,000 light-years away in Tucana. Its companion was the first partner of a radio pulsar whose own orbital motion was measured.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Weighing the partner",
+          "text": "A pulsar’s timing usually reveals only its own side of an orbit. Here astronomers also saw the blue star swing back and forth. It must be about six times as heavy as the pulsar, or nearly nine solar masses."
+        },
+        {
+          "id": "2",
+          "title": "A star that spins backwards",
+          "text": "The orbit is shrinking fast enough to change completely within about half a million years. The pulsar raises tides in the blue star, and those tides drain the orbit so quickly only if the star turns against the direction of the orbit.",
+          "source": {
+            "title": "Lai 1996",
+            "url": "https://arxiv.org/abs/astro-ph/9605096"
+          }
+        }
+      ]
+    },
+    "psr-j1513m5908": {
+      "name": "PSR B1509-58",
+      "wikipedia": "https://en.wikipedia.org/wiki/PSR_B1509%E2%88%9258",
+      "introduction": "is the pulsar behind the “Hand of God”, a glowing X-ray cloud shaped like a human hand. It lies about 14,000 light-years away in Circinus and spins almost seven times a second. The Einstein X-ray satellite discovered it in 1982.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A hand 150 light-years wide",
+          "text": "The pulsar is only about 19 km across, but the wind of particles it blows lights up a nebula spanning about 150 light-years. Seeing a hand there is pareidolia, the same trick of the mind that finds faces in clouds."
+        },
+        {
+          "id": "2",
+          "title": "Fingertips against a wall",
+          "text": "Light from the supernova reached Earth about 1,700 years ago, when the Maya were flourishing and the Jin dynasty ruled China. Chandra images taken over 14 years show the debris still moving. Near the fingertips it is striking a wall of gas about 35 light-years from the explosion.",
+          "source": {
+            "title": "NASA: Cosmic Hand Hitting a Wall",
+            "url": "https://www.nasa.gov/missions/chandra/msh-15-52-cosmic-hand-hitting-a-wall/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "The hand’s magnetic bones",
+          "text": "NASA’s IXPE telescope mapped the direction of the magnetic field across the hand in X-rays. The field follows the glowing filaments. In places the X-rays are over 70 percent polarized, close to the highest value physics allows.",
+          "source": {
+            "title": "Romani et al. 2023",
+            "url": "https://arxiv.org/abs/2309.16067"
+          }
+        }
+      ]
+    },
+    "psr-j1833m1034": {
+      "name": "PSR J1833-1034",
+      "source": {
+        "title": "Camilo et al. 2005",
+        "url": "https://arxiv.org/abs/astro-ph/0509823"
+      },
+      "introduction": "is a young pulsar at the heart of the supernova remnant G21.5-0.9, about 13,000 light-years away in Scutum. When it was found in 2005, only the Crab Pulsar was known to release more power among our galaxy’s spinning-down pulsars.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Powerful, but almost silent",
+          "text": "The pulsar spins 16 times a second and pours out enormous energy, yet its radio signal is very faint. It took a deep search with the Parkes telescope to detect it."
+        },
+        {
+          "id": "2",
+          "title": "Younger than its clock says",
+          "text": "The pulsar’s slowdown suggests an age of almost 5,000 years. The nebula tells another story. Radio images taken 15 years apart show it expanding at about 900 km/s, which traces back to an explosion only about 870 years ago. That would make this one of the youngest pulsars in the galaxy.",
+          "source": {
+            "title": "Bietenholz & Bartel 2008",
+            "url": "https://arxiv.org/abs/0802.0152"
+          }
+        }
+      ]
+    },
+    "psr-j1124m5916": {
+      "name": "PSR J1124-5916",
+      "source": {
+        "title": "Camilo et al. 2002",
+        "url": "https://arxiv.org/abs/astro-ph/0201384"
+      },
+      "introduction": "is a young pulsar in the oxygen-rich supernova remnant G292.0+1.8, about 20,000 light-years away in Centaurus. It spins about seven times a second.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Kicked out by its own supernova",
+          "text": "Chandra images from 2006 and 2016 show the pulsar moving across the sky at about 600 km/s. The explosion probably threw more debris one way and kicked the newborn neutron star the other.",
+          "source": {
+            "title": "Long et al. 2022",
+            "url": "https://arxiv.org/abs/2205.07951"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Shrapnel from a star’s core",
+          "text": "G292.0+1.8 is one of only three oxygen-rich remnants known in our galaxy, where nearly pure pieces of the exploded star’s interior can still be seen. The fragments have hardly slowed since the explosion, about 3,000 years ago.",
+          "source": {
+            "title": "Plunkett et al. 2026",
+            "url": "https://arxiv.org/abs/2602.15165"
+          }
+        }
+      ]
+    },
+    "psr-j1846m0258": {
+      "name": "PSR J1846-0258",
+      "source": {
+        "title": "Gotthelf et al. 2000",
+        "url": "https://arxiv.org/abs/astro-ph/0008097"
+      },
+      "introduction": "is one of the youngest pulsars known, about 19,000 light-years away in Aquila, in the center of the supernova remnant Kes 75. Its rapid slowdown suggests an age of only about 720 years, and it sometimes erupts like a magnetar.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The pulsar that changed sides",
+          "text": "For years it seemed an ordinary pulsar, powered by its spin. Then came short X-ray bursts and a sudden brightening, the trademarks of a magnetar. Its magnetic field is stronger than that of almost any ordinary pulsar but weaker than those of the magnetars known at the time, a hint that the two kinds blend into each other.",
+          "source": {
+            "title": "Gavriil et al. 2008",
+            "url": "https://arxiv.org/abs/0802.1704"
+          }
+        },
+        {
+          "id": "2",
+          "title": "It did it again",
+          "text": "After 14 quiet years, a second eruption came in August 2020. The pulsar’s spin suddenly jumped, and its X-ray pulses grew more than ten times as bright. By November it was back to normal.",
+          "source": {
+            "title": "Hu et al. 2023",
+            "url": "https://arxiv.org/abs/2306.00902"
+          }
+        }
+      ]
+    },
+    "psr-j1119m6127": {
+      "name": "PSR J1119-6127",
+      "source": {
+        "title": "Archibald et al. 2018",
+        "url": "https://arxiv.org/abs/1806.01414"
+      },
+      "introduction": "is a radio pulsar that erupted like a magnetar in 2016. It lies about 27,000 light-years away in Carina, turns about two and a half times a second and has an unusually strong magnetic field.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "300 times brighter",
+          "text": "On 27 July 2016 the pulsar’s X-ray glow flared to about 300 times its usual strength, then faded over several months. Its spin jumped at the same time, and afterwards slowed erratically to well below its old rate."
+        },
+        {
+          "id": "2",
+          "title": "Twelve bursts in three days",
+          "text": "The Fermi and Swift space telescopes caught two powerful bursts of hard X-rays, and a closer look at the data turned up ten more.",
+          "source": {
+            "title": "Göğüş et al. 2016",
+            "url": "https://arxiv.org/abs/1608.07133"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A pulsar with three moods",
+          "text": "Even before the eruption it was moody. After a large glitch, its radio signal sometimes grew a second peak and sometimes flashed erratically. Both behaviors were gone again within about three months.",
+          "source": {
+            "title": "Weltevrede et al. 2010",
+            "url": "https://arxiv.org/abs/1010.0857"
+          }
+        }
+      ]
+    },
+    "psr-j1841m0456": {
+      "name": "1E 1841-045",
+      "source": {
+        "title": "Gotthelf et al. 2001",
+        "url": "https://arxiv.org/abs/astro-ph/0112019"
+      },
+      "introduction": "is a magnetar at the center of the supernova remnant Kes 73, about 31,000 light-years away in Scutum. It turns once every 12 seconds, very slowly for such a young neutron star. It is also known as PSR J1841-0456.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Fifteen steady years",
+          "text": "Magnetars are known for tantrums, but this one kept calm. Observations by four X-ray missions over 15 years fit a single smooth slowdown, and its brightness stayed steady too."
+        },
+        {
+          "id": "2",
+          "title": "Awake in 2024",
+          "text": "In August 2024 it started bursting. Its X-rays grew 1.6 times as strong, its spin jumped slightly and its pulse gained a narrow new peak, which then drifted toward the main one.",
+          "source": {
+            "title": "Younes et al. 2025",
+            "url": "https://arxiv.org/abs/2502.20079"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Born within the last thousand years",
+          "text": "From the distance and size of Kes 73, astronomers estimate that the star exploded only 500 to 1,000 years ago.",
+          "source": {
+            "title": "Tian & Leahy 2008",
+            "url": "https://arxiv.org/abs/0709.4667"
+          }
+        }
+      ]
+    },
+    "psr-j1550m5418": {
+      "name": "1E 1547.0-5408",
+      "source": {
+        "title": "Camilo et al. 2007",
+        "url": "https://arxiv.org/abs/0708.0002"
+      },
+      "introduction": "is a magnetar that turns once every two seconds, about 13,000 light-years away in Norma. It was only the second magnetar found to send out radio waves. It is also known as PSR J1550-5418.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "X-ray rings in the sky",
+          "text": "On 22 January 2009 it fired off a storm of powerful bursts. Over the next two weeks, three glowing X-ray rings grew around it: echoes of the bursts scattered by three dust clouds on the way to Earth. The growing rings also gave a way to measure the magnetar’s distance.",
+          "source": {
+            "title": "Tiengo et al. 2010",
+            "url": "https://arxiv.org/abs/0911.3064"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Silence before the storm",
+          "text": "In 2022 its radio signal vanished at least 22 days before the next X-ray burst was seen, then came back two weeks after it. No other radio magnetar had been seen to go silent before an outburst.",
+          "source": {
+            "title": "Lower et al. 2023",
+            "url": "https://arxiv.org/abs/2302.07397"
+          }
+        }
+      ]
+    },
+    "psr-j1903p0327-system": {
+      "name": "PSR J1903+0327",
+      "wikipedia": "https://en.wikipedia.org/wiki/PSR_J1903%2B0327",
+      "introduction": "is a pulsar with the wrong kind of partner: a star much like the Sun. It lies about 23,000 light-years away in Aquila and spins 465 times a second.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A partner that should not be there",
+          "text": "Pulsars reach such speeds by stealing gas from a companion, which normally ends up as a white dwarf on an almost circular orbit. This pulsar has a companion of about one solar mass instead, still shining as an ordinary star, on a stretched 95-day orbit.",
+          "source": {
+            "title": "Champion et al. 2008",
+            "url": "https://arxiv.org/abs/0805.2396"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Once a family of three?",
+          "text": "One explanation is a lost sibling. A third star may have fed the pulsar and spun it up. As that star’s orbit widened, the trio became unstable and threw it out, leaving the pulsar with the star that had circled them both.",
+          "source": {
+            "title": "Portegies Zwart et al. 2011",
+            "url": "https://arxiv.org/abs/1103.2375"
+          }
+        }
+      ]
+    },
+    "psr-j1141m6545-system": {
+      "name": "PSR J1141-6545",
+      "source": {
+        "title": "Venkatraman Krishnan et al. 2020",
+        "url": "https://arxiv.org/abs/2001.11405"
+      },
+      "introduction": "is a pulsar whose white dwarf companion drags space and time around with it as it spins. The pair lies roughly 33,000 light-years away in Musca and circles every 4.7 hours.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Twisting spacetime",
+          "text": "Einstein’s theory says that a spinning body pulls spacetime along, like a spoon turning in honey. The pulsar’s orbit is slowly tilting, partly because of this effect. The tilt shows that the white dwarf turns at least once every 200 seconds."
+        },
+        {
+          "id": "2",
+          "title": "The white dwarf came first",
+          "text": "Usually the neutron star is the older of such a pair. Here the white dwarf formed first. It took in gas from its partner, which spun it up, before that partner exploded and became the pulsar."
+        },
+        {
+          "id": "3",
+          "title": "Turning out of view",
+          "text": "The pulsar’s own axis wobbles too, by about 25 degrees in the first 18 years after its discovery. In 2019, astronomers expected its beam to miss Earth entirely within three to five years.",
+          "source": {
+            "title": "Venkatraman Krishnan et al. 2019",
+            "url": "https://arxiv.org/abs/1902.09112"
+          }
+        }
+      ]
+    },
+    "psr-j1906p0746": {
+      "name": "PSR J1906+0746",
+      "source": {
+        "title": "Lorimer et al. 2006",
+        "url": "https://arxiv.org/abs/astro-ph/0511523"
+      },
+      "introduction": "is a young pulsar in a tight orbit with another dense star, about 24,000 light-years away in Aquila. The two circle each other every four hours and will merge in about 300 million years.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Scanned by Einstein",
+          "text": "The pulsar’s axis slowly wobbles, as general relativity predicts, so its beam sweeps past Earth at a changing angle. That let astronomers map the radio glow above its magnetic pole strip by strip. The same wobble will carry the beam away from us: the pulses are expected to vanish by 2028.",
+          "source": {
+            "title": "Desvignes et al. 2019",
+            "url": "https://arxiv.org/abs/1909.06212"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Who is the partner?",
+          "text": "The companion has about 1.3 solar masses and has never shown a pulse. It is probably a second neutron star, but an old white dwarf would fit too, and at this distance it would be very hard to see.",
+          "source": {
+            "title": "van Leeuwen et al. 2015",
+            "url": "https://arxiv.org/abs/1411.1518"
+          }
+        }
+      ]
+    },
+    "psr-j0514m4002e": {
+      "name": "PSR J0514-4002E",
+      "source": {
+        "title": "Barr et al. 2024",
+        "url": "https://arxiv.org/abs/2401.09872"
+      },
+      "introduction": "is a pulsar with a mystery partner: either one of the heaviest neutron stars or one of the lightest black holes known. The pair lies in the star cluster NGC 1851, about 39,000 light-years away in Columba.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Too heavy or too light",
+          "text": "The companion has between 2.09 and 2.71 solar masses. That falls in a gap between the heaviest known neutron stars and the lightest known black holes, where few objects have been found."
+        },
+        {
+          "id": "2",
+          "title": "Built from two dead stars",
+          "text": "Such an object is hard to make in a single supernova. Its discoverers suggest that two neutron stars merged to form it, and that the pulsar became its partner in the crowded cluster afterwards."
+        }
+      ]
+    },
+    "psr-j2129p1210c-system": {
+      "name": "PSR B2127+11C",
+      "source": {
+        "title": "Jacoby et al. 2006",
+        "url": "https://arxiv.org/abs/astro-ph/0605375"
+      },
+      "introduction": "is one of two neutron stars circling each other in the globular cluster Messier 15, about 35,000 light-years away in Pegasus. Its orbit takes about eight hours, much like that of the Hulse–Taylor Pulsar.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A second test of Einstein",
+          "text": "The orbit is shrinking, and the rate matches the energy that general relativity says the pair should lose to gravitational waves, to within about 3 percent. The two stars are near-twins of 1.358 and 1.354 solar masses."
+        }
+      ]
+    },
+    "psr-j1824m2452a": {
+      "name": "PSR B1821-24A",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_28",
+      "introduction": "is the first millisecond pulsar found in a globular cluster. It spins 327 times a second in Messier 28, about 17,500 light-years away in Sagittarius.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The first of a crowd",
+          "text": "It was discovered with the Lovell Telescope at Jodrell Bank in England. The Green Bank Telescope has since found 11 more pulsars in the same cluster. As of 2011, only Terzan 5 and 47 Tucanae were known to hold more."
+        },
+        {
+          "id": "2",
+          "title": "Giant pulses",
+          "text": "Now and then the pulsar fires a radio pulse with more than 50 times its usual energy. These giants arrive at the same point in its turn as its X-ray pulse, a sign that both come from the same region high above the star.",
+          "source": {
+            "title": "Romani & Johnston 2001",
+            "url": "https://arxiv.org/abs/astro-ph/0107511"
+          }
+        }
+      ]
+    },
+    "psr-j1824m2452i-system": {
+      "name": "PSR J1824-2452I",
+      "source": {
+        "title": "Papitto et al. 2013",
+        "url": "https://arxiv.org/abs/1305.3884"
+      },
+      "introduction": "is a pulsar that was caught switching between two lives. It spins 254 times a second in the globular cluster Messier 28, about 17,500 light-years away in Sagittarius. It is also known as IGR J18245-2452.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The missing link",
+          "text": "Astronomers had long thought that millisecond pulsars are old neutron stars spun up by gas from a companion. In 2013 this known radio pulsar flared in X-rays, powered by falling gas. Within days of the end of its month-long outburst, the radio pulses were back."
+        },
+        {
+          "id": "2",
+          "title": "Hiccups",
+          "text": "During the outburst its X-ray brightness jumped up and down by a factor of up to about 500, sometimes within seconds. Pulsars of this kind had not been seen doing that so quickly.",
+          "source": {
+            "title": "Ferrigno et al. 2014",
+            "url": "https://arxiv.org/abs/1310.7784"
+          }
+        }
+      ]
+    },
+    "psr-j0952m0607-system": {
+      "name": "PSR J0952-0607",
+      "source": {
+        "title": "Romani et al. 2025",
+        "url": "https://arxiv.org/abs/2512.05099"
+      },
+      "introduction": "is among the heaviest and fastest-spinning neutron stars known, about 20,000 light-years away in Sextans. It packs about 2.35 solar masses into a ball turning 707 times a second.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Close to the limit",
+          "text": "Add too much mass to a neutron star and it collapses into a black hole. Nobody knows exactly where that line lies. This pulsar shows that neutron stars can reach at least about 2.1 solar masses, which narrows down how matter behaves when squeezed that tightly."
+        },
+        {
+          "id": "2",
+          "title": "Heavy from a stolen meal",
+          "text": "If it was born like a typical pulsar, it has swallowed nearly one solar mass of gas from its companion. That may also explain its magnetic field, which is unusually weak for a pulsar.",
+          "source": {
+            "title": "Romani et al. 2022",
+            "url": "https://arxiv.org/abs/2207.05124"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A black widow found at Christmas",
+          "text": "The pulsar was first noticed as an unexplained source of gamma rays. The LOFAR radio telescope confirmed it on 25 December 2016. It is a black widow: its radiation is slowly eating away a companion too small to be a star.",
+          "source": {
+            "title": "Wikipedia: PSR J0952−0607",
+            "url": "https://en.wikipedia.org/wiki/PSR_J0952%E2%88%920607"
+          }
+        }
+      ]
     }
   }
 }

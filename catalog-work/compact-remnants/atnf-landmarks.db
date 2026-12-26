@@ -1,5 +1,390 @@
 #CATALOGUE 2.9.0
 # Verbatim ATNF records of the reviewed landmark pulsars in atnf-landmarks.json.
+PSRJ     J0045-7319                    mmh+91 
+RAJ      00:45:35.16              7    kbm+96
+DECJ     -73:19:03.0              2    kbm+96
+DM       104.6                    4    jpm+22
+P2       -7.1E-25                 4    kbm+96
+P0       0.92627590497            3    kbm+96
+PEPOCH   49144.0                       kbm+96
+P1       4.4632E-15               9    kbm+96
+RM       -25                      3    jpm+22
+S400     1                             mmh+91
+S600     1.00                     10   ckm+01
+S1400    0.250                    10   jpm+22
+W50      20                            cmk01
+W10      220                           cmk01
+BINARY   BT                            kbm+96
+A1       174.2576                 7    kbm+96
+A1DOT    1.17E-15                 2    kbm+96
+ECC      0.807949                 3    kbm+96
+PB       51.169451                5    kbm+96
+PBDOT    -3.03E-7                 9    kbm+96
+OM       115.2540                 5    kbm+96
+OMDOT    0.0259                   5    kbm+96
+T0       49169.21361              3    kbm+96
+DIST_A   59.7                          scg+04
+DIST_AMN 56.2                          scg+04
+DIST_AMX 63.5                          scg+04
+DIST_DM1 36.120                        cl02
+DIST_DM  58.705                        ymw17
+BINCOMP  MS[bbs+95]
+ASSOC    EXGAL:SMC
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRJ     J0514-4002E                   rfg+22 
+RAJ      05:28:14.73709           17    bdf+24
+DECJ     -40:02:48.0556           14    bdf+24
+POSEPOCH 59400                         bdf+24
+PMRA     2.15                     3    vb21 
+PMDEC    -0.65                    3    vb21 
+DM       51.9306                  6    bdf+24
+DMEPOCH  59400                         bdf+24
+F0       178.7007498973           9    bdf+24
+PEPOCH   59400                         bdf+24
+F1       7.3E-26                  22   bdf+24
+PX       0.088                    11   vb21 
+RM       -6                       4    rfg+22
+S800     0.065                    17   rfg+22
+W50      0.47                          rfg+22
+BINARY   BT                            rfg+22
+A1       27.819                   5    bdf+24
+ECC      0.7079323                9    bdf+24
+PB       7.447896658              8    bdf+24
+PBDOT    1.8E-11                  6    bdf+24
+OM       65.32                    3    bdf+24
+OMDOT    0.03468                  4    bdf+24
+T0       59361.2911714            4    bdf+24
+GAMMA    0.011                    9    bdf+24
+H3       0.02                     91   bdf+24
+DIST_A   11.95                    14   bv21
+DIST_DM1 46.698                        cl02
+DIST_DM  25.000                        ymw17
+EPHEM    DE440                         bdf+24
+UNITS    TDB                           bdf+24
+BINCOMP  NS[rfg+22]
+ASSOC    GC:NGC1851[rfg+22]
+SURVEY   meerkat_trapum
+@-----------------------------------------------------------------
+PSRJ     J0537-6910                    mgz+98 
+RAJ      05:37:47.416             110    tbf+06
+DECJ     -69:10:19.88             60    tbf+06
+F0       62.0261895958            13   mgm+04
+PEPOCH   52061.3341                    mgm+04
+F1       -1.9922720E-10           4    mgm+04
+F2       6.1E-21                  3    mgm+04
+S1400    0.000                    10   cmj+05
+NGLT 23
+DIST_A   49.7                     11   wal12
+TYPE     NRAD
+ASSOC    EXGAL:LMC,SNR:N157B[mgz+98],PWN:N157B[wgcd01]
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRB     B0540-69                      shh84
+PSRJ     J0540-6919 
+RAJ      05:40:11.202             9    msl+10
+DECJ     -69:19:54.17             5    msl+10
+POSEPOCH 51722                         msl+10
+DM       147.20                   10   sjk+21
+F0       19.7746860321            7    fak15
+PEPOCH   52910                         fak15
+F1       -1.8727175E-10           8    fak15
+F2       3.772E-21                5    fak15
+RM       -245.80                  10   gsa+21
+S400     0.0000                   7    msl+10
+S600     0.4                           mml+93
+S1400    0.10                     3    jpm+22
+W50      16.98                         sjk+21
+W10      22.47                         sjk+21
+TAU_SC   0.00205                  5    gsa+21
+NGLT 2
+DIST_A   49.7                     11   wal12
+DIST_DM1 47.828                        cl02
+DIST_DM  48.911                        ymw17
+TYPE     HE[mp85]
+ASSOC    GRS:4FGL_J0540.3-6920[aab+22],EXGAL:LMC,SNR:0540-693[aab+15],PWN:0540-693[aab+15]
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRJ     J0952-0607                    bph+17 
+RAJ      09:52:08.32141           5    ncb+19
+DECJ     -06:07:23.490            2    ncb+19
+DM       22.411533                11   ncb+19
+F0       707.31444583103          6    ncb+19
+PEPOCH   57980                         ncb+19
+F1       -2.388E-15               4    ncb+19
+S300     1.5                      7    bph+17
+S100     45                       22   bph+17
+S200     9                        4    bph+17
+BINARY   ELL1                          ncb+19
+A1       0.0626670                9    ncb+19
+PB       0.2674610347             5    ncb+19
+TASC     57980.4479516            5    ncb+19
+SINI     0.864                    16   rkf+22
+M2       0.034                    2    rkf+22
+DIST_A   7.6                      8    rkf+22
+DIST_DM1 0.971                         cl02
+DIST_DM  1.740                         ymw17
+TYPE     HE[ncb+19]
+BINCOMP  UL[bph+17]
+ASSOC    GRS:4FGL_J0952.1-0607[aab+22],OPT:[bph+17]
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRJ     J1119-6127                    ckl+00 
+RAJ      11:19:14.30              2    ckl+00
+DECJ     -61:27:49.5              2    ckl+00
+DM       704.8                    2    pkj+13
+DMEPOCH  55000                         pkj+13
+F0       2.4512027814             5    wje11
+PEPOCH   52109.85                      wje11
+F1       -2.4155070E-11           10   wje11
+F2       6.389E-22                4    wje11
+RM       850.2                    4    kjk+24
+S3000    0.36                     3    jvk+18
+S700     3.0                      4    jvk+18
+S1400    1.09                     6    jvk+18
+S1284    0.730                    5    kjk+24
+S1284    0.633                    16   kjk+24
+S1284    0.701                    17   kjk+24
+S1284    0.777                    18   kjk+24
+S1284    0.698                    17   kjk+24
+S1284    0.744                    18   kjk+24
+S1284    0.756                    19   kjk+24
+S1284    0.895                    18   kjk+24
+S1284    0.706                    16   kjk+24
+S1284    0.727                    17   kjk+24
+S1284    0.784                    17   kjk+24
+S1284    0.845                    19   kjk+24
+S1284    0.802                    18   kjk+24
+S1284    0.797                    17   kjk+24
+S1284    0.741                    17   kjk+24
+S1284    0.829                    19   kjk+24
+S1284    0.838                    18   kjk+24
+S1284    0.751                    19   kjk+24
+S1284    0.872                    18   kjk+24
+S1284    0.828                    19   kjk+24
+S1284    0.873                    18   kjk+24
+S1284    0.763                    17   kjk+24
+S1284    0.817                    17   kjk+24
+S1284    0.849                    18   kjk+24
+S1284    0.883                    19   kjk+24
+S1284    0.831                    17   kjk+24
+S1284    0.945                    18   kjk+24
+S1284    0.777                    17   kjk+24
+S1284    0.806                    19   kjk+24
+S1284    0.821                    17   kjk+24
+S1284    0.774                    17   kjk+24
+S1284    0.852                    18   kjk+24
+S1284    0.857                    18   kjk+24
+S1284    0.788                    18   kjk+24
+S1284    0.929                    19   kjk+24
+S1284    0.796                    19   kjk+24
+S1284    0.839                    18   kjk+24
+S1284    0.754                    17   kjk+24
+S1284    0.731                    17   kjk+24
+S1284    0.696                    16   kjk+24
+S1284    0.787                    18   kjk+24
+S1284    0.671                    17   kjk+24
+S1284    0.670                    16   kjk+24
+S1284    0.697                    17   kjk+24
+S1284    0.773                    17   kjk+24
+S1284    0.638                    16   kjk+24
+S1284    0.700                    17   kjk+24
+S1284    0.758                    19   kjk+24
+S1284    0.761                    17   kjk+24
+S1284    0.738                    19   kjk+24
+S1284    0.704                    19   kjk+24
+S1284    0.720                    18   kjk+24
+S1284    0.749                    18   kjk+24
+S1284    0.720                    18   kjk+24
+S1284    0.707                    17   kjk+24
+W50      26                            pkj+21
+W10      56                            pkj+21
+SPINDX   -1.4                     2    jvk+18
+NGLT 6
+DIST_A   8.4                      4    cmc04
+DIST_DM1 17.136                        cl02
+DIST_DM  6.414                         ymw17
+EPHEM    DE440                         kjk+24
+CLK      TT(BIPM2019)                  kjk+24
+UNITS    TCB                           kjk+24
+TYPE     HE[gkc+07]
+ASSOC    GRS:4FGL_J1119.1-6127[aab+22],SNR:G292.2-0.5[cgk+01]
+SURVEY   pksmb,FermiBlind,htru_pks,misc
+@-----------------------------------------------------------------
+PSRJ     J1124-5916                    cmg+02 
+RAJ      11:24:39.0               1    rkp+11
+DECJ     -59:16:19                1    rkp+11
+PMRA     -17                      6    lppg22
+PMDEC    -12                      4    lppg22
+DM       329.20                   10   sjk+21
+F0       7.381334652              9    rkp+11
+PEPOCH   54683.28141                   rkp+11
+F1       -4.10029E-11             9    rkp+11
+F2       -8.6E-22                 4    rkp+11
+RM       164.0                    6    sjk+21
+S1400    0.08                     2    cmg+02
+W50      10                            pkj+21
+NGLT 1
+DIST_A   5.0                           vwc+12
+DIST_AMN 3.0                           vwc+12
+DIST_AMX 8.0                           vwc+12
+DIST_DM1 6.509                         cl02
+DIST_DM  2.673                         ymw17
+TYPE     HE[hsp+03]
+ASSOC    GRS:4FGL_J1124.7-5915[aab+22],SNR:G292.0+1.8
+SURVEY   misc,FermiBlind
+@-----------------------------------------------------------------
+PSRJ     J1141-6545                    klm+00a 
+RAJ      11:41:07.0140            2    bbv08
+DECJ     -65:45:19.1131           15    bbv08
+PMRA     2.9                      10   rch+19
+PMDEC    1.8                      6    rch+19
+DM       116.0800                 10   bbv08
+F0       2.538723048486           4    mks+10
+PEPOCH   54637.0                       mks+10
+F1       -2.77615E-14             8    mks+10
+RM       -93                      3    mks+10
+S3000    0.28                     8    jvk+18
+S800     8.5                      6    jbv+19
+S200     78                       12   xbt+17
+S700     15                       4    jvk+18
+S1400    2.4                      7    jvk+18
+W50      7.7                           pkj+21
+W10      15                            pkj+21
+BINARY   DD                            bbv08
+A1       1.858922                 6    bbv08
+ECC      0.171884                 2    bbv08
+PB       0.19765095930            10   bbv08
+PBDOT    -4.0E-13                 3    bbv08
+OM       42.4561                  16   bbv08
+OMDOT    5.3096                   4    bbv08
+T0       51369.8545515            9    bbv08
+OM_ASC   24.8                     18   rch+19
+GAMMA    0.000773                 11   bbv08
+SPINDX   -2.7                     4    jvk+18
+NGLT 1
+DIST_A   10                            rch+19
+DIST_AMN 7                             rch+19
+DIST_AMX 14                            rch+19
+DIST_DM1 2.475                         cl02
+DIST_DM  1.676                         ymw17
+BINCOMP  CO[abw+11]
+ASSOC    OPT:[abw+11]
+SURVEY   pksmb,htru_pks
+@-----------------------------------------------------------------
+PSRB     B1509-58                      sh82
+PSRJ     J1513-5908 
+RAJ      15:13:55.811             11    psj+19
+DECJ     -59:08:09.60             8    psj+19
+POSEPOCH 55336                         psj+19
+DM       255.24                   7    kjk+24
+DMEPOCH  58816.62                      kjk+24
+F0       6.59709182778            19   psj+19
+PEPOCH   55336                         psj+19
+F1       -6.6531056E-11           3    psj+19
+F2       1.896E-21                2    psj+19
+F3       -9.139E-32               2    lk11 
+RM       222.0                    3    kjk+24
+S3000    0.35                     3    jvk+18
+S400     1.5                           mnd85
+S700     3.3                      3    jvk+18
+S1400    1.43                     7    jvk+18
+S1284    2.125                    18   kjk+24
+S1284    2.457                    19   kjk+24
+S1284    2.38                     5    kjk+24
+S1284    2.26                     4    kjk+24
+S1284    1.78                     5    kjk+24
+S1284    1.83                     4    kjk+24
+S1284    2.08                     4    kjk+24
+S1284    2.28                     4    kjk+24
+S1284    1.89                     4    kjk+24
+S1284    2.09                     5    kjk+24
+S1284    2.05                     4    kjk+24
+S1284    2.41                     5    kjk+24
+S1284    2.19                     4    kjk+24
+S1284    2.15                     5    kjk+24
+S1284    2.11                     4    kjk+24
+S1284    2.39                     4    kjk+24
+S1284    2.42                     4    kjk+24
+S1284    2.55                     4    kjk+24
+S1284    2.56                     4    kjk+24
+S1284    2.19                     4    kjk+24
+S1284    2.68                     4    kjk+24
+S1284    2.21                     4    kjk+24
+S1284    2.67                     4    kjk+24
+S1284    2.53                     4    kjk+24
+S1284    2.24                     4    kjk+24
+S1284    2.45                     4    kjk+24
+S1284    2.12                     4    kjk+24
+S1284    2.02                     4    kjk+24
+S1284    2.15                     4    kjk+24
+S1284    2.49                     4    kjk+24
+S1284    2.32                     4    kjk+24
+S1284    2.20                     4    kjk+24
+S1284    2.42                     4    kjk+24
+S1284    2.15                     4    kjk+24
+W50      16                            pkj+21
+W10      37                            pkj+21
+SPINDX   -1.5                     2    jvk+18
+DIST_A   4.4                           vwc+12
+DIST_AMN 3.6                           vwc+12
+DIST_AMX 5.7                           vwc+12
+DIST_DM1 4.245                         cl02
+DIST_DM  4.487                         ymw17
+EPHEM    DE440                         kjk+24
+CLK      TT(BIPM2019)                  kjk+24
+UNITS    TCB                           kjk+24
+TYPE     HE[umw+93],HE[ppp+09]
+ASSOC    SNR:G320.4-1.2,GRS:AGILE[ppp+09]
+SURVEY   misc,htru_pks,pksmb
+@-----------------------------------------------------------------
+PSRJ     J1550-5418                    crhr07 
+RAJ      15:50:54.12386           64    dcrh12
+DECJ     -54:18:24.1141           20    dcrh12
+POSEPOCH 54795.0                       dcrh12
+PMRA     4.8                      5    dcrh12
+PMDEC    -7.9                     3    dcrh12
+DM       697.0                    10   lys+23
+P0       2.06983302               4    crhr07
+PEPOCH   54270.0                       crhr07
+P1       2.318E-11                5    crhr07
+RM       -1847.6                  5    lys+23
+S2000    5.3                      3    crhr07
+S1400    4.0                      10   crj+08
+DIST_A   4.0                      5    gg07
+DIST_DM1 8.318                         cl02
+DIST_DM  5.888                         ymw17
+TYPE     AXP,HE
+ASSOC    XRS:1E_1547.0-5408[gg07],SNR:G327.24-0.13[gg07]
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRJ     J1745-2900                    mgz+13 
+RAJ      17:45:40.1662            8    bdd+15
+DECJ     -29:00:29.896            10    bdd+15
+POSEPOCH 56899                         bdd+15
+PMRA     2.5                      4    bdd+15
+PMDEC    5.89                     11   bdd+15
+DM       1778                     3    efk+13
+F0       0.2656936554             12   laks15
+PEPOCH   56587.0                       laks15
+F1       -1.2399E-12              15   laks15
+F2       -1.047E-19               13   laks15
+RM       -66080                   24   sef+16
+S5000    0.7                      2    tde+17
+S6000    0.8                           sj13 
+S8000    0.6                      2    tde+17
+S100G    5.0                      4    tde+17
+S150G    5.8                      2    tde+17
+S2000    1.2                      2    tde+17
+SPINDX   1.3                      3    sef+16
+TAU_SC   1.3                      2    sle+14
+DIST_A   8.3                      3    geg10
+DIST_DM1 8.480                         cl02
+DIST_DM  8.289                         ymw17
+TYPE     AXP,HE[mgz+13],HE[efk+13]
+ASSOC    XRS:SGR_J1745-29[kbk+13]
+SURVEY   misc
+@-----------------------------------------------------------------
 PSRJ     J1748-2446ad                  hrs+06 
 RAJ      17:48:04.8                    clge02
 DECJ     -24:46:45                     clge02
@@ -23,4 +408,287 @@ DIST_DM  4.370                         ymw17
 BINCOMP  MS[tvs+26]
 ASSOC    GC:Terzan5
 SURVEY   misc
+@-----------------------------------------------------------------
+PSRB     B1821-24A                     lbm+87
+PSRJ     J1824-2452A 
+PMRA     -0.28                    3    vb21 
+PMDEC    -8.92                    3    vb21 
+ELONG    275.564751368            18   rsc+21
+ELAT     -1.5488074               7    rsc+21
+POSEPOCH 55683                         rsc+21
+DM       119.89918                9    zal+25
+F0       327.405572743031         7    rsc+21
+PEPOCH   55683                         rsc+21
+F1       -1.735323E-13            3    rsc+21
+PX       0.200                    11   vb21 
+RM       82.90                    3    zal+25
+S3000    0.390                    10   dhm+15
+S400     40                            ffb91
+S600     17                            stc99
+S700     11.4                     5    dhm+15
+S1400    2.30                     5    dhm+15
+W50      0.972                    3    mhb+13
+W10      1.60                          ymv+11
+SPINDX   -2.35                    3    dhm+15
+TAU_SC   2.45E-04                      fos90
+NGLT 1
+FRACL    0.758                    2    zal+25
+FRACV    -0.0030                  10   zal+25
+FRACAV   0.0330                   10   zal+25
+DIST_A   5.37                     10   bv21
+DIST_DM1 3.089                         cl02
+DIST_DM  3.705                         ymw17
+EPHEM    DE436                         rsc+21
+CLK      TT(BIPM2018)                  rsc+21
+UNITS    TCB                           rsc+21
+TYPE     HE[skk+97],HE[bvs+11]
+ASSOC    GC:M28(NGC6626),GRS:4FGL_J1824.6-2452[aab+22],XRS:[bsp+03]
+SURVEY   misc,FermiAssoc,pksmb
+@-----------------------------------------------------------------
+PSRJ     J1824-2452I                   fre08 
+RAJ      18:24:32.53              4    pfb+13
+DECJ     -24:52:08.6              6    pfb+13
+PMRA     -0.28                    3    vb21 
+PMDEC    -8.92                    3    vb21 
+DM       119                           fre08
+P0       0.003931852642           2    pfb+13
+PEPOCH   56386.0                       pfb+13
+P1       0.0e-17                  13   pfb+13
+PX       0.200                    11   vb21 
+BINARY   BT                            pfb+13
+A1       0.765910                 10   pfb+13
+ECC      0.00000                  10   pfb+13
+PB       0.45940754               8    pfb+13
+DIST_A   5.37                     10   bv21
+DIST_DM1 3.067                         cl02
+DIST_DM  3.653                         ymw17
+TYPE     HE
+BINCOMP  MS[pfb+13]
+ASSOC    GC:M28(NGC6626),XRS:IGR_J18245-2452[pfb+13]
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRJ     J1833-1034                    gmga05 
+RAJ      18:33:33.57              2    crg+06
+DECJ     -10:34:07.5              3    crg+06
+DM       169.50                   10   crg+06
+F0       16.15935711336           3    rgl12
+PEPOCH   54575.0                       rgl12
+F1       -5.27511300E-11          10   rgl12
+F2       3.1970E-22               10   rgl12
+RM       60                       4    sjk+21
+S800     0.22                          crg+06
+S1400    0.071                         crg+06
+W50      2.3                           pkj+21
+NGLT 4
+DIST_A   4.1                           vwc+12
+DIST_AMN 3.8                           vwc+12
+DIST_AMX 4.4                           vwc+12
+DIST_DM1 3.323                         cl02
+DIST_DM  3.355                         ymw17
+TYPE     HE
+ASSOC    GRS:4FGL_J1833.5-1033[aab+22],SNR:G21.5-0.9[gmga05]
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRJ     J1841-0456                    vg97 
+RAJ      18:41:19.343             30    wpk+04
+DECJ     -04:56:11.16             30    wpk+04
+F0       0.084824992              7    dk14 
+PEPOCH   55585.0                       dk14 
+F1       -2.944E-13               11   dk14 
+F2       -3.9E-22                 7    dk14 
+NGLT 4
+DIST_A   9.6                           vwc+12
+DIST_AMN 8.2                           vwc+12
+DIST_AMX 10.2                          vwc+12
+TYPE     AXP,NRAD
+ASSOC    SNR:Kes73,XRS:1E_1841-045
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRJ     J1846-0258                    gvbt00 
+RAJ      18:46:24.94              1    hcg03
+DECJ     -02:58:30.1              2    hcg03
+F0       3.0621185502             4    lnk+11
+PEPOCH   54834.0                       lnk+11
+F1       -6.664350E-11            2    lnk+11
+F2       2.725E-21                3    lnk+11
+NGLT 2
+DIST_A   5.8                           vwc+12
+DIST_AMN 5.4                           vwc+12
+DIST_AMX 6.3                           vwc+12
+TYPE     NRAD[kd16]
+ASSOC    SNR:Kes75,XRS:[hcg03],PWN:[hcg03],GRS:[kd16]
+SURVEY   misc
+@-----------------------------------------------------------------
+PSRJ     J1903+0327                    crl+08 
+RAJ      19:03:05.793213          10    fbw+11
+DECJ     +03:27:19.20911          6    fbw+11
+POSEPOCH 55000                         fbw+11
+PMRA     -2.06                    7    fbw+11
+PMDEC    -5.21                    12   fbw+11
+DM       297.5245                 6    fbw+11
+DMEPOCH  55000                         fbw+11
+DM1      -0.0084                  6    fbw+11
+F0       465.135238339217         9    fbw+11
+PEPOCH   55000                         fbw+11
+F1       -4.0719E-15              2    fbw+11
+F2       6.1E-26                  16   fbw+11
+RM       233.4                    18   xjx+25
+S5000    0.09                     2    crl+08
+S2000    0.62                     5    crl+08
+S1400    0.600                    11   sbm+22
+W50      0.3                           whx+23
+W10      0.8                           whx+23
+BINARY   DD                            fbw+11
+A1       105.5934643              5    fbw+11
+A1DOT    2.1E-14                  3    fbw+11
+ECC      0.436678409              3    fbw+11
+PB       95.174118753             14   fbw+11
+OM       141.6524786              6    fbw+11
+OMDOT    0.0002400                2    fbw+11
+T0       55015.58158859           4    fbw+11
+SINI     0.9760                   15   fbw+11
+M2       1.03                     3    fbw+11
+SPINDX   -0.71                    8    sbm+22
+TAU_SC   5.500E-04                     crl+08
+FRACL    0.11                     3    whx+23
+FRACV    -0.12                    3    whx+23
+FRACAV   0.13                     3    whx+23
+DIST_A   7.0                      10   fbw+11
+DIST_DM1 6.365                         cl02
+DIST_DM  6.121                         ymw17
+UNITS    TCB                           fbw+11
+BINCOMP  MS[fbw+11]
+ASSOC    OPT:[fbw+11]
+SURVEY   palfa,fast_gpps
+@-----------------------------------------------------------------
+PSRJ     J1906+0746                    lsf+06 
+RAJ      19:06:48.68              2    vsk+26
+DECJ     +07:46:27.3              4    vsk+26
+POSEPOCH 56837                         vsk+26
+PMRA     15                       39   vsk+26
+PMDEC    -12                      76   vsk+26
+DM       217.7508                 4    vks+15
+DM1      0.0091                   4    vsk+26
+F0       6.940918295              2    vks+15
+PEPOCH   54289.0                       vks+15
+F1       -9.7643E-13              9    vks+15
+F2       5.8E-24                  7    vsk+26
+F3       -1.8E-30                 3    vks+15
+F4       -1.7E-37                 2    vks+15
+RM       157.1                    17   whx+23
+S3000    0.12                     3    lsf+06
+S400     0.9                      2    lsf+06
+S6000    0.030                    7    lsf+06
+S800     0.72                     15   lsf+06
+S1400    0.55                     15   lsf+06
+W50      0.6                           lsf+06
+W10      1.7                           lsf+06
+W50      3.2                      6    whx+23
+W10      6.8                      6    whx+23
+BINARY   DD                            vks+15
+A1       1.4199657                8    vsk+26
+A1DOT    -1.8E-13                 6    vsk+26
+ECC      0.0853022                4    vsk+26
+PB       0.16599304521            4    vsk+26
+PBDOT    -5.65E-13                2    vsk+26
+OM       76.3320                  6    vks+15
+OMDOT    7.5841                   2    vsk+26
+T0       54288.9298810            2    vks+15
+GAMMA    0.000470                 5    vks+15
+M2       1.297                    5    vsk+26
+NGLT 1
+FRACL    0.58                     4    whx+23
+FRACV    -0.06                    4    whx+23
+FRACAV   0.07                     4    whx+23
+MAGINC   28                       150  whx+23
+IMPANG   -6                       10   whx+23
+PASWING  68                       64   whx+23
+DIST_A   7.4                           vks+15
+DIST_AMN 6.0                           vks+15
+DIST_AMX 9.9                           vks+15
+DIST_DM1 5.402                         cl02
+DIST_DM  4.815                         ymw17
+BINCOMP  NS(?)[vks+15]
+SURVEY   palfa,fast_gpps
+@-----------------------------------------------------------------
+PSRB     B1913+16                      ht75a
+PSRJ     J1915+1606 
+RAJ      19:15:27.99942           3    wh16 
+DECJ     +16:06:27.3868           5    wh16 
+POSEPOCH 52984.0                       wh16 
+PMRA     -0.72                    11   dwnc18
+PMDEC    -0.03                    14   dwnc18
+DM       168.770                  10   tw82 
+F0       16.940537785677          3    wh16 
+PEPOCH   52984.0                       wh16 
+F1       -2.47330E-15             10   wh16 
+PX       0.24                     7    dwnc18
+RM       357.29                   7    rvwc23
+S400     4.0                      10   lylg95
+S600     3                             lr77 
+S1400    0.9                      2    kxl+98
+W50      6.3                           pkj+21
+W10      10                            tw82 
+W50      6.40                     10   whx+23
+W10      8.00                     10   whx+23
+BINARY   DDH                           wh16 
+A1       2.341782                 3    wnt10
+ECC      0.6171340                4    wh16 
+ECCDOT   6.0E-16                  70   wh16 
+PB       0.322997448918           3    wh16 
+PBDOT    -2.4230E-12              10   wh16 
+OM       292.54450                8    wh16 
+OMDOT    4.226585                 4    wh16 
+T0       52144.90097849           3    wh16 
+GAMMA    4.307E-6                 4    wh16 
+STIG     0.38                     4    wh16 
+H3       6.0E-7                   10   wh16 
+SPINDX   -3.2                     4    hwxh16
+TAU_SC   0.0007                   2    bcc+04
+DTHETA   4.0E-6                   25   wh16 
+NGLT 1
+FRACL    0.50                     3    whx+23
+FRACV    0.01                     3    whx+23
+FRACAV   0.15                     3    whx+23
+DIST_DM1 5.896                         cl02
+DIST_DM  5.246                         ymw17
+BINCOMP  NS[wnt10]
+SURVEY   ar1,ar4,pksmb,fast_gpps
+@-----------------------------------------------------------------
+PSRB     B2127+11C                     agk+90
+PSRJ     J2129+1210C 
+RAJ      21:30:01.2042            1    jcj+06
+DECJ     +12:10:38.209            4    jcj+06
+PMRA     -0.66                    3    vb21 
+PMDEC    -3.80                    3    vb21 
+DM       67.13                    5    and93
+F0       32.7554227003            4    wpq+24
+PEPOCH   58404.483246                  wpq+24
+F1       -5.3523E-15              5    wpq+24
+PX       0.097                    10   vb21 
+RM       -74                      6    whx+23
+S400     0.64                          and93
+W50      1.3                           and93
+W10      2.4                           and93
+W50      1.2                      5    whx+23
+BINARY   DD                            jcj+06
+A1       2.51845                  6    jcj+06
+ECC      0.681395                 2    jcj+06
+PB       0.33528204828            5    jcj+06
+PBDOT    -3.96E-12                5    jcj+06
+OM       345.3069                 5    jcj+06
+OMDOT    4.46440                  10   jcj+06
+T0       50000.0643452            3    jcj+06
+GAMMA    0.00478                  4    jcj+06
+FRACL    0.49                     9    whx+23
+FRACV    0.02                     8    whx+23
+FRACAV   0.10                     8    whx+23
+DIST_A   10.71                    10   bv21
+DIST_DM1 5.813                         cl02
+DIST_DM  25.000                        ymw17
+EPHEM    DE421                         wpq+24
+UNITS    TDB                           wpq+24
+BINCOMP  NS[jcj+06]
+ASSOC    GC:M15(NGC7078),GC:M15[wpq+24]
+SURVEY   misc,fast_gpps
 @-----------------------------------------------------------------

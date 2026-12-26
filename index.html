@@ -117,7 +117,7 @@
                             <button id="comparison-other-select" class="comparison-star" type="button"><canvas id="comparison-other-icon" width="60" height="60" aria-hidden="true"></canvas><span id="comparison-other-name"></span></button>
                           </div>
                           <dl class="properties">
-                            <div class="distance-row"><dt>Distance from Sun</dt><dd><button id="distance-toggle" class="object-type-toggle" type="button" aria-controls="distance-card" aria-expanded="false" aria-describedby="distance-value distance-unit"><span id="distance-value"></span><span id="distance-unit"> ly</span></button></dd></div>
+                            <div id="distance-row" class="distance-row"><dt>Distance from Sun</dt><dd><button id="distance-toggle" class="object-type-toggle" type="button" aria-controls="distance-card" aria-expanded="false" aria-describedby="distance-value distance-unit"><span id="distance"><span id="distance-value"></span><span id="distance-unit"> ly</span></span></button><span id="distance-source-tooltip" class="tooltip mass-metric-tooltip" role="tooltip" hidden></span></dd></div>
                             <div class="object-type-row"><dt>Object type</dt><dd><button id="object-type-toggle" class="object-type-toggle" type="button" aria-controls="object-type-card" aria-expanded="false"><span id="object-type"></span></button></dd></div>
                             <div id="known-planets-row"><dt>Known planets</dt><dd><button id="known-planets" class="object-type-toggle" type="button" aria-controls="object-system"></button></dd></div>
                           </dl>
@@ -194,6 +194,7 @@
                             <div class="galaxy-property" hidden><dt>Classification</dt><dd id="galaxy-classification"></dd></div>
                             <div id="galaxy-angular-size-row" class="galaxy-property" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="apparent-size">Apparent size</button></dt><dd id="galaxy-angular-size"></dd></div>
                             <div class="galaxy-property" hidden><dt id="galaxy-diameter-label">Diameter</dt><dd id="galaxy-diameter"></dd></div>
+                            <div id="galaxy-apparent-row" class="galaxy-property" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="apparent-magnitude">Apparent mag. (V)</button></dt><dd id="galaxy-apparent"></dd></div>
                             <div id="galaxy-absolute-row" class="galaxy-property" hidden><dt>Absolute mag. (V)</dt><dd id="galaxy-absolute"></dd></div>
                             <div id="galaxy-hi-row" class="galaxy-property" hidden><dt>Neutral hydrogen mass</dt><dd id="galaxy-hi"></dd></div>
                             <div id="galaxy-iron-row" class="galaxy-property" hidden><dt>Stellar [Fe/H]</dt><dd id="galaxy-iron"></dd></div>
@@ -214,6 +215,8 @@
                             <div class="cluster-property" hidden><dt class="mass-metric-copy"><button id="cluster-half-member-radius-label" type="button" class="mass-metric-help">Half the members within</button><span id="cluster-half-member-radius-term" class="tooltip mass-metric-tooltip" role="tooltip">The distance from the center that holds half of the members within the tidal radius.</span></dt><dd id="cluster-half-member-radius"></dd></div>
                             <div id="cluster-core-radius-row" class="cluster-property" hidden><dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Core radius</button><span id="cluster-core-radius-term" class="tooltip mass-metric-tooltip" role="tooltip">The size of the dense core, where the stars crowd most closely together.</span></dt><dd id="cluster-core-radius"></dd></div>
                             <div id="cluster-tidal-radius-row" class="cluster-property" hidden><dt class="mass-metric-copy"><button type="button" class="mass-metric-help">Tidal radius</button><span id="cluster-tidal-radius-term" class="tooltip mass-metric-tooltip" role="tooltip">Beyond this distance from the center, the Milky Way pulls harder on a star than the cluster does, and the star drifts away. The angle is how wide this sphere appears from Earth.</span></dt><dd id="cluster-tidal-radius"></dd></div>
+                            <div id="cluster-apparent-row" class="cluster-property" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="apparent-magnitude">Apparent mag. (V)</button></dt><dd id="cluster-apparent"></dd></div>
+                            <div id="cluster-absolute-row" class="cluster-property" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="absolute-magnitude">Absolute mag. (V)</button></dt><dd id="cluster-absolute"></dd></div>
                             <div id="cluster-metallicity-row" class="cluster-property" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="metallicity">Metallicity [Fe/H]</button></dt><dd id="cluster-metallicity"></dd></div>
                             <div id="cluster-velocity-row" class="cluster-property" hidden><dt><button type="button" class="mass-metric-help" data-glossary-term="radial-velocity">Radial velocity</button></dt><dd id="cluster-velocity"></dd></div>
                             <div class="cluster-property" hidden><dt>Distance measured by</dt><dd id="cluster-distance-method"></dd></div>
@@ -541,19 +544,21 @@
                   <table class="radius-stats spectral-stats" aria-label="P–Ṗ diagram coordinates">
                     <thead><tr><th scope="col"></th><th id="pulsar-selected-name" scope="col"></th><th id="pulsar-reference-name" scope="col"></th></tr></thead>
                     <tbody>
+                      <tr><th scope="row">Type</th><td id="pulsar-selected-type"></td><td id="pulsar-reference-type"></td></tr>
                       <tr><th scope="row">Period</th><td id="pulsar-selected-period"></td><td id="pulsar-reference-period"></td></tr>
                       <tr><th scope="row">Spin-down rate</th><td id="pulsar-selected-derivative"></td><td id="pulsar-reference-derivative"></td></tr>
-                      <tr><th scope="row">Characteristic age</th><td id="pulsar-selected-age"></td><td id="pulsar-reference-age"></td></tr>
-                      <tr><th scope="row">Surface field</th><td id="pulsar-selected-field"></td><td id="pulsar-reference-field"></td></tr>
+                      <tr><th scope="row">Characteristic age (estimate)</th><td id="pulsar-selected-age"></td><td id="pulsar-reference-age"></td></tr>
+                      <tr><th scope="row">Surface field (estimate)</th><td id="pulsar-selected-field"></td><td id="pulsar-reference-field"></td></tr>
                     </tbody>
                   </table>
                   <details class="radius-method spectral-method">
                     <summary>About this diagram</summary>
                     <template><p>The P–Ṗ diagram is the pulsar counterpart of the H–R diagram. Each dot is a catalog pulsar within 10,000 light-years, placed by its spin period and how fast that period grows. Both axes are logarithmic.</p>
-                    <p>Young pulsars spin down fast and sit high on the diagram, then drift down and to the right over millions of years. Millisecond pulsars, spun up by matter from a companion, sit at the lower left. Below the death line, most pulsars no longer emit radio pulses.</p>
-                    <p>Dashed lines mark constant characteristic age, P/2Ṗ; dotted lines constant surface magnetic field, 3.2 × 10¹⁹ √(PṖ) G. Both assume the standard magnetic-braking model, as the catalog’s derived values do.</p>
+                    <p>Young pulsars spin down fast and sit high on the diagram, then drift down and to the right over millions of years. Millisecond pulsars, spun up by matter from a companion, sit at the lower left. Magnetars, with the strongest magnetic fields, sit at the upper right. X-ray isolated neutron stars spin about as slowly but lie lower; they are seen in X-rays, not radio.</p>
+                    <p>The death line marks roughly where radio pulses should fade out. It comes from one simple model, and some radio pulsars lie below it.</p>
+                    <p>Dashed lines mark constant characteristic age, P/2Ṗ; dotted lines constant surface magnetic field, 3.2 × 10¹⁹ √(PṖ) G. Both assume the standard magnetic-braking model, as the catalog’s derived values do. The characteristic age can differ greatly from a pulsar’s true age.</p>
                     <a href="https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html" target="_blank" rel="noreferrer">Pulsar data: ATNF Pulsar Catalogue ↗</a><br>
-                    <a href="https://ui.adsabs.harvard.edu/abs/1993ApJ...402..264C" target="_blank" rel="noreferrer">Death line: Chen &amp; Ruderman 1993 ↗</a></template>
+                    <a href="https://ui.adsabs.harvard.edu/abs/1992A%26A...254..198B" target="_blank" rel="noreferrer">Death line: Bhattacharya et al. 1992 ↗</a></template>
                   </details>
                 </div>
               </div>
@@ -894,6 +899,7 @@
             </section>
             <div id="control-dock" class="control-dock">
               <div class="dock-rail" role="group" aria-label="Map and information controls" data-scene-obstacle>
+                <span class="toolbar-divider"></span>
                 <div class="discover-controls" data-toolbar-flyout role="group" aria-label="Explore">
                   <button id="discover-toggle" class="icon-button" type="button" aria-label="Explore" aria-controls="discover-options"><span id="discover-icon"></span><span class="tooltip">Explore</span></button>
                   <div id="discover-options" class="discover-options" data-toolbar-options>

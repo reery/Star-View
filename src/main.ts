@@ -74,7 +74,7 @@ import { choiceButtons } from './choice-buttons'
 import { attachPopoverTooltip } from './popover-tooltips'
 import startupIndex from './data/generated/startup-index.json'
 import { objectSubtypeDescription } from './object-subtype-info'
-import { formatNumber, measurement, MISSING_VALUE, preciseMeasurement, quantity, scientificQuantity } from './format'
+import { formatNumber, measurement, MISSING_VALUE, measuredValue, preciseMeasurement, quantity, scientificQuantity } from './format'
 import { scientificPlanetValue } from './planet-value'
 import { decodeSavedViewLink, encodeSavedViewLink, OBJECT_DISTANCE_STEPS_LY, readSavedViews, SAVED_VIEWS_STORAGE_KEY, type SavedView, type SavedViewSettings } from './saved-views'
 import { skyGridDirection, type SkyGridMode } from './sky-grid'
@@ -118,7 +118,7 @@ function text(id: string, value: string): void {
 
 /** Timing values are long, so the uncertainty sits on its own quieter line below the measurement. */
 function timingText(id: string, value: number | null, error: number | null, unit: string, suffix = ''): void {
-  text(id, `${preciseMeasurement(value, unit)}${suffix}`)
+  text(id, `${measuredValue(value, error, unit)}${suffix}`)
   if (value === null || error === null) return
   const uncertainty = document.createElement('small')
   uncertainty.textContent = ` ± ${preciseMeasurement(error, unit)}`
@@ -140,7 +140,7 @@ function showSpec(id: string, value: SpecValue): void {
   if (value.label !== undefined) target.closest('.properties > div')!.querySelector('dt')!.textContent = value.label
 }
 
-const TOOLTIP_METRICS = ['luminosity', 'mass', 'metallicity', 'radius', 'temperature'] as const
+const TOOLTIP_METRICS = ['distance', 'luminosity', 'mass', 'metallicity', 'radius', 'temperature'] as const
 
 /** Values with a source scope, a model or a range explain themselves in a row tooltip instead of a native title. */
 function specTooltip(metric: typeof TOOLTIP_METRICS[number], value: SpecValue, propertiesHidden = false, summary = value.title): void {
@@ -339,13 +339,6 @@ initializeTouchTooltips(events.signal)
 const closeToolbarFlyout = initializeToolbarTouch(document.querySelector<HTMLElement>('.scene-toolbar')!, events.signal)
 /** Whether the selected object card was open when the detail cards were last placed. */
 let detailLayoutOpen = element<HTMLDetailsElement>('object-card-details').open
-// Hidden UI shrinks the selected object card to its name and distance until it is opened.
-initializeHideUi(element<HTMLButtonElement>('hide-ui'), storedLayout('ui-hidden') === 'true', closeToolbarFlyout, (hidden) => {
-  storeLayout('ui-hidden', String(hidden))
-  icon('hide-ui-icon', hidden ? PanelRightOpen : PanelRightClose)
-  if (hidden) element<HTMLDetailsElement>('object-card-details').open = false
-  syncObjectTypeLayout()
-}, events.signal)
 for (const help of document.querySelectorAll<HTMLButtonElement>('#object-specs .mass-metric-copy > .mass-metric-help')) attachPopoverTooltip(help, help.nextElementSibling as HTMLElement)
 for (const metric of TOOLTIP_METRICS) {
   const row = element(`${metric}-row`)
@@ -402,8 +395,8 @@ let nakedEyeRestoreFilter: SavedFilter | null = null
 // Nebulae, clusters and galaxies carry no integrated magnitude, so the naked-eye view lists the ones a dark sky shows.
 const NAKED_EYE_EXTENDED_IDS: ReadonlySet<string> = new Set([
   'orion-nebula', 'carina-nebula', 'lagoon-nebula',
-  'hyades', 'pleiades', 'beehive-cluster', 'ngc-869', 'ngc-884', 'ngc-3532',
-  'omega-centauri', '47-tucanae', 'messier-4', 'messier-13', 'messier-22',
+  'hyades', 'pleiades', 'beehive-cluster', 'ngc-869', 'ngc-884', 'ngc-3532', 'jewel-box',
+  'omega-centauri', '47-tucanae', 'messier-4', 'messier-13', 'messier-22', 'messier-5', 'ngc-6397', 'ngc-6752',
   'milky-way', 'large-magellanic-cloud', 'small-magellanic-cloud', 'andromeda-galaxy', 'triangulum-galaxy',
 ])
 /** The Neighborhood keeps its center while active, so selecting a neighbor does not move it. */
@@ -742,6 +735,14 @@ const selectionHistory = new SelectionHistory(selectedId)
 // The Spaceship card opens in the dock like other cards, but scene clicks leave it open for flying.
 const panelNames = ['views', 'motion', 'filter', 'objects', 'glossary', 'constellations', 'top-lists', 'graphs', 'paint', 'wavelength', 'insights', 'neighborhood', 'preferences', 'info', 'tools', 'spaceship', 'rotation', 'observer', 'demo'] as const
 const lockablePanelNames = ['motion', 'filter', 'objects', 'glossary', 'constellations', 'top-lists', 'graphs', 'paint', 'wavelength', 'neighborhood', 'preferences', 'tools', 'rotation', 'observer', 'demo'] as const
+// Hidden UI shrinks the selected object card to its name and distance until it is opened.
+// A restored hidden UI lays out the cards at once, which reads panelNames above.
+initializeHideUi(element<HTMLButtonElement>('hide-ui'), storedLayout('ui-hidden') === 'true', closeToolbarFlyout, (hidden) => {
+  storeLayout('ui-hidden', String(hidden))
+  icon('hide-ui-icon', hidden ? PanelRightOpen : PanelRightClose)
+  if (hidden) element<HTMLDetailsElement>('object-card-details').open = false
+  syncObjectTypeLayout()
+}, events.signal)
 // Explore panels and Demo mode open from a flyout, so focus returns to its toggle.
 // The observer card opens with observer view and has no toggle of its own; closed, its indicator reopens it.
 const panelToggleId = (name: typeof panelNames[number]) => name === 'observer' ? 'observer-active' : name === 'demo' ? 'info-toggle' : name === 'constellations' || name === 'top-lists' || name === 'graphs' || name === 'paint' || name === 'wavelength' || name === 'insights' || name === 'neighborhood' || name === 'motion' || name === 'tools' || name === 'spaceship' ? 'discover-toggle' : `${name}-toggle`
@@ -2541,7 +2542,7 @@ function syncVisibilityObserverLayout(): void {
   // Active-state buttons beside Info push the caption further left.
   const indicators = document.querySelector<HTMLElement>('.dock-indicators')!
   const indicatorWidth = getComputedStyle(indicators).position === 'absolute' ? indicators.getBoundingClientRect().width : 0
-  caption.style.marginRight = indicatorWidth ? `${indicatorWidth + 4}px` : ''
+  caption.style.marginRight = indicatorWidth ? `${indicatorWidth + 6}px` : ''
   caption.classList.remove('is-avoiding-motion')
   const motionPanel = element('motion-panel')
   if (motionPanel.hidden) return
@@ -3225,6 +3226,8 @@ function renderSelection(): void {
   for (const [id, value] of Object.entries(specs)) if (!SPECS_OWNED_BY_SELECTION.has(id)) showSpec(id, value)
   text('distance-value', specs['distance-toggle']!.text.split(' ')[0]!)
   text('distance-unit', ` ${distanceUnit}`)
+  element('distance').classList.toggle('unresolved-measurement', Boolean(specs['distance-toggle']!.unresolved))
+  specTooltip('distance', specs['distance-toggle']!)
   element('distance-toggle').setAttribute('aria-label', `Visualize distance and direction of ${star.name}`)
   refreshDistanceCard()
   element('object-type-toggle').setAttribute('aria-label', `Learn about ${describeObject(star).toLowerCase()}`)
@@ -3555,6 +3558,8 @@ function renderGalaxyProperties(galaxy: GalaxyDetails): void {
     text(`galaxy-${id}`, value ?? '')
     element(`galaxy-${id}`).title = source ?? ''
   }
+  const apparent = galaxy.apparent_v
+  property('apparent', apparent && measurement(apparent.value, apparent.error, 'mag', 2), apparent?.source.label)
   property('absolute', population && measurement(population.absolute_v, population.error_v, 'mag', 2), population?.source.label)
   property('hi', population?.hi_mass_solar ? `${scientificPlanetValue(population.hi_mass_solar, 3)} M☉` : undefined, population?.source.label)
   property('iron', population?.feh !== undefined ? measurement(population.feh, population.feh_error ?? null, 'dex', 2) : undefined, population?.source.label)
@@ -3667,6 +3672,12 @@ function renderStarClusterProperties(cluster: StarClusterDetails): void {
   element('cluster-tidal-radius-row').hidden = tidal === null
   text('cluster-tidal-radius', tidal === null ? '' : `${extent(tidal)} · ${formatNumber(2 * Math.atan(tidal / cluster.distance_pc) * 180 / Math.PI, 1)}° across the sky`)
   element('cluster-tidal-radius').title = cluster.structure_source.label
+  for (const kind of ['apparent', 'absolute'] as const) {
+    const value = cluster[`${kind}_v`]
+    element(`cluster-${kind}-row`).hidden = value === null
+    text(`cluster-${kind}`, measurement(value, cluster[`${kind}_v_error`], 'mag', 2))
+    element(`cluster-${kind}`).title = cluster[`${kind}_v_source`]?.label ?? ''
+  }
   element('cluster-metallicity-row').hidden = cluster.metallicity_fe_h === null
   text('cluster-metallicity', measurement(cluster.metallicity_fe_h, cluster.metallicity_error_dex, 'dex', 2))
   element('cluster-metallicity').title = cluster.metallicity_source?.label ?? ''
@@ -3965,6 +3976,11 @@ function refreshMapObjects(): void {
   graphs?.refresh()
 }
 
+/** From inside a nebula its own stars would dazzle, so with one selected, as with nothing, stars shine as from the camera. */
+function visibilityBaseId(id: string | null): string {
+  return id === null || starById(id)?.nebula ? NOWHERE.id : id
+}
+
 function selectStar(id: string | null, recordHistory = true): void {
   if (id !== null && !starIndex.has(id)) return
   if (starComparison.consumeSelection(id)) return
@@ -3979,7 +3995,7 @@ function selectStar(id: string | null, recordHistory = true): void {
   }
   // Nobody observes from a cluster's empty center, where its catalog members would dazzle: the visibility base stays.
   const selectedStar = id === null ? undefined : starById(id)
-  if (!observerView && visibilityLockId === null && !(selectedStar?.cluster && clusterHasCatalogMembers(selectedStar, stars))) observerId = id ?? NOWHERE.id
+  if (!observerView && visibilityLockId === null && !(selectedStar?.cluster && clusterHasCatalogMembers(selectedStar, stars))) observerId = visibilityBaseId(id)
   updateObjectListFilter()
   // Moving with selected compares with the selection, so it repaints while it paints or shows its legend.
   if (paintStars && (paintSettings.has('co-moving') || !element('paint-co-moving-body').hidden)) paintVisible()
@@ -4142,8 +4158,8 @@ function setObserverViewAnchor(anchorId: string | null, animate = true): void {
     observerView = viewer.setObserverView(false, undefined, undefined, animate)
     observerViewAnchorId = null
     viewer.setObserverFrame(null)
-    const restoredId = visibilityLockId ?? selectedId
-    if (restoredId !== null) observerId = restoredId
+    if (visibilityLockId !== null) observerId = visibilityLockId
+    else if (selectedId !== null) observerId = visibilityBaseId(selectedId)
     viewer.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
     setNakedEyeView(false)
   }
@@ -4157,7 +4173,7 @@ function toggleVisibilityLock(): void {
   if (visibilityLockId === null) visibilityLockId = observerId
   else {
     visibilityLockId = null
-    if (!observerView) observerId = selectedId ?? NOWHERE.id
+    if (!observerView) observerId = visibilityBaseId(selectedId)
     viewer?.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
     updateObjectListFilter()
   }
@@ -4271,6 +4287,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
   selectedId = retained.selectedId
   observerId = retained.observerId
   if (visibilityLockId !== null && !starIndex.has(visibilityLockId)) visibilityLockId = null
+  if (!observerView && visibilityLockId === null && starById(selectedId)?.nebula) observerId = NOWHERE.id
   if (observerViewAnchorId && !starIndex.has(observerViewAnchorId)) {
     observerView = false
     observerViewAnchorId = null

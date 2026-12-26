@@ -2,17 +2,21 @@
 
 `--freeze PSRCAT_DB GLITCH_DB` selects the overlay's pulsars from a downloaded
 ATNF package and stores their verbatim records, and those of the reviewed
-landmark pulsars beyond the radius named in atnf-landmarks.json; without arguments the overlay
-is rendered from those frozen records. Derived values follow psrcat v1.54
+landmark pulsars beyond the radius named in atnf-landmarks.json; `--freeze-model` stores
+NE2025 distances for the frozen records and needs the mwprop package. Without arguments the
+overlay is rendered from those frozen inputs. Derived values follow psrcat v1.54
 (defineParams.c): distance precedence, P0/P1 from F0/F1, characteristic age,
 surface field, spin-down power and companion masses for a 1.35 M_sun pulsar.
 """
 
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import math
 import re
+from importlib.metadata import version
 from pathlib import Path
 
 from astropy.coordinates import SkyCoord
@@ -28,6 +32,8 @@ GLITCHES = WORK / "atnf-glitches.db"
 LANDMARK_REVIEW = WORK / "atnf-landmarks.json"
 LANDMARKS = WORK / "atnf-landmarks.db"
 CURATED = WORK / "curated.json"
+# NE2025 distances (kpc) for every frozen pulsar whose distance uses the dispersion-measure model.
+MODEL_DISTANCES = WORK / "ne2025-distances.json"
 BINARIES = WORK / "pulsar-binaries.json"
 SOURCE_MANIFEST = WORK / "source-manifest.json"
 OUTPUT = ROOT / "src/data/overlays/compact-remnants"
@@ -36,6 +42,7 @@ LY_PER_PC = 3.261563777
 MAX_DISTANCE_KPC = RADIUS_LY / LY_PER_PC / 1000
 # Beyond 3000 light-years a pulsar needs a distance independent of the dispersion-measure model.
 MODEL_DISTANCE_LIMIT_KPC = 0.9198041814
+MODEL_METHOD = "Dispersion measure model"
 ATNF_URL = "https://www.atnf.csiro.au/research/pulsar/psrcat/psrcat_help.html"
 PSR_INERTIA = 1e45
 PSR_MASS = 1.35
@@ -165,8 +172,10 @@ def proper_motion(record, ra, dec):
     )
 
 
-def distance(record):
-    """ATNF DIST: DIST_A, then a >3-sigma parallax, then DIST_DM bounded by DIST_AMN/AMX."""
+def distance(record, model_kpc=None):
+    """ATNF DIST: DIST_A, then a >3-sigma parallax, then DIST_DM bounded by DIST_AMN/AMX.
+
+    A given NE2025 distance takes the place of DIST_DM, ATNF's YMW16 distance."""
     parallax, parallax_error = value(record, "PX"), uncertainty(record, "PX")
     if "DIST_A" in record:
         return value(record, "DIST_A"), "Independent distance estimate", reference(record, "DIST_A") or "ATNF DIST_A"
@@ -174,12 +183,14 @@ def distance(record):
         return 1 / parallax, "Parallax", reference(record, "PX") or "ATNF PX"
     low, high, model = value(record, "DIST_AMN"), value(record, "DIST_AMX"), value(record, "DIST_DM")
     model_source = reference(record, "DIST_DM") or "ATNF DIST_DM"
+    if model_kpc is not None:
+        model, model_source = model_kpc, "NE2025 (Ocker & Cordes 2026)"
     if low is not None and high is not None:
         if model is None:
             return (low + high) / 2, "Independent distance limits", reference(record, "DIST_AMN") or "ATNF DIST_AMN"
         if not low <= model <= high:
             return (high if model > high else low), "Independent distance limit", reference(record, "DIST_AMN") or "ATNF DIST_AMN"
-    return model, "Dispersion measure model", model_source
+    return model, MODEL_METHOD, model_source
 
 
 def spin(record):
@@ -349,12 +360,12 @@ def empty_pulsar_details():
     }
 
 
-def pulsar_object(record, glitch_count, measured, adopted=None, modelled=None):
+def pulsar_object(record, glitch_count, measured, adopted=None, modelled=None, model_kpc=None):
     psrj = record["PSRJ"][0]
     ra, dec, position_source = position(record)
     atnf_kpc, atnf_method, atnf_source = distance(record)
     distance_kpc, distance_method, distance_source = (
-        (adopted["distance_pc"] / 1000, adopted["distance_method"], adopted["source_label"]) if adopted else (atnf_kpc, atnf_method, atnf_source))
+        (adopted["distance_pc"] / 1000, adopted["distance_method"], adopted["source_label"]) if adopted else distance(record, model_kpc))
     period, period_error, derivative, derivative_error = spin(record)
     # ATNF writes P1 = 0 with an uncertainty where the spin-down is not measured, only bounded; it stays in the notes.
     unmeasured_p1 = derivative_error if derivative == 0 else None
@@ -430,6 +441,8 @@ def pulsar_object(record, glitch_count, measured, adopted=None, modelled=None):
         superseded = "" if "atnf_rejected" in adopted else f"Superseded: {note} "
         note = (f"Distance {adopted['distance_pc']} pc ({distance_method.lower()}): {adopted['source_label']}, {adopted['source_url']}. "
                 f"{superseded}{adopted['note']}")
+    elif distance_kpc != atnf_kpc:
+        note = f"Distance {distance_kpc:g} kpc ({distance_method.lower()}; reference {distance_source}). Superseded: {note}"
     if modelled:
         note += f" Modelled, unmeasured mass {modelled['value_solar']} M_sun: {modelled['reference']}, {modelled['source_url']}."
     if measured:
@@ -441,7 +454,7 @@ def pulsar_object(record, glitch_count, measured, adopted=None, modelled=None):
     if minimum is not None:
         note += " Companion minimum and median masses assume a 1.35 M_sun pulsar and inclinations of 90 and 60 degrees."
     return empty_scene_object(
-        "pulsar", object_id(psrj), f"PSR {psrj}", constellation(ra, dec),
+        "pulsar", object_id(psrj), f"PSR {psrj.removesuffix('_P')}", constellation(ra, dec),
         galactic_position(ra, dec, distance_kpc * 1000), note, details, raw_astrometry,
         measured["mass_solar"] if measured else None,
     )
@@ -533,8 +546,11 @@ def glitch_counts(text):
 def selected(record, adopted):
     types = " ".join(record.get("TYPE", []))
     reviewed = adopted.get(record["PSRJ"][0])
+    # A pulsar admitted at its old distance stays when a reviewed one places it beyond the radius.
+    if reviewed and "outside_radius" in reviewed:
+        reviewed = None
     kpc, method, _ = (reviewed["distance_pc"] / 1000, reviewed["distance_method"], None) if reviewed else distance(record)
-    if kpc is None or not 0 < kpc <= MAX_DISTANCE_KPC or (method == "Dispersion measure model" and kpc > MODEL_DISTANCE_LIMIT_KPC):
+    if kpc is None or not 0 < kpc <= MAX_DISTANCE_KPC or (method == MODEL_METHOD and kpc > MODEL_DISTANCE_LIMIT_KPC):
         return False
     return "CAND" not in types and "INTERIM" not in types and "INTERIM" not in record
 
@@ -542,22 +558,45 @@ def selected(record, adopted):
 def freeze(catalogue_path, glitch_path):
     """Store the selected verbatim records and their glitch rows."""
     catalogue = Path(catalogue_path).read_text(encoding="latin-1")
-    version = re.search(r"^#CATALOGUE\s+(\S+)", catalogue, re.M)[1]
+    release = re.search(r"^#CATALOGUE\s+(\S+)", catalogue, re.M)[1]
     adopted = json.loads(BINARIES.read_text())["adoptedDistances"]
     records = [(text, record) for text, record in parse_records(catalogue) if selected(record, adopted)]
-    names = {record["PSRJ"][0] for _, record in records}
-    ATNF.write_text(f"#CATALOGUE {version}\n# Verbatim ATNF records selected by scripts/author-compact-remnants.py --freeze.\n"
+    ATNF.write_text(f"#CATALOGUE {release}\n# Verbatim ATNF records selected by scripts/author-compact-remnants.py --freeze.\n"
                     + "".join(text + "@" + "-" * 65 + "\n" for text, _ in records))
     landmarks = json.loads(LANDMARK_REVIEW.read_text())["landmarks"]
     landmark_records = [text for text, record in parse_records(catalogue) if record["PSRJ"][0] in landmarks]
     if len(landmark_records) != len(landmarks):
         raise SystemExit("A reviewed landmark pulsar is missing from the ATNF package")
-    LANDMARKS.write_text(f"#CATALOGUE {version}\n# Verbatim ATNF records of the reviewed landmark pulsars in atnf-landmarks.json.\n"
+    LANDMARKS.write_text(f"#CATALOGUE {release}\n# Verbatim ATNF records of the reviewed landmark pulsars in atnf-landmarks.json.\n"
                          + "".join(text + "@" + "-" * 65 + "\n" for text in landmark_records))
+    names = {record["PSRJ"][0] for _, record in records} | set(landmarks)
     glitch_lines = Path(glitch_path).read_text(encoding="latin-1").splitlines()
     rows = [line for line in glitch_lines[3:] if len(line.split()) > 2 and line.split()[1] in names]
     GLITCHES.write_text("\n".join(glitch_lines[:3] + rows) + "\n")
-    print(f"Froze {len(records)} ATNF {version} records and {len(rows)} glitches.")
+    print(f"Froze {len(records)} ATNF {release} records and {len(rows)} glitches.")
+
+
+def freeze_model():
+    """Store NE2025 distances for the frozen pulsars whose ATNF distance is its YMW16 model or a limit on it."""
+    from mwprop.nemod.NE2025 import ne2025
+    distances, unsolved = {}, []
+    for _, record in parse_records(ATNF.read_text(encoding="latin-1")):
+        if "DIST_DM" not in record or distance(record)[1] not in (MODEL_METHOD, "Independent distance limit"):
+            continue
+        ra, dec, _ = position(record)
+        galactic = SkyCoord(ra=ra * units.deg, dec=dec * units.deg, frame="icrs").galactic
+        with contextlib.redirect_stdout(io.StringIO()):
+            _, result, *_ = ne2025(ldeg=galactic.l.deg, bdeg=galactic.b.deg, dmd=value(record, "DM"), ndir=1, classic=False, dmd_only=True)
+        # ">" marks a dispersion measure above the model's total on that line of sight: a limit, not a distance.
+        if str(result["limdist"]).strip():
+            unsolved.append(record["PSRJ"][0])
+        else:
+            distances[record["PSRJ"][0]] = significant(float(result["DIST"]), 3)
+    MODEL_DISTANCES.write_text(json.dumps({
+        "model": "NE2025", "software": f"mwprop {version('mwprop')}", "source_url": "https://arxiv.org/abs/2602.11838",
+        "policy": "Replaces ATNF's YMW16 distances. Pulsars whose dispersion measure exceeds the NE2025 total on their line of sight keep YMW16.",
+        "unsolved": unsolved, "distances_kpc": distances}, indent=2) + "\n")
+    print(f"Froze {len(distances)} NE2025 distances; {len(unsolved)} without a solution: {', '.join(unsolved)}.")
 
 
 def render():
@@ -572,19 +611,27 @@ def render():
         raise ValueError("Frozen ATNF subset does not match its selection or row count")
     glitches = glitch_counts(GLITCHES.read_text(encoding="latin-1"))
     masses = reviewed["pulsarMasses"]
+    model_distances = json.loads(MODEL_DISTANCES.read_text())["distances_kpc"]
     distances, modelled_masses = reviewed["adoptedDistances"], reviewed["modelledMasses"]
-    pulsars = {record["PSRJ"][0]: pulsar_object(record, glitches.get(record["PSRJ"][0]), masses.get(record["PSRJ"][0]),
-                                                distances.get(record["PSRJ"][0]), modelled_masses.get(record["PSRJ"][0])) for record in records}
-    if (set(masses) | set(distances) | set(modelled_masses)) - set(pulsars):
-        raise ValueError("Reviewed pulsar masses and distances name pulsars outside the overlay")
-    if set(masses) & set(modelled_masses):
-        raise ValueError("A measured pulsar mass must replace its modelled mass")
     # Landmark pulsars beyond the radius render from their verbatim records like the others.
     landmark_reasons = json.loads(LANDMARK_REVIEW.read_text())["landmarks"]
     landmarks = [record for _, record in parse_records(LANDMARKS.read_text(encoding="latin-1"))]
     if sorted(record["PSRJ"][0] for record in landmarks) != sorted(landmark_reasons) or any(selected(record, distances) for record in landmarks):
         raise ValueError("Frozen landmark pulsars do not match atnf-landmarks.json or lie inside the radius")
-    objects = list(pulsars.values()) + [pulsar_object(record, glitches.get(record["PSRJ"][0]), None) for record in landmarks]
+    pulsars = {record["PSRJ"][0]: pulsar_object(record, glitches.get(record["PSRJ"][0]), masses.get(record["PSRJ"][0]),
+                                                distances.get(record["PSRJ"][0]), modelled_masses.get(record["PSRJ"][0]),
+                                                model_distances.get(record["PSRJ"][0])) for record in records + landmarks}
+    if (set(masses) | set(distances) | set(modelled_masses)) - set(pulsars):
+        raise ValueError("Reviewed pulsar masses and distances name pulsars outside the overlay")
+    if set(masses) & set(modelled_masses):
+        raise ValueError("A measured pulsar mass must replace its modelled mass")
+    objects = list(pulsars.values())
+    # A reviewed orbit fills one that ATNF does not list yet.
+    for source in reviewed["neutronStarCompanions"]:
+        if "orbit" in source:
+            pulsar = pulsars[source["pulsar"]]
+            pulsar["compact"] |= source["orbit"]
+            pulsar["notes"] += f" Orbit: {source['source_label']}, {source['source_url']}."
     objects.extend(neutron_star_companion(source, pulsars[source["pulsar"]]) for source in reviewed["neutronStarCompanions"])
     curated = json.loads(CURATED.read_text())
     objects.extend(curated_object(source) for source in curated)
@@ -592,7 +639,13 @@ def render():
         raise ValueError("Compact-object IDs must be unique")
     # Reviewed landmarks may lie beyond the radius: neutron stars of historical remnants, magnetars, microquasars, gamma-ray binaries and Sagittarius A*; each names its reason.
     outside = {source["id"]: source["name"] for source in curated if source.get("outside_radius")}
-    outside.update({object_id(psrj): f"PSR {psrj}" for psrj in landmark_reasons})
+    outside.update({object_id(psrj): reason for psrj, reason in landmark_reasons.items()})
+    outside.update({object_id(psrj): f"PSR {psrj}" for psrj, adopted in distances.items() if "outside_radius" in adopted})
+    outside.update({f"{identifier}-b": f"{pulsars[source['pulsar']]['name']} B" for source in reviewed["neutronStarCompanions"]
+                    if (identifier := object_id(source["pulsar"])) in outside})
+    # Admitted at ATNF's YMW16 distance; NE2025 places these beyond the radius.
+    outside.update({item["id"]: item["name"] for item in objects if item["compact"]["distance_method"] == MODEL_METHOD
+                    and math.hypot(item["x_pc"], item["y_pc"], item["z_pc"]) * LY_PER_PC > RADIUS_LY})
     for item in objects:
         distance_ly = math.hypot(item["x_pc"], item["y_pc"], item["z_pc"]) * LY_PER_PC
         if (distance_ly > RADIUS_LY + 0.001) != (item["id"] in outside):
@@ -602,7 +655,7 @@ def render():
         "schemaVersion": 1,
         "id": "compact-remnants",
         "label": "Compact remnants",
-        "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, gamma-ray binaries, the fastest-spinning pulsar and the Galactic Center black hole.",
+        "description": "A separately loaded, source-defined overlay of catalogued pulsars, their measured neutron-star companions and reviewed black holes and neutron stars within 10000 light-years, plus reviewed landmarks beyond it: neutron stars of historical supernova remnants, magnetars, microquasars, gamma-ray binaries, famous pulsars and the Galactic Center black hole.",
         "epoch": 2000,
         "objectCount": len(objects),
         "radiusLy": RADIUS_LY,
@@ -612,10 +665,11 @@ def render():
             *({"name": name, "url": url} for name, url in sorted({(entry["source_label"], entry["source_url"]) for entry in [*masses.values(), *reviewed["neutronStarCompanions"]]})),
             *({"name": name, "url": url} for name, url in sorted({(entry["source_label"], entry["source_url"]) for entry in curated})),
             *({"name": name, "url": url} for name, url in sorted({(entry["source_label"], entry["source_url"]) for entry in distances.values()})),
+            {"name": "Ocker & Cordes 2026; NE2025 electron density model", "url": "https://arxiv.org/abs/2602.11838"},
             *({"name": entry["reference"], "url": entry["source_url"]} for entry in modelled_masses.values()),
             {"name": "BlackCAT catalogue of black-hole X-ray transients", "url": "https://arxiv.org/abs/1510.08869"},
         ],
-        "cutoffPolicy": f"ATNF v{atnf['catalogVersion']} non-candidate, non-interim pulsars within 10000 light-years; beyond 3000 light-years ({MODEL_DISTANCE_LIMIT_KPC} kpc) only those with a distance independent of the dispersion-measure model. Reviewed distances replace superseded ATNF values. Their reviewed neutron-star companions with measured masses, plus reviewed black-hole and non-pulsar neutron-star systems within 10000 light-years. Beyond the radius, only reviewed landmarks, each with its reason: {'; '.join(outside.values())}. Candidate status is explicit.",
+        "cutoffPolicy": f"ATNF v{atnf['catalogVersion']} non-candidate, non-interim pulsars within 10000 light-years; beyond 3000 light-years ({MODEL_DISTANCE_LIMIT_KPC} kpc) only those with a distance independent of the dispersion-measure model. That selection uses ATNF's YMW16 model distances; the plotted model distances come from NE2025, which places some of the selected pulsars farther out. Reviewed distances replace superseded ATNF values. Their reviewed neutron-star companions with measured masses, plus reviewed black-hole and non-pulsar neutron-star systems within 10000 light-years. Beyond the radius, only reviewed landmarks, each with its reason: {'; '.join(outside.values())}. Candidate status is explicit.",
         "snapshot": f"J2000 map positions; ATNF package downloaded {atnf['downloaded']}; binary masses reviewed {reviewed['reviewed']}; curated literature reviewed 2026-11-18.",
     }
     payload = {"schemaVersion": 1, "overlayId": "compact-remnants", "objects": objects}
@@ -627,7 +681,8 @@ def render():
         "reviewedBinaries": {**reviewed, "adoptedDistances": {
             name: {key: entry for key, entry in adopted.items() if key != "atnf_rejected"} for name, adopted in distances.items()}},
         "notes": [
-            "ATNF DIST is the catalogue-adopted distance: DIST_A, else a parallax above 3 sigma, else the YMW16 dispersion-measure distance bounded by DIST_AMN/DIST_AMX.",
+            "ATNF DIST is the catalogue-adopted distance: DIST_A, else a parallax above 3 sigma, else the YMW16 dispersion-measure distance bounded by DIST_AMN/DIST_AMX. It selects the pulsars.",
+            "Plotted dispersion-measure distances come from NE2025 (Ocker & Cordes 2026, https://arxiv.org/abs/2602.11838) instead of YMW16, except where NE2025 has no solution; the ATNF value stays in the record's notes. They are model values, not measurements.",
             "Derived spin quantities follow psrcat v1.54 with a 10^45 g cm^2 moment of inertia; companion minimum and median masses assume a 1.35 M_sun pulsar at 90 and 60 degrees inclination.",
             "ATNF companion mass limits are not stored as pulsar masses; measured pulsar masses come only from the reviewed binary list.",
             "A reviewed distance replaces the ATNF DIST only where ATNF rests on a measurement newer work supersedes, or on an error; a superseded ATNF value stays in the record's notes, and an erroneous one stays only in the review files.",
@@ -649,9 +704,13 @@ def render():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--freeze", nargs=2, metavar=("PSRCAT_DB", "GLITCH_DB"))
+    parser.add_argument("--freeze-model", action="store_true", help="Refresh the NE2025 distances (needs mwprop)")
     args = parser.parse_args()
     if args.freeze:
         freeze(*args.freeze)
+        return
+    if args.freeze_model:
+        freeze_model()
         return
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name, content in render().items():

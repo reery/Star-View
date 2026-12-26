@@ -19,8 +19,9 @@ const cluster = (id: string) => clusters.find((star) => star.id === id)!
 describe('star-cluster overlay', () => {
   it('holds the landmark open, globular and super star clusters', () => {
     expect(clusters.map(({ id, type }) => [id, type])).toEqual([
-      ...['hyades', 'pleiades', 'beehive-cluster', 'ngc-869', 'ngc-884', 'messier-67', 'ngc-3532', 'trumpler-14'].map((id) => [id, 'open_cluster']),
-      ...['omega-centauri', '47-tucanae', 'messier-4', 'messier-13', 'messier-22', 'messier-15', 'terzan-5'].map((id) => [id, 'globular_cluster']),
+      ...['hyades', 'pleiades', 'beehive-cluster', 'ngc-869', 'ngc-884', 'messier-67', 'ngc-3532', 'jewel-box', 'trumpler-14'].map((id) => [id, 'open_cluster']),
+      ...['omega-centauri', '47-tucanae', 'messier-4', 'messier-13', 'messier-22', 'messier-15', 'terzan-5', 'messier-3', 'messier-5', 'messier-12',
+        'messier-14', 'messier-68', 'messier-92', 'messier-107', 'ngc-2808', 'ngc-3201', 'ngc-4833', 'ngc-6397', 'ngc-6752'].map((id) => [id, 'globular_cluster']),
       ...['westerlund-1', 'westerlund-2', 'ngc-3603', 'arches-cluster', 'quintuplet-cluster', 'r136', 'rsgc-1', 'stephenson-2', 'rsgc-3']
         .map((id) => [id, 'super_star_cluster']),
     ])
@@ -58,6 +59,22 @@ describe('star-cluster overlay', () => {
     expect(Math.hypot(pulsar.x_pc - nearest.x_pc, pulsar.y_pc - nearest.y_pc, pulsar.z_pc - nearest.z_pc)).toBeLessThan(nearest.cluster!.tidal_radius_pc!)
   })
 
+  it('gives every globular cluster its integrated magnitudes, with Omega Centauri the brightest', () => {
+    const magnitudes = clusters.filter(({ type }) => type === 'globular_cluster').map(({ id, absolute_mag, cluster: details }) => {
+      expect(absolute_mag).toBeNull()
+      // Dust only dims: the magnitude without it is brighter than the distance alone gives.
+      expect(details!.absolute_v!).toBeLessThan(details!.apparent_v! - 5 * Math.log10(details!.distance_pc / 10))
+      return [id, details!.apparent_v, details!.absolute_v]
+    })
+    expect(magnitudes).toEqual([
+      ['omega-centauri', 3.5, -10.55], ['47-tucanae', 4.08, -9.32], ['messier-4', 5.65, -7.08], ['messier-13', 5.81, -8.6],
+      ['messier-22', 5.06, -8.59], ['messier-15', 6.28, -9.18], ['terzan-5', 12.36, -9.12],
+      ['messier-3', 6.39, -8.68], ['messier-5', 5.95, -8.51], ['messier-12', 7.09, -7.04], ['messier-14', 7.87, -8.79], ['messier-68', 7.99, -7.25],
+      ['messier-92', 6.51, -8.2], ['messier-107', 8.28, -6.5], ['ngc-2808', 6.13, -9.56], ['ngc-3201', 6.77, -7.35], ['ngc-4833', 7.19, -7.86],
+      ['ngc-6397', 5.45, -7.08], ['ngc-6752', 5.35, -7.85],
+    ])
+  })
+
   it('moves each cluster with the published space velocity of its members', () => {
     // Gaia EDR3 (U, V, W) of the Hyades: (−42.11, −19.09, −1.32) km/s; Pleiades about (−6.7, −28.0, −14.0) km/s.
     const hyades = cluster('hyades')
@@ -88,8 +105,9 @@ describe('star-cluster overlay', () => {
     }
     // These have no member in a bundled catalog.
     expect(clusters.filter(({ cluster: details }) => !details!.notable_members.length).map(({ id }) => id))
-      .toEqual(['ngc-869', 'messier-67', 'trumpler-14', 'omega-centauri', '47-tucanae', 'messier-13', 'messier-22', 'messier-15',
-        'westerlund-2', 'ngc-3603', 'arches-cluster', 'rsgc-1', 'rsgc-3'])
+      .toEqual(['ngc-869', 'messier-67', 'trumpler-14', 'omega-centauri', '47-tucanae', 'messier-13', 'messier-22',
+        'messier-3', 'messier-5', 'messier-12', 'messier-14', 'messier-68', 'messier-92', 'messier-107', 'ngc-2808', 'ngc-3201', 'ngc-4833',
+        'ngc-6397', 'ngc-6752', 'westerlund-2', 'ngc-3603', 'arches-cluster', 'rsgc-1', 'rsgc-3'])
     for (const { cluster: details } of clusters) {
       for (const member of details!.notable_members) expect(catalogs[member.catalog]?.has(member.id), member.id).toBe(true)
     }

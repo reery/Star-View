@@ -108,7 +108,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .subtype-list li + li { margin-top: 10px; }
 .subtype-list strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
 .subtype-list p { margin-top: 3px; color: var(--muted); font-weight: 400; line-height: 1.4; }
-.scene-toolbar { position: absolute; top: 20px; right: 18px; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: auto; }
+.scene-toolbar { position: absolute; top: 20px; right: 18px; display: flex; flex-direction: column; align-items: center; pointer-events: auto; }
 .dock-card.saved-views-card { position: absolute; top: 20px; right: 72px; width: min(400px, calc(var(--ui-width) - 110px)); max-height: calc(var(--ui-height) - 40px); overflow: hidden; pointer-events: auto; }
 .saved-view-context-delete:focus-visible, .saved-views-table tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .panel-heading.saved-views-heading { gap: 9px; }
@@ -420,18 +420,18 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .dock-rail, .dock-card { pointer-events: auto; }
 /* Active graph filter and paint sit left of the Info button, out of the rail's vertical space; an open card shows its own state. */
 .dock-rail { position: relative; }
-.dock-indicators { position: absolute; right: calc(100% + 4px); bottom: 0; display: flex; gap: 4px; transition: transform 160ms ease, opacity 160ms ease; }
+.dock-indicators { position: absolute; right: calc(100% + 6px); bottom: 0; display: flex; transition: opacity 160ms ease; }
 /* Clears the Tips, Tutorial and Demo mode buttons with a gap wide enough to read as a separate group. */
-.control-dock .info-controls:not([data-dismissed]):is(:focus-within, [data-touch-open]) ~ .dock-indicators { transform: translateX(-160px); }
+.control-dock .info-controls:not([data-dismissed]):is(:focus-within, [data-touch-open]) ~ .dock-indicators { transform: translateX(-148px); }
 @media (hover: hover) and (pointer: fine) {
-  .control-dock .info-controls:hover ~ .dock-indicators { transform: translateX(-160px); }
+  .control-dock .info-controls:hover ~ .dock-indicators { transform: translateX(-148px); }
 }
 .dock-indicators .tooltip { right: 0; bottom: calc(100% + 8px); }
 .control-dock[data-open]:not([data-open="motion"]) .dock-indicators { display: none; }
 .control-dock[data-motion-open] #motion-active { display: none; }
 /* An open card's own width sizes the first column. */
 .control-dock[data-open]:not([data-open="motion"]) { grid-template-columns: auto 44px; }
-.dock-rail { grid-column: 1; grid-row: 1; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 44px; }
+.dock-rail { grid-column: 1; grid-row: 1; align-self: end; display: flex; flex-direction: column; align-items: flex-start; width: 44px; }
 .control-dock[data-open]:not([data-open="motion"]) .dock-rail { grid-column: 2; }
 .dock-card { grid-column: 1; grid-row: 1; align-self: end; width: min(276px, calc(var(--ui-width) - var(--dock-gutter))); max-height: calc(var(--ui-height) - 40px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 2px 6px #00000059, 0 18px 48px #000000a6, inset 0 1px #ffffff0a; }
 .control-dock[data-motion-open] .time-controls { width: min(760px, calc(var(--ui-width) - var(--dock-gutter))); }
@@ -459,6 +459,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .panel-heading:is(.neighborhood-heading, .demo-heading, .tools-heading) { padding-right: 142px; }
 .panel-heading :is(#neighborhood-clear, #demo-run, #wavelength-boost, #tools-reset) { right: 87px; border-radius: 0; }
 .dock-card.glossary-card { position: relative; display: flex; flex-direction: column; width: min(640px, calc(var(--ui-width) - var(--dock-gutter))); height: min(var(--card-height, 520px), calc(var(--ui-height) - 100px)); overflow: hidden; }
+#glossary-panel { --card-height: 680px; }
 /* Wide enough for the supernova candidates table without horizontal scrolling. */
 .dock-card.top-lists-card { --card-height: 600px; width: min(900px, calc(var(--ui-width) - var(--dock-gutter))); }
 .dock-card.top-lists-card.is-narrow { width: min(500px, calc(var(--ui-width) - var(--dock-gutter))); }
@@ -599,39 +600,47 @@ button, p, h2, dd { overflow-wrap: anywhere; }
   .wavelength-spectrum > [data-band]:hover:not([data-current]) { opacity: 0.75; }
 }
 
-.icon-button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: #1d1e20f2; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); box-shadow: 0 5px 16px #00000050; }
-.icon-button[aria-pressed="true"], .panel-button[aria-expanded="true"], .discover-controls:not([data-dismissed]):is(:focus-within, [data-touch-open]) > .icon-button, .discover-controls[data-menu-open] > .icon-button { background: var(--panel-selected); color: var(--accent-strong); border-color: var(--border-active); }
+/* States set only a button's fill and rim. A button in a card draws them on its own box; one in a rail draws them as an inset tile on the rail's shared panel. */
+.icon-button { --button-fill: #1d1e20f2; --button-rim: var(--line); position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: var(--button-fill); border: 1px solid var(--button-rim); border-radius: 7px; color: var(--ink); }
+:is(.scene-toolbar, .dock-rail) .icon-button { --button-fill: transparent; --button-rim: transparent; background-clip: padding-box; border: 4px solid transparent; border-radius: var(--rail-radius); box-shadow: inset 0 0 0 1px var(--button-rim); }
+/* Each rail, each flyout and the active-change buttons are one panel behind their buttons, so the glass theme blurs the sky once per rail instead of once per button. */
+.scene-toolbar, .dock-rail, [data-toolbar-options], .dock-indicators { --rail-radius: 12px; isolation: isolate; }
+:is(.scene-toolbar, .dock-rail, [data-toolbar-options], .dock-indicators)::before { content: ''; position: absolute; z-index: -1; inset: 0; background: #1d1e20f2; border: 1px solid var(--line); border-radius: var(--rail-radius); box-shadow: 0 5px 16px #00000050; pointer-events: none; }
+[data-toolbar-options]::before { right: 6px; }
+.dock-indicators:not(:has(> :not([hidden])))::before { content: none; }
+.icon-button[aria-pressed="true"], .panel-button[aria-expanded="true"], .discover-controls:not([data-dismissed]):is(:focus-within, [data-touch-open]) > .icon-button, .discover-controls[data-menu-open] > .icon-button { --button-fill: var(--panel-selected); --button-rim: var(--border-active); color: var(--accent-strong); }
 /* Fade the button's own paint rather than its opacity, so tooltips on greyed-out buttons stay legible. */
-.icon-button:disabled { opacity: 1; color: color-mix(in srgb, var(--ink) 40%, transparent); background: #1d1e2066; border-color: color-mix(in srgb, var(--line) 40%, transparent); box-shadow: 0 5px 16px #00000020; }
-.icon-button:is([aria-pressed="true"], [aria-expanded="true"]):disabled { color: color-mix(in srgb, var(--accent-strong) 40%, transparent); background: color-mix(in srgb, var(--panel-selected) 40%, transparent); border-color: color-mix(in srgb, var(--border-active) 40%, transparent); }
+.icon-button:disabled { opacity: 1; color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.icon-button:is([aria-pressed="true"], [aria-expanded="true"]):disabled { --button-fill: color-mix(in srgb, var(--panel-selected) 40%, transparent); --button-rim: color-mix(in srgb, var(--border-active) 40%, transparent); color: color-mix(in srgb, var(--accent-strong) 40%, transparent); }
 /* Tips being on is a setting, not an open card, so it lights up like a pressed lock. */
-#tips-toggle[aria-pressed="true"] { color: var(--accent-vibrant); background: linear-gradient(var(--surface-vibrant-pressed) 0 0) var(--surface-raised); border-color: var(--border-vibrant-pressed); }
-.observer-view-button[aria-pressed="true"] { color: var(--accent-vibrant); background: #3a211b; border-color: #c55f3c; box-shadow: 0 5px 16px #00000050, 0 0 12px #ff6b3d26; }
+#tips-toggle[aria-pressed="true"] { --button-fill: var(--surface-vibrant-pressed); --button-rim: var(--border-vibrant-pressed); color: var(--accent-vibrant); }
+.observer-view-button[aria-pressed="true"] { --button-fill: #3a211b; --button-rim: #c55f3c; color: var(--accent-vibrant); }
 .observer-view-button[aria-pressed="true"]:focus-visible { outline-color: var(--accent-vibrant); }
-.panel-button { transition: background 120ms ease, border-color 120ms ease; }
+:is(.scene-toolbar, .dock-rail) .icon-button { transition: background 120ms ease, box-shadow 120ms ease; }
 .panel-button[aria-expanded="true"] .tooltip { display: none !important; }
 .icon-button:focus-visible { outline-color: var(--accent-strong); }
+:is(.scene-toolbar, .dock-rail) .icon-button:focus-visible { outline-offset: -4px; }
 [data-toolbar-flyout] { position: relative; width: 44px; height: 44px; }
-[data-toolbar-options] { position: absolute; top: 0; right: 100%; display: flex; gap: 4px; padding-right: 4px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(12px); transition: opacity 160ms ease, transform 160ms ease, visibility 160ms; }
+/* Flyouts open and close at once: fading or moving a blurred panel, or its icons while the panel is first drawn, stutters over a busy map. */
+[data-toolbar-options] { position: absolute; top: 0; right: 100%; display: flex; padding-right: 6px; visibility: hidden; pointer-events: none; }
 /* On a narrow phone the camera views wrap onto a second line instead of running off the left edge (12px toolbar offset, 44px button, 8px margin). */
 .camera-view-options { width: max-content; max-width: calc(100vw - 64px); flex-wrap: wrap; justify-content: flex-end; }
-/* Seven Explore cards: three in a row above the toggle and four beside it; the corner above the toggle bridges the pointer to the upper row. */
-/* One row hangs below Explore, so a full row, ending in Graphs, sits beside it instead of a single button. */
-/* Tools and Spaceship hang in the two right columns, directly below Wavelength vision and Graphs. */
-.discover-options { top: auto; bottom: -48px; display: grid; grid-template-columns: repeat(4, 44px); }
-#tools-toggle { grid-column: 3; }
+/* Explore is two full rows, one beside the toggle and one above it; the corner above the toggle bridges the pointer to the upper row. */
+.discover-options { top: auto; bottom: 0; display: grid; grid-template-columns: repeat(5, 44px); }
 /* While the Insights or Tools menu is open, its button stays lit and the other icons fade until a press among them restores them. */
-.discover-controls[data-menu-open] .discover-options > [data-menu-source] { background: var(--panel-selected); color: var(--accent-strong); border-color: var(--border-active); }
-.discover-options > button { transition: opacity 120ms ease; }
+.discover-controls[data-menu-open] .discover-options > [data-menu-source] { --button-fill: var(--panel-selected); --button-rim: var(--border-active); color: var(--accent-strong); }
 .discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]) { opacity: 0.35; }
-.discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]):hover { color: var(--ink); background: #1d1e20f2; border-color: var(--line); }
+.discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]):hover { --button-fill: transparent; --button-rim: transparent; color: var(--ink); }
 .discover-controls[data-menu-open] .tooltip { display: none !important; }
-#spaceship-toggle { grid-column: 4; }
 .discover-options::after { content: ''; position: absolute; top: 0; right: -44px; width: 44px; height: 44px; }
-.discover-controls .discover-options > :nth-child(-n + 4) .tooltip { top: auto; bottom: calc(100% + 8px); }
-.info-controls .tooltip { top: auto; bottom: calc(100% + 8px); right: 0; }
+/* Names never cover an icon: a flyout button's name hangs below its row, and a rail button's name sits beside the rail, clear of its flyout.
+   Info, at the bottom of the screen, and Explore's upper row show theirs above instead. */
+[data-toolbar-flyout] .tooltip { top: calc(100% + 8px); right: 0; }
+[data-toolbar-flyout] > .icon-button .tooltip { right: calc(100% + 10px); }
+.discover-controls .discover-options > :nth-child(-n + 5) .tooltip { top: auto; bottom: calc(100% + 8px); }
+.info-controls > .icon-button .tooltip, .info-options .tooltip { top: auto; bottom: calc(100% + 8px); }
 .camera-view-button { width: 60px; flex: 0 0 60px; font: inherit; font-size: 12px; font-weight: 500; }
-.origin-controls:focus-visible, .observer-view-controls:focus-visible, .selection-controls:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; border-radius: 7px; }
+.origin-controls:focus-visible, .observer-view-controls:focus-visible, .selection-controls:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -4px; border-radius: var(--rail-radius); }
 [data-toolbar-flyout]:has([data-toolbar-options] button:not(:disabled)) > button:disabled { pointer-events: none; }
 .discover-controls:not([data-dismissed]):focus-within .discover-options,
 .discover-controls[data-menu-open] .discover-options,
@@ -642,8 +651,7 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .saved-view-controls:not([data-dismissed]):focus-within:has(#views-toggle:not(:disabled)) .saved-view-options,
 .selection-controls:not([data-dismissed]):focus-within:has(.icon-button:not(:disabled)) .selection-options,
 .info-controls:not([data-dismissed]):focus-within .info-options,
-.observer-view-controls:not([data-dismissed]):focus-within:has(.observer-view-button:not(:disabled)) .observer-view-options { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
-.camera-view-controls :is(#reset-view, #rotation-toggle, #hide-ui) .tooltip, .origin-controls #set-origin .tooltip, .observer-view-controls #observer-view .tooltip, .grid-controls .tooltip, .saved-view-controls .tooltip, .selection-controls .tooltip, .discover-controls .tooltip { top: calc(100% + 8px); right: 0; }
+.observer-view-controls:not([data-dismissed]):focus-within:has(.observer-view-button:not(:disabled)) .observer-view-options { visibility: visible; pointer-events: auto; }
 @media (hover: hover) and (pointer: fine) {
   .discover-controls:not([data-dismissed]):hover .discover-options,
   .camera-view-controls:not([data-dismissed]):hover:has(:is(#reset-view, #hide-ui):not(:disabled)) .camera-view-options,
@@ -652,26 +660,27 @@ button, p, h2, dd { overflow-wrap: anywhere; }
   .saved-view-controls:hover:has(#views-toggle:not(:disabled)) .saved-view-options,
   .selection-controls:hover:has(.icon-button:not(:disabled)) .selection-options,
   .info-controls:hover .info-options,
-  .observer-view-controls:not([data-dismissed]):hover:has(.observer-view-button:not(:disabled)) .observer-view-options { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+  .observer-view-controls:not([data-dismissed]):hover:has(.observer-view-button:not(:disabled)) .observer-view-options { visibility: visible; pointer-events: auto; }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
   #glossary-panel .glossary-body > :is(.glossary-terms, #glossary-detail) { transition: transform 280ms cubic-bezier(0.2, 0, 0, 1), opacity 280ms ease; }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-toolbar-options] { transition: none; transform: none; }
   .dock-indicators { transition: none; }
 }
 /* Confirms a copied view link beside the toolbar, then fades out. */
 .view-link-notice { position: fixed; top: calc(20px + var(--safe-top)); right: calc(72px + var(--safe-right)); z-index: 10; max-width: calc(var(--ui-width) - 96px); margin: 0; font-size: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); padding: 7px 10px; border-radius: 5px; box-shadow: var(--popover-shadow); pointer-events: none; animation: view-link-notice 5s ease forwards; }
 .view-link-notice[data-failed] { color: var(--danger); }
 @keyframes view-link-notice { from { opacity: 0; } 5%, 85% { opacity: 1; } to { opacity: 0; } }
-.toolbar-divider { width: 20px; height: 1px; background: var(--line); margin: 4px 12px; }
+.toolbar-divider { width: 20px; height: 1px; background: var(--line); margin: 3px 12px; }
+/* Separates the two rails where a short screen joins them. */
+.control-dock > .dock-rail > .toolbar-divider { display: none; }
 /* Hide UI slides the button rails off the right edge; the active-change buttons and the captions stay. Reduced motion moves them at once. */
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition: translate 220ms ease, opacity 220ms ease, background 120ms ease, border-color 120ms ease; }
-  :root[data-ui-hidden][data-ui-hiding] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition-duration: 520ms; transition-delay: 160ms; }
+  :root[data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)), :root[data-ui-hidden] :is(.scene-toolbar, .dock-rail)::before { transition: translate 220ms ease, opacity 220ms ease, background 120ms ease, border-color 120ms ease; }
+  :root[data-ui-hidden][data-ui-hiding] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)), :root[data-ui-hidden][data-ui-hiding] :is(.scene-toolbar, .dock-rail)::before { transition-duration: 520ms; }
 }
-:root[data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { translate: calc(100% + 24px + var(--safe-right)) 0; opacity: 0; }
+:root[data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)), :root[data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar, .dock-rail)::before { translate: calc(100% + 24px + var(--safe-right)) 0; opacity: 0; }
 :root[data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar, .dock-rail) { pointer-events: none; }
 :root[data-ui-hidden]:not([data-ui-revealed]) .dock-indicators { pointer-events: auto; }
 /* A running demo can hide the map's names, and everything around the map except the active-change buttons and its own card. */
@@ -695,8 +704,8 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .origin-tooltip-object > .star-swatch { margin-right: 5px; vertical-align: middle; }
 :is(.origin-tooltip-object, .selection-tooltip-object) > span:not(.star-swatch) { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
-  .icon-button:hover:not(:disabled), .discover-controls:not([data-dismissed]):hover > .icon-button { background: var(--panel-selected); color: var(--accent-strong); border-color: var(--border-active); }
-  .observer-view-button[aria-pressed="true"]:hover:not(:disabled) { color: #ff9a78; background: #46251d; border-color: #d66b47; }
+  .icon-button:hover:not(:disabled), .discover-controls:not([data-dismissed]):hover > .icon-button { --button-fill: var(--panel-selected); --button-rim: var(--border-active); color: var(--accent-strong); }
+  .observer-view-button[aria-pressed="true"]:hover:not(:disabled) { --button-fill: #46251d; --button-rim: #d66b47; color: #ff9a78; }
   .icon-button:hover .tooltip { display: block; }
   .constellation-info a.info-see-also-link:hover { color: var(--accent-strong); }
   #object-info a.info-see-also-text:hover { background: var(--panel-selected); }
@@ -743,6 +752,12 @@ button, p, h2, dd { overflow-wrap: anywhere; }
 .globe-dot { fill: currentColor; stroke: #ffffff40; stroke-width: 0.8; }
 .globe-dot.is-far { opacity: 0.6; }
 .globe-dot.is-black-hole { fill: #000; stroke: currentColor; stroke-width: 1.8; }
+/* A third smaller on phones, with the pole letters kept readable. */
+@media (max-width: 720px), (max-height: 500px) and (pointer: coarse) {
+  .orientation-globe { width: 75px; height: 75px; }
+  .orientation-globe:not([hidden]) ~ .render-stats { margin-left: 79px; }
+  .globe-pole { font-size: 14px; }
+}
 .grid-symbol { width: 12px; height: 12px; background: repeating-linear-gradient(0deg, transparent 0 5px, #9c8976 5px 6px), repeating-linear-gradient(90deg, transparent 0 5px, #9c8976 5px 6px); border: 1px solid #9c8976; }
 .visibility-observer { right: calc(74px + var(--safe-right)); max-width: calc(50% - 74px); justify-content: flex-end; text-align: right; line-height: 1.4; }
 .visibility-observer strong { color: var(--ink); font-weight: 500; }
@@ -980,7 +995,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .object-database-table td[data-column="name"], .object-database-table th[data-column="name"] { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--line); }
 .object-database-table th[data-column="name"] { z-index: 3; }
 .object-database-table td[data-column="planets"], .object-database-table td[data-column="distance"], .object-database-table td[data-column="temperature"], .object-database-table td[data-column="luminosity"], .object-database-table td[data-column="mass"], .object-database-table td[data-column="radius"], .object-database-table td[data-column="metallicity"], .object-database-table td[data-column="age"], .object-database-table td[data-column="absolute"], .object-database-table td[data-column="apparent"] { text-align: right; }
-.object-database-table :is(td.is-unavailable, td.unresolved-measurement) { color: var(--muted); }
+:is(.object-database-table td.is-unavailable, .object-database-table td.unresolved-measurement, .top-list td.unresolved-measurement) { color: var(--muted); }
 .object-database-table td[data-column="info"] { text-align: center; }
 .object-info-dot { display: inline-block; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .is-unavailable > .object-info-dot { background: transparent; }
@@ -1448,7 +1463,7 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .mass-scale-help .mass-metric-tooltip { top: calc(100% + 8px); bottom: auto; left: var(--mass-tooltip-offset, 0px); width: var(--mass-tooltip-width, 220px); max-width: none; }
 .mass-scale-help .mass-metric-tooltip::before { left: var(--mass-tooltip-arrow, 14px); }
 .mass-metric-copy:focus-within .mass-metric-tooltip { display: block; }
-:is(.luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 5px; }
+:is(.distance-row, .luminosity-row, .radius-row, .temperature-row, .mass-row, .metallicity-row):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 5px; }
 @media (hover: hover) and (pointer: fine) {
   .mass-metric-copy:has(.mass-metric-help:hover) .mass-metric-tooltip { display: block; }
 }
@@ -2286,7 +2301,7 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
   .scene-legend { left: calc(18px + var(--safe-left)); bottom: calc(16px + var(--safe-bottom)); font-size: 10px; }
   .render-stats, .orientation-globe { margin-bottom: 24px; }
   /* No room beside the globe, so the stats stack above it. */
-  .orientation-globe:not([hidden]) ~ .render-stats { margin: 0 0 144px; }
+  .orientation-globe:not([hidden]) ~ .render-stats { margin: 0 0 107px; }
   .visibility-observer { right: calc(66px + var(--safe-right)); bottom: calc(16px + var(--safe-bottom)); max-width: 42%; font-size: 10px; }
   .identity .star-name { font-size: 22px; }
   /* Stacked over the object card, so the shadow also rises above the top edge. */
@@ -2373,8 +2388,11 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
     scrollbar-width: none;
     touch-action: pan-y;
   }
-  .scene-toolbar > .dock-rail { padding-top: 8px; }
-  .scene-toolbar .dock-indicators { position: static; flex-direction: column; }
+  .scene-toolbar { border-radius: var(--rail-radius); }
+  /* The joined rails scroll over one panel that stays in place. */
+  .scene-toolbar::before { position: fixed; inset: calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) auto; width: 44px; }
+  .scene-toolbar > .dock-rail::before, :root:is(:not([data-ui-hidden]), [data-ui-revealed]) .dock-indicators::before { content: none; }
+  .scene-toolbar .dock-indicators { position: relative; inset: auto; flex-direction: column; }
   .scene-toolbar > *, .dock-rail > * { flex-shrink: 0; }
   .scene-toolbar:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   /* Fixed flyouts escape the scroll viewport while staying beside their trigger. */
@@ -2382,10 +2400,8 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
     position: fixed;
     top: var(--toolbar-options-top, 12px);
     right: calc(56px + var(--safe-right));
-    transform: none;
-    transition: none;
   }
-  .dock-rail .discover-options { top: max(12px, calc(var(--toolbar-options-top, 60px) - 48px)); bottom: auto; }
+  .dock-rail .discover-options { top: max(12px, calc(var(--toolbar-options-top, 60px) - 44px)); bottom: auto; }
   .dock-rail .discover-options::after { content: none; }
   .selected-object { top: 12px; left: 12px; width: min(244px, calc(var(--ui-width) - 78px)); }
   .dock-card.object-type-card {
@@ -2468,6 +2484,11 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) .top-list-field-1 { width: 104px; }
 .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) .top-list-field-3 { width: 88px; }
 .top-list[data-list="pioneer-plaque"] .top-list-field-0 { width: 126px; }
+.top-list[data-list="pulsars"] { min-width: 850px; }
+.top-list[data-list="pulsars"] .top-list-field-0 { width: 84px; }
+.top-list[data-list="pulsars"] .top-list-field-1 { width: 92px; }
+.top-list[data-list="pulsars"] .top-list-field-2 { width: 132px; }
+.top-list[data-list="pulsars"] .top-list-field-3 { width: 136px; }
 .top-list[data-list="encounters"] { min-width: 620px; }
 .top-list[data-list="encounters"] .top-list-field-0 { width: 144px; }
 .top-list[data-list="largest-in-sky"] { min-width: 540px; }
@@ -2496,6 +2517,10 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .top-list-groups.has-metrics .top-list { min-width: 460px; }
 .top-list-groups:has(.top-list-fields) { grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); }
 .top-list-groups .top-list.has-thumbnails { min-width: 620px; }
+.top-list-groups.has-metrics:has(.top-list[data-list="star-clusters"]) { grid-template-columns: minmax(640px, 1fr); }
+.top-list-groups.has-metrics .top-list-group .top-list[data-list="star-clusters"] { min-width: 640px; }
+.top-list[data-list="star-clusters"] .top-list-field-1 { width: 104px; }
+.top-list[data-list="star-clusters"] :is(th, td):nth-child(5) { padding-left: 18px; }
 .top-list .top-list-hd { width: 44px; }
 /* The last column takes the spare width, so the values stay beside the name. */
 .top-list:is(.top-list-ranked, [data-list="nebulae"]) col:nth-child(2) { width: 236px; }
@@ -2579,9 +2604,13 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .graphs-filter button:not(.panel-lock) { max-width: 100%; overflow: hidden; padding: 0; color: var(--accent-vibrant); font-family: inherit; font-size: inherit; font-weight: 600; text-align: left; text-overflow: ellipsis; white-space: nowrap; background: none; border: 0; cursor: pointer; }
 .graphs-filter button:not(.panel-lock):hover { text-decoration: underline; }
 .graphs-filter button:not(.panel-lock):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.graphs-filter button > span { color: var(--muted); font-weight: 400; }
+.graphs-filter button:not(.panel-lock) > span { color: var(--muted); font-weight: 400; }
 .graphs-filter button > b { font-weight: inherit; white-space: nowrap; }
-.graphs-filter > .panel-lock { align-self: stretch; height: auto; min-height: 44px; border-radius: 0; }
+/* A solid button standing in the row, not set into it like the heading buttons above and below. */
+.graphs-filter > .panel-lock { width: 36px; height: 32px; flex-basis: 36px; margin: 6px 4px 6px 8px; background: color-mix(in srgb, var(--ink) 14%, transparent); border-color: var(--line); }
+@media (hover: hover) and (pointer: fine) {
+  .graphs-filter > .panel-lock:hover:not(:disabled) { background: var(--surface-vibrant-pressed); border-color: var(--border-vibrant-pressed); }
+}
 .graph-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; gap: 12px; padding: 12px; }
 .graph-section { margin-top: 0; container-type: inline-size; }
 .graph-body { display: grid; gap: 4px; padding: 10px 12px 12px; }

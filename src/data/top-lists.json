@@ -5303,16 +5303,6 @@
        }
       },
       {
-       "name": "PSR J0453+1559 B",
-       "distance_pc": 521.0,
-       "constellation": "Taurus",
-       "object": {
-        "catalog": "compact-remnants",
-        "id": "psr-j0453p1559-b",
-        "designation": null
-       }
-      },
-      {
        "name": "X Persei",
        "distance_pc": 614.0,
        "constellation": "Perseus",
@@ -5333,6 +5323,16 @@
        }
       },
       {
+       "name": "PSR J1518+4904 B",
+       "distance_pc": 806.5,
+       "constellation": "Bootes",
+       "object": {
+        "catalog": "compact-remnants",
+        "id": "psr-j1518p4904-b",
+        "designation": null
+       }
+      },
+      {
        "name": "CXOU J085201.4-461753",
        "distance_pc": 900.0,
        "constellation": "Vela",
@@ -5349,52 +5349,52 @@
      "title": "Pulsars",
      "entries": [
       {
-       "name": "PSR J1015-5359",
-       "distance_pc": 92.0,
-       "constellation": "Vela",
+       "name": "RX J1856.5-3754",
+       "distance_pc": 123.0,
+       "constellation": "Corona Australis",
        "object": {
         "catalog": "compact-remnants",
-        "id": "psr-j1015m5359",
+        "id": "psr-j1856m3754",
         "designation": null
        }
       },
       {
-       "name": "PSR B1055-52",
-       "distance_pc": 93.0,
-       "constellation": "Vela",
+       "name": "PSR J0437-4715",
+       "distance_pc": 156.8,
+       "constellation": "Pictor",
        "object": {
         "catalog": "compact-remnants",
-        "id": "psr-j1057m5226",
+        "id": "psr-j0437m4715",
         "designation": null
        }
       },
       {
-       "name": "PSR J0834-60",
-       "distance_pc": 95.0,
-       "constellation": "Carina",
+       "name": "PSR J2144-3933",
+       "distance_pc": 160.0,
+       "constellation": "Grus",
        "object": {
         "catalog": "compact-remnants",
-        "id": "psr-j0834m60",
+        "id": "psr-j2144m3933",
         "designation": null
        }
       },
       {
-       "name": "PSR J1120-24",
-       "distance_pc": 98.0,
-       "constellation": "Crater",
+       "name": "PSR B1749-28",
+       "distance_pc": 200.0,
+       "constellation": "Sagittarius",
        "object": {
         "catalog": "compact-remnants",
-        "id": "psr-j1120m24",
+        "id": "psr-j1752m2806",
         "designation": null
        }
       },
       {
-       "name": "PSR J0736-6304",
-       "distance_pc": 103.0,
-       "constellation": "Carina",
+       "name": "PSR B1742-30",
+       "distance_pc": 200.0,
+       "constellation": "Scorpius",
        "object": {
         "catalog": "compact-remnants",
-        "id": "psr-j0736m6304",
+        "id": "psr-j1745m3040",
         "designation": null
        }
       }
@@ -8623,6 +8623,7350 @@
    ]
   },
   {
+   "id": "pulsars",
+   "title": "Pulsars",
+   "description": "Every pulsar in Star View, nearest first, with its rotation period, age, magnetic field and type.",
+   "order": "distance",
+   "columns": [
+    "Period (s)",
+    "Age (years)",
+    "Magnetic field (G)",
+    "Type"
+   ],
+   "method": "From Star View’s compact-object overlay, nearest first. Grey distances are modelled from the delay of the radio pulses, not measured. Ages and magnetic fields are estimates from each pulsar’s spin and slowdown.",
+   "source": {
+    "label": "ATNF Pulsar Catalogue v2.9.0",
+    "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+   },
+   "entries": [
+    {
+     "name": "RX J1856.5-3754",
+     "distance_pc": 123.0,
+     "fields": [
+      "7.055",
+      "3.8 million",
+      "1.5 × 10¹³",
+      "X-ray isolated neutron star · Radio-quiet"
+     ],
+     "constellation": "Corona Australis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1856m3754",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0437-4715",
+     "distance_pc": 156.8,
+     "fields": [
+      "0.005757",
+      "1.6 billion",
+      "5.8 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Pictor",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0437m4715",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2144-3933",
+     "distance_pc": 160.0,
+     "fields": [
+      "8.51",
+      "272 million",
+      "2.1 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Grus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2144m3933",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1749-28",
+     "distance_pc": 200.0,
+     "fields": [
+      "0.5626",
+      "1.1 million",
+      "2.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1752m2806",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1742-30",
+     "distance_pc": 200.0,
+     "fields": [
+      "0.3674",
+      "550,000",
+      "2.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1745m3040",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0108-1431",
+     "distance_pc": 210.0,
+     "fields": [
+      "0.8076",
+      "166 million",
+      "2.5 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Cetus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0108m1431",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0636-3044",
+     "distance_pc": 232.6,
+     "fields": [
+      "0.003946",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Canis Major",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0636m3044",
+      "designation": null
+     }
+    },
+    {
+     "name": "RX J0806.4-4123",
+     "distance_pc": 240.0,
+     "fields": [
+      "11.37",
+      "3.2 million",
+      "2.5 × 10¹³",
+      "X-ray isolated neutron star · Radio-quiet"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0806m4123",
+      "designation": null
+     }
+    },
+    {
+     "name": "Geminga",
+     "distance_pc": 250.0,
+     "fields": [
+      "0.2371",
+      "340,000",
+      "1.6 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Gemini",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0633p1746",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0950+08",
+     "distance_pc": 261.0,
+     "fields": [
+      "0.2531",
+      "18 million",
+      "2.4 × 10¹¹",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0953p0755",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2222-0137",
+     "distance_pc": 268.6,
+     "fields": [
+      "0.03282",
+      "896 million",
+      "4.4 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Aquarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2222m0137",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1400-1431",
+     "distance_pc": 277.8,
+     "fields": [
+      "0.003084",
+      "6.8 billion",
+      "1.5 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1400m1431",
+      "designation": null
+     }
+    },
+    {
+     "name": "Vela Pulsar",
+     "distance_pc": 280.0,
+     "fields": [
+      "0.08933",
+      "11,000",
+      "3.4 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0835m4510",
+      "designation": null
+     }
+    },
+    {
+     "name": "Monogem Pulsar",
+     "distance_pc": 285.7,
+     "fields": [
+      "0.3849",
+      "110,000",
+      "4.6 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Gemini",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0659p1414",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0834-60",
+     "distance_pc": 295.0,
+     "fields": [
+      "0.3846",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0834m60",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1822-09",
+     "distance_pc": 300.0,
+     "fields": [
+      "0.769",
+      "230,000",
+      "6.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Scutum",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1825m0935",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0959-54",
+     "distance_pc": 300.0,
+     "fields": [
+      "1.437",
+      "440,000",
+      "8.7 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1001m5507",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1919+21",
+     "distance_pc": 300.0,
+     "fields": [
+      "1.337",
+      "16 million",
+      "1.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1921p2153",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1944+17",
+     "distance_pc": 300.0,
+     "fields": [
+      "0.4406",
+      "290 million",
+      "1.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Sagitta",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1946p1805",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0940-55",
+     "distance_pc": 300.0,
+     "fields": [
+      "0.6644",
+      "460,000",
+      "3.9 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0942m5552",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1836+5925",
+     "distance_pc": 300.0,
+     "fields": [
+      "0.1733",
+      "1.8 million",
+      "5.2 × 10¹¹",
+      "X-ray isolated neutron star · Radio-quiet"
+     ],
+     "constellation": "Draco",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1836p5925",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0749-4247",
+     "distance_pc": 302.0,
+     "fields": [
+      "1.095",
+      "18 million",
+      "1.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0749m4247",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0746-4529",
+     "distance_pc": 302.0,
+     "fields": [
+      "2.791",
+      "2.6 million",
+      "6.9 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0746m4529",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0743-53",
+     "distance_pc": 310.0,
+     "fields": [
+      "0.2148",
+      "1.6 million",
+      "6.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0745m5353",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0628-28",
+     "distance_pc": 320.0,
+     "fields": [
+      "1.244",
+      "2.8 million",
+      "3.0 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Canis Major",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0630m2834",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0818-41",
+     "distance_pc": 324.0,
+     "fields": [
+      "0.5454",
+      "437 million",
+      "1.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0820m4114",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0030+0451",
+     "distance_pc": 328.9,
+     "fields": [
+      "0.004865",
+      "7.6 billion",
+      "2.2 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Pisces",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0030p0451",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1045-4509",
+     "distance_pc": 340.0,
+     "fields": [
+      "0.007474",
+      "6.7 billion",
+      "3.7 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1045m4509",
+      "designation": null
+     }
+    },
+    {
+     "name": "RX J0420.0-5022",
+     "distance_pc": 345.0,
+     "fields": [
+      "3.453",
+      "2 million",
+      "9.9 × 10¹²",
+      "X-ray isolated neutron star · Radio-quiet"
+     ],
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0420m5022",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1055-52",
+     "distance_pc": 350.0,
+     "fields": [
+      "0.1971",
+      "540,000",
+      "1.1 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1057m5226",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0242+62",
+     "distance_pc": 353.0,
+     "fields": [
+      "0.592",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0242p62",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1929+10",
+     "distance_pc": 361.0,
+     "fields": [
+      "0.2265",
+      "3.1 million",
+      "5.2 × 10¹¹",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1932p1059",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1045-0436",
+     "distance_pc": 364.0,
+     "fields": [
+      "0.02405",
+      "4.8 billion",
+      "1.4 × 10⁹",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1045m0436",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1133+16",
+     "distance_pc": 370.0,
+     "fields": [
+      "1.188",
+      "5 million",
+      "2.1 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1136p1551",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1744-1134",
+     "distance_pc": 395.0,
+     "fields": [
+      "0.004075",
+      "7.2 billion",
+      "1.9 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1744m1134",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0901-4046",
+     "distance_pc": 395.0,
+     "fields": [
+      "75.89",
+      "5.3 million",
+      "1.3 × 10¹⁴",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0901m4046",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1737-30",
+     "distance_pc": 400.0,
+     "fields": [
+      "0.6069",
+      "21,000",
+      "1.7 × 10¹³",
+      "Radio"
+     ],
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1740m3015",
+      "designation": null
+     }
+    },
+    {
+     "name": "RX J0720.4-3125",
+     "distance_pc": 400.0,
+     "fields": [
+      "8.391",
+      "1.9 million",
+      "2.4 × 10¹³",
+      "X-ray isolated neutron star · Radio-quiet"
+     ],
+     "constellation": "Canis Major",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0720m3125",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0450-18",
+     "distance_pc": 400.0,
+     "fields": [
+      "0.5489",
+      "1.5 million",
+      "1.8 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0452m1759",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0839-53",
+     "distance_pc": 428.0,
+     "fields": [
+      "0.7206",
+      "7 million",
+      "1.1 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0840m5332",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1451-68",
+     "distance_pc": 430.0,
+     "fields": [
+      "0.2634",
+      "42 million",
+      "1.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Circinus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1456m6843",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1741-2054",
+     "distance_pc": 432.0,
+     "fields": [
+      "0.4137",
+      "390,000",
+      "2.7 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1741m2054",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0809+74",
+     "distance_pc": 432.0,
+     "fields": [
+      "1.292",
+      "122 million",
+      "4.7 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0814p7429",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0038-2501",
+     "distance_pc": 433.0,
+     "fields": [
+      "0.2569",
+      "5.4 billion",
+      "1.4 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Sculptor",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0038m2501",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0826-34",
+     "distance_pc": 437.0,
+     "fields": [
+      "1.849",
+      "29 million",
+      "1.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Pyxis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0828m3417",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0919-42",
+     "distance_pc": 455.0,
+     "fields": [
+      "0.8126",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0919m42",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0905-51",
+     "distance_pc": 468.0,
+     "fields": [
+      "0.2536",
+      "2.2 million",
+      "6.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0907m5157",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2124-3358",
+     "distance_pc": 476.0,
+     "fields": [
+      "0.004931",
+      "3.8 billion",
+      "3.2 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Microscopium",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2124m3358",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0736-6304",
+     "distance_pc": 486.0,
+     "fields": [
+      "4.863",
+      "510,000",
+      "2.8 × 10¹³",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0736m6304",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0912-3851",
+     "distance_pc": 496.0,
+     "fields": [
+      "1.526",
+      "6.7 million",
+      "2.4 × 10¹²",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0912m3851",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0823+26",
+     "distance_pc": 500.0,
+     "fields": [
+      "0.5307",
+      "4.9 million",
+      "9.6 × 10¹¹",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Cancer",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0826p2637",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0702-4956",
+     "distance_pc": 502.0,
+     "fields": [
+      "0.666",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0702m4956",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1658+3630",
+     "distance_pc": 502.0,
+     "fields": [
+      "0.03303",
+      "4.5 billion",
+      "2.0 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Hercules",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1658p3630",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1730-2304",
+     "distance_pc": 510.0,
+     "fields": [
+      "0.008123",
+      "6.4 billion",
+      "4.1 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1730m2304",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0835-3707",
+     "distance_pc": 525.0,
+     "fields": [
+      "0.5414",
+      "880,000",
+      "2.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Pyxis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0835m3707",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0903-42",
+     "distance_pc": 532.0,
+     "fields": [
+      "0.9652",
+      "8.1 million",
+      "1.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0904m4246",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1327+3423",
+     "distance_pc": 532.0,
+     "fields": [
+      "0.04151",
+      "5.1 billion",
+      "2.3 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1327p3423",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1326+33",
+     "distance_pc": 534.0,
+     "fields": [
+      "0.0415",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1326p33",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0657-4657",
+     "distance_pc": 535.0,
+     "fields": [
+      "0.003945",
+      "8.7 billion",
+      "1.7 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0657m4657",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0844-35",
+     "distance_pc": 535.0,
+     "fields": [
+      "1.116",
+      "11 million",
+      "1.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Pyxis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0846m3533",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0853-33",
+     "distance_pc": 547.0,
+     "fields": [
+      "1.268",
+      "3.2 million",
+      "2.9 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Pyxis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0855m3331",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1243+17",
+     "distance_pc": 550.0,
+     "fields": [
+      "1.216",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1243p17",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0923-31",
+     "distance_pc": 554.0,
+     "fields": [
+      "",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Pyxis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0923m31",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0307+7443",
+     "distance_pc": 562.0,
+     "fields": [
+      "0.003156",
+      "2.9 billion",
+      "2.4 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0307p7443",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0941-39",
+     "distance_pc": 562.0,
+     "fields": [
+      "0.5868",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Antlia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0941m39",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0838-2827",
+     "distance_pc": 563.0,
+     "fields": [
+      "0.003615",
+      "5.5 billion",
+      "2.0 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Pyxis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0838m2827",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B2327-20",
+     "distance_pc": 565.0,
+     "fields": [
+      "1.644",
+      "5.6 million",
+      "2.8 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Aquarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2330m2005",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0922-4534",
+     "distance_pc": 568.0,
+     "fields": [
+      "0.004417",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0922m4534",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0758-3002",
+     "distance_pc": 573.0,
+     "fields": [
+      "1.092",
+      "45 million",
+      "6.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0758m3002",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0758-30",
+     "distance_pc": 574.0,
+     "fields": [
+      "1.092",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0758m30",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0917-4413",
+     "distance_pc": 581.0,
+     "fields": [
+      "0.05291",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0917m4413",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1231-1411",
+     "distance_pc": 588.2,
+     "fields": [
+      "0.003684",
+      "2.6 billion",
+      "2.9 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Corvus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1231m1411",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1908+1036",
+     "distance_pc": 592.0,
+     "fields": [
+      "0.01069",
+      "11 billion",
+      "4.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1908p1036",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1908+1035",
+     "distance_pc": 593.0,
+     "fields": [
+      "0.01069",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1908p1035_p",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0655+64",
+     "distance_pc": 595.0,
+     "fields": [
+      "0.1957",
+      "4.5 billion",
+      "1.2 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0700p6418",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0410-31",
+     "distance_pc": 598.0,
+     "fields": [
+      "1.879",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0410m31",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2214+3000",
+     "distance_pc": 600.0,
+     "fields": [
+      "0.003119",
+      "3.4 billion",
+      "2.2 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2214p3000",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2307+2225",
+     "distance_pc": 616.0,
+     "fields": [
+      "0.5358",
+      "976 million",
+      "6.9 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2307p2225",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2055+2539",
+     "distance_pc": 620.0,
+     "fields": [
+      "0.3196",
+      "1.2 million",
+      "1.2 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2055p2539",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2145-0750",
+     "distance_pc": 625.0,
+     "fields": [
+      "0.01605",
+      "8.5 billion",
+      "7.0 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2145m0750",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0746+5514",
+     "distance_pc": 641.0,
+     "fields": [
+      "2.894",
+      "4.5 million",
+      "5.5 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Lynx",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0746p5514",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1503+2111",
+     "distance_pc": 644.0,
+     "fields": [
+      "3.314",
+      "375 million",
+      "6.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Bootes",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1503p2111",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1120-24",
+     "distance_pc": 646.0,
+     "fields": [
+      "0.497",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Crater",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1120m24",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2029-4239",
+     "distance_pc": 655.0,
+     "fields": [
+      "0.005314",
+      "8.9 billion",
+      "2.3 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Microscopium",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2029m4239",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1710+4923",
+     "distance_pc": 660.0,
+     "fields": [
+      "0.00322",
+      "2.8 billion",
+      "2.4 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Hercules",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1710p4923",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0614-3329",
+     "distance_pc": 666.7,
+     "fields": [
+      "0.003149",
+      "2.9 billion",
+      "2.4 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Columba",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0614m3329",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0815+4611",
+     "distance_pc": 668.0,
+     "fields": [
+      "0.4342",
+      "1.8 billion",
+      "4.2 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Lynx",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0815p4611",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1727-47",
+     "distance_pc": 700.0,
+     "fields": [
+      "0.8299",
+      "80,000",
+      "1.2 × 10¹³",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1731m4744",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1857-26",
+     "distance_pc": 700.0,
+     "fields": [
+      "0.6122",
+      "47 million",
+      "3.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1900m2600",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2334+61",
+     "distance_pc": 700.0,
+     "fields": [
+      "0.4954",
+      "41,000",
+      "9.9 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2337p6151",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1614-2230",
+     "distance_pc": 700.0,
+     "fields": [
+      "0.003151",
+      "5.2 billion",
+      "1.8 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1614m2230",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1628+4406",
+     "distance_pc": 706.0,
+     "fields": [
+      "0.1812",
+      "148 million",
+      "6.0 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Hercules",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1628p4406",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1952+29",
+     "distance_pc": 706.0,
+     "fields": [
+      "0.4267",
+      "4 billion",
+      "2.7 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1954p2923",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1154-19",
+     "distance_pc": 707.0,
+     "fields": [
+      "0.0111",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Crater",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1154m19",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "Lich",
+     "distance_pc": 709.2,
+     "fields": [
+      "0.006219",
+      "862 million",
+      "8.5 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1300p1240",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1759+5036",
+     "distance_pc": 710.0,
+     "fields": [
+      "0.176",
+      "12 billion",
+      "6.6 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Draco",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1759p5036",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1439-5501",
+     "distance_pc": 711.0,
+     "fields": [
+      "0.02863",
+      "3.2 billion",
+      "2.0 × 10⁹",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1439m5501",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0636+5128",
+     "distance_pc": 714.3,
+     "fields": [
+      "0.002869",
+      "13 billion",
+      "1.0 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0636p5128",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2234+0944",
+     "distance_pc": 714.3,
+     "fields": [
+      "0.003627",
+      "2.9 billion",
+      "2.7 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2234p0944",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2030+4415",
+     "distance_pc": 720.0,
+     "fields": [
+      "0.2271",
+      "560,000",
+      "1.2 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2030p4415",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1405-4656",
+     "distance_pc": 720.0,
+     "fields": [
+      "0.007602",
+      "4.3 billion",
+      "4.7 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1405m4656",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1022+1001",
+     "distance_pc": 725.0,
+     "fields": [
+      "0.01645",
+      "6 billion",
+      "8.5 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1022p1001",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1756-2251",
+     "distance_pc": 730.0,
+     "fields": [
+      "0.02846",
+      "443 million",
+      "5.4 × 10⁹",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1756m2251",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1732-3131",
+     "distance_pc": 732.0,
+     "fields": [
+      "0.1965",
+      "110,000",
+      "2.4 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1732m3131",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0317+1328",
+     "distance_pc": 747.0,
+     "fields": [
+      "1.974",
+      "184 million",
+      "5.8 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Aries",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0317p1328",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1652-1400",
+     "distance_pc": 751.0,
+     "fields": [
+      "0.3054",
+      "279 million",
+      "7.4 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1652m1400",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2122+2426",
+     "distance_pc": 753.0,
+     "fields": [
+      "0.5414",
+      "68 million",
+      "2.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2122p2426",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1549-57",
+     "distance_pc": 769.0,
+     "fields": [
+      "0.7375",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Norma",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1549m57",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1658-5324",
+     "distance_pc": 769.2,
+     "fields": [
+      "0.002439",
+      "3.5 billion",
+      "1.7 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1658m5324",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1753-28",
+     "distance_pc": 772.0,
+     "fields": [
+      "0.08586",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1753m28",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1752-2849",
+     "distance_pc": 781.0,
+     "fields": [
+      "0.08585",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1752m2849_p",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1529+4050",
+     "distance_pc": 782.0,
+     "fields": [
+      "0.4764",
+      "2.9 billion",
+      "3.6 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Bootes",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1529p4050",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1336+3414",
+     "distance_pc": 790.0,
+     "fields": [
+      "1.507",
+      "216 million",
+      "4.1 × 10¹¹",
+      "Radio · Rotating radio transient (probable)"
+     ],
+     "constellation": "Canes Venatici",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1336p3414",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1802-2124",
+     "distance_pc": 800.0,
+     "fields": [
+      "0.01265",
+      "2.8 billion",
+      "9.7 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1802m2124",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2322-2650",
+     "distance_pc": 800.0,
+     "fields": [
+      "0.003463",
+      "94 billion",
+      "4.6 × 10⁷",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Sculptor",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2322m2650",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0834+06",
+     "distance_pc": 806.0,
+     "fields": [
+      "1.274",
+      "3 million",
+      "3.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Hydra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0837p0610",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1518+4904",
+     "distance_pc": 806.5,
+     "fields": [
+      "0.04093",
+      "24 billion",
+      "1.1 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Bootes",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1518p4904",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1708-4843",
+     "distance_pc": 811.0,
+     "fields": [
+      "0.01666",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1708m4843",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0942-13",
+     "distance_pc": 813.0,
+     "fields": [
+      "0.5703",
+      "200 million",
+      "1.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Hydra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0944m1354",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2042+0246",
+     "distance_pc": 828.0,
+     "fields": [
+      "0.004534",
+      "5.1 billion",
+      "2.6 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Delphinus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2042p0246",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0006+1834",
+     "distance_pc": 831.0,
+     "fields": [
+      "0.6937",
+      "5.2 million",
+      "1.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0006p1834",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2322+2057",
+     "distance_pc": 833.3,
+     "fields": [
+      "0.004808",
+      "7.9 billion",
+      "2.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2322p2057",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1757-5322",
+     "distance_pc": 833.3,
+     "fields": [
+      "0.00887",
+      "5.3 billion",
+      "4.9 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1757m5322",
+      "designation": null
+     }
+    },
+    {
+     "name": "Morla",
+     "distance_pc": 835.0,
+     "fields": [
+      "0.4441",
+      "540,000",
+      "2.4 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Perseus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0357p3205",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1237+25",
+     "distance_pc": 840.0,
+     "fields": [
+      "1.382",
+      "23 million",
+      "1.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Coma Berenices",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1239p2453",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1653-0158",
+     "distance_pc": 840.0,
+     "fields": [
+      "0.001968",
+      "13 billion",
+      "7.0 × 10⁷",
+      "Millisecond · Radio-quiet"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1653m0158",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1747-46",
+     "distance_pc": 843.0,
+     "fields": [
+      "0.7424",
+      "9.1 million",
+      "9.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1751m4657",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1125+7819",
+     "distance_pc": 870.0,
+     "fields": [
+      "0.004202",
+      "9.6 billion",
+      "1.7 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Draco",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1125p7819",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1012+5307",
+     "distance_pc": 877.0,
+     "fields": [
+      "0.005256",
+      "4.9 billion",
+      "3.0 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Ursa Major",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1012p5307",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1809-2332",
+     "distance_pc": 880.0,
+     "fields": [
+      "0.1468",
+      "68,000",
+      "2.3 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1809m2332",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1817-0743",
+     "distance_pc": 881.0,
+     "fields": [
+      "0.4381",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1817m0743",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0636-4549",
+     "distance_pc": 885.0,
+     "fields": [
+      "1.985",
+      "9.9 million",
+      "2.5 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0636m4549",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0534+34",
+     "distance_pc": 895.0,
+     "fields": [
+      "",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0534p34",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1332-3032",
+     "distance_pc": 897.0,
+     "fields": [
+      "0.6504",
+      "18 million",
+      "6.1 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1332m3032",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1845-19",
+     "distance_pc": 898.0,
+     "fields": [
+      "4.308",
+      "2.9 million",
+      "1.0 × 10¹³",
+      "Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1848m1952",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0900-3144",
+     "distance_pc": 900.0,
+     "fields": [
+      "0.01111",
+      "3.6 billion",
+      "7.5 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Pyxis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0900m3144",
+      "designation": null
+     }
+    },
+    {
+     "name": "Guitar Pulsar",
+     "distance_pc": 900.0,
+     "fields": [
+      "0.6825",
+      "1.1 million",
+      "2.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2225p6535",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1455-3330",
+     "distance_pc": 900.9,
+     "fields": [
+      "0.007987",
+      "5.2 billion",
+      "4.5 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1455m3330",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1739-3951",
+     "distance_pc": 901.0,
+     "fields": [
+      "0.3418",
+      "273 million",
+      "8.3 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1739m3951",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2333+20",
+     "distance_pc": 904.0,
+     "fields": [
+      "2.291",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2333p20",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1804-2717",
+     "distance_pc": 909.1,
+     "fields": [
+      "0.009343",
+      "3.6 billion",
+      "6.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1804m2717",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1402+1306",
+     "distance_pc": 912.0,
+     "fields": [
+      "0.005892",
+      "6.9 billion",
+      "2.8 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Bootes",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1402p1306",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1723-2837",
+     "distance_pc": 925.9,
+     "fields": [
+      "0.001856",
+      "3.9 billion",
+      "1.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1723m2837",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1534+12",
+     "distance_pc": 934.6,
+     "fields": [
+      "0.0379",
+      "248 million",
+      "9.7 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1537p1155",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0517+2212",
+     "distance_pc": 936.0,
+     "fields": [
+      "0.2224",
+      "304 million",
+      "5.1 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Taurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0517p2212",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0320+39",
+     "distance_pc": 940.0,
+     "fields": [
+      "3.032",
+      "76 million",
+      "1.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Perseus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0323p3944",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0613+3731",
+     "distance_pc": 940.0,
+     "fields": [
+      "0.6192",
+      "3 million",
+      "1.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0613p3731",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1643-1224",
+     "distance_pc": 950.0,
+     "fields": [
+      "0.004622",
+      "4 billion",
+      "3.0 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1643m1224",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2045-16",
+     "distance_pc": 950.0,
+     "fields": [
+      "1.962",
+      "2.8 million",
+      "4.7 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Capricornus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2048m1616",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1320-3512",
+     "distance_pc": 951.0,
+     "fields": [
+      "0.4585",
+      "14 billion",
+      "1.6 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1320m3512",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0301+19",
+     "distance_pc": 955.0,
+     "fields": [
+      "1.388",
+      "17 million",
+      "1.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Aries",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0304p1932",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1631-1612",
+     "distance_pc": 958.0,
+     "fields": [
+      "0.6777",
+      "9.8 million",
+      "8.7 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1631m1612",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1322+83",
+     "distance_pc": 960.0,
+     "fields": [
+      "0.67",
+      "19 million",
+      "6.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1321p8323",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1840-1419",
+     "distance_pc": 962.0,
+     "fields": [
+      "6.598",
+      "16 million",
+      "6.6 × 10¹²",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Scutum",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1840m1419",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1514-5316",
+     "distance_pc": 966.0,
+     "fields": [
+      "0.2963",
+      "2.9 billion",
+      "2.2 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1514m5316",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2234+0611",
+     "distance_pc": 970.9,
+     "fields": [
+      "0.003577",
+      "4.7 billion",
+      "2.1 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2234p0611",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2027+7502",
+     "distance_pc": 972.0,
+     "fields": [
+      "0.5152",
+      "9.2 million",
+      "6.8 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Draco",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2027p7502",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1854+0704",
+     "distance_pc": 973.0,
+     "fields": [
+      "0.4509",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1854p0704_p",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2015+2524",
+     "distance_pc": 974.0,
+     "fields": [
+      "2.303",
+      "72 million",
+      "1.1 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2015p2524",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1528-3146",
+     "distance_pc": 975.0,
+     "fields": [
+      "0.06082",
+      "3.9 billion",
+      "3.9 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1528m3146",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B2016+28",
+     "distance_pc": 980.0,
+     "fields": [
+      "0.558",
+      "60 million",
+      "2.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2018p2839",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0943+10",
+     "distance_pc": 998.0,
+     "fields": [
+      "1.098",
+      "5 million",
+      "2.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0946p0951",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0811+3729",
+     "distance_pc": 1000.0,
+     "fields": [
+      "1.248",
+      "26 million",
+      "9.8 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Lynx",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0811p3729",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0906-49",
+     "distance_pc": 1000.0,
+     "fields": [
+      "0.1068",
+      "110,000",
+      "1.3 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0908m4913",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0355+54",
+     "distance_pc": 1000.0,
+     "fields": [
+      "0.1564",
+      "560,000",
+      "8.4 × 10¹¹",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0358p5413",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0613-0200",
+     "distance_pc": 1000.0,
+     "fields": [
+      "0.003062",
+      "5.1 billion",
+      "1.7 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Orion",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0613m0200",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1908+0734",
+     "distance_pc": 1000.0,
+     "fields": [
+      "0.2124",
+      "4.1 million",
+      "4.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1908p0734",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0906-17",
+     "distance_pc": 1020.0,
+     "fields": [
+      "0.4016",
+      "9.5 million",
+      "5.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Hydra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0908m1739",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0605+3757",
+     "distance_pc": 1020.0,
+     "fields": [
+      "0.002728",
+      "9.2 billion",
+      "1.2 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0605p3757",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1918+1541",
+     "distance_pc": 1030.0,
+     "fields": [
+      "0.3709",
+      "2.3 million",
+      "9.8 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1918p1541",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2208+4056",
+     "distance_pc": 1030.0,
+     "fields": [
+      "0.637",
+      "1.9 million",
+      "1.9 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Lacerta",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2208p4056",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0031-07",
+     "distance_pc": 1030.0,
+     "fields": [
+      "0.943",
+      "37 million",
+      "6.3 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Cetus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0034m0721",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0454+4529",
+     "distance_pc": 1040.0,
+     "fields": [
+      "1.389",
+      "4.5 million",
+      "2.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0454p4529",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2241-5236",
+     "distance_pc": 1042.0,
+     "fields": [
+      "0.002187",
+      "5 billion",
+      "1.2 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Grus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2241m5236",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1510-5254",
+     "distance_pc": 1050.0,
+     "fields": [
+      "0.004779",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1510m5254",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1514-4946",
+     "distance_pc": 1050.0,
+     "fields": [
+      "0.003589",
+      "3 billion",
+      "2.6 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1514m4946",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1604-00",
+     "distance_pc": 1050.0,
+     "fields": [
+      "0.4218",
+      "22 million",
+      "3.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1607m0032",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0054+66",
+     "distance_pc": 1060.0,
+     "fields": [
+      "1.39",
+      "4 million",
+      "2.8 × 10¹²",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0054p66",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0054+6650",
+     "distance_pc": 1060.0,
+     "fields": [
+      "1.39",
+      "4 million",
+      "2.8 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0054p6650",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B2310+42",
+     "distance_pc": 1060.0,
+     "fields": [
+      "0.3494",
+      "49 million",
+      "2.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Andromeda",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2313p4253",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1929+16",
+     "distance_pc": 1070.0,
+     "fields": [
+      "0.5297",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1929p16",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1024-0719",
+     "distance_pc": 1080.0,
+     "fields": [
+      "0.005162",
+      "4.4 billion",
+      "3.1 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1024m0719",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0646-54",
+     "distance_pc": 1080.0,
+     "fields": [
+      "0.00251",
+      "",
+      "",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0646m54",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0212+5321",
+     "distance_pc": 1084.0,
+     "fields": [
+      "0.002115",
+      "",
+      "",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Perseus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0212p5321",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0711-6830",
+     "distance_pc": 1090.0,
+     "fields": [
+      "0.005491",
+      "5.8 billion",
+      "2.9 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Volans",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0711m6830",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0751+1807",
+     "distance_pc": 1100.0,
+     "fields": [
+      "0.003479",
+      "7.1 billion",
+      "1.7 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Gemini",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0751p1807",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0646-5455",
+     "distance_pc": 1100.0,
+     "fields": [
+      "0.002507",
+      "22 billion",
+      "6.8 × 10⁷",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0646m5455",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0621+2514",
+     "distance_pc": 1100.0,
+     "fields": [
+      "0.002722",
+      "1.7 billion",
+      "2.6 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Gemini",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0621p2514",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2339-0533",
+     "distance_pc": 1100.0,
+     "fields": [
+      "0.002884",
+      "3.2 billion",
+      "2.0 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Aquarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2339m0533",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0919+06",
+     "distance_pc": 1100.0,
+     "fields": [
+      "0.4306",
+      "500,000",
+      "2.5 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Leo",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0922p0638",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0737-3039A",
+     "distance_pc": 1100.0,
+     "fields": [
+      "0.0227",
+      "204 million",
+      "6.4 × 10⁹",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0737m3039a",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0737-3039B",
+     "distance_pc": 1100.0,
+     "fields": [
+      "2.773",
+      "49 million",
+      "1.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0737m3039b",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1629-6902",
+     "distance_pc": 1111.0,
+     "fields": [
+      "0.006001",
+      "9.5 billion",
+      "2.5 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Triangulum Australe",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1629m6902",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1901-1740",
+     "distance_pc": 1120.0,
+     "fields": [
+      "1.957",
+      "38 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1901m1740",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0538-75",
+     "distance_pc": 1120.0,
+     "fields": [
+      "1.246",
+      "34 million",
+      "8.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Mensa",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0536m7543",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1713+0747",
+     "distance_pc": 1136.0,
+     "fields": [
+      "0.00457",
+      "8.5 billion",
+      "2.0 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1713p0747",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1909-3744",
+     "distance_pc": 1140.0,
+     "fields": [
+      "0.002947",
+      "3.3 billion",
+      "2.1 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Corona Australis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1909m3744",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0621-55",
+     "distance_pc": 1150.0,
+     "fields": [
+      "",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Pictor",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0621m55",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0740+6620",
+     "distance_pc": 1150.0,
+     "fields": [
+      "0.002886",
+      "3.8 billion",
+      "1.9 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0740p6620",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0921-5202",
+     "distance_pc": 1160.0,
+     "fields": [
+      "0.00968",
+      "8.5 billion",
+      "4.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0921m5202",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1810-0623",
+     "distance_pc": 1160.0,
+     "fields": [
+      "0.004552",
+      "32 billion",
+      "1.0 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1810m0623",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1207-45",
+     "distance_pc": 1180.0,
+     "fields": [
+      "0.4762",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1207m45",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0450+55",
+     "distance_pc": 1180.0,
+     "fields": [
+      "0.3407",
+      "2.3 million",
+      "9.1 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0454p5543",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2302+4442",
+     "distance_pc": 1180.0,
+     "fields": [
+      "0.005192",
+      "5.9 billion",
+      "2.7 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Andromeda",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2302p4442",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1232-4742",
+     "distance_pc": 1190.0,
+     "fields": [
+      "1.873",
+      "2.1 billion",
+      "1.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1232m4742",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1530-53",
+     "distance_pc": 1190.0,
+     "fields": [
+      "1.369",
+      "15 million",
+      "1.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Norma",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1534m5334",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0125-2327",
+     "distance_pc": 1190.0,
+     "fields": [
+      "0.003675",
+      "3.2 billion",
+      "2.6 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Cetus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0125m2327",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1855+09",
+     "distance_pc": 1200.0,
+     "fields": [
+      "0.005362",
+      "4.8 billion",
+      "3.1 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1857p0943",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0934-4154",
+     "distance_pc": 1210.0,
+     "fields": [
+      "0.5704",
+      "34 million",
+      "4.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0934m4154",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1829+2456",
+     "distance_pc": 1210.0,
+     "fields": [
+      "0.04101",
+      "12 billion",
+      "1.5 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Hercules",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1829p2456",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0742+4110",
+     "distance_pc": 1210.0,
+     "fields": [
+      "0.003139",
+      "7.4 billion",
+      "1.5 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Lynx",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0742p4110",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0645+5158",
+     "distance_pc": 1220.0,
+     "fields": [
+      "0.008853",
+      "28 billion",
+      "2.1 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Lynx",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0645p5158",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1155-6529",
+     "distance_pc": 1220.0,
+     "fields": [
+      "0.07887",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Musca",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1155m6529",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2011+3006",
+     "distance_pc": 1220.0,
+     "fields": [
+      "2.506",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2011p3006_p",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1946-5403",
+     "distance_pc": 1235.0,
+     "fields": [
+      "0.00271",
+      "",
+      "",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Telescopium",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1946m5403",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1118-79",
+     "distance_pc": 1250.0,
+     "fields": [
+      "2.281",
+      "9.8 million",
+      "2.9 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Chamaeleon",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1119m7936",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1819-1318",
+     "distance_pc": 1260.0,
+     "fields": [
+      "1.516",
+      "40 million",
+      "9.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1819m1318",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0609+37",
+     "distance_pc": 1260.0,
+     "fields": [
+      "0.298",
+      "79 million",
+      "1.4 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0612p3721",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0818-3232",
+     "distance_pc": 1270.0,
+     "fields": [
+      "2.161",
+      "45 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0818m3232",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1847+01",
+     "distance_pc": 1280.0,
+     "fields": [
+      "0.003463",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1847p01",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0821-4300",
+     "distance_pc": 1300.0,
+     "fields": [
+      "0.1128",
+      "192 million",
+      "3.3 × 10¹⁰",
+      "Radio-quiet"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0821m4300",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0337+1715",
+     "distance_pc": 1300.0,
+     "fields": [
+      "0.002733",
+      "2.5 billion",
+      "2.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Taurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0337p1715",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1843-1113",
+     "distance_pc": 1300.0,
+     "fields": [
+      "0.001846",
+      "3.1 billion",
+      "1.3 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Scutum",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1843m1113",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0538+2817",
+     "distance_pc": 1300.0,
+     "fields": [
+      "0.1432",
+      "620,000",
+      "7.3 × 10¹¹",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Taurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0538p2817",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0818-3049",
+     "distance_pc": 1310.0,
+     "fields": [
+      "0.7637",
+      "21 million",
+      "6.7 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0818m3049",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0459-0210",
+     "distance_pc": 1320.0,
+     "fields": [
+      "1.133",
+      "13 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Orion",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0459m0210",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1918-0642",
+     "distance_pc": 1333.0,
+     "fields": [
+      "0.007646",
+      "4.7 billion",
+      "4.5 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1918m0642",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0621+1002",
+     "distance_pc": 1351.0,
+     "fields": [
+      "0.02885",
+      "9.7 billion",
+      "1.2 × 10⁹",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Orion",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0621p1002",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0633+0632",
+     "distance_pc": 1355.0,
+     "fields": [
+      "0.2974",
+      "59,000",
+      "4.9 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Monoceros",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0633p0632",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0803-0942",
+     "distance_pc": 1360.0,
+     "fields": [
+      "0.5713",
+      "7.8 million",
+      "8.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Monoceros",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0803m0942",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1957+5033",
+     "distance_pc": 1365.0,
+     "fields": [
+      "0.3748",
+      "840,000",
+      "1.6 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1957p5033",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1023+0038",
+     "distance_pc": 1368.0,
+     "fields": [
+      "0.001688",
+      "3.9 billion",
+      "1.1 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1023p0038",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1640+2224",
+     "distance_pc": 1370.0,
+     "fields": [
+      "0.003163",
+      "18 billion",
+      "9.6 × 10⁷",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Hercules",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1640p2224",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0936-4750",
+     "distance_pc": 1370.0,
+     "fields": [
+      "0.5226",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0936m4750",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1015-5359",
+     "distance_pc": 1380.0,
+     "fields": [
+      "0.0208",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1015m5359",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1600-3053",
+     "distance_pc": 1389.0,
+     "fields": [
+      "0.003598",
+      "6 billion",
+      "1.9 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1600m3053",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1811-2405",
+     "distance_pc": 1389.0,
+     "fields": [
+      "0.002661",
+      "3.1 billion",
+      "1.9 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1811m2405",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0610-2100",
+     "distance_pc": 1389.0,
+     "fields": [
+      "0.003861",
+      "5 billion",
+      "2.2 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Lepus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0610m2100",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2043+1711",
+     "distance_pc": 1389.0,
+     "fields": [
+      "0.00238",
+      "7.2 billion",
+      "1.1 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Delphinus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2043p1711",
+      "designation": null
+     }
+    },
+    {
+     "name": "Black Widow Pulsar",
+     "distance_pc": 1400.0,
+     "fields": [
+      "0.001607",
+      "1.5 billion",
+      "1.7 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Sagitta",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1959p2048",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0007+7303",
+     "distance_pc": 1400.0,
+     "fields": [
+      "0.3159",
+      "14,000",
+      "1.1 × 10¹³",
+      "Radio-quiet"
+     ],
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0007p7303",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0933-4604",
+     "distance_pc": 1400.0,
+     "fields": [
+      "3.67",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0933m4604",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0653+4706",
+     "distance_pc": 1400.0,
+     "fields": [
+      "0.004758",
+      "3.6 billion",
+      "3.2 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0653p4706",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B2110+27",
+     "distance_pc": 1420.0,
+     "fields": [
+      "1.203",
+      "7.3 million",
+      "1.8 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2113p2754",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1446-4701",
+     "distance_pc": 1429.0,
+     "fields": [
+      "0.002195",
+      "3.5 billion",
+      "1.5 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1446m4701",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1107-5907",
+     "distance_pc": 1450.0,
+     "fields": [
+      "0.2528",
+      "445 million",
+      "4.8 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1107m5907",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0653+0443",
+     "distance_pc": 1450.0,
+     "fields": [
+      "0.04753",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Monoceros",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0653p0443_p",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0312-0921",
+     "distance_pc": 1460.0,
+     "fields": [
+      "0.003704",
+      "3 billion",
+      "2.7 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0312m0921",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0927-7641",
+     "distance_pc": 1470.0,
+     "fields": [
+      "0.005493",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Chamaeleon",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0927m7641",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1740-03",
+     "distance_pc": 1470.0,
+     "fields": [
+      "0.4446",
+      "4.5 million",
+      "8.4 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1743m0339",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1530+27",
+     "distance_pc": 1490.0,
+     "fields": [
+      "1.125",
+      "23 million",
+      "9.5 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Corona Borealis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1532p2745",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0835-41",
+     "distance_pc": 1500.0,
+     "fields": [
+      "0.7516",
+      "3.4 million",
+      "1.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0837m4135",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1804-08",
+     "distance_pc": 1500.0,
+     "fields": [
+      "0.1637",
+      "90 million",
+      "7.0 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1807m0847",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0609+2130",
+     "distance_pc": 1510.0,
+     "fields": [
+      "0.0557",
+      "3.8 billion",
+      "3.7 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Gemini",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0609p2130",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1846+0919",
+     "distance_pc": 1530.0,
+     "fields": [
+      "0.2256",
+      "360,000",
+      "1.5 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1846p0919",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1826-1256",
+     "distance_pc": 1550.0,
+     "fields": [
+      "0.1102",
+      "14,000",
+      "3.7 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Scutum",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1826m1256",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0453+1559",
+     "distance_pc": 1560.0,
+     "fields": [
+      "0.04578",
+      "3.9 billion",
+      "3.0 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Taurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0453p1559",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1431-4715",
+     "distance_pc": 1563.0,
+     "fields": [
+      "0.002012",
+      "2.3 billion",
+      "1.7 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1431m4715",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1839+56",
+     "distance_pc": 1580.0,
+     "fields": [
+      "1.653",
+      "18 million",
+      "1.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Draco",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1840p5640",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1700-0954",
+     "distance_pc": 1590.0,
+     "fields": [
+      "0.8173",
+      "17 million",
+      "7.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1700m0954",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0623+0220",
+     "distance_pc": 1590.0,
+     "fields": [
+      "0.4722",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Monoceros",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0623p0220_p",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1933-6211",
+     "distance_pc": 1600.0,
+     "fields": [
+      "0.003543",
+      "14 billion",
+      "1.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Pavo",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1933m6211",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0736-40",
+     "distance_pc": 1600.0,
+     "fields": [
+      "0.3749",
+      "4.3 million",
+      "7.3 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0738m4042",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1227-4853",
+     "distance_pc": 1613.0,
+     "fields": [
+      "0.001686",
+      "2.4 billion",
+      "1.4 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1227m4853",
+      "designation": null
+     }
+    },
+    {
+     "name": "Cyg OB2 4 B",
+     "distance_pc": 1613.0,
+     "fields": [
+      "0.1432",
+      "200,000",
+      "1.3 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2032p4127",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0945-4833",
+     "distance_pc": 1650.0,
+     "fields": [
+      "0.3316",
+      "1.1 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0945m4833",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2317+1439",
+     "distance_pc": 1667.0,
+     "fields": [
+      "0.003445",
+      "22 billion",
+      "9.3 × 10⁷",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2317p1439",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1741+1351",
+     "distance_pc": 1667.0,
+     "fields": [
+      "0.003747",
+      "2 billion",
+      "3.4 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1741p1351",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1620-09",
+     "distance_pc": 1670.0,
+     "fields": [
+      "1.276",
+      "7.8 million",
+      "1.8 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1623m0908",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0611+1436",
+     "distance_pc": 1670.0,
+     "fields": [
+      "0.2703",
+      "1.1 million",
+      "1.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Orion",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0611p1436",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0329+54",
+     "distance_pc": 1680.0,
+     "fields": [
+      "0.7145",
+      "5.5 million",
+      "1.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0332p5434",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0511-6508",
+     "distance_pc": 1690.0,
+     "fields": [
+      "0.3221",
+      "25 million",
+      "2.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0511m6508",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1738+0333",
+     "distance_pc": 1695.0,
+     "fields": [
+      "0.00585",
+      "3.8 billion",
+      "3.8 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1738p0333",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2315+21",
+     "distance_pc": 1700.0,
+     "fields": [
+      "1.445",
+      "22 million",
+      "1.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2317p2149",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1126-2737",
+     "distance_pc": 1730.0,
+     "fields": [
+      "0.3582",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Hydra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1126m2737",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0656-5449",
+     "distance_pc": 1750.0,
+     "fields": [
+      "0.1832",
+      "91 million",
+      "7.7 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0656m5449",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0932-52",
+     "distance_pc": 1770.0,
+     "fields": [
+      "1.445",
+      "4.9 million",
+      "2.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0934m5249",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0658+2936",
+     "distance_pc": 1770.0,
+     "fields": [
+      "0.8237",
+      "9.1 million",
+      "1.1 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Gemini",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0658p2936",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1739-1313",
+     "distance_pc": 1790.0,
+     "fields": [
+      "1.216",
+      "237 million",
+      "3.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1739m1313",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1720-0533",
+     "distance_pc": 1790.0,
+     "fields": [
+      "0.003268",
+      "6.3 billion",
+      "1.6 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1720m0533",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1706-16",
+     "distance_pc": 1800.0,
+     "fields": [
+      "0.6531",
+      "1.6 million",
+      "2.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1709m1640",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B2021+51",
+     "distance_pc": 1800.0,
+     "fields": [
+      "0.5292",
+      "2.7 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2022p5154",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2021+3651",
+     "distance_pc": 1800.0,
+     "fields": [
+      "0.1037",
+      "17,000",
+      "3.2 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2021p3651",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2039-5617",
+     "distance_pc": 1800.0,
+     "fields": [
+      "0.002651",
+      "3 billion",
+      "2.0 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Indus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2039m5617",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1358-63",
+     "distance_pc": 1800.0,
+     "fields": [
+      "0.8428",
+      "790,000",
+      "3.8 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1401m6357",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0023+0923",
+     "distance_pc": 1818.0,
+     "fields": [
+      "0.00305",
+      "4.2 billion",
+      "1.9 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Pisces",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0023p0923",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0154+61",
+     "distance_pc": 1820.0,
+     "fields": [
+      "2.352",
+      "200,000",
+      "2.1 × 10¹³",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0157p6212",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2129-0429",
+     "distance_pc": 1830.0,
+     "fields": [
+      "0.007614",
+      "368 million",
+      "1.6 × 10⁹",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Aquarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2129m0429",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1702-19",
+     "distance_pc": 1830.0,
+     "fields": [
+      "0.299",
+      "1.1 million",
+      "1.1 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1705m1906",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1459-6053",
+     "distance_pc": 1840.0,
+     "fields": [
+      "0.1032",
+      "65,000",
+      "1.6 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Circinus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1459m6053",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1620-26",
+     "distance_pc": 1851.0,
+     "fields": [
+      "0.01108",
+      "262 million",
+      "2.8 × 10⁹",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1623m2631",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1418-6058",
+     "distance_pc": 1885.0,
+     "fields": [
+      "0.1106",
+      "10,000",
+      "4.4 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1418m6058",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1853+1303",
+     "distance_pc": 1887.0,
+     "fields": [
+      "0.004092",
+      "7.4 billion",
+      "1.9 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Hercules",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1853p1303",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1648-17",
+     "distance_pc": 1890.0,
+     "fields": [
+      "0.9734",
+      "5.1 million",
+      "1.7 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1651m1709",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1044-5737",
+     "distance_pc": 1895.0,
+     "fields": [
+      "0.139",
+      "40,000",
+      "2.8 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1044m5737",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0818-13",
+     "distance_pc": 1900.0,
+     "fields": [
+      "1.238",
+      "9.3 million",
+      "1.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0820m1350",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0540-7125",
+     "distance_pc": 1900.0,
+     "fields": [
+      "1.286",
+      "25 million",
+      "1.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Mensa",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0540m7125",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "Crab Pulsar",
+     "distance_pc": 1900.0,
+     "fields": [
+      "0.03339",
+      "1,300",
+      "3.8 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Taurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0534p2200",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0923-58",
+     "distance_pc": 1900.0,
+     "fields": [
+      "0.7395",
+      "2.4 million",
+      "1.9 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0924m5814",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0144+59",
+     "distance_pc": 1900.0,
+     "fields": [
+      "0.1963",
+      "12 million",
+      "2.3 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0147p5922",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1958+2846",
+     "distance_pc": 1950.0,
+     "fields": [
+      "0.2904",
+      "22,000",
+      "7.9 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1958p2846",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1513-2550",
+     "distance_pc": 1950.0,
+     "fields": [
+      "0.002119",
+      "1.6 billion",
+      "2.2 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Libra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1513m2550",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1429-5911",
+     "distance_pc": 1955.0,
+     "fields": [
+      "0.1158",
+      "60,000",
+      "1.9 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1429m5911",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1954+2836",
+     "distance_pc": 1960.0,
+     "fields": [
+      "0.09271",
+      "69,000",
+      "1.4 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1954p2836",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1709-0333",
+     "distance_pc": 1970.0,
+     "fields": [
+      "0.003524",
+      "30 billion",
+      "8.2 × 10⁷",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1709m0333",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1141-3107",
+     "distance_pc": 1970.0,
+     "fields": [
+      "0.5384",
+      "4.2 million",
+      "1.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Hydra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1141m3107",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "SGR 0418+5729",
+     "distance_pc": 2000.0,
+     "fields": [
+      "9.078",
+      "35 million",
+      "6.2 × 10¹²",
+      "Magnetar · Radio-quiet"
+     ],
+     "constellation": "Camelopardalis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0418p5732",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2003-08",
+     "distance_pc": 2000.0,
+     "fields": [
+      "0.5809",
+      "200 million",
+      "1.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2006m0807",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1821+05",
+     "distance_pc": 2000.0,
+     "fields": [
+      "0.7529",
+      "53 million",
+      "4.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1823p0550",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1901-0906",
+     "distance_pc": 2000.0,
+     "fields": [
+      "1.782",
+      "17 million",
+      "1.7 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1901m0906",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0205+6449",
+     "distance_pc": 2000.0,
+     "fields": [
+      "0.06572",
+      "5,400",
+      "3.6 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0205p6449",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0248+6021",
+     "distance_pc": 2000.0,
+     "fields": [
+      "0.2171",
+      "62,000",
+      "3.5 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0248p6021",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0554+3107",
+     "distance_pc": 2000.0,
+     "fields": [
+      "0.465",
+      "52,000",
+      "8.2 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0554p3107",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0727-18",
+     "distance_pc": 2000.0,
+     "fields": [
+      "0.5102",
+      "430,000",
+      "3.2 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0729m1836",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1240-64",
+     "distance_pc": 2000.0,
+     "fields": [
+      "0.3885",
+      "1.4 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Crux",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1243m6423",
+      "designation": null
+     }
+    },
+    {
+     "name": "Sgr 0501+4516",
+     "distance_pc": 2000.0,
+     "fields": [
+      "5.762",
+      "16,000",
+      "1.8 × 10¹⁴",
+      "Magnetar · Radio-quiet"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0501p4516",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0740-28",
+     "distance_pc": 2000.0,
+     "fields": [
+      "0.1668",
+      "160,000",
+      "1.7 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Puppis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0742m2822",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1755-0903",
+     "distance_pc": 2010.0,
+     "fields": [
+      "0.1907",
+      "3.9 million",
+      "3.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1755m0903",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0559-57",
+     "distance_pc": 2010.0,
+     "fields": [
+      "2.261",
+      "13 million",
+      "2.5 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Pictor",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0600m5756",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1721-0855",
+     "distance_pc": 2020.0,
+     "fields": [
+      "2.181",
+      "11 million",
+      "2.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1721m0855",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1116-2444",
+     "distance_pc": 2020.0,
+     "fields": [
+      "0.8679",
+      "14 million",
+      "9.4 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Crater",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1116m2444",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1036-58",
+     "distance_pc": 2020.0,
+     "fields": [
+      "0.662",
+      "8.3 million",
+      "9.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1038m5831",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0509+0856",
+     "distance_pc": 2020.0,
+     "fields": [
+      "0.004056",
+      "15 billion",
+      "1.4 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Orion",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0509p0856",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1719-1438",
+     "distance_pc": 2030.0,
+     "fields": [
+      "0.00579",
+      "11 billion",
+      "2.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1719m1438",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0559-05",
+     "distance_pc": 2060.0,
+     "fields": [
+      "0.396",
+      "4.8 million",
+      "7.3 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Monoceros",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0601m0527",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0447-04",
+     "distance_pc": 2070.0,
+     "fields": [
+      "2.188",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0447m04",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1023-5746",
+     "distance_pc": 2080.0,
+     "fields": [
+      "0.1115",
+      "4,600",
+      "6.6 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1023m5746",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1832-0836",
+     "distance_pc": 2083.0,
+     "fields": [
+      "0.002719",
+      "5.2 billion",
+      "1.5 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Scutum",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1832m0836",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2256-1024",
+     "distance_pc": 2083.0,
+     "fields": [
+      "0.002295",
+      "3.2 billion",
+      "1.6 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Aquarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2256m1024",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0348+0432",
+     "distance_pc": 2100.0,
+     "fields": [
+      "0.03912",
+      "2.6 billion",
+      "3.1 × 10⁹",
+      "Radio"
+     ],
+     "constellation": "Taurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0348p0432",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2020+28",
+     "distance_pc": 2100.0,
+     "fields": [
+      "0.3434",
+      "2.9 million",
+      "8.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2022p2854",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1508+55",
+     "distance_pc": 2100.0,
+     "fields": [
+      "0.7397",
+      "2.3 million",
+      "2.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Draco",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1509p5531",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1745-0952",
+     "distance_pc": 2120.0,
+     "fields": [
+      "0.01938",
+      "3.3 billion",
+      "1.4 × 10⁹",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1745m0952",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1000-5149",
+     "distance_pc": 2120.0,
+     "fields": [
+      "0.2557",
+      "4.2 million",
+      "5.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1000m5149",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1737-0811",
+     "distance_pc": 2120.0,
+     "fields": [
+      "0.004175",
+      "8.3 billion",
+      "1.8 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1737m0811",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1736-0245",
+     "distance_pc": 2120.0,
+     "fields": [
+      "0.1393",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1736m0245_p",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0916-5243",
+     "distance_pc": 2140.0,
+     "fields": [
+      "1.31",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0916m5243",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0105+65",
+     "distance_pc": 2140.0,
+     "fields": [
+      "1.284",
+      "1.6 million",
+      "4.1 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0108p6608",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1657-13",
+     "distance_pc": 2140.0,
+     "fields": [
+      "0.641",
+      "16 million",
+      "6.4 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1659m1305",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1014-53",
+     "distance_pc": 2150.0,
+     "fields": [
+      "0.7696",
+      "6.3 million",
+      "1.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1016m5345",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J2021+4026",
+     "distance_pc": 2150.0,
+     "fields": [
+      "0.2653",
+      "77,000",
+      "3.8 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2021p4026",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1413-6205",
+     "distance_pc": 2150.0,
+     "fields": [
+      "0.1097",
+      "63,000",
+      "1.8 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1413m6205",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1114-41",
+     "distance_pc": 2170.0,
+     "fields": [
+      "0.9432",
+      "1.9 million",
+      "2.8 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1116m4122",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B2111+46",
+     "distance_pc": 2200.0,
+     "fields": [
+      "1.015",
+      "22 million",
+      "8.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2113p4644",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1714-1054",
+     "distance_pc": 2210.0,
+     "fields": [
+      "2.089",
+      "187 million",
+      "6.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1714m1054",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1105-4353",
+     "distance_pc": 2220.0,
+     "fields": [
+      "0.3511",
+      "2.2 million",
+      "9.5 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1105m4353",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1545-4550",
+     "distance_pc": 2222.0,
+     "fields": [
+      "0.003575",
+      "1.1 billion",
+      "4.4 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1545m4550",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1259-63",
+     "distance_pc": 2264.0,
+     "fields": [
+      "0.04776",
+      "330,000",
+      "3.3 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1302m6350",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0932-5327",
+     "distance_pc": 2290.0,
+     "fields": [
+      "4.392",
+      "8.3 million",
+      "6.1 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0932m5327",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1556-44",
+     "distance_pc": 2300.0,
+     "fields": [
+      "0.2571",
+      "4 million",
+      "5.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Norma",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1559m4438",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1831-03",
+     "distance_pc": 2300.0,
+     "fields": [
+      "0.6867",
+      "260,000",
+      "5.4 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1833m0338",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0138+59",
+     "distance_pc": 2300.0,
+     "fields": [
+      "1.223",
+      "50 million",
+      "7.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0141p6009",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1907+0602",
+     "distance_pc": 2370.0,
+     "fields": [
+      "0.1066",
+      "20,000",
+      "3.1 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1907p0602",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1054-62",
+     "distance_pc": 2400.0,
+     "fields": [
+      "0.4225",
+      "1.9 million",
+      "1.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1056m6258",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2017-1614",
+     "distance_pc": 2400.0,
+     "fields": [
+      "0.002314",
+      "15 billion",
+      "7.6 × 10⁷",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Capricornus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2017m1614",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1705-04",
+     "distance_pc": 2400.0,
+     "fields": [
+      "0.2375",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1705m04",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B2351+61",
+     "distance_pc": 2400.0,
+     "fields": [
+      "0.9448",
+      "920,000",
+      "4.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2354p6155",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0331+45",
+     "distance_pc": 2410.0,
+     "fields": [
+      "0.2692",
+      "580 million",
+      "4.5 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Perseus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0335p4555",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1751-0542",
+     "distance_pc": 2430.0,
+     "fields": [
+      "2.001",
+      "138 million",
+      "6.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1751m0542",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1057-4754",
+     "distance_pc": 2440.0,
+     "fields": [
+      "0.6283",
+      "44 million",
+      "3.8 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1057m4754",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1122-3546",
+     "distance_pc": 2450.0,
+     "fields": [
+      "0.007838",
+      "8.2 billion",
+      "3.5 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1122m3546",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1740-5340A",
+     "distance_pc": 2482.0,
+     "fields": [
+      "0.00365",
+      "344 million",
+      "7.9 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1740m5340a",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1740-5340B",
+     "distance_pc": 2482.0,
+     "fields": [
+      "0.005787",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1740m5340b",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0922-52",
+     "distance_pc": 2490.0,
+     "fields": [
+      "0.7463",
+      "330,000",
+      "5.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0924m5302",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1911+1347",
+     "distance_pc": 2500.0,
+     "fields": [
+      "0.004626",
+      "4.3 billion",
+      "2.8 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1911p1347",
+      "designation": null
+     }
+    },
+    {
+     "name": "XTE J1810-197",
+     "distance_pc": 2500.0,
+     "fields": [
+      "5.541",
+      "31,000",
+      "1.3 × 10¹⁴",
+      "Radio · Magnetar · High-energy pulses"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1809m1943",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0059+65",
+     "distance_pc": 2500.0,
+     "fields": [
+      "1.679",
+      "4.5 million",
+      "3.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0102p6537",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1807-2459A",
+     "distance_pc": 2580.0,
+     "fields": [
+      "0.003059",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1807m2459a",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1807-2459B",
+     "distance_pc": 2580.0,
+     "fields": [
+      "0.004186",
+      "806 million",
+      "5.9 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1807m2459b",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0136+57",
+     "distance_pc": 2600.0,
+     "fields": [
+      "0.2725",
+      "400,000",
+      "1.7 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0139p5814",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1706-44",
+     "distance_pc": 2600.0,
+     "fields": [
+      "0.1025",
+      "18,000",
+      "3.1 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1709m4429",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1210-5226",
+     "distance_pc": 2600.0,
+     "fields": [
+      "0.4241",
+      "302 million",
+      "9.8 × 10¹⁰",
+      "Radio-quiet"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1210m5226",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1813-1246",
+     "distance_pc": 2635.0,
+     "fields": [
+      "0.04807",
+      "43,000",
+      "9.3 × 10¹¹",
+      "Radio-quiet"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1813m1246",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1725-0732",
+     "distance_pc": 2650.0,
+     "fields": [
+      "0.2399",
+      "8.8 million",
+      "3.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1725m0732",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1818-04",
+     "distance_pc": 2700.0,
+     "fields": [
+      "0.5981",
+      "1.5 million",
+      "2.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Serpens",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1820m0427",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2319+60",
+     "distance_pc": 2700.0,
+     "fields": [
+      "2.256",
+      "5.1 million",
+      "4.0 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2321p6024",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0909-71",
+     "distance_pc": 2700.0,
+     "fields": [
+      "1.363",
+      "66 million",
+      "6.8 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0909m7212",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0820+02",
+     "distance_pc": 2700.0,
+     "fields": [
+      "0.8649",
+      "131 million",
+      "3.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Hydra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0823p0159",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0458+46",
+     "distance_pc": 2700.0,
+     "fields": [
+      "0.6386",
+      "1.8 million",
+      "1.9 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Auriga",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0502p4654",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0709-5923",
+     "distance_pc": 2710.0,
+     "fields": [
+      "0.4853",
+      "61 million",
+      "2.5 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0709m5923",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1910+1256",
+     "distance_pc": 2778.0,
+     "fields": [
+      "0.004984",
+      "8.2 billion",
+      "2.2 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1910p1256",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0052+51",
+     "distance_pc": 2800.0,
+     "fields": [
+      "2.115",
+      "3.5 million",
+      "4.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0055p5117",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2148+63",
+     "distance_pc": 2800.0,
+     "fields": [
+      "0.3801",
+      "36 million",
+      "2.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2149p6329",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1700-18",
+     "distance_pc": 2800.0,
+     "fields": [
+      "0.8043",
+      "7.4 million",
+      "1.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1703m1846",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1449-64",
+     "distance_pc": 2800.0,
+     "fields": [
+      "0.1795",
+      "1 million",
+      "7.1 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Circinus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1453m6413",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2238+5903",
+     "distance_pc": 2830.0,
+     "fields": [
+      "0.1627",
+      "27,000",
+      "4.0 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2238p5903",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0919-6040",
+     "distance_pc": 2830.0,
+     "fields": [
+      "1.217",
+      "1.9 billion",
+      "1.1 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0919m6040",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1046-58",
+     "distance_pc": 2900.0,
+     "fields": [
+      "0.1237",
+      "20,000",
+      "3.5 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1048m5832",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0353+52",
+     "distance_pc": 2900.0,
+     "fields": [
+      "0.197",
+      "6.5 million",
+      "3.1 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Perseus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0357p5236",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0626+24",
+     "distance_pc": 2900.0,
+     "fields": [
+      "0.4766",
+      "3.8 million",
+      "9.9 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Gemini",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0629p2415",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2154+40",
+     "distance_pc": 2900.0,
+     "fields": [
+      "1.525",
+      "7 million",
+      "2.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2157p4017",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1937+21",
+     "distance_pc": 2900.0,
+     "fields": [
+      "0.001558",
+      "235 million",
+      "4.1 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1939p2134",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1951+32",
+     "distance_pc": 3000.0,
+     "fields": [
+      "0.03953",
+      "110,000",
+      "4.9 × 10¹¹",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1952p3252",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0932-3217",
+     "distance_pc": 3000.0,
+     "fields": [
+      "1.932",
+      "122 million",
+      "7.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Antlia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0932m3217",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1323-58",
+     "distance_pc": 3000.0,
+     "fields": [
+      "0.478",
+      "2.3 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1326m5859",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1853+01",
+     "distance_pc": 3000.0,
+     "fields": [
+      "0.2674",
+      "20,000",
+      "7.6 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1856p0113",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1540-06",
+     "distance_pc": 3000.0,
+     "fields": [
+      "0.7091",
+      "13 million",
+      "8.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Libra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1543m0620",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J2229+6114",
+     "distance_pc": 3000.0,
+     "fields": [
+      "0.05165",
+      "11,000",
+      "2.0 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2229p6114",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B2255+58",
+     "distance_pc": 3000.0,
+     "fields": [
+      "0.3682",
+      "1 million",
+      "1.5 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Cassiopeia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2257p5909",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0940-5428",
+     "distance_pc": 3040.0,
+     "fields": [
+      "0.08757",
+      "42,000",
+      "1.7 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0940m5428",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0901-63",
+     "distance_pc": 3050.0,
+     "fields": [
+      "0.6603",
+      "108 million",
+      "2.6 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0902m6325",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1036-4353",
+     "distance_pc": 3060.0,
+     "fields": [
+      "0.00168",
+      "4.2 billion",
+      "1.0 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1036m4353",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1014-48",
+     "distance_pc": 3090.0,
+     "fields": [
+      "1.509",
+      "",
+      "",
+      "Radio · Rotating radio transient"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1014m48",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0941-5244",
+     "distance_pc": 3210.0,
+     "fields": [
+      "0.6586",
+      "9.2 million",
+      "8.8 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0941m5244",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0955-3947",
+     "distance_pc": 3223.0,
+     "fields": [
+      "0.002023",
+      "840 million",
+      "2.8 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Antlia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0955m3947",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0905-6019",
+     "distance_pc": 3230.0,
+     "fields": [
+      "0.3409",
+      "10 million",
+      "4.3 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0905m6019",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1001-5559",
+     "distance_pc": 3300.0,
+     "fields": [
+      "1.661",
+      "30 million",
+      "1.2 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1001m5559",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0957-47",
+     "distance_pc": 3360.0,
+     "fields": [
+      "0.6701",
+      "125 million",
+      "2.4 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0959m4809",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0953-52",
+     "distance_pc": 3370.0,
+     "fields": [
+      "0.8621",
+      "3.9 million",
+      "1.8 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0955m5304",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0750-6846",
+     "distance_pc": 3500.0,
+     "fields": [
+      "0.9152",
+      "132 million",
+      "3.2 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Volans",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0750m6846",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0941-56",
+     "distance_pc": 3500.0,
+     "fields": [
+      "0.8082",
+      "320,000",
+      "5.7 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0942m5657",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0948-5549",
+     "distance_pc": 3580.0,
+     "fields": [
+      "0.1661",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0948m5549",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1001-47",
+     "distance_pc": 3720.0,
+     "fields": [
+      "0.3071",
+      "2.4 million",
+      "8.1 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1003m4747",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0943-5305",
+     "distance_pc": 3790.0,
+     "fields": [
+      "1.734",
+      "",
+      "",
+      "Radio · Rotating radio transient (probable)"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0943m5305",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0954-5430",
+     "distance_pc": 3850.0,
+     "fields": [
+      "0.4729",
+      "170,000",
+      "4.6 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0954m5430",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1012-4235",
+     "distance_pc": 3890.0,
+     "fields": [
+      "0.003101",
+      "7.5 billion",
+      "1.4 × 10⁸",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1012m4235",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B0855-61",
+     "distance_pc": 3970.0,
+     "fields": [
+      "0.9625",
+      "9.1 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0856m6137",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "1E 1547.0-5408",
+     "distance_pc": 4000.0,
+     "fields": [
+      "2.07",
+      "1,400",
+      "2.2 × 10¹⁴",
+      "Radio · Magnetar · High-energy pulses"
+     ],
+     "constellation": "Norma",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1550m5418",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1833-1034",
+     "distance_pc": 4100.0,
+     "fields": [
+      "0.06188",
+      "4,800",
+      "3.6 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Scutum",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1833m1034",
+      "designation": null
+     }
+    },
+    {
+     "name": "Hulse–Taylor Pulsar",
+     "distance_pc": 4100.0,
+     "fields": [
+      "0.05903",
+      "109 million",
+      "2.3 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1915p1606",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0957-5432",
+     "distance_pc": 4130.0,
+     "fields": [
+      "0.2036",
+      "1.7 million",
+      "6.4 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0957m5432",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1001-5603",
+     "distance_pc": 4260.0,
+     "fields": [
+      "0.3795",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1001m5603",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B1509-58",
+     "distance_pc": 4400.0,
+     "fields": [
+      "0.1516",
+      "1,600",
+      "1.5 × 10¹³",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Circinus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1513m5908",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0849-6322",
+     "distance_pc": 4470.0,
+     "fields": [
+      "0.368",
+      "7.4 million",
+      "5.5 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0849m6322",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J0839-66",
+     "distance_pc": 5070.0,
+     "fields": [
+      "0.4493",
+      "",
+      "",
+      "Radio"
+     ],
+     "constellation": "Volans",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0839m66",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR J1824-2452I",
+     "distance_pc": 5370.0,
+     "fields": [
+      "0.003932",
+      "",
+      "",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1824m2452i",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B1821-24A",
+     "distance_pc": 5370.0,
+     "fields": [
+      "0.003054",
+      "30 million",
+      "2.2 × 10⁹",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1824m2452a",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1846-0258",
+     "distance_pc": 5800.0,
+     "fields": [
+      "0.3266",
+      "730",
+      "4.9 × 10¹³",
+      "Radio-quiet"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1846m0258",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1124-5916",
+     "distance_pc": 6200.0,
+     "fields": [
+      "0.1355",
+      "2,800",
+      "1.0 × 10¹³",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1124m5916",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0952-0607",
+     "distance_pc": 6260.0,
+     "fields": [
+      "0.001414",
+      "4.7 billion",
+      "8.3 × 10⁷",
+      "Millisecond · Radio · High-energy pulses"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0952m0607",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1748-2446ad",
+     "distance_pc": 6620.0,
+     "fields": [
+      "0.001396",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1748m2446ad",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1903+0327",
+     "distance_pc": 7000.0,
+     "fields": [
+      "0.00215",
+      "1.8 billion",
+      "2.0 × 10⁸",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1903p0327",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1906+0746",
+     "distance_pc": 7400.0,
+     "fields": [
+      "0.1441",
+      "110,000",
+      "1.7 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1906p0746",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1745-2900",
+     "distance_pc": 8277.0,
+     "fields": [
+      "3.764",
+      "3,400",
+      "2.6 × 10¹⁴",
+      "Radio · Magnetar · High-energy pulses"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1745m2900",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1119-6127",
+     "distance_pc": 8400.0,
+     "fields": [
+      "0.408",
+      "1,600",
+      "4.1 × 10¹³",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1119m6127",
+      "designation": null
+     }
+    },
+    {
+     "name": "SGR 1806-20",
+     "distance_pc": 8700.0,
+     "fields": [
+      "7.556",
+      "220",
+      "2.1 × 10¹⁵",
+      "Magnetar"
+     ],
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "sgr-1806m20",
+      "designation": null
+     }
+    },
+    {
+     "name": "1E 1841-045",
+     "distance_pc": 9600.0,
+     "fields": [
+      "11.79",
+      "4,600",
+      "7.0 × 10¹⁴",
+      "Magnetar · Radio-quiet"
+     ],
+     "constellation": "Scutum",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1841m0456",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1141-6545",
+     "distance_pc": 10000.0,
+     "fields": [
+      "0.3939",
+      "1.4 million",
+      "1.3 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Musca",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1141m6545",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0950-38",
+     "distance_pc": 10100.0,
+     "fields": [
+      "1.374",
+      "38 million",
+      "9.0 × 10¹¹",
+      "Radio"
+     ],
+     "constellation": "Antlia",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0952m3839",
+      "designation": null
+     },
+     "distance_modelled": true
+    },
+    {
+     "name": "PSR B2127+11C",
+     "distance_pc": 10710.0,
+     "fields": [
+      "0.03053",
+      "97 million",
+      "1.2 × 10¹⁰",
+      "Radio"
+     ],
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2129p1210c",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0514-4002E",
+     "distance_pc": 11950.0,
+     "fields": [
+      "0.005596",
+      "",
+      "",
+      "Millisecond · Radio"
+     ],
+     "constellation": "Columba",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0514m4002e",
+      "designation": null
+     }
+    },
+    {
+     "name": "SGR 1900+14",
+     "distance_pc": 12500.0,
+     "fields": [
+      "5.198",
+      "900",
+      "7.0 × 10¹⁴",
+      "Magnetar"
+     ],
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "sgr-1900p14",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR B0540-69",
+     "distance_pc": 49590.0,
+     "fields": [
+      "0.05057",
+      "1,700",
+      "5.0 × 10¹²",
+      "Radio · High-energy pulses"
+     ],
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0540m6919",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0537-6910",
+     "distance_pc": 49590.0,
+     "fields": [
+      "0.01612",
+      "4,900",
+      "9.2 × 10¹¹",
+      "Millisecond · Radio-quiet"
+     ],
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0537m6910",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0045-7319",
+     "distance_pc": 62440.0,
+     "fields": [
+      "0.9263",
+      "3.3 million",
+      "2.1 × 10¹²",
+      "Radio"
+     ],
+     "constellation": "Tucana",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0045m7319",
+      "designation": null
+     }
+    }
+   ]
+  },
+  {
    "id": "fastest-pulsars",
    "title": "Fastest pulsars",
    "description": "The fastest-spinning pulsars known, ranked by rotations per second, with each pulsar’s distance and constellation.",
@@ -8641,6 +15985,17 @@
      "object": {
       "catalog": "compact-remnants",
       "id": "psr-j1748m2446ad",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J0952-0607",
+     "value": 707.3,
+     "distance_pc": 6260.0,
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j0952m0607",
       "designation": null
      }
     },
@@ -8669,7 +16024,7 @@
     {
      "name": "PSR J1036-4353",
      "value": 595.2,
-     "distance_pc": 408.0,
+     "distance_pc": 3060.0,
      "constellation": "Vela",
      "object": {
       "catalog": "compact-remnants",
@@ -8746,7 +16101,7 @@
     {
      "name": "PSR J0955-3947",
      "value": 494.4,
-     "distance_pc": 488.0,
+     "distance_pc": 3223.0,
      "constellation": "Antlia",
      "object": {
       "catalog": "compact-remnants",
@@ -8757,7 +16112,7 @@
     {
      "name": "PSR J0212+5321",
      "value": 472.9,
-     "distance_pc": 1160.0,
+     "distance_pc": 1084.0,
      "constellation": "Perseus",
      "object": {
       "catalog": "compact-remnants",
@@ -8773,6 +16128,17 @@
      "object": {
       "catalog": "compact-remnants",
       "id": "psr-j1513m2550",
+      "designation": null
+     }
+    },
+    {
+     "name": "PSR J1903+0327",
+     "value": 465.1,
+     "distance_pc": 7000.0,
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j1903p0327",
       "designation": null
      }
     },
@@ -8828,28 +16194,6 @@
      "object": {
       "catalog": "compact-remnants",
       "id": "psr-j2043p1711",
-      "designation": null
-     }
-    },
-    {
-     "name": "PSR J1658-5324",
-     "value": 410.0,
-     "distance_pc": 769.2,
-     "constellation": "Ara",
-     "object": {
-      "catalog": "compact-remnants",
-      "id": "psr-j1658m5324",
-      "designation": null
-     }
-    },
-    {
-     "name": "PSR J0646-5455",
-     "value": 398.8,
-     "distance_pc": 367.0,
-     "constellation": "Carina",
-     "object": {
-      "catalog": "compact-remnants",
-      "id": "psr-j0646m5455",
       "designation": null
      }
     }
@@ -10407,6 +17751,21 @@
      }
     },
     {
+     "name": "Spindle Galaxy",
+     "value": 21360,
+     "distance_pc": 10200000.0,
+     "fields": [
+      "Lenticular galaxy",
+      "−21.27"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "galaxies",
+      "id": "spindle-galaxy",
+      "designation": null
+     }
+    },
+    {
      "name": "Messier 105",
      "value": 17390,
      "distance_pc": 11070000.0,
@@ -10677,6 +18036,21 @@
      }
     },
     {
+     "name": "Antennae Galaxies",
+     "value": 121700,
+     "distance_pc": 20920000.0,
+     "fields": [
+      "Merging peculiar galaxies",
+      "−22.14"
+     ],
+     "constellation": "Corvus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "antennae-galaxies",
+      "designation": null
+     }
+    },
+    {
      "name": "Messier 109",
      "value": 55730,
      "distance_pc": 25200000.0,
@@ -10690,6 +18064,585 @@
       "id": "messier-109",
       "designation": null
      }
+    }
+   ]
+  },
+  {
+   "id": "star-clusters",
+   "title": "Star clusters",
+   "description": "Every star cluster in Star View, nearest first: open clusters such as the Pleiades, ancient globular clusters and massive young super star clusters.",
+   "method": "From Star View’s star-cluster overlay, nearest first. Masses of open and globular clusters count the stars within the tidal radius; those of super star clusters are estimated from their light. Apparent magnitudes are integrated V magnitudes.",
+   "groups": [
+    {
+     "title": "Open clusters",
+     "metric": "Mass",
+     "unit": "M☉",
+     "order": "distance",
+     "columns": [
+      "Age"
+     ],
+     "entries": [
+      {
+       "name": "Hyades",
+       "value": 193,
+       "distance_pc": 47.19,
+       "fields": [
+        "650 million yr"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "hyades",
+        "designation": null
+       }
+      },
+      {
+       "name": "Pleiades",
+       "value": 947,
+       "distance_pc": 135.7,
+       "fields": [
+        "125 million yr"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "pleiades",
+        "designation": null
+       }
+      },
+      {
+       "name": "Beehive Cluster",
+       "value": 945,
+       "distance_pc": 183.5,
+       "fields": [
+        "670 million yr"
+       ],
+       "constellation": "Cancer",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "beehive-cluster",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 3532",
+       "value": 4875,
+       "distance_pc": 471.9,
+       "fields": [
+        "300 million yr"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-3532",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 67",
+       "value": 2779,
+       "distance_pc": 837.3,
+       "fields": [
+        "3.95 billion yr"
+       ],
+       "constellation": "Cancer",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-67",
+        "designation": null
+       }
+      },
+      {
+       "name": "Jewel Box",
+       "value": 3926,
+       "distance_pc": 1978.0,
+       "fields": [
+        "14 million yr"
+       ],
+       "constellation": "Crux",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "jewel-box",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 869",
+       "value": 2402,
+       "distance_pc": 2280.0,
+       "fields": [
+        "14 million yr"
+       ],
+       "constellation": "Perseus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-869",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 884",
+       "value": 1656,
+       "distance_pc": 2293.0,
+       "fields": [
+        "14 million yr"
+       ],
+       "constellation": "Perseus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-884",
+        "designation": null
+       }
+      },
+      {
+       "name": "Trumpler 14",
+       "value": 892,
+       "distance_pc": 2363.0,
+       "fields": [
+        "1 million yr"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "trumpler-14",
+        "designation": null
+       }
+      }
+     ]
+    },
+    {
+     "title": "Globular clusters",
+     "metric": "Mass",
+     "unit": "M☉",
+     "order": "distance",
+     "columns": [
+      "Age",
+      "App. mag. (V)"
+     ],
+     "entries": [
+      {
+       "name": "Messier 4",
+       "value": 90400,
+       "distance_pc": 1850.0,
+       "fields": [
+        "11.5 billion yr",
+        "5.65"
+       ],
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-4",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 6397",
+       "value": 82400,
+       "distance_pc": 2480.0,
+       "fields": [
+        "13 billion yr",
+        "5.45"
+       ],
+       "constellation": "Ara",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-6397",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 22",
+       "value": 470000,
+       "distance_pc": 3300.0,
+       "fields": [
+        "12.5 billion yr",
+        "5.06"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-22",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 6752",
+       "value": 261000,
+       "distance_pc": 4120.0,
+       "fields": [
+        "12.5 billion yr",
+        "5.35"
+       ],
+       "constellation": "Pavo",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-6752",
+        "designation": null
+       }
+      },
+      {
+       "name": "47 Tucanae",
+       "value": 853000,
+       "distance_pc": 4520.0,
+       "fields": [
+        "11.8 billion yr",
+        "4.08"
+       ],
+       "constellation": "Tucana",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "47-tucanae",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 3201",
+       "value": 193000,
+       "distance_pc": 4740.0,
+       "fields": [
+        "11.5 billion yr",
+        "6.77"
+       ],
+       "constellation": "Vela",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-3201",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 12",
+       "value": 106000,
+       "distance_pc": 5110.0,
+       "fields": [
+        "13 billion yr",
+        "7.09"
+       ],
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-12",
+        "designation": null
+       }
+      },
+      {
+       "name": "Omega Centauri",
+       "value": 3940000,
+       "distance_pc": 5430.0,
+       "fields": [
+        "12.1 billion yr",
+        "3.50"
+       ],
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "omega-centauri",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 107",
+       "value": 61200,
+       "distance_pc": 5630.0,
+       "fields": [
+        "12 billion yr",
+        "8.28"
+       ],
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-107",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 4833",
+       "value": 186000,
+       "distance_pc": 6480.0,
+       "fields": [
+        "12.5 billion yr",
+        "7.19"
+       ],
+       "constellation": "Musca",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-4833",
+        "designation": null
+       }
+      },
+      {
+       "name": "Terzan 5",
+       "value": 1090000,
+       "distance_pc": 6620.0,
+       "fields": [
+        "12.5 billion yr",
+        "12.36"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "terzan-5",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 13",
+       "value": 484000,
+       "distance_pc": 7420.0,
+       "fields": [
+        "12 billion yr",
+        "5.81"
+       ],
+       "constellation": "Hercules",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-13",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 5",
+       "value": 392000,
+       "distance_pc": 7480.0,
+       "fields": [
+        "11.5 billion yr",
+        "5.95"
+       ],
+       "constellation": "Serpens",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-5",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 92",
+       "value": 273000,
+       "distance_pc": 8500.0,
+       "fields": [
+        "12.8 billion yr",
+        "6.51"
+       ],
+       "constellation": "Hercules",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-92",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 14",
+       "value": 595000,
+       "distance_pc": 9140.0,
+       "fields": [
+        "12.5 billion yr",
+        "7.87"
+       ],
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-14",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 2808",
+       "value": 791000,
+       "distance_pc": 10060.0,
+       "fields": [
+        "11 billion yr",
+        "6.13"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-2808",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 3",
+       "value": 409000,
+       "distance_pc": 10180.0,
+       "fields": [
+        "11.8 billion yr",
+        "6.39"
+       ],
+       "constellation": "Canes Venatici",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-3",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 68",
+       "value": 128000,
+       "distance_pc": 10400.0,
+       "fields": [
+        "12 billion yr",
+        "7.99"
+       ],
+       "constellation": "Hydra",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-68",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 15",
+       "value": 518000,
+       "distance_pc": 10710.0,
+       "fields": [
+        "12.8 billion yr",
+        "6.28"
+       ],
+       "constellation": "Pegasus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-15",
+        "designation": null
+       }
+      }
+     ]
+    },
+    {
+     "title": "Super star clusters",
+     "metric": "Mass",
+     "unit": "M☉",
+     "order": "distance",
+     "columns": [
+      "Age"
+     ],
+     "entries": [
+      {
+       "name": "Westerlund 1",
+       "value": 32000,
+       "distance_pc": 4230.0,
+       "fields": [
+        "3.5 million yr"
+       ],
+       "constellation": "Ara",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "westerlund-1",
+        "designation": null
+       }
+      },
+      {
+       "name": "Westerlund 2",
+       "value": 10000,
+       "distance_pc": 4440.0,
+       "fields": [
+        "2 million yr"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "westerlund-2",
+        "designation": null
+       }
+      },
+      {
+       "name": "Stephenson 2",
+       "value": 40000,
+       "distance_pc": 5800.0,
+       "fields": [
+        "17 million yr"
+       ],
+       "constellation": "Scutum",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "stephenson-2",
+        "designation": null
+       }
+      },
+      {
+       "name": "RSGC3",
+       "value": 32000,
+       "distance_pc": 6000.0,
+       "fields": [
+        "18 million yr"
+       ],
+       "constellation": "Aquila",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "rsgc-3",
+        "designation": null
+       }
+      },
+      {
+       "name": "RSGC1",
+       "value": 32000,
+       "distance_pc": 6600.0,
+       "fields": [
+        "12 million yr"
+       ],
+       "constellation": "Scutum",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "rsgc-1",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 3603",
+       "value": 13000,
+       "distance_pc": 7130.0,
+       "fields": [
+        "2 million yr"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-3603",
+        "designation": null
+       }
+      },
+      {
+       "name": "Quintuplet Cluster",
+       "value": 10000,
+       "distance_pc": 8277.0,
+       "fields": [
+        "4 million yr"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "quintuplet-cluster",
+        "designation": null
+       }
+      },
+      {
+       "name": "Arches Cluster",
+       "value": 20000,
+       "distance_pc": 8277.0,
+       "fields": [
+        "2 million yr"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "arches-cluster",
+        "designation": null
+       }
+      },
+      {
+       "name": "R136",
+       "value": 60000,
+       "distance_pc": 49590.0,
+       "fields": [
+        "1.5 million yr"
+       ],
+       "constellation": "Dorado",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "r136",
+        "designation": null
+       }
+      }
+     ]
     }
    ]
   }

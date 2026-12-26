@@ -4,10 +4,10 @@
   "label": "Star clusters",
   "description": "Landmark open clusters, from the nearby Hyades and Pleiades to the Double Cluster in the Perseus Arm; landmark globular clusters, from the nearby Messier 4 to Omega Centauri and Terzan 5; and the super star clusters of the Milky Way and R136 in the Large Magellanic Cloud. Each is drawn as a soft glow for its faint members; the bright members of the nearby open clusters are the stars of the bundled catalogs, and the brightest stars of a globular or super star cluster resolve as the camera approaches.",
   "epoch": 2000,
-  "objectCount": 24,
+  "objectCount": 37,
   "counts": {
-    "open_cluster": 8,
-    "globular_cluster": 7,
+    "open_cluster": 9,
+    "globular_cluster": 19,
     "super_star_cluster": 9
   },
   "sources": [
@@ -60,6 +60,22 @@
       "url": "https://doi.org/10.1051/0004-6361/201833587"
     },
     {
+      "name": "Bonatto et al. (2006); age of the Jewel Box",
+      "url": "https://doi.org/10.1051/0004-6361:20065092"
+    },
+    {
+      "name": "Evans et al. (2005); radial velocity of the Jewel Box",
+      "url": "https://doi.org/10.1051/0004-6361:20042446"
+    },
+    {
+      "name": "Johnson et al. (2019); metallicity of Messier 14",
+      "url": "https://doi.org/10.1093/mnras/stz587"
+    },
+    {
+      "name": "Arellano Ferro et al. (2022); age of Messier 14",
+      "url": "https://doi.org/10.1093/mnras/stac054"
+    },
+    {
       "name": "Maíz Apellániz et al. (2022); Gaia EDR3 distances of Trumpler 14, Westerlund 2 and NGC 3603",
       "url": "https://doi.org/10.1051/0004-6361/202142364"
     },
@@ -78,6 +94,22 @@
     {
       "name": "Vasiliev & Baumgardt (2021); Gaia EDR3 globular cluster proper motions",
       "url": "https://doi.org/10.1093/mnras/stab1475"
+    },
+    {
+      "name": "Baumgardt, Sollima & Hilker (2020); integrated V magnitudes of the globular clusters",
+      "url": "https://doi.org/10.1017/pasa.2020.38"
+    },
+    {
+      "name": "Harris (1996, 2010 edition); reddening of the globular clusters",
+      "url": "https://doi.org/10.1086/118116"
+    },
+    {
+      "name": "Hendricks et al. (2012); dust in front of Messier 4",
+      "url": "https://doi.org/10.1088/0004-6256/144/1/25"
+    },
+    {
+      "name": "Massari et al. (2012); reddening of Terzan 5",
+      "url": "https://doi.org/10.1088/2041-8205/755/2/L32"
     },
     {
       "name": "Carretta et al. (2009); globular cluster metallicities",
@@ -132,6 +164,6 @@
       "url": "https://doi.org/10.3847/0004-637X/828/2/75"
     }
   ],
-  "cutoffPolicy": "Reviewed landmark open clusters: the Hyades, the Pleiades, the Beehive Cluster, the two halves of the Double Cluster, Messier 67, NGC 3532 and Trumpler 14; further open clusters follow from the Hunt & Reffert (2024) census. Reviewed landmark globular clusters: Omega Centauri, 47 Tucanae, Messier 4, Messier 13, Messier 22, Messier 15 and Terzan 5; further globular clusters follow from Baumgardt’s database. Super star clusters: the young massive clusters of Portegies Zwart et al. (2010) of at least 10^4 M☉ that are not open clusters of the app (h and χ Persei, Trumpler 14) or Galactic-center candidates without a dedicated record ([DBS2003] 179), and R136.",
-  "snapshot": "J2000 Galactic frame; values reviewed 2026-11-18, super star clusters and Trumpler 14 on 2026-11-19."
+  "cutoffPolicy": "Reviewed landmark open clusters: the Hyades, the Pleiades, the Beehive Cluster, the two halves of the Double Cluster, Messier 67, NGC 3532, the Jewel Box and Trumpler 14; further open clusters follow from the Hunt & Reffert (2024) census. Reviewed landmark globular clusters: Omega Centauri, 47 Tucanae, Messier 4, Messier 13, Messier 22, Messier 15, Terzan 5, Messier 3, 5, 12, 14, 68, 92 and 107, NGC 2808, NGC 3201, NGC 4833, NGC 6397 and NGC 6752; further globular clusters follow from Baumgardt’s database. Super star clusters: the young massive clusters of Portegies Zwart et al. (2010) of at least 10^4 M☉ that are not open clusters of the app (h and χ Persei, Trumpler 14) or Galactic-center candidates without a dedicated record ([DBS2003] 179), and R136.",
+  "snapshot": "J2000 Galactic frame; values reviewed 2026-11-18, super star clusters and Trumpler 14 on 2026-11-19, globular cluster magnitudes, the Jewel Box and twelve more globular clusters on 2026-12-26."
 }

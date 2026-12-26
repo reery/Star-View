@@ -1,4 +1,4 @@
-import { formatDistance, galacticToWorld, galacticVelocityToWorld, sunRelativeMetrics, type DistanceUnit } from './astronomy'
+import { distanceModelNote, formatDistance, galacticToWorld, galacticVelocityToWorld, sunRelativeMetrics, type DistanceUnit } from './astronomy'
 import { describeObject, type Star } from './catalog-model'
 import { objectSkyPosition } from './constellations'
 import { catalogMeasurement, catalogSourceFor } from './catalog-source'
@@ -85,7 +85,8 @@ export function specValues(star: Star, sun: Star, unit: DistanceUnit, band: Wave
   const compact = star.compact
   const raw = star.raw_astrometry
 
-  set('distance-toggle', formatDistance(metrics.distancePc, unit))
+  const distanceModel = distanceModelNote(star)
+  values['distance-toggle'] = { text: formatDistance(metrics.distancePc, unit), title: distanceModel, unresolved: Boolean(distanceModel) }
   set('object-type', describeObject(star))
   set('known-planets', String(planetCountForStar(star.id) ?? star.known_planets ?? 0))
   set('object-subtypes-empty', star.subtypes?.length ? String(star.subtypes.length) : MISSING_VALUE, star.subtypes?.join(', '))

@@ -387,7 +387,7 @@ function dwarfModel(galaxy: GalaxyModelSource): GalaxyModel {
 function nearbyModel(id: string, radius: number, distance: number, disk: NonNullable<GalaxyDetails['disk']>): GalaxyModel {
   const windRed = color('#e8502e')
   const shape = nearbyStructures[id]!
-  const { pitch, scatter = .2, bar, regions, burst = 0, wind = 0, shells = 0, ionized = 1, jet, mapped, flipped, gasArms } = shape
+  const { pitch, scatter = .2, bar, regions, burst = 0, wind = 0, shells = 0, ionized = 1, jet, mapped, flipped, gasArms, merger } = shape
   const frame = tiltedDisk(disk.inclination_deg, disk.position_angle_deg, disk.position_angle_deg + (flipped ? -90 : 90))
   const appearance = nearbyAppearance(id, radius, shape)
   const blue = color('#cee2ff'), vividBlue = color('#8fbaff')
@@ -495,10 +495,13 @@ function nearbyModel(id: string, radius: number, distance: number, disk: NonNull
       }
       // Starbursts put more of their light in young complexes.
       if (pick < (jet ? .95 : outflow + (1 - outflow) * (burst ? .35 : .49))) {
-        const r = exponentialRadius(random, .23, 1)
+        // A merging pair's stars gather around its star-forming regions rather than one center.
+        const place = merger ? pickOne(random, regions) : undefined
+        const r = exponentialRadius(random, merger ? .006 : .23, 1)
         const angle = random() * Math.PI * 2
-        const pos = at(r * Math.cos(angle), r * Math.sin(angle) * bar, gaussian(random) * (jet ? .22 : .043))
-        return sample(pos, radius * (.001 + .0015 * random()), field * grain * (.1 + .9 * random() ** 4), warm, warm)
+        const pos = at((place?.[0] ?? 0) + r * Math.cos(angle), (place?.[1] ?? 0) + r * Math.sin(angle) * bar, gaussian(random) * (jet ? .22 : merger ? .008 : .043))
+        // A pair's radius spans its tails, so its stars would come out too large.
+        return sample(pos, radius * (merger ? .3 : 1) * (.001 + .0015 * random()), field * grain * (.1 + .9 * random() ** 4), warm, warm)
       }
       const { at: [x, y], named } = pickOne(random, associations)
       const core = random() < .4 * burst

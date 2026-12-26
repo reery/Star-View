@@ -4,9 +4,9 @@
   "label": "Galaxies",
   "description": "The Milky Way, Local Group satellites and field galaxies, and nearby spirals, starbursts and active galaxies.",
   "epoch": 2000,
-  "objectCount": 86,
+  "objectCount": 88,
   "counts": {
-    "galaxy": 86
+    "galaxy": 88
   },
   "sources": [
     {
@@ -58,6 +58,6 @@
       "url": "https://arxiv.org/abs/astro-ph/0406350"
     }
   ],
-  "cutoffPolicy": "Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, and the Messier galaxies of Leo, Ursa Major and the Virgo Cluster.",
-  "snapshot": "J2000 Galactic frame; values reviewed 2026-12-22."
+  "cutoffPolicy": "Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, the Spindle and Antennae Galaxies, and the Messier galaxies of Leo, Ursa Major and the Virgo Cluster.",
+  "snapshot": "J2000 Galactic frame; values reviewed 2026-12-26."
 }

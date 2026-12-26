@@ -1,7 +1,14 @@
 {
-  "reviewed": "2026-11-18",
-  "policy": "Only individually measured pulsar and neutron-star companion masses from relativistic timing or optical spectroscopy, keyed by exact ATNF PSRJ name. Total-mass-only systems and model-dependent X-ray mass fits are not split into component masses.",
+  "reviewed": "2026-12-26",
+  "policy": "Only individually measured pulsar and neutron-star companion masses from relativistic timing, optical spectroscopy or the astrometric orbit of the companion, keyed by exact ATNF PSRJ name. Total-mass-only systems and model-dependent X-ray mass fits are not split into component masses.",
   "adoptedDistances": {
+    "J0045-7319": {
+      "distance_pc": 62440,
+      "distance_method": "Distance of the Small Magellanic Cloud from eclipsing binaries",
+      "source_label": "Graczyk et al. 2020",
+      "source_url": "https://doi.org/10.3847/1538-4357/abbb2b",
+      "note": "Distance of the center of its host galaxy, 62.44 ± 0.94 kpc; its own depth within the galaxy is unmeasured."
+    },
     "J0205+6449": {
       "distance_pc": 2000,
       "distance_method": "Supernova remnant distance",
@@ -10,15 +17,15 @@
       "note": "Distance of its pulsar wind nebula 3C 58 from H I in the Canadian Galactic Plane Survey and parallax distances of nearby objects. ATNF's 3.2 kpc is the earlier kinematic distance of Roberts et al. 1993, which Kothes shows overestimates distances of objects in the Perseus arm."
     },
     "J0212+5321": {
-      "distance_pc": 1160,
+      "distance_pc": 1084,
       "distance_method": "Parallax",
-      "source_label": "Perez et al. 2023",
-      "source_url": "https://arxiv.org/abs/2306.04951",
-      "parallax_mas": 0.858,
-      "parallax_error_mas": 0.023,
-      "parallax_ref": "Gaia DR3",
+      "source_label": "Moran et al. 2026",
+      "source_url": "https://arxiv.org/abs/2612.31509",
+      "parallax_mas": 0.923,
+      "parallax_error_mas": 0.014,
+      "parallax_ref": "Gaia DR4",
       "atnf_rejected": "ATNF 2.9.0 lists PX 1.16(3) mas from pbhg23, and so DIST 0.862 kpc. That paper's 1.16(3) is the distance in kpc; ATNF entered it as a parallax. The Gaia DR3 source matching the ATNF position and proper motion has 0.858(23) mas, whose inverse is the paper's distance.",
-      "note": "Gaia DR3 parallax 0.858(23) mas (source 455282205716288384), which Perez et al. give as 1.16(3) kpc; the dispersion-measure distances are 1.15 kpc (NE2001) and 1.27 kpc (YMW16)."
+      "note": "Gaia DR4 parallax of the companion with the published bias correction, 0.923(14) mas, 1084 +17/-16 pc. It supersedes 1160 pc from Gaia DR3 (0.858(23) mas; Perez et al. 2023)."
     },
     "J0418+5732": {
       "distance_pc": 2000,
@@ -41,12 +48,36 @@
       "source_url": "https://arxiv.org/abs/2306.01617",
       "note": "VLBI parallax 0.53(6) mas, calibrated with the pulsar's giant pulses: 1.90 +0.22/−0.18 kpc. ATNF's 2.0 kpc (1.5–2.5 kpc) is Trimble's estimate from the nebula's expansion."
     },
+    "J0537-6910": {
+      "distance_pc": 49590,
+      "distance_method": "Distance of the Large Magellanic Cloud from eclipsing binaries",
+      "source_label": "Pietrzyński et al. 2019",
+      "source_url": "https://doi.org/10.1038/s41586-019-0999-4",
+      "note": "Distance of the center of its host galaxy, 49.59 ± 0.55 kpc; its own depth within the galaxy is unmeasured."
+    },
+    "J0540-6919": {
+      "distance_pc": 49590,
+      "distance_method": "Distance of the Large Magellanic Cloud from eclipsing binaries",
+      "source_label": "Pietrzyński et al. 2019",
+      "source_url": "https://doi.org/10.1038/s41586-019-0999-4",
+      "note": "Distance of the center of its host galaxy, 49.59 ± 0.55 kpc; its own depth within the galaxy is unmeasured."
+    },
     "J0613-0200": {
       "distance_pc": 1000,
       "distance_method": "Timing parallax",
       "source_label": "Agazie et al. 2023",
       "source_url": "https://arxiv.org/abs/2306.16217",
       "note": "Replaces ATNF's 0.78 kpc (Desvignes et al. 2016) with the inverse of the 1.00(5) mas NANOGrav 15-year parallax as listed by ATNF; inside the 0.95-1.27 kpc range of Reardon et al. 2016."
+    },
+    "J0633+1746": {
+      "distance_pc": 250,
+      "distance_method": "Parallax",
+      "source_label": "Faherty et al. 2007",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2007Ap%26SS.308..225F",
+      "parallax_mas": 4.0,
+      "parallax_error_mas": 1.3,
+      "parallax_ref": "Faherty et al. 2007",
+      "note": "Hubble parallax 4.0(13) mas, 250 +230/-80 pc after bias correction (Verbiest et al. 2012); still uncertain. It supersedes the 6.4(18) mas of Caraveo et al. 1996 that ATNF lists."
     },
     "J0806-4123": {
       "distance_pc": 240,
@@ -61,6 +92,24 @@
       "source_label": "Reynoso, Cichowolski & Walsh 2017",
       "source_url": "https://ui.adsabs.harvard.edu/abs/2017MNRAS.464.3029R",
       "note": "Distance of its remnant Puppis A from ATCA H I absorption, 1.3 ± 0.3 kpc. ATNF's 2.2 kpc is the same group's earlier H I estimate, which this study revises."
+    },
+    "J0952-0607": {
+      "distance_pc": 6260,
+      "distance_method": "Light-curve model of its companion",
+      "source_label": "Romani et al. 2025",
+      "source_url": "https://arxiv.org/abs/2512.05099",
+      "note": "6.26 +0.40/-0.47 kpc from fits to the brightness and spectra of its heated companion, not a parallax."
+    },
+    "J0955-3947": {
+      "distance_pc": 3223,
+      "distance_method": "Parallax",
+      "source_label": "Moran et al. 2026",
+      "source_url": "https://arxiv.org/abs/2612.31509",
+      "parallax_mas": 0.319,
+      "parallax_error_mas": 0.099,
+      "parallax_ref": "Gaia DR4",
+      "outside_radius": "Admitted at the YMW16 model distance; its Gaia DR4 parallax places it beyond 10000 light-years.",
+      "note": "Gaia DR4 parallax of the companion, 0.319(99) mas, 3223 +1164/-724 pc. The dispersion-measure model's 0.49 kpc is far too near."
     },
     "J1012+5307": {
       "distance_pc": 877,
@@ -83,6 +132,30 @@
       "source_url": "https://arxiv.org/abs/2212.06351",
       "note": "Replaces ATNF's 1.22 kpc (Bassa et al. 2016); MSPSRpi Table 6 gives 1.08(6) kpc."
     },
+    "J1057-5226": {
+      "distance_pc": 350,
+      "distance_method": "Multiwavelength spectrum estimate",
+      "source_label": "Vahdat et al. 2024",
+      "source_url": "https://arxiv.org/abs/2401.12373",
+      "note": "Middle of the 200-500 pc that Mignani et al. 2010 derive from its thermal emission, as adopted by Vahdat et al. 2024. An estimate, not a parallax. Dispersion-measure models give 0.09 (YMW16), 0.71 (NE2001) and 0.83 kpc (NE2025)."
+    },
+    "J1124-5916": {
+      "distance_pc": 6200,
+      "distance_method": "Supernova remnant distance",
+      "source_label": "Long et al. 2022",
+      "source_url": "https://arxiv.org/abs/2205.07951",
+      "note": "Distance of its remnant G292.0+1.8, 6.2 ± 0.9 kpc, as adopted by the proper-motion study. ATNF's 5 kpc is the middle of a 3-8 kpc range."
+    },
+    "J1302-6350": {
+      "distance_pc": 2264,
+      "distance_method": "Parallax",
+      "source_label": "Moran et al. 2026",
+      "source_url": "https://arxiv.org/abs/2612.31509",
+      "parallax_mas": 0.442,
+      "parallax_error_mas": 0.01,
+      "parallax_ref": "Gaia DR4 and VLBI; Moran et al. 2026",
+      "note": "Gaia DR4 parallax of the companion LS 2883 combined with the VLBI parallax, 0.442(10) mas, 2264 +52/-50 pc."
+    },
     "J1643-1224": {
       "distance_pc": 950,
       "distance_method": "VLBI parallax",
@@ -96,6 +169,13 @@
       "source_label": "Ding et al. 2023",
       "source_url": "https://arxiv.org/abs/2212.06351",
       "note": "Replaces ATNF's 0.62 kpc (Reardon et al. 2016); MSPSRpi Table 6 gives 0.51(3) kpc."
+    },
+    "J1745-2900": {
+      "distance_pc": 8277,
+      "distance_method": "Distance of the Galactic Center",
+      "source_label": "GRAVITY Collaboration 2022",
+      "source_url": "https://arxiv.org/abs/2112.07478",
+      "note": "Distance of Sagittarius A*. The magnetar lies within about 0.1 pc of it on the sky; its offset along the line of sight is unmeasured."
     },
     "J1809-1943": {
       "distance_pc": 2500,
@@ -118,12 +198,50 @@
       "source_url": "https://arxiv.org/abs/1008.1709",
       "note": "ATNF's 0.16 kpc (Verbiest et al. 2012) rests on the 6.2 mas parallax of van Kerkwijk & Kaplan 2007; Walter et al. 2010 redetermined it at 8.16 mas, 123 +11/-15 pc, adopted by Mignani et al. 2013."
     },
+    "J1915+1606": {
+      "distance_pc": 4100,
+      "distance_method": "VLBI parallax",
+      "source_label": "Deller et al. 2018",
+      "source_url": "https://arxiv.org/abs/1806.10265",
+      "note": "Parallax 0.24 +0.06/-0.08 mas; combined with the pulsar population it gives 4.1 +2.0/-0.7 kpc. ATNF's value is the simple inverse of the same parallax."
+    },
+    "J1932+1059": {
+      "distance_pc": 361,
+      "distance_method": "VLBI parallax",
+      "source_label": "Chatterjee et al. 2004",
+      "source_url": "https://arxiv.org/abs/astro-ph/0312044",
+      "note": "VLBA parallax 2.77(7) mas, 361 +10/-8 pc. ATNF's 0.31 kpc is a statistical correction of this same parallax and lies 6 sigma from it."
+    },
+    "J1933-6211": {
+      "distance_pc": 1600,
+      "distance_method": "Timing parallax and orbital motion",
+      "source_label": "Geyer et al. 2023",
+      "source_url": "https://arxiv.org/abs/2304.09060",
+      "note": "The paper's combined distance, 1.6 +0.2/-0.3 kpc, from the parallax and the apparent change of the orbital period. ATNF's 1.0(3) kpc is the simple inverse of the parallax, which the paper corrects."
+    },
     "J1939+2134": {
       "distance_pc": 2900,
       "distance_method": "VLBI parallax",
       "source_label": "Ding et al. 2023",
       "source_url": "https://arxiv.org/abs/2212.06351",
       "note": "Replaces ATNF's 3.5 kpc (Desvignes et al. 2016); MSPSRpi Table 6 gives 2.9 +0.3/-0.2 kpc."
+    },
+    "J2032+4127": {
+      "distance_pc": 1613,
+      "distance_method": "Parallax",
+      "source_label": "Moran et al. 2026",
+      "source_url": "https://arxiv.org/abs/2612.31509",
+      "parallax_mas": 0.62,
+      "parallax_error_mas": 0.009,
+      "parallax_ref": "Gaia DR4",
+      "note": "Gaia DR4 parallax of the companion MT91 213 with the published bias correction, 0.620(9) mas. Mueller-Horn et al. 2026 find 1617 +26/-25 pc."
+    },
+    "J2124-3358": {
+      "distance_pc": 476,
+      "distance_method": "Timing parallax",
+      "source_label": "Agazie et al. 2023",
+      "source_url": "https://arxiv.org/abs/2306.16217",
+      "note": "Inverse of the 2.10(10) mas NANOGrav 15-year parallax as listed by ATNF; inside the 0.36-0.50 kpc range of Reardon et al. 2016, whose 0.41 kpc it replaces."
     },
     "J2322-2650": {
       "distance_pc": 800,
@@ -167,6 +285,20 @@
       "source_label": "Martinez et al. 2015",
       "source_url": "https://arxiv.org/abs/1509.08805"
     },
+    "J0621+1002": {
+      "mass_solar": 1.53,
+      "mass_error_solar": 0.2,
+      "source_label": "Kasian 2012",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2012PhDT.........4K",
+      "note": "The published interval is +0.1/-0.2 M_sun; the larger side is stored."
+    },
+    "J0653+0443_P": {
+      "mass_solar": 1.38,
+      "mass_error_solar": 0.1,
+      "source_label": "Yang et al. 2026",
+      "source_url": "https://arxiv.org/abs/2610.29838",
+      "note": "The published interval is +0.06/-0.1 M_sun; the larger side is stored."
+    },
     "J0737-3039A": {
       "mass_solar": 1.338185,
       "mass_error_solar": 1.4e-05,
@@ -187,11 +319,59 @@
       "source_label": "Fonseca et al. 2021",
       "source_url": "https://arxiv.org/abs/2104.00880"
     },
+    "J0751+1807": {
+      "mass_solar": 1.64,
+      "mass_error_solar": 0.15,
+      "source_label": "Desvignes et al. 2016",
+      "source_url": "https://arxiv.org/abs/1602.08511",
+      "note": "Assumes that the orbit decays as general relativity predicts."
+    },
+    "J0952-0607": {
+      "mass_solar": 2.35,
+      "mass_error_solar": 0.11,
+      "source_label": "Romani et al. 2025",
+      "source_url": "https://arxiv.org/abs/2512.05099",
+      "note": "From the companion's radial velocities; the inclination comes from a model of its heated light curve."
+    },
     "J1012+5307": {
       "mass_solar": 1.72,
       "mass_error_solar": 0.16,
-      "source_label": "Mata S\u00e1nchez et al. 2020",
+      "source_label": "Mata Sánchez et al. 2020",
       "source_url": "https://arxiv.org/abs/2004.02901"
+    },
+    "J1012-4235": {
+      "mass_solar": 1.44,
+      "mass_error_solar": 0.13,
+      "source_label": "Gautam et al. 2024",
+      "source_url": "https://arxiv.org/abs/2311.13563",
+      "note": "The published interval is +0.13/-0.12 M_sun; the larger side is stored."
+    },
+    "J1141-6545": {
+      "mass_solar": 1.27,
+      "mass_error_solar": 0.01,
+      "source_label": "Bhat et al. 2008",
+      "source_url": "https://arxiv.org/abs/0804.0956"
+    },
+    "J1302-6350": {
+      "mass_solar": 1.46,
+      "mass_error_solar": 0.16,
+      "source_label": "Müller-Horn et al. 2026",
+      "source_url": "https://arxiv.org/abs/2612.35671",
+      "note": "The published interval is +0.16/-0.15 M_sun; the larger side is stored. From the Gaia DR4 orbit of LS 2883, pulsar timing and VLBI. Moldon et al. 2026 find 1.37 +0.15/-0.14 M_sun from the same Gaia data."
+    },
+    "J1518+4904": {
+      "mass_solar": 1.47,
+      "mass_error_solar": 0.034,
+      "source_label": "Tan et al. 2024",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...966...26T",
+      "note": "The published interval is +0.03/-0.034 M_sun; the larger side is stored."
+    },
+    "J1528-3146": {
+      "mass_solar": 1.61,
+      "mass_error_solar": 0.14,
+      "source_label": "Berthereau et al. 2023",
+      "source_url": "https://arxiv.org/abs/2304.06578",
+      "note": "The published interval is +0.14/-0.13 M_sun; the larger side is stored."
     },
     "J1537+1155": {
       "mass_solar": 1.333,
@@ -206,11 +386,30 @@
       "source_url": "https://arxiv.org/abs/2609.00172",
       "note": "The published interval is +0.012/-0.013 M_sun; the larger side is stored. The mass is set by radio timing."
     },
+    "J1713+0747": {
+      "mass_solar": 1.35,
+      "mass_error_solar": 0.07,
+      "source_label": "Arzoumanian et al. 2018",
+      "source_url": "https://arxiv.org/abs/1801.01837"
+    },
+    "J1738+0333": {
+      "mass_solar": 1.47,
+      "mass_error_solar": 0.07,
+      "source_label": "Antoniadis et al. 2012",
+      "source_url": "https://arxiv.org/abs/1204.3948",
+      "note": "The published interval is +0.07/-0.06 M_sun; the larger side is stored."
+    },
     "J1756-2251": {
       "mass_solar": 1.341,
       "mass_error_solar": 0.007,
       "source_label": "Ferdman et al. 2014",
       "source_url": "https://arxiv.org/abs/1406.5507"
+    },
+    "J1802-2124": {
+      "mass_solar": 1.24,
+      "mass_error_solar": 0.11,
+      "source_label": "Ferdman et al. 2010",
+      "source_url": "https://arxiv.org/abs/1002.0514"
     },
     "J1829+2456": {
       "mass_solar": 1.306,
@@ -219,11 +418,84 @@
       "source_url": "https://arxiv.org/abs/2007.07565",
       "note": "The uncertainty is the published 95% confidence interval."
     },
+    "J1857+0943": {
+      "mass_solar": 1.37,
+      "mass_error_solar": 0.13,
+      "source_label": "Arzoumanian et al. 2018",
+      "source_url": "https://arxiv.org/abs/1801.01837",
+      "note": "The published interval is +0.13/-0.1 M_sun; the larger side is stored."
+    },
+    "J1903+0327": {
+      "mass_solar": 1.667,
+      "mass_error_solar": 0.021,
+      "source_label": "Freire et al. 2011",
+      "source_url": "https://arxiv.org/abs/1011.5809",
+      "note": "The uncertainty is the published 99.7% confidence limit."
+    },
+    "J1906+0746": {
+      "mass_solar": 1.316,
+      "mass_error_solar": 0.005,
+      "source_label": "Vleeschower et al. 2026",
+      "source_url": "https://arxiv.org/abs/2602.05947",
+      "note": "Assumes general relativity; the masses shift by about 3.5 sigma when a change of the projected orbit size is fitted too."
+    },
+    "J1909-3744": {
+      "mass_solar": 1.492,
+      "mass_error_solar": 0.014,
+      "source_label": "Liu et al. 2020",
+      "source_url": "https://arxiv.org/abs/2009.12544"
+    },
+    "J1915+1606": {
+      "mass_solar": 1.438,
+      "mass_error_solar": 0.001,
+      "source_label": "Weisberg & Huang 2016",
+      "source_url": "https://arxiv.org/abs/1606.02744"
+    },
+    "J1918-0642": {
+      "mass_solar": 1.29,
+      "mass_error_solar": 0.1,
+      "source_label": "Arzoumanian et al. 2018",
+      "source_url": "https://arxiv.org/abs/1801.01837",
+      "note": "The published interval is +0.1/-0.09 M_sun; the larger side is stored."
+    },
+    "J1933-6211": {
+      "mass_solar": 1.4,
+      "mass_error_solar": 0.3,
+      "source_label": "Geyer et al. 2023",
+      "source_url": "https://arxiv.org/abs/2304.09060",
+      "note": "The published interval is +0.3/-0.2 M_sun; the larger side is stored."
+    },
+    "J2032+4127": {
+      "mass_solar": 1.94,
+      "mass_error_solar": 0.29,
+      "source_label": "Müller-Horn et al. 2026",
+      "source_url": "https://arxiv.org/abs/2612.35671",
+      "note": "The published interval is +0.29/-0.19 M_sun; the larger side is stored. From the Gaia DR4 orbit of MT91 213 and pulsar timing, which covers about a third of the 52-year orbit."
+    },
+    "J2043+1711": {
+      "mass_solar": 1.6,
+      "mass_error_solar": 0.1,
+      "source_label": "Kaiser et al. 2026",
+      "source_url": "https://arxiv.org/abs/2608.18047"
+    },
+    "J2129+1210C": {
+      "mass_solar": 1.358,
+      "mass_error_solar": 0.01,
+      "source_label": "Jacoby et al. 2006",
+      "source_url": "https://arxiv.org/abs/astro-ph/0605375"
+    },
     "J2222-0137": {
       "mass_solar": 1.831,
       "mass_error_solar": 0.01,
       "source_label": "Guo et al. 2021",
       "source_url": "https://arxiv.org/abs/2107.09474"
+    },
+    "J2234+0611": {
+      "mass_solar": 1.353,
+      "mass_error_solar": 0.017,
+      "source_label": "Stovall et al. 2019",
+      "source_url": "https://arxiv.org/abs/1809.05064",
+      "note": "The published interval is +0.014/-0.017 M_sun; the larger side is stored."
     }
   },
   "neutronStarCompanions": [
@@ -233,6 +505,28 @@
       "mass_error_solar": 0.004,
       "source_label": "Martinez et al. 2015",
       "source_url": "https://arxiv.org/abs/1509.08805"
+    },
+    {
+      "pulsar": "J0653+0443_P",
+      "mass_solar": 1.44,
+      "mass_error_solar": 0.08,
+      "source_label": "Yang et al. 2026",
+      "source_url": "https://arxiv.org/abs/2610.29838",
+      "note": "The published interval is +0.08/-0.06 M_sun; the larger side is stored.",
+      "orbit": {
+        "orbital_period_days": 79.0841,
+        "eccentricity": 0.99238692,
+        "projected_semi_major_axis_lt_s": 125.539,
+        "companion": "Neutron star"
+      }
+    },
+    {
+      "pulsar": "J1518+4904",
+      "mass_solar": 1.248,
+      "mass_error_solar": 0.035,
+      "source_label": "Tan et al. 2024",
+      "source_url": "https://ui.adsabs.harvard.edu/abs/2024ApJ...966...26T",
+      "note": "The published interval is +0.035/-0.029 M_sun; the larger side is stored."
     },
     {
       "pulsar": "J1537+1155",
@@ -255,6 +549,20 @@
       "source_label": "Haniewicz et al. 2021",
       "source_url": "https://arxiv.org/abs/2007.07565",
       "note": "The uncertainty is the published 95% confidence interval."
+    },
+    {
+      "pulsar": "J1915+1606",
+      "mass_solar": 1.39,
+      "mass_error_solar": 0.001,
+      "source_label": "Weisberg & Huang 2016",
+      "source_url": "https://arxiv.org/abs/1606.02744"
+    },
+    {
+      "pulsar": "J2129+1210C",
+      "mass_solar": 1.354,
+      "mass_error_solar": 0.01,
+      "source_label": "Jacoby et al. 2006",
+      "source_url": "https://arxiv.org/abs/astro-ph/0605375"
     }
   ]
 }

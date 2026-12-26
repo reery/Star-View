@@ -4,7 +4,7 @@
   "label": "Notable distant stars",
   "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, massive binaries, the stars that light nebulae with their companions, hypervelocity stars leaving the Milky Way and solar twin candidates, plus the Sun.",
   "epoch": 2000,
-  "objectCount": 347,
+  "objectCount": 352,
   "sources": [
     {
       "name": "ATNF Pulsar Catalogue v2.9.0; host pulsar positions and system astrometry",
@@ -143,8 +143,16 @@
       "url": "https://arxiv.org/abs/2103.02609"
     },
     {
+      "name": "Bell et al. 1995",
+      "url": "https://arxiv.org/abs/astro-ph/9505044"
+    },
+    {
       "name": "Bensby et al. 2014, A&A 562, A71",
       "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...562A..71B"
+    },
+    {
+      "name": "Bhat et al. 2008",
+      "url": "https://arxiv.org/abs/0804.0956"
     },
     {
       "name": "Bonanos et al. 2004",
@@ -221,6 +229,10 @@
     {
       "name": "El-Badry et al. 2024",
       "url": "https://arxiv.org/abs/2402.06722"
+    },
+    {
+      "name": "Freire et al. 2011",
+      "url": "https://arxiv.org/abs/1011.5809"
     },
     {
       "name": "GRAVITY Collaboration 2022, Table 1",
@@ -339,10 +351,6 @@
       "url": "https://arxiv.org/abs/2208.03946"
     },
     {
-      "name": "Lyne et al. 2015",
-      "url": "https://arxiv.org/abs/1502.01465"
-    },
-    {
       "name": "Löbling et al. 2018",
       "url": "https://arxiv.org/abs/1806.07279"
     },
@@ -403,6 +411,10 @@
       "url": "https://arxiv.org/abs/1903.07264"
     },
     {
+      "name": "Müller-Horn et al. 2026",
+      "url": "https://arxiv.org/abs/2612.35671"
+    },
+    {
       "name": "Najarro et al. 2009",
       "url": "https://arxiv.org/abs/0809.3185"
     },
@@ -449,6 +461,10 @@
     {
       "name": "Richardson et al. 2026",
       "url": "https://arxiv.org/abs/2602.23606"
+    },
+    {
+      "name": "Romani et al. 2025",
+      "url": "https://arxiv.org/abs/2512.05099"
     },
     {
       "name": "SIMBAD, V* V838 Mon spectrum and astrometry",
