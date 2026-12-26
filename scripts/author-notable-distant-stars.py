@@ -4,7 +4,7 @@ The catalog holds reviewed stars beyond the nearby catalogs that belong to a
 notable system: the measured stellar companions of pulsars and the luminous
 stars of dormant black-hole and neutron-star systems, plus single stars that
 survived a historical supernova, extreme giants, the most massive known stars,
-massive binaries, stars with distinctive nebulae, hypervelocity stars and solar twin candidates. A companion shares its compact host's plotted
+massive binaries, the stars that light nebulae, hypervelocity stars and solar twin candidates. A companion shares its compact host's plotted
 position and system astrometry; every physical value is the star's own
 published measurement.
 Run with --check to compare the checked-in files without writing them.
@@ -27,6 +27,7 @@ GAIA_COMPANIONS = WORK / "gaia-companions.json"
 COMPANION_FILES = [WORK / "pulsar-companions.json", GAIA_COMPANIONS, WORK / "binary-companions.json", GALACTIC_CENTER]
 STANDALONE = WORK / "standalone-stars.json"
 MASSIVE = WORK / "massive-stars.json"
+NEBULA_STARS = WORK / "nebula-stars.json"
 HYPERVELOCITY = WORK / "hypervelocity-stars.json"
 SOLAR_TWINS = WORK / "solar-twins.json"
 NEUTRON_STARS = ROOT / "catalog-work/compact-remnants/pulsar-binaries.json"
@@ -245,9 +246,16 @@ def published_orbit(host, source, index):
     }
 
 
-def binary_orbit(system):
-    """A massive binary's published orbit; a missing axis follows from Kepler's third law with both masses."""
-    elements = system["orbit"]
+def system_orbits(system):
+    """A system's published orbits; a pair names its members where the system has more than two stars or orbits."""
+    return system["orbits"] if "orbits" in system else [system["orbit"]]
+
+
+def binary_orbit(system, elements, index):
+    """A published orbit; a missing axis follows from Kepler's third law where every member has a mass."""
+    components = {component["component"]: component for component in system["components"]}
+    labels = [elements.get("primary", next(iter(components))), elements.get("secondary", list(components)[1])]
+    members = [elements.get(f"{role}_components", [label]) for role, label in zip(("primary", "secondary"), labels)]
     period = elements["period_days"] / DAYS_PER_YEAR
     if "angular_axis_mas" in elements:
         axis = elements["angular_axis_mas"] * 1e-3 * system["distance_pc"]
@@ -257,19 +265,18 @@ def binary_orbit(system):
         axis = elements["semi_major_axis_au"]
         axis_source = None
     else:
-        masses = [component["mass_solar"] for component in system["components"]]
-        axis = (sum(masses) * period ** 2) ** (1 / 3)
+        masses = [components[label].get("mass_solar") for label in (*members[0], *members[1])]
+        axis = None if None in masses else (sum(masses) * period ** 2) ** (1 / 3)
         axis_source = None
     full = "node_deg" in elements
-    labels = [component["component"] for component in system["components"]]
     return {
-        "id": f"{system['id']}-system-0",
+        "id": f"{system['id']}-system-{index}",
         "primary": labels[0],
         "secondary": labels[1],
-        "primaryIds": [system["components"][0]["id"]],
-        "secondaryIds": [system["components"][1]["id"]],
+        "primaryIds": [components[label]["id"] for label in members[0]],
+        "secondaryIds": [components[label]["id"] for label in members[1]],
         "periodYears": float(f"{period:.6g}"),
-        "semiMajorAxisAu": float(f"{axis:.4g}"),
+        "semiMajorAxisAu": None if axis is None else float(f"{axis:.4g}"),
         "eccentricity": elements.get("eccentricity"),
         "inclinationDeg": elements.get("inclination_deg"),
         "nodeDeg": elements.get("node_deg"),
@@ -306,12 +313,14 @@ def build():
         sun = next(row for row in reader if row[header.index("id")] == "sun")
     standalone = json.loads(STANDALONE.read_text())
     massive = json.loads(MASSIVE.read_text())
+    nebula_stars = json.loads(NEBULA_STARS.read_text())
     hypervelocity = json.loads(HYPERVELOCITY.read_text())
     solar_twins = json.loads(SOLAR_TWINS.read_text())
     # Binary components share their system's position, distance and astrometry.
     shared = ("constellation", "distance_pc", "distance_note", "astrometry")
-    binaries = [{**{key: system[key] for key in shared}, **component} for system in massive["systems"] for component in system["components"]]
-    single_stars = [*standalone["stars"], *json.loads(GALACTIC_CENTER.read_text())["stars"], *massive["stars"], *binaries, *hypervelocity["stars"], *solar_twins["stars"]]
+    systems = [*massive["systems"], *nebula_stars["systems"]]
+    binaries = [{**{key: system[key] for key in shared}, **component} for system in systems for component in system["components"]]
+    single_stars = [*standalone["stars"], *json.loads(GALACTIC_CENTER.read_text())["stars"], *massive["stars"], *nebula_stars["stars"], *binaries, *hypervelocity["stars"], *solar_twins["stars"]]
     # Only the detached Gaia systems' dark black holes and neutron stars leave the Gaia light to the star alone.
     own_light = {source["host"] for source in json.loads(GAIA_COMPANIONS.read_text())["companions"]}
 
@@ -335,20 +344,20 @@ def build():
         "schemaVersion": 1,
         "id": "notable-distant-stars",
         "label": "Notable distant stars",
-        "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, massive binaries, stars with distinctive nebulae, hypervelocity stars leaving the Milky Way and solar twin candidates, plus the Sun.",
+        "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, massive binaries, the stars that light nebulae with their companions, hypervelocity stars leaving the Milky Way and solar twin candidates, plus the Sun.",
         "epoch": 2000,
         "objectCount": len(rows),
         "sources": [{"name": "ATNF Pulsar Catalogue v2.9.0; host pulsar positions and system astrometry", "url": ATNF_URL},
                     *({"name": f"{label}; system orbit and astrometry", "url": url} for label, url in dict.fromkeys(
                         (host["compact"]["source_label"], host["compact"]["source_url"]) for host in (compact[source["host"]] for source in companions) if host["type"] != "pulsar")),
                     *({"name": label, "url": url} for label, url in sorted(sources))],
-        "cutoffPolicy": "Explicitly reviewed members of notable systems only; no magnitude or distance cutoff. Luminous companions of compact objects are included with whichever individual values are published. Single stars that survived a historical supernova are included at their own Gaia distance. The S-stars that weigh Sagittarius A* share its position; GCIRS 7 is placed at its distance. Extreme giants, the most massive known stars and massive binaries are placed at the distance of their adopted values. Stars with distinctive nebulae share their adopted distances. Hypervelocity stars are placed at their spectroscopic distances. Solar twin candidates are placed at their own Gaia parallax distances. Sun is included only as the map origin.",
-        "snapshot": f"J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed {max(reviewed['reviewed'] for reviewed in [*reviewed_files, standalone, massive, hypervelocity, solar_twins])}.",
+        "cutoffPolicy": "Explicitly reviewed members of notable systems only; no magnitude or distance cutoff. Luminous companions of compact objects are included with whichever individual values are published. Single stars that survived a historical supernova are included at their own Gaia distance. The S-stars that weigh Sagittarius A* share its position; GCIRS 7 is placed at its distance. Extreme giants, the most massive known stars and massive binaries are placed at the distance of their adopted values. Stars that light a nebula or belong to the cluster inside it take the distance of that nebula and keep their own Gaia DR4 astrometry. Hypervelocity stars are placed at their spectroscopic distances. Solar twin candidates are placed at their own Gaia parallax distances. Sun is included only as the map origin.",
+        "snapshot": f"J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed {max(reviewed['reviewed'] for reviewed in [*reviewed_files, standalone, massive, nebula_stars, hypervelocity, solar_twins])}.",
     }
     provenance = {
         "schemaVersion": 1,
         "catalogId": "notable-distant-stars",
-        "policy": " ".join(reviewed["policy"] for reviewed in [*reviewed_files, standalone, massive, hypervelocity, solar_twins]),
+        "policy": " ".join(reviewed["policy"] for reviewed in [*reviewed_files, standalone, massive, nebula_stars, hypervelocity, solar_twins]),
         "objects": {**{companion_id(source): {"hostId": source["host"], **source} for source in companions},
                     **{source["id"]: source for source in single_stars}},
     }
@@ -369,7 +378,7 @@ def build():
         for pulsar in pairs] + [
         {"id": f"{system['id']}-system", "name": system["name"], "components": [
             {"starId": component["id"], "label": component["component"]} for component in system["components"]]}
-        for system in massive["systems"]]}
+        for system in systems]}
     companion_masses = {source["host"]: source.get("mass_solar") for source in inner}
     period_ranges = {source["host"]: source["orbit_period_range_years"] for source in inner if "orbit_period_range_years" in source}
     companion_masses.update({f"psr-{source['pulsar'].lower().replace('+', 'p').replace('-', 'm')}": source["mass_solar"] for source in neutron_stars})
@@ -378,8 +387,8 @@ def build():
          "orbits": [published_orbit(compact[pulsar], source, index) for index, source in enumerate(members[pulsar])]}
         if host_label(pulsar) != "A" else orbit(compact[pulsar], companion_masses[pulsar], period_ranges.get(pulsar)) for pulsar in pairs] + [
         {"systemId": f"{system['id']}-system", "name": system["name"],
-         "orbits": [binary_orbit(system)]}
-        for system in massive["systems"]]}
+         "orbits": [binary_orbit(system, elements, index) for index, elements in enumerate(system_orbits(system))]}
+        for system in systems]}
     return {
         OUTPUT / "stars.csv": buffer.getvalue(),
         ORBITS: json.dumps(orbits, indent=2) + "\n",

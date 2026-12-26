@@ -33,6 +33,15 @@ describe('Eta Carinae', () => {
   const stars = supplementStellarObservations(parseStarCatalog(readFileSync(new URL('./data/catalogs/notable-distant-stars/stars.csv', import.meta.url), 'utf8')))
   const [sun, a, b] = ['sun', 'eta-carinae-a', 'eta-carinae-b'].map((id) => stars.find((star) => star.id === id)!) as [Star, Star, Star]
 
+  it('shows a system with only a combined V as shared light, without color magnitudes', () => {
+    const [primary, secondary] = ['hd-15558-a', 'hd-15558-b'].map((id) => stars.find((star) => star.id === id)!) as [Star, Star]
+    expect([...mapComponentVisibility([primary, secondary])]).toEqual([1, 0])
+    for (const component of [primary, secondary]) {
+      expect(specValues(component, sun, 'ly')['apparent-mag']).toMatchObject({ text: '7.96', unresolved: true })
+      expect(component.unresolved_photometry).not.toHaveProperty('johnson_magnitudes')
+    }
+  })
+
   it('shows historical system light on both cards and draws it only once in each band', () => {
     expect([...mapComponentVisibility([a, b])]).toEqual([1, 0])
     for (const component of [a, b]) {

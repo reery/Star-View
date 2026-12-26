@@ -1,6 +1,6 @@
 import { Vector3, type OrthographicCamera } from 'three'
 import { galacticToWorld, starDisplayColor } from './astronomy'
-import { equatorialToGalacticPc, type Star } from './catalog-model'
+import type { Star } from './catalog-model'
 import { overlaps, type LabelRect } from './label-layout'
 import { FLAME_ID, flamePosition } from './flame-nebula'
 import { nebulaBasis } from './nebula-layer'
@@ -14,31 +14,10 @@ interface Landmark {
   placement?: string
 }
 
-// SIMBAD 2MASS designations from catalog-work/object-designations/extended.csv
-// (vdB illuminators), the Bajamar Star's designation in the nebula catalog, and SIMBAD
-// for the last eight (HD 5005 has only a WISE designation there).
-const skySources: Record<string, [string, string]> = {
-  'ic-4603': ['HD 147889', '16252430-2427565'],
-  'iris-nebula': ['HD 200775', '21013691+6809476'],
-  'ngc-1333': ['BD+30 549', '03291977+3124572'],
-  'ic-348': ['HD 281159', '03443419+3209462'],
-  'ngc-2071': ['HD 290861', '05470791+0017559'],
-  'north-america-nebula': ['Bajamar Star', '20555125+4352246'],
-  'pacman-nebula': ['HD 5005', '00524928+5637386'],
-  'wizard-nebula': ['DH Cephei', '22465410+5805033'],
-  'monkey-head-nebula': ['HD 42088', '06093957+2029153'],
-  'tadpole-nebula': ['HD 242908', '05222930+3330503'],
-  'running-chicken-nebula': ['HD 101205', '11382038-6322219'],
-  'seagull-nebula': ['HD 53367', '07042551-1027156'],
-  'cocoon-nebula': ['BD+46 3474', '21532885+4715595'],
-  'cave-nebula': ['HD 217086', '22564717+6243376'],
-}
-
 // The source of a central cavity or outflow is placed at the model origin.
 const centralSources: Record<string, string> = {
   'trifid-nebula': 'HD 164492 A', 'sh-2-106': 'S106 IR', 'abell-35': 'LW Hydrae',
   'bubble-nebula': 'BD+60 2522', 'elephants-trunk-nebula': 'HD 206267',
-  'rosette-nebula': 'NGC 2244', 'heart-nebula': 'IC 1805', 'soul-nebula': 'IC 1848',
 }
 
 const projected = 'Sky position projected at the nebula’s distance.'
@@ -48,7 +27,7 @@ function modelObjects(star: Star, center: Vector3): Landmark[] {
   const { shape, position_source, illuminating_stars, illuminating_star_links } = star.nebula!
   if (shape.pillars) {
     const local = ([north, east, depth]: [number, number, number, ...number[]]) => new Vector3(depth, north, -east)
-    const result = [{ name: 'NGC 6611', position: local(shape.pillars.light_pc) }]
+    const result: Landmark[] = []
     for (const { name, points } of shape.pillars.columns) {
       if (name === 'Spire' || /^Pillar \d+$/.test(name)) result.push({ name, position: local(points.at(-1)!) })
     }
@@ -58,17 +37,6 @@ function modelObjects(star: Star, center: Vector3): Landmark[] {
     // The catalog places the origin midway between G49.5−0.4 and G49.1−0.4.
     const offset = center.length() * Math.tan(0.2 * Math.PI / 180)
     return ['W51A', 'W51B'].map((name, i) => ({ name, position: new Vector3(0, 0, i ? offset : -offset), placement: projected }))
-  }
-  const sky = skySources[star.id]
-  if (sky) {
-    const [name, id] = sky
-    // JHHMMSSss±DDMMSSs encodes hundredths of a time second and tenths of an arcsecond.
-    const ra = 15 * (Number(id.slice(0, 2)) + Number(id.slice(2, 4)) / 60 + Number(id.slice(4, 8)) / 360000)
-    const dec = (id[8] === '-' ? -1 : 1) * (Number(id.slice(9, 11)) + Number(id.slice(11, 13)) / 60 + Number(id.slice(13)) / 36000)
-    const direction = galacticToWorld(equatorialToGalacticPc(ra, dec, 1))
-    const { lineOfSight, major, minor } = nebulaBasis(center, new Vector3(), 0)
-    const scale = center.length() / direction.dot(lineOfSight)
-    return [{ name, position: new Vector3(0, direction.dot(major) * scale, -direction.dot(minor) * scale), placement: projected }]
   }
   const central = centralSources[star.id]
   if (central || position_source.includes('(illuminating star)') ||
@@ -83,7 +51,7 @@ export function nebulaObjects(star: Star, active: Star[], load: (catalog: string
   const { shape, remnant, illuminating_star_links = [] } = star.nebula!
   const center = galacticToWorld(star)
   const modeled = modelObjects(star, center)
-  if (modeled.length) return async () => modeled
+  if (modeled.length && !shape.pillars) return async () => modeled
 
   const links = [...illuminating_star_links]
   const compact = remnant?.neutron_star ?? remnant?.black_hole
@@ -95,7 +63,6 @@ export function nebulaObjects(star: Star, active: Star[], load: (catalog: string
       catalog: 'western-constellation-stars', id: 'trapezium-theta1-orionis-' + letter, name: 'theta1 Orionis ' + letter.toUpperCase(),
     })
   }
-  if (star.id === 'ic-4592') links.push({ catalog: 'naked-eye-stars', id: 'hd-145502a', name: 'Nu Scorpii A' })
   const cluster = {
     'carina-nebula': 'trumpler-14', 'tarantula-nebula': 'r136', 'rcw-49': 'westerlund-2',
   }[star.id]
@@ -116,7 +83,7 @@ export function nebulaObjects(star: Star, active: Star[], load: (catalog: string
       { name: 'Horsehead (B33)', position: flamePosition(0, 0, -1.76) },
       { name: 'Flame (NGC 2024)', position: flamePosition(-4.14, -0.68, 0) },
       { name: 'IC 434', position: flamePosition(1, 0.3, 1.3) },
-    ] : []
+    ] : [...modeled]
     function add(record: Star, linked: boolean, name = record.name) {
       const delta = galacticToWorld(record).sub(center)
       const position = new Vector3(delta.dot(lineOfSight), delta.dot(major), -delta.dot(minor))

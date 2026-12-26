@@ -4,6 +4,72 @@
   "version": "2020-08-18",
   "archive_sha256": "24aac73615f4ca1431b013af9ed6b64242c91c940a0a4bdeea2a60360d61bb0a",
   "references": {
+    "mixed:101200": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            372837,
+            18406600
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            3367.84,
+            10616.3
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            87674.2,
+            21504900
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            1.40564,
+            69.3747
+          ]
+        }
+      }
+    },
+    "mixed:110000": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            351262,
+            18249500
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            3252.28,
+            10593.6
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            83449,
+            21230300
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            1.9764,
+            102.565
+          ]
+        }
+      }
+    },
     "mixed:237000": {
       "benchmark": false,
       "metrics": {
@@ -421,6 +487,72 @@
         }
       }
     },
+    "mixed:72510": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            312357,
+            19276600
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            3077.1,
+            10739.6
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            73087.8,
+            23047600
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.354262,
+            21.8522
+          ]
+        }
+      }
+    },
+    "mixed:74160": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            300963,
+            19199900
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            3061.69,
+            10728.9
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            69125.5,
+            22910200
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.389178,
+            24.819
+          ]
+        }
+      }
+    },
     "mixed:8077": {
       "benchmark": false,
       "metrics": {
@@ -454,6 +586,105 @@
         }
       }
     },
+    "mixed:82710": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            248033,
+            18802500
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            2917.17,
+            10672.9
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            51717.1,
+            22202500
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.614826,
+            46.5091
+          ]
+        }
+      }
+    },
+    "mixed:84460": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            238613,
+            18755300
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            2889.06,
+            10666.2
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            48798.8,
+            22118900
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.67019,
+            52.3936
+          ]
+        }
+      }
+    },
+    "mixed:84700": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            237363,
+            18749100
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            2885.27,
+            10665.3
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            48415.8,
+            22108000
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.678073,
+            53.2566
+          ]
+        }
+      }
+    },
     "mixed:8600": {
       "benchmark": false,
       "metrics": {
@@ -483,6 +714,171 @@
           "range": [
             0.0000645569,
             0.0149083
+          ]
+        }
+      }
+    },
+    "mixed:86680": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            227415,
+            18700900
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            2854.55,
+            10658.5
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            45404.3,
+            22022700
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.745658,
+            60.9416
+          ]
+        }
+      }
+    },
+    "mixed:86980": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            225962,
+            18693900
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            2849.98,
+            10657.5
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            44970,
+            22010500
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.75629,
+            62.199
+          ]
+        }
+      }
+    },
+    "mixed:93150": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            285991,
+            18561200
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            3089.36,
+            10638.5
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            61306,
+            21776500
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            1.00155,
+            65.0092
+          ]
+        }
+      }
+    },
+    "mixed:93900": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            280037,
+            18546100
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            3073.15,
+            10636.3
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            59401.4,
+            21749800
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            1.03508,
+            68.4638
+          ]
+        }
+      }
+    },
+    "mixed:94640": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            274342,
+            18531100
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            3057.41,
+            10634.2
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            57598.7,
+            21723500
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            1.06925,
+            72.0523
           ]
         }
       }
@@ -582,6 +978,39 @@
           "range": [
             0.000309669,
             0.0885689
+          ]
+        }
+      }
+    },
+    "thick:145200": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            15255800,
+            15255800
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            10129.5,
+            10129.5
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            16226700,
+            16226700
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            7.16882,
+            7.16882
           ]
         }
       }

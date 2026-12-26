@@ -2181,6 +2181,620 @@
           }
         }
       ]
+    },
+    "t-tauri-system": {
+      "name": "T Tauri",
+      "wikipedia": "https://en.wikipedia.org/wiki/T_Tauri",
+      "introduction": "is the young triple star in Taurus that gave its name to a whole class: the T Tauri stars, newborn suns that have not yet started to burn hydrogen. It lights Hind’s Variable Nebula, about 470 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two stars nobody could see",
+          "text": "Only one star, T Tauri N, shines in visible light. South of it hide two more, Sa and Sb, wrapped in so much dust that they appear only in infrared light. They circle each other every 27 years, and their motion gives their masses: about 2 Suns for Sa and 0.4 for Sb.",
+          "source": {
+            "title": "Schaefer et al. (2020) · Orbital motion and masses in the T Tauri system",
+            "url": "https://arxiv.org/abs/2006.03183"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A prototype that breaks the mold",
+          "text": "John Russell Hind discovered T Tauri in October 1852. It looks as if it belongs to the Hyades, but it lies far behind that cluster. Although it named the class, astronomers consider it a very unusual T Tauri star."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "ab-aurigae": {
+      "name": "AB Aurigae",
+      "wikipedia": "https://en.wikipedia.org/wiki/AB_Aurigae",
+      "introduction": "is a young white star in Auriga, about 515 light-years away, still wrapped in the disk it formed from. The disk seems to hide a giant planet, or something heavier, in the act of forming.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star with a cloud of its own",
+          "text": "AB Aurigae has about 2.4 times the mass of the Sun. A jet appears to shoot out of the system at 300 km/s. The star may have run into a small dense cloud not long ago, which disturbed its disk and lit up new wisps around it."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "ry-tauri": {
+      "name": "RY Tauri",
+      "wikipedia": "https://en.wikipedia.org/wiki/RY_Tauri",
+      "introduction": "is a young, restless star in Taurus, about 450 light-years away, that lights the small nebula vdB 27.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Found by its flicker",
+          "text": "Henrietta Swan Leavitt’s discovery that RY Tauri changes in brightness was reported in 1907. Dust around the star dims it by about 1.5 magnitudes. It is heavier than most T Tauri stars, and jets stream from its poles."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "v901-orionis": {
+      "name": "V901 Orionis",
+      "wikipedia": "https://en.wikipedia.org/wiki/V901_Orionis",
+      "introduction": "is a hot star in Orion, about 1,310 light-years away, with one of the strangest magnetic fields known. It lights the nebula IC 432.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star putting on the brakes",
+          "text": "Most magnetic stars have a north and a south pole, like the Earth. V901 Orionis was the first star found whose field is mostly more tangled than that. The field drags on the star’s wind and slows its spin: every year its day of 1.5 Earth days grows by about half a second."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-200775-system": {
+      "name": "HD 200775",
+      "introduction": "is the pair of young hot stars that lights the Iris Nebula in Cepheus, about 1,130 light-years away.",
+      "source": {
+        "title": "Alecian et al. (2008) · The magnetic field of HD 200775",
+        "url": "https://arxiv.org/abs/0712.1746"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Almost twins",
+          "text": "The two stars are nearly the same temperature, about 18,600 K, and models give them about 11 and 9 times the mass of the Sun. One of them has a magnetic field like those of older, chemically peculiar stars, a hint that such fields are there from birth."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "ty-coronae-australis-system": {
+      "name": "TY Coronae Australis",
+      "wikipedia": "https://en.wikipedia.org/wiki/TY_Coronae_Australis",
+      "introduction": "is a young multiple star in Corona Australis, about 500 light-years away, whose two inner stars eclipse each other every 2.9 days. It lights NGC 6726.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "One star grown up, one still a child",
+          "text": "The brighter star has already settled down at 3.1 solar masses. Its partner has only half that mass, yet it is wider, because it is still shrinking toward its adult size.",
+          "source": {
+            "title": "Vanko et al. (2013) · The eclipsing binary TY CrA revisited",
+            "url": "https://arxiv.org/abs/1302.4890"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-44179-system": {
+      "name": "HD 44179",
+      "wikipedia": "https://en.wikipedia.org/wiki/Red_Rectangle",
+      "introduction": "is the hidden double star at the heart of the Red Rectangle Nebula in Monoceros, about 2,300 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Seen first as a star, then as a rectangle",
+          "text": "Robert Grant Aitken noted the double star in 1915. The nebula around it was discovered only in 1973, by an infrared telescope on a rocket. A dusty ring hides the pair itself, so its light reaches Earth only by bouncing off the dust."
+        },
+        {
+          "id": "2",
+          "title": "Jets that carve an X",
+          "text": "The larger star is an old giant shedding its last layers. Its unseen companion swallows some of the gas and shoots out a wide jet, which is likely responsible for the two cones of the nebula.",
+          "source": {
+            "title": "Thomas et al. (2013) · Geometry and velocity structure of HD 44179’s bipolar jet",
+            "url": "https://arxiv.org/abs/1212.5735"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "herschel-36-system": {
+      "name": "Herschel 36",
+      "introduction": "is the triple star that lights the Hourglass, the brightest spot of the Lagoon Nebula, about 4,000 light-years away in Sagittarius.",
+      "source": {
+        "title": "Sanchez-Bermudez et al. (2022) · The outer orbit of Herschel 36",
+        "url": "https://arxiv.org/abs/2204.13075"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Three heavyweights weighed",
+          "text": "Two of the stars whirl around each other every 1.5 days, and the third circles the pair every 497 days. Astronomers watched that wider orbit with the big telescopes of the VLT working as one and weighed all three stars: 22, 20 and 12 times the mass of the Sun."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-164492-system": {
+      "name": "HD 164492",
+      "introduction": "is the group of hot stars at the center of the Trifid Nebula in Sagittarius, about 4,100 light-years away. Its brightest star, HD 164492 A, makes the whole nebula glow.",
+      "source": {
+        "title": "González et al. (2017) · The magnetic triple system HD 164492C",
+        "url": "https://arxiv.org/abs/1701.03514"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A magnetic star in the crowd",
+          "text": "HD 164492 C, 11 arcseconds from A, is itself a triple. The hottest of the three, at 25,000 K, has a strong magnetic field and far more helium on its surface than normal stars. The other two circle each other every 12.5 days on a stretched orbit."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-165246-system": {
+      "name": "HD 165246",
+      "introduction": "is a lopsided pair of stars in the Lagoon Nebula in Sagittarius: a massive hot star and a companion with a sixth of its mass that eclipses it every 4.6 days.",
+      "source": {
+        "title": "Johnston et al. (2021) · The O+B eclipsing binary HD 165246",
+        "url": "https://arxiv.org/abs/2102.08391"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Weighed by its shadow",
+          "text": "The Kepler space telescope caught the eclipses. They show a main star of 24 solar masses and a companion of only 4. The bright star’s surface also trembles slightly, which can reveal what goes on inside it."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "bajamar-star-system": {
+      "name": "Bajamar Star",
+      "wikipedia": "https://en.wikipedia.org/wiki/Bajamar_Star",
+      "introduction": "is the hidden pair of massive stars that lights the North America and Pelican nebulae in Cygnus, about 2,600 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Named after the Bahamas",
+          "text": "On the map in the sky, the star sits off the coast of Florida, right where the Bahamas would be, and it was named after them. The dark cloud LDN 935 lies in front of it, so it is far too faint for the naked eye despite its great power."
+        },
+        {
+          "id": "2",
+          "title": "A star on the run",
+          "text": "The star moves about 6 km/s differently from the young stars around it. It may have been thrown out of the group it was born in.",
+          "source": {
+            "title": "Kuhn et al. (2020) · The main ionizing star of the North America Nebula",
+            "url": "https://arxiv.org/abs/2012.05074"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "wr-20a-system": {
+      "name": "WR 20a",
+      "wikipedia": "https://en.wikipedia.org/wiki/WR_20a",
+      "introduction": "is a pair of Wolf–Rayet stars in Carina, about 14,500 light-years away, and each weighs about as much as 80 Suns.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two giants in a 3.7-day dance",
+          "text": "In 2004 astronomers saw the two stars eclipse each other, which gave their masses: 83 and 82 times the Sun’s. At that time no heavier pair had been weighed so well.",
+          "source": {
+            "title": "Bonanos et al. (2004) · WR 20a is an eclipsing binary",
+            "url": "https://arxiv.org/abs/astro-ph/0405338"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A long way from home",
+          "text": "The pair belongs to Westerlund 2, or was thrown out of it, yet it lies away from the crowded middle of the cluster. The stars may have formed in the core and been flung out by close encounters with others."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "bd-p60-2522": {
+      "name": "BD+60 2522",
+      "wikipedia": "https://en.wikipedia.org/wiki/BD%2B60%C2%B02522",
+      "introduction": "is the hot star that blew the Bubble Nebula, about 8,500 light-years away in Cassiopeia.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A bubble much younger than its star",
+          "text": "The star’s wind races outward at 1,800–2,500 km/s and sweeps the surrounding gas into a thin shell. The star is about two million years old, but the bubble seems to be only about 40,000."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "pismis-24-1-system": {
+      "name": "Pismis 24-1",
+      "wikipedia": "https://en.wikipedia.org/wiki/Pismis_24-1",
+      "introduction": "is the brightest star of the cluster Pismis 24 in the Lobster Nebula, about 5,400 light-years away in Scorpius. It was once thought to be the most massive star known.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The record that split in three",
+          "text": "A single star this bright would have needed more than 200 times the mass of the Sun, more than theory seemed to allow. Hubble images solved the puzzle: Pismis 24-1 is at least three stars. Each still has roughly 100 solar masses.",
+          "source": {
+            "title": "Maíz Apellániz et al. (2007) · The stellar upper mass limit preserved",
+            "url": "https://arxiv.org/abs/astro-ph/0612012"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "ngc-3603-a1-system": {
+      "name": "NGC 3603-A1",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3603-A1",
+      "introduction": "is one of the most massive pairs of stars known, at the heart of the cluster NGC 3603 in Carina, about 23,000 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "More than 160 Suns in one orbit",
+          "text": "The stars circle and eclipse each other every 3.8 days. New Hubble spectra gave them 93 and 70 solar masses in 2025.",
+          "source": {
+            "title": "Massey et al. (2025) · The mass of NGC 3603-A1",
+            "url": "https://arxiv.org/abs/2506.13522"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A cluster mistaken for a star",
+          "text": "The whole core of the cluster was once catalogued as the single star HD 97950. In 1926 its six brightest members were given the letters A to F, and star A later turned out to be three."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "dh-cephei-system": {
+      "name": "DH Cephei",
+      "wikipedia": "https://en.wikipedia.org/wiki/DH_Cephei",
+      "introduction": "is the pair of hot stars that lights the Wizard Nebula, about 8,700 light-years away in Cepheus.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two young near-twins",
+          "text": "The two O stars are almost identical and take only 2.1 days to circle each other. They are less than two million years old."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-93129-system": {
+      "name": "HD 93129",
+      "wikipedia": "https://en.wikipedia.org/wiki/HD_93129",
+      "introduction": "is a triple star in the Carina Nebula, about 7,700 light-years away, and all three of its members rank among the most luminous stars of the Milky Way. It dominates the young cluster Trumpler 14.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A close call every century or more",
+          "text": "The two brightest stars follow an extremely stretched orbit that takes longer than a century. Astronomers predicted that they would swing past each other in 2017 or 2018.",
+          "source": {
+            "title": "Maíz Apellániz et al. (2017) · The orbit of HD 93129 Aa,Ab",
+            "url": "https://arxiv.org/abs/1609.08521"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-93205-system": {
+      "name": "HD 93205",
+      "wikipedia": "https://en.wikipedia.org/wiki/HD_93205",
+      "introduction": "is a pair of massive stars in the Carina Nebula, about 7,700 light-years away, that circle each other every six days.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "An orbit that turns",
+          "text": "The pair’s stretched orbit slowly swings around, like a hoop turning on a table. One full turn takes about 185 years. The rate depends on how mass is spread inside the stars, so it helps to weigh them.",
+          "source": {
+            "title": "Morrell et al. (2001) · The massive O-type binary HD 93205",
+            "url": "https://arxiv.org/abs/astro-ph/0105014"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-93250-system": {
+      "name": "HD 93250",
+      "wikipedia": "https://en.wikipedia.org/wiki/HD_93250",
+      "introduction": "is a very luminous pair of blue stars in the Carina Nebula, about 7,700 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A puzzle solved by four telescopes",
+          "text": "HD 93250 shines in X-rays far more strongly than a single star of its kind should, yet its motion showed no sign of a companion. In 2011 interferometry split it into two similar stars only 0.0015 arcseconds apart. Their colliding winds explain the X-rays.",
+          "source": {
+            "title": "Sana et al. (2011) · HD 93250 resolved by long baseline interferometry",
+            "url": "https://arxiv.org/abs/1110.0831"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "wr-25-system": {
+      "name": "WR 25",
+      "wikipedia": "https://en.wikipedia.org/wiki/WR_25",
+      "introduction": "is a triple star in the Carina Nebula, about 7,700 light-years away, led by a bright Wolf–Rayet star.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Three stars at last",
+          "text": "A Wolf–Rayet star of about 62 solar masses and an O star of about 31 circle each other every 208 days, and their winds crash together. In 2026 astronomers published the first view that separated all three members of the system.",
+          "source": {
+            "title": "Deshmukh et al. (2026) · WR 25 is a massive hierarchical triple system",
+            "url": "https://arxiv.org/abs/2607.12836"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "r136a2": {
+      "name": "R136a2",
+      "wikipedia": "https://en.wikipedia.org/wiki/R136a2",
+      "introduction": "is one of the most massive stars known, next to R136a1 in the cluster R136 at the heart of the Tarantula Nebula.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Five million Suns",
+          "text": "R136a2 gives off about five million times the light of the Sun from a surface of about 47,000 K. Models suggest that it was born with about 220 solar masses and has lost dozens of them to its own wind in just over a million years.",
+          "source": {
+            "title": "Brands et al. (2022) · The R136 star cluster dissected with Hubble",
+            "url": "https://arxiv.org/abs/2202.11080"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "r136a3": {
+      "name": "R136a3",
+      "wikipedia": "https://en.wikipedia.org/wiki/R136a3",
+      "introduction": "is one of the most massive stars known, a neighbor of R136a1 in the Tarantula Nebula.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "One dot, many giants",
+          "text": "The center of the Tarantula Nebula once looked like a single star. Sharper images showed a dense young cluster, and its brightest dot, R136a, broke up into several stars. R136a3 is one of them."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "melnick-34-system": {
+      "name": "Melnick 34",
+      "wikipedia": "https://en.wikipedia.org/wiki/Melnick_34",
+      "introduction": "is the most massive pair of stars known, near the cluster R136 in the Tarantula Nebula.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Heavier than 260 Suns",
+          "text": "Both members are Wolf–Rayet stars of about 53,000 K. Models give them 139 and 127 solar masses. They circle each other every 155 days on a stretched orbit.",
+          "source": {
+            "title": "Tehrani et al. (2019) · Weighing Melnick 34",
+            "url": "https://arxiv.org/abs/1901.04769"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "r145-system": {
+      "name": "R145",
+      "wikipedia": "https://en.wikipedia.org/wiki/R145",
+      "introduction": "is a pair of luminous massive stars in the Tarantula Nebula, 160,000 light-years away in the Large Magellanic Cloud.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The record that did not hold",
+          "text": "R145’s main star was once claimed to weigh more than 300 Suns. When astronomers separated the light of the two stars, both came out at a little over 50.",
+          "source": {
+            "title": "Shenar et al. (2017) · The Wolf–Rayet binary R145",
+            "url": "https://arxiv.org/abs/1610.07614"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "vfts-352-system": {
+      "name": "VFTS 352",
+      "wikipedia": "https://en.wikipedia.org/wiki/VFTS_352",
+      "introduction": "is a pair of hot, massive stars that touch each other, 160,000 light-years away in the Tarantula Nebula.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A kiss before the end",
+          "text": "The two stars, each almost 29 times as heavy as the Sun, whirl around each other in 27 hours and share their outer layers. Both are hotter than expected for their mass, a sign that their insides are being stirred.",
+          "source": {
+            "title": "Almeida et al. (2015) · Discovery of the massive overcontact binary VFTS 352",
+            "url": "https://arxiv.org/abs/1509.08940"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "vfts-102": {
+      "name": "VFTS 102",
+      "wikipedia": "https://en.wikipedia.org/wiki/VFTS_102",
+      "introduction": "is the fastest-spinning O star known, in the Tarantula Nebula, 160,000 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "On the edge of flying apart",
+          "text": "The star’s equator turns at more than 600 km/s, about 300 times as fast as the Sun’s. At this speed it can barely hold on to its outer layers. It was probably spun up when two stars merged.",
+          "source": {
+            "title": "Shepard et al. (2022) · The fastest rotating O-type stars",
+            "url": "https://arxiv.org/abs/2204.07473"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "cyg-ob2-12": {
+      "name": "Cyg OB2-12",
+      "wikipedia": "https://en.wikipedia.org/wiki/Cygnus_OB2-12",
+      "introduction": "is one of the most luminous stars known in the Milky Way, a blue hypergiant in the direction of Cygnus X.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A giant behind a curtain",
+          "text": "The star has a surface of only about 13,700 K but is about 250 times as wide as the Sun. That combination of size, brightness and low temperature is hard to explain. Thick dust in front dims its light so much that it takes a telescope to see it.",
+          "source": {
+            "title": "Clark et al. (2012) · On the nature of the galactic early-B hypergiants",
+            "url": "https://arxiv.org/abs/1202.3991"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "cyg-ob2-9-system": {
+      "name": "Cyg OB2-9",
+      "wikipedia": "https://en.wikipedia.org/wiki/Cygnus_OB2-9",
+      "introduction": "is a pair of massive stars in Cygnus OB2 whose winds crash into each other.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A radio beacon with a 2.4-year beat",
+          "text": "Where the two winds meet, particles are flung to high speed and give off radio waves. The signal rises and falls as the stars move along their stretched orbit, and it revealed how long one lap takes: 860 days.",
+          "source": {
+            "title": "Blomme et al. (2013) · The 2.35-year itch of Cygnus OB2 #9",
+            "url": "https://arxiv.org/abs/1212.2381"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-53367-system": {
+      "name": "HD 53367",
+      "wikipedia": "https://en.wikipedia.org/wiki/HD_53367",
+      "introduction": "is the young star system that lights the head of the Seagull Nebula in Monoceros, about 3,700 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A distance nobody could agree on",
+          "text": "Three different releases of space-based measurements put the star at very different distances. Astronomers place it with the other young stars of Canis Major OB1."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "hd-37424": {
+      "name": "HD 37424",
+      "introduction": "is a runaway star in Taurus, about 4,300 light-years away, flung out by the explosion that made the supernova remnant Simeis 147.",
+      "source": {
+        "title": "Dinçel et al. (2015) · Discovery of an OB runaway star inside SNR S147",
+        "url": "https://doi.org/10.1093/mnras/stv124"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Traced back to the explosion",
+          "text": "Followed back in time, HD 37424 and the pulsar PSR J0538+2817 were at the same place about 30,000 years ago. The two were once a pair. When the pulsar’s parent star exploded, the bond broke and each raced off on its own."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "in-comae-berenices-system": {
+      "name": "IN Comae Berenices",
+      "wikipedia": "https://en.wikipedia.org/wiki/LoTr_5",
+      "introduction": "is the double star at the center of LoTr 5, a planetary nebula in Coma Berenices that lies almost exactly at the north pole of the Milky Way.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The star you see is not the one that did it",
+          "text": "The bright member is a yellow giant that spins once in six days. The star that shed the nebula hides in its glare: a small, very hot star, on an orbit of about 2,700 days, one of the longest known in a planetary nebula.",
+          "source": {
+            "title": "Aller et al. (2018) · A new look inside planetary nebula LoTr 5",
+            "url": "https://arxiv.org/abs/1801.06032"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "sao-244567": {
+      "name": "SAO 244567",
+      "wikipedia": "https://en.wikipedia.org/wiki/Stingray_Nebula",
+      "introduction": "is the star at the center of the Stingray Nebula in Ara, and it has changed more in one human lifetime than most stars do in millions of years.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star reborn, briefly",
+          "text": "The star heated from about 21,000 K in 1971 to 60,000 K in 2002. Then it turned around: by 2015 it had cooled to about 50,000 K and begun to swell again. A last flash of burning helium probably sent it back toward being a giant.",
+          "source": {
+            "title": "Reindl et al. (2017) · The central star of the Stingray Nebula is now returning towards the AGB",
+            "url": "https://arxiv.org/abs/1609.07113"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "ngc-3132-central-star-system": {
+      "name": "Southern Ring Nebula central star",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3132",
+      "introduction": "is the pair of stars at the center of the Southern Ring Nebula in Vela, about 2,650 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The bright star is innocent",
+          "text": "The brilliant star in the middle, HD 87877, did not make the nebula. The culprit is the faint, very hot white dwarf beside it, which began life with almost three times the mass of the Sun.",
+          "source": {
+            "title": "De Marco et al. (2022) · The messy death of a multiple star system",
+            "url": "https://arxiv.org/abs/2301.02775"
+          }
+        },
+        {
+          "id": "2",
+          "title": "More company than expected",
+          "text": "The James Webb Space Telescope found warm dust around the white dwarf. From the shape of the gas, astronomers concluded that at least one more star, too close to see, helped to sculpt the nebula.",
+          "source": {
+            "title": "De Marco et al. (2022) · The messy death of a multiple star system",
+            "url": "https://arxiv.org/abs/2301.02775"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "skull-nebula-central-star-system": {
+      "name": "Skull Nebula central star",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_246",
+      "introduction": "is the triple star at the center of the Skull Nebula in Cetus, about 1,680 light-years away, the first such trio found inside a planetary nebula.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Down to the ashes",
+          "text": "The main star has lost its whole outer skin of hydrogen. Its surface, at about 150,000 K, shows the helium, carbon and oxygen made by its own nuclear fires.",
+          "source": {
+            "title": "Löbling et al. (2018) · Spectral analysis of the central star of NGC 246",
+            "url": "https://arxiv.org/abs/1806.07279"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A third star in 2014",
+          "text": "One companion had long been known. In 2014 astronomers using the Very Large Telescope found another, a red dwarf."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "butterfly-nebula-central-star": {
+      "name": "Butterfly Nebula central star",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6302",
+      "introduction": "is the white dwarf inside the Butterfly Nebula in Scorpius and one of the hottest stars known.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hidden until 2009",
+          "text": "A dense belt of gas and dust hides the star, and nobody had seen it until the new camera of the Hubble Space Telescope picked it out in 2009. Its surface is hotter than 250,000 °C."
+        }
+      ],
+      "reviewedAt": "2026-12-26"
+    },
+    "ngc-2392-central-star-system": {
+      "name": "NGC 2392 central star",
+      "wikipedia": "https://en.wikipedia.org/wiki/Eskimo_Nebula",
+      "introduction": "is the star at the center of NGC 2392 in Gemini, about 6,500 light-years away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Too cool for its own nebula",
+          "text": "At about 40,000 K the visible star is not hot enough to make the nebula glow the way it does. Astronomers suspect a hidden partner, a much hotter white dwarf, and in 2019 found the star wobbling every 1.9 days.",
+          "source": {
+            "title": "Miszalski et al. (2019) · The X-ray binary nucleus of NGC 2392",
+            "url": "https://arxiv.org/abs/1903.07264"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
     }
   }
 }

@@ -4147,6 +4147,18 @@
       "source": "tetzlaff-2011",
       "fills_blank": true
     },
+    "ab-aurigae": {
+      "value_solar": 2.36,
+      "source": "guzman-diaz-2021"
+    },
+    "bd-p30-549": {
+      "value_solar": 2.4,
+      "source": "guzman-diaz-2021"
+    },
+    "bd-p61-154": {
+      "value_solar": 3.6,
+      "source": "guzman-diaz-2021"
+    },
     "bright-dschubba": {
       "value_solar": 15.3,
       "source": "suffak-2020"
@@ -6058,6 +6070,10 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hd-176386-a": {
+      "value_solar": 2.63,
+      "source": "guzman-diaz-2021"
+    },
     "hd-187259": {
       "value_solar": 2.43,
       "source": "gaia-dr4-spectroscopic",
@@ -6071,6 +6087,14 @@
       "value_solar": 3.72,
       "source": "gaia-dr4-photometric",
       "fills_blank": true
+    },
+    "hd-200775-a": {
+      "value_solar": 10.7,
+      "source": "alecian-2008"
+    },
+    "hd-200775-b": {
+      "value_solar": 9.3,
+      "source": "alecian-2008"
     },
     "hd-204018a": {
       "value_solar": 1.7276373,
@@ -6107,6 +6131,10 @@
     "hd-31662a": {
       "value_solar": 1.3188322,
       "source": "gaia-dr3-flame"
+    },
+    "hd-38087": {
+      "value_solar": 4.23,
+      "source": "guzman-diaz-2021"
     },
     "hd-4294a": {
       "value_solar": 1.9008015,
@@ -24581,6 +24609,14 @@
       "value_solar": 1.037,
       "source": "jenkins-2015"
     },
+    "melnick-34-a": {
+      "value_solar": 139.0,
+      "source": "tehrani-2019"
+    },
+    "melnick-34-b": {
+      "value_solar": 127.0,
+      "source": "tehrani-2019"
+    },
     "msc-02318+8916-b": {
       "value_solar": 1.4152545,
       "source": "gaia-dr3-flame"
@@ -24605,6 +24641,14 @@
       "value_solar": 6.3,
       "source": "waisberg-katz-2026"
     },
+    "ngc-1360-central-star-a": {
+      "value_solar": 0.555,
+      "source": "miszalski-2018"
+    },
+    "ngc-3132-central-star-a": {
+      "value_solar": 2.4,
+      "source": "de-marco-2022"
+    },
     "orb6-01377-5714-a-b-b": {
       "value_solar": 2.02,
       "source": "kervella-2022-achernar"
@@ -24617,6 +24661,10 @@
       "value_solar": 13.6,
       "source": "habibi-2017"
     },
+    "skull-nebula-central-star-a": {
+      "value_solar": 0.74,
+      "source": "loebling-2018"
+    },
     "trapezium-theta1-orionis-a": {
       "value_solar": 14.0,
       "source": "nieva-przybilla-2014"
@@ -24624,6 +24672,10 @@
     "v404-cygni-c": {
       "value_solar": 1.2,
       "source": "burdge-2024"
+    },
+    "xy-persei-a": {
+      "value_solar": 3.71,
+      "source": "guzman-diaz-2021"
     }
   }
 }

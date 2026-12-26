@@ -253,5 +253,35 @@
     "reference": "Jenkins et al. 2015, AJ 150, 56",
     "source_url": "https://ui.adsabs.harvard.edu/abs/2015AJ....150...56J/abstract",
     "scope": "Read from stellar-evolution models that match the star's spectrum."
+  },
+  "alecian-2008": {
+    "reference": "Alecian et al. 2008, MNRAS 385, 391",
+    "source_url": "https://arxiv.org/abs/0712.1746",
+    "scope": "Read from pre-main-sequence models that match the star's temperature and brightness."
+  },
+  "guzman-diaz-2021": {
+    "reference": "Guzmán-Díaz et al. 2021, A&A 650, A182",
+    "source_url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...650A.182G",
+    "scope": "Read from pre-main-sequence models that match the star's temperature and brightness."
+  },
+  "tehrani-2019": {
+    "reference": "Tehrani et al. 2019, MNRAS 484, 2692",
+    "source_url": "https://arxiv.org/abs/1901.04769",
+    "scope": "Read from evolution models of massive stars that match the star's temperature and brightness."
+  },
+  "miszalski-2018": {
+    "reference": "Miszalski et al. 2018",
+    "source_url": "https://arxiv.org/abs/1703.10891",
+    "scope": "Read from models of stars that turn into white dwarfs, matched to the star's temperature and surface gravity."
+  },
+  "de-marco-2022": {
+    "reference": "De Marco et al. 2022",
+    "source_url": "https://arxiv.org/abs/2301.02775",
+    "scope": "Read from stellar-evolution models that match the star's temperature and brightness."
+  },
+  "loebling-2018": {
+    "reference": "Löbling et al. 2018",
+    "source_url": "https://arxiv.org/abs/1806.07279",
+    "scope": "Read from models of stars that turn into white dwarfs, matched to the star's temperature and surface gravity."
   }
 }

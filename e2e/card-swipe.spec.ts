@@ -411,7 +411,7 @@ test('sideways swipes step through the selected object card sections, past greye
 
 test.describe('on a first touch visit', () => {
   const origin = `http://127.0.0.1:${process.env.PLAYWRIGHT_PORT ?? 4173}`
-  test.use({ storageState: { cookies: [], origins: [{ origin, localStorage: [{ name: 'star-view-welcome-answered', value: 'true' }] }] } })
+  test.use({ storageState: { cookies: [], origins: [{ origin, localStorage: [{ name: 'star-view-welcome-answered', value: 'true' }, { name: 'star-view-tips', value: 'off' }] }] } })
 
   test('the selected object card and then a detail card each show their swipes once, until OK or a swipe down @mobile', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'Real touch input')

@@ -4,7 +4,7 @@ import { galacticToWorld, type StarColorMode } from './astronomy'
 import { seededRandom } from './math'
 import { createPuffLayer, GAS_DEPTH_SCALE, gaussian, nebulaBasis, OFFSCREEN_DEPTH_RANGE, type NebulaLayer, type PuffInstances, type PuffSource } from './nebula-layer'
 import { decodeNebulaMask } from './nebula-overlay-model'
-import { clusterOffset, createGasKeeper, createMapVolume, hasCluster, hasNebulaVolume, nebulaFrame } from './nebula-volume'
+import { clusterOffset, createGasKeeper, createMapVolume, hasCluster, hasNebulaVolume, LOOP_ID, nebulaFrame, storedShine, VIEW_DISTANCE } from './nebula-volume'
 import { ORION_ID, orionClusterSampler } from './orion-nebula'
 import { nebulaBandSurfaceBrightness } from './wavelength-vision'
 
@@ -13,6 +13,8 @@ export { hasNebulaVolume, nebulaFrame }
 
 // How far beyond a mask's lit pixels a click still counts, in mask pixels.
 const MASK_HIT_PIXELS = 2
+/** The mask value (of 255) from which a shell picks: its bright arcs, not the faint glow across its inside. */
+const SHELL_HIT_VALUE = 64
 
 // Every nebula shares one slightly long exposure: puff opacity follows surface brightness, the Orion
 // Nebula's 6-arcmin peak (20.3 R mag/arcsec²) at full weight, with a gentle stretch like a processed
@@ -58,8 +60,8 @@ function nebulaPuffWriter(star: Star, observer: Vector3, count: number, position
 }
 
 /**
- * Whether a ray from the camera (unit direction) crosses the gas that a mask outlines: a lit pixel on the surface
- * of a shell or within the depth of a filled nebula. Its glow then picks a ring like Barnard's Loop, not only its center.
+ * Whether a ray from the camera (unit direction) crosses the gas that a mask outlines: a bright pixel on the
+ * surface of a shell or a lit one within the depth of a filled nebula. Its glow then picks a ring like Barnard's Loop, not only its center.
  */
 export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vector3, direction: Vector3) => boolean) | null {
   const { kind, mask, semi_axes_pc: axes, position_angle_deg } = star.nebula!.shape
@@ -71,7 +73,12 @@ export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vect
   // Steps of this length (pc) find every lit pixel the ray passes through.
   const kernel = MASK_HIT_PIXELS * Math.max(2 * axes[1] / rows, 2 * axes[2] / columns)
   const depthTolerance = kernel / axes[0]
-  const limits = [1 + depthTolerance, 1, 1]
+  // Simulated gas widens with depth around its frame's center, as drawn. In semi-axis units.
+  const frame = hasNebulaVolume(star) ? nebulaFrame(star) : null
+  const widening = frame ? axes[0] / (VIEW_DISTANCE * frame.radius) : 0
+  const middleU = frame ? frame.center.y / axes[1] : 0
+  const middleV = frame ? -frame.center.z / axes[2] : 0
+  const limits = [1 + depthTolerance, 1 + widening * (1 + Math.abs(middleU)), 1 + widening * (1 + Math.abs(middleV))]
   const start = [0, 0, 0]
   const slope = [0, 0, 0]
   const offset = new Vector3()
@@ -92,11 +99,13 @@ export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vect
     }
     for (let t = near; t <= far; t += kernel) {
       const d = start[0]! + t * slope[0]!
-      const u = start[1]! + t * slope[1]!
-      const v = start[2]! + t * slope[2]!
+      const scale = 1 + d * widening
+      const u = middleU + (start[1]! + t * slope[1]! - middleU) / scale
+      const v = middleV + (start[2]! + t * slope[2]! - middleV) / scale
+      if (Math.abs(u) > 1 || Math.abs(v) > 1) continue
       const row = Math.min(rows - 1, Math.max(0, Math.floor((u + 1) / 2 * rows)))
       const column = Math.min(columns - 1, Math.max(0, Math.floor((v + 1) / 2 * columns)))
-      if (values[row * columns + column] === 0) continue
+      if (values[row * columns + column]! < (kind === 'shell' ? SHELL_HIT_VALUE : 1)) continue
       const cap = Math.sqrt(Math.max(0, 1 - u * u - v * v))
       if (kind === 'shell' ? Math.abs(Math.abs(d) - cap) <= depthTolerance : Math.abs(d) <= Math.max(0.2, cap) + depthTolerance) return true
     }
@@ -105,9 +114,21 @@ export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vect
 }
 
 const VOLUME_EXPOSURE = 0.25
-/** In visible light these remnants are 60 to 1000 times fainter per patch of sky than Barnard’s Loop, so the map only hints at them. The card shows them in full. */
-const HARDLY_VISIBLE = ['g1-9p0-3', 'hoinga', 'monogem-ring']
-const HARDLY_VISIBLE_EXPOSURE = 0.1
+// The map dims what is fainter in visible light than Barnard's Loop (R mag/arcsec²), or its gas would look as bright.
+// Each magnitude costs less than the last, so even the faintest nebula stays visible. The card shows every nebula in full.
+const LOOP_MAG = 23.27
+const FAINT_FALLOFF = 0.6
+
+/** How a nebula shows on the map: the share of its light it keeps, and how bright that is beside Barnard's Loop, at most 1. */
+export function faintLight(star: Star): { share: number; level: number } {
+  const fainter = star.nebula!.surface_brightness_mag_arcsec2 - LOOP_MAG
+  if (fainter <= 0) return { share: 1, level: 1 }
+  const wanted = 1 / (1 + FAINT_FALLOFF * fainter)
+  // Every volume is stored with a brightness of its own. The fainter the nebula, the more of that is evened out, or the order would be lost.
+  const own = storedShine(star.id) / storedShine(LOOP_ID)
+  const share = Math.min(1, wanted * own ** (wanted * wanted - 1))
+  return { share, level: Math.min(1, share * own) }
+}
 
 /** Orion's young stars, kept inside its ellipsoid. */
 function orionPuffs(star: Star, observer: Vector3): PuffInstances {
@@ -153,7 +174,7 @@ export function nebulaPuffSource(star: Star, observer: Vector3): PuffSource {
     count,
     extent: { center: galacticToWorld(star), semiAxes: [first!, second!] },
     ...(hasCluster(star) && { get cluster() { return cluster ??= clusterPuffs(star, observer) } }),
-    volume: (shared) => createMapVolume(star, { center: galacticToWorld(star), ...nebulaBasis(galacticToWorld(star), observer, 0) }, shared, OFFSCREEN_DEPTH_RANGE, GAS_DEPTH_SCALE),
+    volume: (shared) => createMapVolume(star, { center: galacticToWorld(star), ...nebulaBasis(galacticToWorld(star), observer, 0) }, shared, OFFSCREEN_DEPTH_RANGE, GAS_DEPTH_SCALE, faintLight(star).level),
     exposure: (lift, band) => {
       const surfaceBrightness = nebulaBandSurfaceBrightness(star, band)
       if (surfaceBrightness === null) return 0
@@ -166,10 +187,9 @@ export function nebulaPuffSource(star: Star, observer: Vector3): PuffSource {
 export function createNebulaLayer(nebulae: readonly Star[], observer: Vector3, mode: StarColorMode, onRefined = () => {}): NebulaLayer {
   const sources = nebulae.map((nebula) => {
     const source = nebulaPuffSource(nebula, observer)
-    if (HARDLY_VISIBLE.includes(nebula.id)) {
-      const exposure = source.exposure!
-      source.exposure = (lift, band) => exposure(lift, band) * (band === 'visible' ? HARDLY_VISIBLE_EXPOSURE : 1)
-    }
+    const exposure = source.exposure!
+    const { share } = faintLight(nebula)
+    source.exposure = (lift, band) => exposure(lift, band) * (band === 'visible' ? share : 1)
     return source
   })
   // Three texels per nebula, shared by every gas and dust instance. Use the same

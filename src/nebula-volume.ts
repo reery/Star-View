@@ -32,6 +32,8 @@ interface VolumeFile {
     invented?: number
     /** First and last cells of the part that holds gas, along depth, north and west. Only these are kept in memory and looked through. */
     box: [Span, Span, Span]
+    /** Optical depth of the brighter parts seen from the Sun, for comparing nebulae. */
+    shine: number
   }
 }
 type Span = [number, number]
@@ -39,6 +41,12 @@ type Span = [number, number]
 const files = import.meta.glob<VolumeFile>('./data/nebula-volumes/*.json', { eager: true, import: 'default' })
 const images = import.meta.glob<string>('./data/nebula-volumes/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const path = (id: string) => `./data/nebula-volumes/${id}`
+
+/** How bright a nebula's gas is before the map's exposure. */
+export function storedShine(id: string): number {
+  const { gain = 1, gas } = files[`${path(id)}.json`]!
+  return gain * gas.shine
+}
 
 /** Safari on phones closes pages that take too much memory. */
 const TOUCH = !!globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches
@@ -75,6 +83,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   'lambda-orionis-nebula': [225, 30, 40],
   'pleiades-nebula': [40, -2, -3],
   'barnards-loop': [460, 65, 0],
+  'gum-nebula': [1050, 0, 0],
   'cygnus-x': [165, 0, 5],
   'sh-2-27': [330, 5, 5],
   'spica-nebula': [480, -10, 0],
@@ -266,6 +275,7 @@ const CLUSTER_OFFSETS: Record<string, readonly [number, number]> = {
 const clusterless: Record<string, string> = {
   'california-nebula': 'Xi Persei lights this gas from outside. It has no young cluster of its own to shine in X-rays.',
   [LOOP_ID]: 'The stars of Orion that light this shell are drawn on their own. It has no young cluster to shine in X-rays.',
+  'gum-nebula': 'Naos and Regor light this gas and are drawn on their own. It has no young cluster to shine in X-rays.',
   'sh-2-27': 'The runaway star Zeta Ophiuchi lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   'spica-nebula': 'Spica lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
   'sh-2-7': 'Delta Scorpii lights this gas and is drawn on its own. It has no young cluster to shine in X-rays.',
@@ -839,7 +849,7 @@ function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
 /** Where WISE is saturated or too coarse, and Herschel shows the dust. */
 const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID, 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula']
 /** Too small or too bright for either map, or lost before brighter clouds; their dust follows their light. */
-const dustLikeLight = ['southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
+const dustLikeLight = ['gum-nebula', 'southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
   'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
   'rcw-86', 'rx-j1713-3946', 'hoinga', 'monogem-ring', 'g1-9p0-3', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
   'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'skull-nebula', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
@@ -946,6 +956,7 @@ const marchShader = `
       uniform vec3 boxLow, boxHigh; // around the gas
       uniform float steps; // through the cube
       uniform float widening, absorption, exposure, alphaScale, photo;
+      uniform float level; // of a faint nebula beside Barnard's Loop, or 1
       uniform bool lit, dusty, natural;
       uniform vec3 naturalColors[3];
       uniform vec3 gasShort, gasLong, warmColor, coreColor;
@@ -1070,7 +1081,8 @@ const marchShader = `
         #ifdef CARD
           if (natural && invented == 0.) seen = naturally(seen);
         #else
-          if (natural) seen = naturally(seen);
+          // Faint nebulae are dimmed already, so the short exposure must not dim them once more: the fainter, the longer it is.
+          if (natural) seen = level * naturally(seen * (1.6 / level - .6));
         #endif
         return seen + shown * (mix(gasLong, gasShort, smoothstep(.1, 1.2, brightest)) * brightest + warmColor * light.a + coreColor * star);
       }
@@ -1325,10 +1337,10 @@ function dustMesh({ mesh }: VolumeMesh): Mesh<BoxGeometry, ShaderMaterial> {
 /** The volume in the nebula layer's half-resolution targets. `alphaScale`, `resolveGas` and `natural` are the layer's uniforms. */
 export function createMapVolume(
   star: Star, { center, lineOfSight, major }: { center: Vector3; lineOfSight: Vector3; major: Vector3 },
-  shared: { alphaScale: IUniform; resolveGas: IUniform; natural: IUniform }, depthRange: number, depthScale: number,
+  shared: { alphaScale: IUniform; resolveGas: IUniform; natural: IUniform }, depthRange: number, depthScale: number, level = 1,
 ): VolumeMesh & { dust?: Mesh } {
   const axis = Math.max(...star.nebula!.shape.semi_axes_pc)
-  const volume = volumeMesh(star, { ...shared, unitPc: { value: axis } }, `
+  const volume = volumeMesh(star, { ...shared, level: { value: level }, unitPc: { value: axis } }, `
       layout(location = 1) out vec4 distantLight;
       layout(location = 2) out vec4 highlights;
       uniform float unitPc;

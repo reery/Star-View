@@ -1,6 +1,5 @@
-import { projectConstellationPosition, type SkyPosition } from './constellations'
+import { projectConstellationPosition, type Point, type SkyPosition } from './constellations'
 
-type Point = { x: number; y: number }
 export interface ConstellationGridView {
   center: SkyPosition
   centerX: number

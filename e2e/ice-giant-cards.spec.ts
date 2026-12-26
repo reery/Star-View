@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 for (const planet of [
-  { id: 'uranus', temperature: '76 K', moons: ['Miranda', 'Ariel', 'Umbriel', 'Titania', 'Oberon'], imageWidth: 1080 },
-  { id: 'neptune', temperature: '72 K', moons: ['Naiad', 'Thalassa', 'Despina', 'Galatea', 'Larissa', 'Hippocamp', 'Proteus', 'Triton', 'Nereid'], imageWidth: 1080 },
+  { id: 'uranus', temperature: '−197 °C', moons: ['Miranda', 'Ariel', 'Umbriel', 'Titania', 'Oberon'], imageWidth: 1080 },
+  { id: 'neptune', temperature: '−201 °C', moons: ['Naiad', 'Thalassa', 'Despina', 'Galatea', 'Larissa', 'Hippocamp', 'Proteus', 'Triton', 'Nereid'], imageWidth: 1080 },
 ]) {
   test(`${planet.id} card supports globe comparison, Info and major moons`, { tag: '@mobile' }, async ({ page }, testInfo) => {
     const errors: string[] = []

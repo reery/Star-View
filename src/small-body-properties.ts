@@ -38,7 +38,7 @@ export function smallBodyPhysicalSpecs(body: SmallBodyDescription): PlanetSpec[]
     const value = measurement?.value
     return {
       id: key, label, value: value === undefined ? '—' : `${key === 'mass' ? scientificPlanetValue(value) : significant(value, 4)}${unit ? ` ${unit}` : ''}`,
-      comparison: '', earthRatios: value !== undefined && earthReference ? [value / earthReference] : undefined,
+      comparison: '', earthRatio: value !== undefined && earthReference ? value / earthReference : undefined,
       detail: measurement ? `${measurement.detail}${measurement.uncertainty ? ` Published uncertainty: ${measurement.uncertainty}.` : ''}` : 'No adopted measurement for this object. Unresolved system measurements are not assigned to an individual body.',
       sourceUrl: measurement?.source,
     }

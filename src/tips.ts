@@ -391,6 +391,26 @@ export function initializeTips(host: TipsHost, signal: AbortSignal): void {
     leaveTimer = window.setTimeout(leave, UNANSWERED_MS)
   }
 
+  /** Points a visitor who has never opened Filter at it, once; the tip about Filter then stays away. */
+  async function presentStart(): Promise<void> {
+    const wanted = () => enabled && !signal.aborted && !used('filter') && !shown.has('filter') && !uiHidden() && !blocked()
+      && ![...document.querySelectorAll('#inspector .dock-card')].some((card) => card.checkVisibility())
+    if (!wanted()) return
+    const modules = await Promise.all([import('./tutorial'), import('./tip-list')]).catch(() => undefined)
+    if (!modules || !wanted()) return
+    const [{ runTutorial }, { START_STEP }] = modules
+    shown.add('filter')
+    host.store('tips-shown', JSON.stringify([...shown]))
+    const opened = new AbortController()
+    signal.addEventListener('abort', () => opened.abort(), { once: true, signal: opened.signal })
+    // Opening Filter answers the tile. Uses are not noted while a tutorial tile is up, so this one is noted here.
+    element('filter-toggle').addEventListener('click', () => {
+      remember('filter')
+      opened.abort()
+    }, { once: true, signal: opened.signal })
+    runTutorial(host.tutorial, opened.signal, START_STEP, (source) => markUp(source) ?? [source])
+  }
+
   function hide(): void {
     clearTimeout(leaveTimer)
     tile.hidden = true
@@ -457,7 +477,17 @@ export function initializeTips(host: TipsHost, signal: AbortSignal): void {
   // Hide UI pauses the timer like a hidden page does, and showing the controls again resumes it.
   const hideUiObserver = new MutationObserver(() => uiHidden() ? pause() : resume())
   hideUiObserver.observe(document.documentElement, { attributeFilter: ['data-ui-hidden'] })
+  // The map is ready once its loading status first leaves.
+  const sceneStatus = element('scene-status')
+  const readyObserver = new MutationObserver(() => {
+    if (!sceneStatus.hidden) return
+    readyObserver.disconnect()
+    void presentStart()
+  })
+  if (sceneStatus.hidden) void presentStart()
+  else readyObserver.observe(sceneStatus, { attributeFilter: ['hidden'] })
   signal.addEventListener('abort', () => {
+    readyObserver.disconnect()
     hideUiObserver.disconnect()
     clearTimeout(timer)
     clearTimeout(leaveTimer)

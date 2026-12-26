@@ -15,30 +15,30 @@
     "catalog-work/object-designations/components.csv": "4e0c1bec3a3089dc6acc19a250b460c7a2876fcc0cfdf0b2595afe44f4166291",
     "catalog-work/object-designations/extended.csv": "be0a94ca2f5c7eedfe571c132594ca18ef13fa05cde1be586ee993499d4eea5d",
     "catalog-work/object-designations/iau-names.csv": "ad39e5c1a6ec5d47f1da6f4595647ed2f5f663408d3d6500124ddf04cac188c9",
-    "catalog-work/object-designations/preferred-names.json": "53ee67e0441e1d2c20bd686f07cc94d2f964b218f92f70680cd104c6e6fee4ca",
+    "catalog-work/object-designations/preferred-names.json": "be7a643e88b100900ba88b9f2afe76afaf867dc945f3d3e268fcc73665372c3e",
     "catalog-work/object-designations/simbad.csv": "d2f31fe2362ae8b8b56b672e93ab48e144457ed5795e3b90fb905ffc78bdea12",
-    "catalog-work/object-designations/source-manifest.json": "aedfda51be29f55efcfcb262b26fc221c4ee41e0438a5e8e9a06ef754a6728b9",
+    "catalog-work/object-designations/source-manifest.json": "9f1844b96d63bdeed551a464c3f56c7e4aa879509294ea83ffe745536e0d688d",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
-    "src/data/catalogs/naked-eye-stars/provenance.json": "8c4d8156a244fdb39e1d3a92fc04cbf945f0ff40d5e52fbbc5efd892eb8b3375",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "d05395b3e151f8f316f7affffe4007a7af0008ea46b1bcf53665f72191f7602e",
+    "src/data/catalogs/naked-eye-stars/provenance.json": "c4683f04ab36dfbf7a9fccebb5cb9c0578f954f828d1baf4469eb9777b271e34",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "1ecdebc8b4bc5bf9d5544cac2df56e2cd5ecd959ee3808d89183d8b42a28bffb",
     "src/data/catalogs/nearest-100/provenance.json": "c32564f5a16949c06056d6018449c8ec82fbb87c138517ac5688a88cbab56eea",
     "src/data/catalogs/nearest-100/stars.csv": "dae99fa3d1c61791ec1c03d953deb15428062b3b3ca4c041b53c470f2427dac5",
     "src/data/catalogs/nearest-1000/provenance.json": "1c8bcc1299ba7f051db32378b35a5939f191d396c02df5888f23d16428e817c3",
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/provenance.json": "8332a86f6a9f691256d12ae512e2c11cdf2482583e19ac4138f93f9cc472bedb",
     "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
-    "src/data/catalogs/western-constellation-stars/provenance.json": "5c1443833528a505c5f39fbe00ec109a74d93717b6dd6ba02be9b75e71542cda",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "7772845c7a03be2a16e884b8d30a025aa6143ff606723b6e508f4d3c2479db34",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "b362cc7b70d74dc206aebe88652c265367a2632dc2a116729039e433ee9c670e",
+    "src/data/catalogs/western-constellation-stars/provenance.json": "c9663b198860e2d9be3299ec4fdf4529cd4955eba2d525ba676be2228c35972b",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
-    "src/data/overlays/compact-remnants/objects.json": "6f9836c71e164027c111cb921a923e9781a7c8fde05292c9d26b40c8846e74b7",
+    "src/data/overlays/compact-remnants/objects.json": "cdeefbdf7b249eede00c75f82743aac726c6f9114d391fce87511a2cc6c6c4b4",
     "src/data/overlays/galaxies/objects.json": "3008621b4dc42f64273d5b66a66ef8d997fb1a2f8861599ca6f2a4126ee3a3f9",
     "src/data/overlays/molecular-clouds/objects.json": "75ce67f68192655fa1949b8ba001cb3f367d0e808f486ef41f540e3e15d9de79",
-    "src/data/overlays/nebulae/objects.json": "98561cec7930aeabfc022bfada927bd5e398cecefbdab80f0ae1a7eeef2ab023",
+    "src/data/overlays/nebulae/objects.json": "8e4cb4daf970b92431cc80036c2a056cce298de6be8d94e6b787ddc9f01cdb13",
     "src/data/overlays/star-clusters/objects.json": "425908467313075c8c86e2fce12724d803fe86fab7d9441e65e8fe1459627a95",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
-    "src/data/stellar-companions.json": "01175c8abb0975f6ccf25bfb48de99d51f1f9f578a113e845b63bab696f3d13e"
+    "src/data/stellar-companions.json": "2a445e42318bfde4a0bd6d0d9d5daae137b79336e3aa435c4f6eb4326d90a61b"
   },
   "objects": {
     "10pc-0029": {
@@ -4333,6 +4333,20 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "ab-aurigae": {
+      "name": "AB Aurigae",
+      "designations": [
+        "HD 31293",
+        "HIP 22910",
+        "2MASS J04554582+3033043",
+        "AB Aur",
+        "Gaia DR3 156917493449670656",
+        "Gaia DR4 156917493449670656"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "abell-31": {
       "name": "Abell 31",
       "designations": [
@@ -4350,6 +4364,17 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "PN A66   31"
+    },
+    "abell-31-central-star": {
+      "name": "Abell 31 central star",
+      "designations": [
+        "2MASS J08541316+0853531",
+        "Gaia DR3 597324024095840512",
+        "Gaia DR4 597324024095840512"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "abell-35": {
       "name": "Abell 35",
@@ -4383,6 +4408,18 @@
       ],
       "simbadId": "PN A66   36"
     },
+    "abell-36-central-star": {
+      "name": "Abell 36 central star",
+      "designations": [
+        "HIP 66732",
+        "2MASS J13404134-1952553",
+        "Gaia DR3 6292074655679874688",
+        "Gaia DR4 6292074655679874688"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "abell-7": {
       "name": "Abell 7",
       "designations": [
@@ -4398,6 +4435,17 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "PN A66    7"
+    },
+    "abell-7-central-star": {
+      "name": "Abell 7 central star",
+      "designations": [
+        "2MASS J05030752-1536227",
+        "Gaia DR3 2986220396462236032",
+        "Gaia DR4 2986220396462236032"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "alpha-centauri-a": {
       "name": "Alpha Centauri A",
@@ -4526,6 +4574,17 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "ant-nebula-central-star": {
+      "name": "Ant Nebula central star",
+      "designations": [
+        "2MASS J16171340-5159106",
+        "Gaia DR3 5934701559547878144",
+        "Gaia DR4 5934701559547878144"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "antlia-ii": {
       "name": "Antlia II",
       "designations": [
@@ -4555,6 +4614,25 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NAME Arches Cluster"
+    },
+    "bajamar-star-a": {
+      "name": "Bajamar Star A",
+      "designations": [
+        "2MASS J20555125+4352246",
+        "Bajamar Star",
+        "Gaia DR3 2162889493831375488",
+        "Gaia DR4 2162889493831375488"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bajamar-star-b": {
+      "name": "Bajamar Star B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "barnard-124": {
       "name": "Barnard 124",
@@ -4890,6 +4968,36 @@
       ],
       "simbadId": "NAME Barnard's star"
     },
+    "bd-13-4923-a": {
+      "name": "BD-13 4923 A",
+      "designations": [
+        "2MASS J18183272-1345119",
+        "BD-13 4923",
+        "Gaia DR3 4146612670266023040",
+        "Gaia DR4 4146612670269679232"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-13-4923-b": {
+      "name": "BD-13 4923 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-13-4927": {
+      "name": "BD-13 4927",
+      "designations": [
+        "2MASS J18184009-1345186",
+        "Gaia DR3 4146612494169472256",
+        "Gaia DR4 4146612494169472256"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "bd-17-588bc": {
       "name": "BD-17 588BC",
       "designations": [
@@ -4914,6 +5022,109 @@
         "src/data/catalogs/nearest-1000/stars.csv"
       ],
       "simbadId": "NAME BD-17 588BC"
+    },
+    "bd-p29-565": {
+      "name": "BD+29 565",
+      "designations": [
+        "HIP 16170",
+        "2MASS J03282090+2947573",
+        "Gaia DR3 120606568618290688",
+        "Gaia DR4 120606568618290688"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p30-549": {
+      "name": "BD+30 549",
+      "designations": [
+        "HIP 16243",
+        "2MASS J03291977+3124572",
+        "Gaia DR3 121406905707934464",
+        "Gaia DR4 121406905707934464"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p33-1025-a": {
+      "name": "BD+33 1025 A",
+      "designations": [
+        "2MASS J05224400+3326266",
+        "Gaia DR3 181174781544714880",
+        "Gaia DR4 181174781544714880"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p46-3474": {
+      "name": "BD+46 3474",
+      "designations": [
+        "2MASS J21532885+4715595",
+        "Gaia DR3 1974546106933956608",
+        "Gaia DR4 1974546106933956608"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p60-2522": {
+      "name": "BD+60 2522",
+      "designations": [
+        "2MASS J23204452+6111404",
+        "Gaia DR3 2014149897293278848",
+        "Gaia DR4 2014149897293278848"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p61-154": {
+      "name": "BD+61 154",
+      "designations": [
+        "HIP 3401",
+        "2MASS J00431825+6154402",
+        "Gaia DR3 427618149568528384",
+        "Gaia DR4 427618149568528384",
+        "V594 Cas"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p67-1300": {
+      "name": "BD+67 1300",
+      "designations": [
+        "2MASS J21162632+6815366",
+        "Gaia DR3 2222370083595582592",
+        "Gaia DR4 2222370083595582592"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p69-1231": {
+      "name": "BD+69 1231",
+      "designations": [
+        "2MASS J22132453+7015051",
+        "Gaia DR3 2229564527477739264",
+        "Gaia DR4 2229564527477739264"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p72-1018": {
+      "name": "BD+72 1018",
+      "designations": [
+        "2MASS J22090847+7253048",
+        "Gaia DR3 2230823060270073216",
+        "Gaia DR4 2230823060270073216"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "beehive-cluster": {
       "name": "Beehive Cluster",
@@ -7537,6 +7748,15 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "butterfly-nebula-central-star": {
+      "name": "Butterfly Nebula central star",
+      "designations": [
+        "Gaia DR4 5973805626185682432"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "cahlon-cloud-0": {
       "name": "MBM 12",
       "designations": [
@@ -8211,6 +8431,18 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "cats-eye-nebula-central-star": {
+      "name": "Cat’s Eye Nebula central star",
+      "designations": [
+        "HD 164963",
+        "2MASS J17583338+6637589",
+        "Gaia DR3 1633325248915154176",
+        "Gaia DR4 1633325248917020928"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "cats-paw-nebula": {
       "name": "Cat’s Paw Nebula",
       "designations": [
@@ -8313,6 +8545,44 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "LBN 094.20+08.02"
+    },
+    "cen-1a-a": {
+      "name": "CEN 1a A",
+      "designations": [
+        "2MASS J18202986-1610449",
+        "CEN 1a",
+        "Gaia DR3 4097815274778072832",
+        "Gaia DR4 4097815274778072832",
+        "Kleinmann’s Anonymous Star"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cen-1a-b": {
+      "name": "CEN 1a B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cen-1b-a": {
+      "name": "CEN 1b A",
+      "designations": [
+        "CEN 1b",
+        "Gaia DR3 4097815279072333568",
+        "Gaia DR4 4097815279072333568"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cen-1b-b": {
+      "name": "CEN 1b B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "centaurus-a": {
       "name": "Centaurus A",
@@ -147126,6 +147396,120 @@
         "src/data/overlays/compact-remnants/objects.json"
       ]
     },
+    "cyg-ob2-11": {
+      "name": "Cyg OB2-11",
+      "designations": [
+        "2MASS J20340850+4136592",
+        "Gaia DR3 2067888218857234304",
+        "Gaia DR4 2067888218857234304"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-12": {
+      "name": "Cyg OB2-12",
+      "designations": [
+        "HIP 101364",
+        "2MASS J20324096+4114291",
+        "Gaia DR3 2067782734461462912",
+        "Gaia DR4 2067782734461462912"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-22-a": {
+      "name": "Cyg OB2-22 A",
+      "designations": [
+        "2MASS J20330879+4113182",
+        "Cyg OB2-22",
+        "Gaia DR3 2067781905528395264",
+        "Gaia DR4 2067781905528395264"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-22-b": {
+      "name": "Cyg OB2-22 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-5-a": {
+      "name": "Cyg OB2-5 A",
+      "designations": [
+        "HIP 101341",
+        "2MASS J20322242+4118190",
+        "Cyg OB2-5",
+        "Gaia DR3 2067830941174418048",
+        "Gaia DR4 2067830941178220032",
+        "V729 Cyg"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-5-b": {
+      "name": "Cyg OB2-5 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-7": {
+      "name": "Cyg OB2-7",
+      "designations": [
+        "2MASS J20331411+4120218",
+        "Gaia DR3 2067785070923663104",
+        "Gaia DR4 2067785070923663104"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-8a-a": {
+      "name": "Cyg OB2-8A A",
+      "designations": [
+        "HIP 101425",
+        "2MASS J20331508+4118504",
+        "Cyg OB2-8A",
+        "Gaia DR3 2067784624247057920",
+        "Gaia DR4 2067784624247057920"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-8a-b": {
+      "name": "Cyg OB2-8A B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-9-a": {
+      "name": "Cyg OB2-9 A",
+      "designations": [
+        "HIP 101419",
+        "2MASS J20331074+4115081",
+        "Cyg OB2-9",
+        "Gaia DR3 2067783623515353728",
+        "Gaia DR4 2067783623515353728"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "cyg-ob2-9-b": {
+      "name": "Cyg OB2-9 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "cygnus-x": {
       "name": "Cygnus X",
       "designations": [
@@ -147368,6 +147752,28 @@
       ],
       "simbadId": "V* DG CVn"
     },
+    "dh-cephei-a": {
+      "name": "DH Cephei A",
+      "designations": [
+        "HD 215835",
+        "HIP 112470",
+        "2MASS J22465410+5805033",
+        "DH Cep",
+        "DH Cephei",
+        "Gaia DR3 2007416556811088768",
+        "Gaia DR4 2007416556811088768"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "dh-cephei-b": {
+      "name": "DH Cephei B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "draco-dwarf-galaxy": {
       "name": "Draco Dwarf Galaxy",
       "designations": [
@@ -147400,6 +147806,17 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "M  27"
+    },
+    "dumbbell-nebula-central-star": {
+      "name": "Dumbbell Nebula central star",
+      "designations": [
+        "Gaia DR3 1827256624493300096",
+        "Gaia DR4 1827256624493300096",
+        "NGC 6853 central star"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "dust-cloud-g0051p360": {
       "name": "LDN 169 Cloud",
@@ -151437,6 +151854,18 @@
       ],
       "simbadId": "GCIRS  7"
     },
+    "gd-561": {
+      "name": "GD 561",
+      "designations": [
+        "2MASS J23450226+8056596",
+        "Gaia DR3 2286296686066976896",
+        "Gaia DR4 2286296686066976896",
+        "WD 2342+806"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "gj-1001-c": {
       "name": "GJ 1001 C",
       "designations": [],
@@ -151629,6 +152058,22 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "gum-nebula": {
+      "name": "Gum Nebula",
+      "designations": [
+        "Gum 12"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "gv2003-n": {
+      "name": "[GV2003] N",
+      "designations": [],
+      "sources": [
+        "src/data/overlays/compact-remnants/objects.json"
+      ]
+    },
     "hd-100203a": {
       "name": "HD 100203A",
       "designations": [
@@ -151798,6 +152243,138 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "*  22 Crt A"
+    },
+    "hd-101131-a": {
+      "name": "HD 101131 A",
+      "designations": [
+        "HD 101131",
+        "HIP 56726",
+        "2MASS J11374844-6319235",
+        "Gaia DR3 5333580724244613760",
+        "Gaia DR4 5333580724244613760"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101131-b": {
+      "name": "HD 101131 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101190-a": {
+      "name": "HD 101190 A",
+      "designations": [
+        "HD 101190",
+        "HIP 56757",
+        "2MASS J11380992-6311486",
+        "Gaia DR3 5333958578283024000",
+        "Gaia DR4 5333958578283024000"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101190-b": {
+      "name": "HD 101190 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101191": {
+      "name": "HD 101191",
+      "designations": [
+        "2MASS J11381216-6323268",
+        "Gaia DR3 5333579556013463936",
+        "Gaia DR4 5333579556013463936"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101205-a": {
+      "name": "HD 101205 A",
+      "designations": [
+        "HD 101205",
+        "HIP 56769",
+        "Gaia DR4 5333579693452440576"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101205-b": {
+      "name": "HD 101205 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101223": {
+      "name": "HD 101223",
+      "designations": [
+        "2MASS J11382277-6312028",
+        "Gaia DR3 5333957788009701760",
+        "Gaia DR4 5333957788009701760"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101298": {
+      "name": "HD 101298",
+      "designations": [
+        "HIP 56833",
+        "2MASS J11390329-6325472",
+        "Gaia DR3 5333576326198296064",
+        "Gaia DR4 5333576326198296064"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101413-a": {
+      "name": "HD 101413 A",
+      "designations": [
+        "HD 101413",
+        "HIP 56890",
+        "2MASS J11394585-6328401",
+        "Gaia DR3 5333575398489755520",
+        "Gaia DR4 5333575398489755520"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101413-b": {
+      "name": "HD 101413 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101436-a": {
+      "name": "HD 101436 A",
+      "designations": [
+        "HD 101436",
+        "HIP 56897",
+        "2MASS J11394996-6328435",
+        "Gaia DR3 5333575329765910400",
+        "Gaia DR4 5333575329772473088"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-101436-b": {
+      "name": "HD 101436 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-102590a": {
       "name": "HD 102590A",
@@ -152933,6 +153510,30 @@
       ],
       "simbadId": "HD 145976A"
     },
+    "hd-147009": {
+      "name": "HD 147009",
+      "designations": [
+        "HIP 80019",
+        "2MASS J16200397-2002413",
+        "Gaia DR3 6244725905417556992",
+        "Gaia DR4 6244725905417556992"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-147103": {
+      "name": "HD 147103",
+      "designations": [
+        "HIP 80063",
+        "2MASS J16203026-2007037",
+        "Gaia DR3 6244711994020423424",
+        "Gaia DR4 6244711994020423424"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-147723": {
       "name": "CD-29 12513A",
       "designations": [
@@ -152964,6 +153565,18 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "CD-29 12513A"
+    },
+    "hd-147889": {
+      "name": "HD 147889",
+      "designations": [
+        "HIP 80462",
+        "2MASS J16252430-2427565",
+        "Gaia DR3 6049140417677195136",
+        "Gaia DR4 6049140417677195136"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-147933": {
       "name": "Rho Oph A",
@@ -153203,6 +153816,50 @@
       ],
       "simbadId": "HD 153221A"
     },
+    "hd-15558-a": {
+      "name": "HD 15558 A",
+      "designations": [
+        "HD 15558",
+        "HIP 11832",
+        "2MASS J02324253+6127215",
+        "Gaia DR3 465528726379402112",
+        "Gaia DR4 465528726379402112"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-15558-b": {
+      "name": "HD 15558 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-15570": {
+      "name": "HD 15570",
+      "designations": [
+        "HIP 11837",
+        "2MASS J02324940+6122420",
+        "Gaia DR3 465527523789596160",
+        "Gaia DR4 465527523789596160"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-15629": {
+      "name": "HD 15629",
+      "designations": [
+        "HIP 11891",
+        "2MASS J02332059+6131183",
+        "Gaia DR3 465535048571192704",
+        "Gaia DR4 465535048571192704"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-156717a": {
       "name": "HD 156717A",
       "designations": [
@@ -153308,6 +153965,54 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD 163433A"
+    },
+    "hd-164492-a": {
+      "name": "HD 164492 A",
+      "designations": [
+        "HD 164492",
+        "HIP 88333",
+        "2MASS J18022355-2301510",
+        "Gaia DR3 4069268658691324672",
+        "Gaia DR4 4069268658691324672"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-164492-b": {
+      "name": "HD 164492 B",
+      "designations": [
+        "Gaia DR3 4069268658698563840",
+        "Gaia DR4 4069268658698563840"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-164492-c-ca1": {
+      "name": "HD 164492 Ca1",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-164492-c-ca2": {
+      "name": "HD 164492 Ca2",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-164492-c-cb": {
+      "name": "HD 164492 Cb",
+      "designations": [
+        "HD 164492 C",
+        "Gaia DR3 4069268658698561664",
+        "Gaia DR4 4069268658698561664"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-164668": {
       "name": "95 Her B",
@@ -153444,6 +154149,45 @@
       ],
       "simbadId": "* tau Oph A"
     },
+    "hd-164816-a": {
+      "name": "HD 164816 A",
+      "designations": [
+        "HD 164816",
+        "2MASS J18035685-2418452",
+        "Gaia DR3 4066023415781257984",
+        "Gaia DR4 4066023415781257984"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-164816-b": {
+      "name": "HD 164816 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-165052-a": {
+      "name": "HD 165052 A",
+      "designations": [
+        "HD 165052",
+        "HIP 88581",
+        "2MASS J18051056-2423547",
+        "Gaia DR3 4066064956700837248",
+        "Gaia DR4 4066064956700837248"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-165052-b": {
+      "name": "HD 165052 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-165189": {
       "name": "CD-43 12272A",
       "designations": [
@@ -153491,6 +154235,25 @@
       ],
       "simbadId": "CD-43 12272B"
     },
+    "hd-165246-a": {
+      "name": "HD 165246 A",
+      "designations": [
+        "HD 165246",
+        "2MASS J18060468-2411437",
+        "Gaia DR3 4066063754109686016",
+        "Gaia DR4 4066063754109686016"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-165246-b": {
+      "name": "HD 165246 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-166233a": {
       "name": "73 Oph A",
       "designations": [
@@ -153507,6 +154270,84 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "*  73 Oph A"
+    },
+    "hd-168075-a": {
+      "name": "HD 168075 A",
+      "designations": [
+        "HD 168075",
+        "2MASS J18183604-1347364",
+        "Gaia DR3 4146599166888812032",
+        "Gaia DR4 4146599166888812032"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-168075-b": {
+      "name": "HD 168075 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-168076-a": {
+      "name": "HD 168076 A",
+      "designations": [
+        "HD 168076",
+        "2MASS J18183642-1348023",
+        "Gaia DR3 4146599132529067520",
+        "Gaia DR4 4146599132532748288"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-168076-b": {
+      "name": "HD 168076 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-168137-a": {
+      "name": "HD 168137 A",
+      "designations": [
+        "HD 168137",
+        "HIP 89750",
+        "2MASS J18185619-1348310",
+        "Gaia DR3 4146599682284818176",
+        "Gaia DR4 4146599682284818176"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-168137-b": {
+      "name": "HD 168137 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-168183-a": {
+      "name": "HD 168183 A",
+      "designations": [
+        "HD 168183",
+        "HIP 89753",
+        "2MASS J18185869-1359285",
+        "Gaia DR3 4146592707257808384",
+        "Gaia DR4 4146592707257808384"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-168183-b": {
+      "name": "HD 168183 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-169326": {
       "name": "HD 169326",
@@ -153712,6 +154553,73 @@
       ],
       "simbadId": "HD 173949A"
     },
+    "hd-17505-aa": {
+      "name": "HD 17505 Aa",
+      "designations": [
+        "HD 17505",
+        "HIP 13296",
+        "2MASS J02510801+6025037",
+        "Gaia DR3 464668186732616448",
+        "Gaia DR4 464668186732616448"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-17505-ab1": {
+      "name": "HD 17505 Ab1",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-17505-ab2": {
+      "name": "HD 17505 Ab2",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-17520-a": {
+      "name": "HD 17520 A",
+      "designations": [
+        "HD 17520",
+        "HIP 13308",
+        "2MASS J02511443+6023099",
+        "Gaia DR3 464574075398841472",
+        "Gaia DR4 464574075398841472"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-17520-b": {
+      "name": "HD 17520 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-176386-a": {
+      "name": "HD 176386 A",
+      "designations": [
+        "HD 176386",
+        "HIP 93425",
+        "2MASS J19013892-3653264",
+        "Gaia DR3 6731200603178623616",
+        "Gaia DR4 6731200603178623616"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-176386-b": {
+      "name": "HD 176386 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-179366a": {
       "name": "HD 179366A",
       "designations": [
@@ -153737,6 +154645,18 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD 179366B"
+    },
+    "hd-18326": {
+      "name": "HD 18326",
+      "designations": [
+        "HIP 13924",
+        "2MASS J02592316+6033595",
+        "Gaia DR3 466127062559750528",
+        "Gaia DR4 466127062559750528"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-18520": {
       "name": "Epsilon Ari A",
@@ -154182,6 +155102,18 @@
       ],
       "simbadId": "HD 198732A"
     },
+    "hd-198793": {
+      "name": "HD 198793",
+      "designations": [
+        "HIP 102858",
+        "2MASS J20501825+5647544",
+        "Gaia DR3 2189974657115562624",
+        "Gaia DR4 2189974657115562624"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-199223a": {
       "name": "HD 199223A",
       "designations": [
@@ -154197,6 +155129,18 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD 199223A"
+    },
+    "hd-199714": {
+      "name": "HD 199714",
+      "designations": [
+        "HIP 103428",
+        "2MASS J20571656+4817448",
+        "Gaia DR3 2167043105179065600",
+        "Gaia DR4 2167043105181866624"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-199766a": {
       "name": "Epsilon Equ A",
@@ -154308,6 +155252,26 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD 200614A"
+    },
+    "hd-200775-a": {
+      "name": "HD 200775 A",
+      "designations": [
+        "HD 200775",
+        "HIP 103763",
+        "2MASS J21013691+6809476",
+        "Gaia DR3 2270245431209611776",
+        "Gaia DR4 2270245431209611776"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-200775-b": {
+      "name": "HD 200775 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-20121a": {
       "name": "HD 20121A",
@@ -154546,6 +155510,18 @@
       ],
       "simbadId": "* ksi Cep B"
     },
+    "hd-210806": {
+      "name": "HD 210806",
+      "designations": [
+        "HIP 109389",
+        "2MASS J22094012+7323273",
+        "Gaia DR3 2278980192098276224",
+        "Gaia DR4 2278980192098276224"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-210960a": {
       "name": "41 Aqr A",
       "designations": [
@@ -154681,6 +155657,18 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD 216608A"
+    },
+    "hd-217086": {
+      "name": "HD 217086",
+      "designations": [
+        "HIP 113306",
+        "2MASS J22564717+6243376",
+        "Gaia DR3 2207291656008154112",
+        "Gaia DR4 2207291656008154112"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-217782a": {
       "name": "2 And A",
@@ -154911,6 +155899,41 @@
       ],
       "simbadId": "*  24 Tau"
     },
+    "hd-242908": {
+      "name": "HD 242908",
+      "designations": [
+        "HIP 25103",
+        "2MASS J05222930+3330503",
+        "Gaia DR3 181178389317231616",
+        "Gaia DR4 181178389317231616"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-242926": {
+      "name": "HD 242926",
+      "designations": [
+        "2MASS J05224009+3319093",
+        "Gaia DR3 181167218106890368",
+        "Gaia DR4 181167218106890368"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-242935-a": {
+      "name": "HD 242935 A",
+      "designations": [
+        "HD 242935",
+        "2MASS J05224654+3325111",
+        "Gaia DR3 181174025630477056",
+        "Gaia DR4 181174025630477056"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-24554": {
       "name": "32 Eri B",
       "designations": [
@@ -155008,6 +156031,29 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  25008"
+    },
+    "hd-254577": {
+      "name": "HD 254577",
+      "designations": [
+        "2MASS J06175438+2224329",
+        "Gaia DR3 3377009162805147136",
+        "Gaia DR4 3377009162805147136"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-26514": {
+      "name": "HD 26514",
+      "designations": [
+        "HIP 19634",
+        "2MASS J04122501+2334283",
+        "Gaia DR3 149763929068330496",
+        "Gaia DR4 149763929068330496"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-26722a": {
       "name": "47 Tau A",
@@ -155112,6 +156158,26 @@
       ],
       "simbadId": "* tet Ret A"
     },
+    "hd-281159-a": {
+      "name": "HD 281159 A",
+      "designations": [
+        "HD 281159",
+        "HIP 17465",
+        "2MASS J03443419+3209462",
+        "Gaia DR3 216681443680872704",
+        "Gaia DR4 216681443680872704"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-281159-b": {
+      "name": "HD 281159 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-28446a": {
       "name": "1 Cam A",
       "designations": [
@@ -155138,6 +156204,40 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "*   1 Cam A"
+    },
+    "hd-290861": {
+      "name": "HD 290861",
+      "designations": [
+        "HIP 27309",
+        "2MASS J05470791+0017559",
+        "Gaia DR3 3219205978378160512",
+        "Gaia DR4 3219205978378160512"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-303308": {
+      "name": "HD 303308",
+      "designations": [
+        "Gaia DR3 5350358683250920704",
+        "Gaia DR4 5350358683250920704"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-30378": {
+      "name": "HD 30378",
+      "designations": [
+        "HIP 22314",
+        "2MASS J04482274+2946227",
+        "Gaia DR3 158401834147095680",
+        "Gaia DR4 158401834147095680"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-31662a": {
       "name": "HD 31662A",
@@ -155177,6 +156277,40 @@
       ],
       "simbadId": "HD  31925A"
     },
+    "hd-319699": {
+      "name": "HD 319699",
+      "designations": [
+        "2MASS J17193042-3542362",
+        "Gaia DR3 5975481144442221696",
+        "Gaia DR4 5975481144442221696"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-319702": {
+      "name": "HD 319702",
+      "designations": [
+        "2MASS J17205061-3551459",
+        "Gaia DR3 5975286256001980416",
+        "Gaia DR4 5975286256001980416"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-319703-a": {
+      "name": "HD 319703 A",
+      "designations": [
+        "HD 319703",
+        "2MASS J17194616-3605522",
+        "Gaia DR3 5975275948080310272",
+        "Gaia DR4 5975275948082394624"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-33646a": {
       "name": "HD 33646A",
       "designations": [
@@ -155192,6 +156326,19 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  33646A"
+    },
+    "hd-34454": {
+      "name": "HD 34454",
+      "designations": [
+        "HIP 24716",
+        "2MASS J05180410+1325039",
+        "Gaia DR3 3388645603596932352",
+        "Gaia DR4 3388645603596932352",
+        "V1057 Ori"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-36351a": {
       "name": "n01 Ori A",
@@ -155242,6 +156389,38 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  36408B"
+    },
+    "hd-36412-a": {
+      "name": "HD 36412 A",
+      "designations": [
+        "HD 36412",
+        "HIP 25863",
+        "2MASS J05311841-0542134",
+        "Gaia DR3 3209398648192413440",
+        "Gaia DR4 3209398648192413440"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-36412-b": {
+      "name": "HD 36412 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-36540": {
+      "name": "HD 36540",
+      "designations": [
+        "HIP 25954",
+        "2MASS J05321482-0431061",
+        "Gaia DR3 3209813301515219968",
+        "Gaia DR4 3209813301515219968"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-37016a": {
       "name": "HD 37016A",
@@ -155349,6 +156528,28 @@
       ],
       "simbadId": "* tet02 Ori B"
     },
+    "hd-37140": {
+      "name": "HD 37140",
+      "designations": [
+        "2MASS J05361876-0018132",
+        "Gaia DR3 3217810049583742848",
+        "Gaia DR4 3217810049583742848"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-37424": {
+      "name": "HD 37424",
+      "designations": [
+        "2MASS J05394439+2746511",
+        "Gaia DR3 3441732292729818752",
+        "Gaia DR4 3441732292729818752"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-37479": {
       "name": "Sigma Ori E",
       "designations": [
@@ -155402,6 +156603,65 @@
       ],
       "simbadId": "* sig Ori E"
     },
+    "hd-37674": {
+      "name": "HD 37674",
+      "designations": [
+        "HIP 26683",
+        "2MASS J05401352-0127452",
+        "Gaia DR3 3217426388745056896",
+        "Gaia DR4 3217426388745056896"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-37903": {
+      "name": "HD 37903",
+      "designations": [
+        "HIP 26816",
+        "2MASS J05413838-0215324",
+        "Gaia DR3 3216478266124377984",
+        "Gaia DR4 3216478266124377984"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-38087": {
+      "name": "HD 38087",
+      "designations": [
+        "HIP 26939",
+        "2MASS J05430057-0218454",
+        "Gaia DR3 3216556606326986112",
+        "Gaia DR4 3216556606326986112"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-38563-a": {
+      "name": "HD 38563 A",
+      "designations": [
+        "HD 290862",
+        "Gaia DR3 3219148876788465024",
+        "Gaia DR4 3219148876788465024"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-38563-b": {
+      "name": "HD 38563 B",
+      "designations": [
+        "HD 38563",
+        "2MASS J05464338+0004359",
+        "Gaia DR3 3219148876788783488",
+        "Gaia DR4 3219148876788783488"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-39007a": {
       "name": "HD 39007A",
       "designations": [
@@ -155444,6 +156704,18 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  40369A"
+    },
+    "hd-42088": {
+      "name": "HD 42088",
+      "designations": [
+        "HIP 29216",
+        "2MASS J06093957+2029153",
+        "Gaia DR3 3375202836997950592",
+        "Gaia DR4 3375202836997950592"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-4294a": {
       "name": "HD 4294A",
@@ -155513,6 +156785,26 @@
       ],
       "simbadId": "HD   4338A"
     },
+    "hd-44179-a": {
+      "name": "HD 44179 A",
+      "designations": [
+        "HD 44179",
+        "HIP 30089",
+        "2MASS J06195821-1038146",
+        "Gaia DR3 3001477146793228288",
+        "Gaia DR4 3001477151091029888"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-44179-b": {
+      "name": "HD 44179 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-44472a": {
       "name": "HD 44472A",
       "designations": [
@@ -155572,6 +156864,72 @@
       ],
       "simbadId": "HD  45871A"
     },
+    "hd-46056": {
+      "name": "HD 46056",
+      "designations": [
+        "2MASS J06312087+0450038",
+        "Gaia DR3 3131327653265432704",
+        "Gaia DR4 3131327653265432704"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-46149-a": {
+      "name": "HD 46149 A",
+      "designations": [
+        "HD 46149",
+        "HIP 31128",
+        "2MASS J06315253+0501591",
+        "Gaia DR3 3131385205826979200",
+        "Gaia DR4 3131385205826979200"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-46149-b": {
+      "name": "HD 46149 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-46150": {
+      "name": "HD 46150",
+      "designations": [
+        "HIP 31130",
+        "2MASS J06315551+0456343",
+        "Gaia DR3 3131335693444047232",
+        "Gaia DR4 3131335693444047232"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-46202": {
+      "name": "HD 46202",
+      "designations": [
+        "2MASS J06321047+0457597",
+        "Gaia DR3 3131336896034833536",
+        "Gaia DR4 3131336896034833536"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-46223": {
+      "name": "HD 46223",
+      "designations": [
+        "HIP 31149",
+        "2MASS J06320931+0449246",
+        "Gaia DR3 3131331054879415680",
+        "Gaia DR4 3131331054879415680"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-46273a": {
       "name": "HD 46273A",
       "designations": [
@@ -155603,6 +156961,18 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  46273B"
+    },
+    "hd-46485": {
+      "name": "HD 46485",
+      "designations": [
+        "HIP 31303",
+        "2MASS J06335094+0431316",
+        "Gaia DR3 3130556139698032512",
+        "Gaia DR4 3130556139698032512"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-47144a": {
       "name": "HD 47144A",
@@ -155779,11 +157149,66 @@
       ],
       "simbadId": "HD  49662A"
     },
+    "hd-5005-a": {
+      "name": "HD 5005 A",
+      "designations": [
+        "HD 5005",
+        "HIP 4121",
+        "2MASS J00524924+5637394",
+        "Gaia DR3 423818404880147456",
+        "Gaia DR4 423818404880147456"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-5005-b": {
+      "name": "HD 5005 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-5005-c": {
+      "name": "HD 5005 C",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-5005-d": {
+      "name": "HD 5005 D",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-50281-bb": {
       "name": "HD 50281 Bb",
       "designations": [],
       "sources": [
         "src/data/catalogs/nearest-1000/stars.csv"
+      ]
+    },
+    "hd-53367-a": {
+      "name": "HD 53367 A",
+      "designations": [
+        "HD 53367",
+        "HIP 34116",
+        "2MASS J07042551-1027156",
+        "Gaia DR3 3046530911350220416",
+        "Gaia DR4 3046530911350220416",
+        "V750 Mon"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-53367-b": {
+      "name": "HD 53367 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
     "hd-53921a": {
@@ -156048,6 +157473,18 @@
       ],
       "simbadId": "NAME HD 62264AB"
     },
+    "hd-627": {
+      "name": "HD 627",
+      "designations": [
+        "HIP 876",
+        "2MASS J00104636+5846102",
+        "Gaia DR3 422992912164283776",
+        "Gaia DR4 422992912164283776"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-63336a": {
       "name": "5 Pup A",
       "designations": [
@@ -156123,6 +157560,18 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  68895A"
+    },
+    "hd-68982": {
+      "name": "HD 68982",
+      "designations": [
+        "HIP 40265",
+        "2MASS J08132229-3826181",
+        "Gaia DR3 5540761975127277568",
+        "Gaia DR4 5540761975127277568"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-69445a": {
       "name": "HD 69445A",
@@ -156675,6 +158124,113 @@
       ],
       "simbadId": "HD  92463"
     },
+    "hd-93128": {
+      "name": "HD 93128",
+      "designations": [
+        "2MASS J10435441-5932574",
+        "Gaia DR3 5350363807162637696",
+        "Gaia DR4 5350363807162637696"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93129-aa": {
+      "name": "HD 93129 Aa",
+      "designations": [
+        "HD 93129",
+        "2MASS J10435748-5932514",
+        "Gaia DR3 5350363910256783488",
+        "Gaia DR4 5350363910256783488"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93129-ab": {
+      "name": "HD 93129 Ab",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93129-b": {
+      "name": "HD 93129 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93204": {
+      "name": "HD 93204",
+      "designations": [
+        "2MASS J10443233-5944309",
+        "Gaia DR3 5350357205782177664",
+        "Gaia DR4 5350357205782177664"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93205-a": {
+      "name": "HD 93205 A",
+      "designations": [
+        "HD 93205",
+        "2MASS J10443374-5944154",
+        "Gaia DR3 5350357313186767104",
+        "Gaia DR4 5350357313186767104"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93205-b": {
+      "name": "HD 93205 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93250-a": {
+      "name": "HD 93250 A",
+      "designations": [
+        "HD 93250",
+        "HIP 52558",
+        "2MASS J10444501-5933547",
+        "Gaia DR3 5350383460949215232",
+        "Gaia DR4 5350383460949215232"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93250-b": {
+      "name": "HD 93250 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93403-a": {
+      "name": "HD 93403 A",
+      "designations": [
+        "HD 93403",
+        "HIP 52628",
+        "2MASS J10454411-5924281",
+        "Gaia DR3 5350391535488119552",
+        "Gaia DR4 5350391535488119552"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-93403-b": {
+      "name": "HD 93403 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-93779a": {
       "name": "Delta1 Cha A",
       "designations": [
@@ -156951,6 +158507,64 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "NGC  7293"
+    },
+    "helix-nebula-central-star": {
+      "name": "Helix Nebula central star",
+      "designations": [
+        "2MASS J22293854-2050136",
+        "Gaia DR3 6628874205642084224",
+        "Gaia DR4 6628874205642084224",
+        "NGC 7293 central star",
+        "WD 2226-210"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hen-2-104-a": {
+      "name": "Hen 2-104 A",
+      "designations": [
+        "2MASS J14115206-5126241",
+        "Gaia DR3 6089564718596906880",
+        "Gaia DR4 6089564718596906880",
+        "Hen 2-104"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hen-2-104-b": {
+      "name": "Hen 2-104 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "herschel-36-aa": {
+      "name": "Herschel 36 Aa",
+      "designations": [
+        "2MASS J18034033-2422427",
+        "Gaia DR3 4066021251120282496",
+        "Gaia DR4 4066021251120282496",
+        "Herschel 36"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "herschel-36-ab1": {
+      "name": "Herschel 36 Ab1",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "herschel-36-ab2": {
+      "name": "Herschel 36 Ab2",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hinds-variable-nebula": {
       "name": "Hind's Variable Nebula",
@@ -344147,8 +345761,9 @@
       "simbadId": "HD  93344"
     },
     "hip-52526": {
-      "name": "HD 93206",
+      "name": "QZ Carinae",
       "designations": [
+        "HD 93206",
         "HD 93206A",
         "HIP 52526",
         "1eRASS J104422.8-595936",
@@ -344198,6 +345813,7 @@
       ],
       "sources": [
         "catalog-work/naked-eye-stars/simbad.csv",
+        "https://en.wikipedia.org/wiki/QZ_Carinae",
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  93206"
@@ -482154,6 +483770,15 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "hourglass-nebula-central-star": {
+      "name": "Hourglass Nebula central star",
+      "designations": [
+        "Gaia DR4 5851342841411810304"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hr-1704": {
       "name": "HD 33948",
       "designations": [
@@ -482979,6 +484604,28 @@
       ],
       "simbadId": "IC   63"
     },
+    "in-comae-berenices-a": {
+      "name": "IN Comae Berenices A",
+      "designations": [
+        "HD 112313",
+        "HIP 63087",
+        "2MASS J12553374+2553308",
+        "Gaia DR3 3958428334589607552",
+        "Gaia DR4 3958428334589607552",
+        "IN Com",
+        "IN Comae Berenices"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "in-comae-berenices-b": {
+      "name": "IN Comae Berenices B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "iota-oct-a": {
       "name": "Iota Oct A",
       "designations": [
@@ -483065,6 +484712,16 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "PN IsWe    1"
+    },
+    "iswe-1-central-star": {
+      "name": "IsWe 1 central star",
+      "designations": [
+        "Gaia DR3 250358801943821952",
+        "Gaia DR4 250358801943821952"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "kappa1-scl-a": {
       "name": "Kappa1 Scl A",
@@ -488444,6 +490101,17 @@
       ],
       "simbadId": "M  76"
     },
+    "little-dumbbell-nebula-central-star": {
+      "name": "Little Dumbbell Nebula central star",
+      "designations": [
+        "2MASS J01421963+5134304",
+        "Gaia DR3 406328443354164480",
+        "Gaia DR4 406328443354164480"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "lobster-nebula": {
       "name": "Lobster Nebula",
       "designations": [
@@ -488916,6 +490584,17 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "ls-v-p46-21": {
+      "name": "LS V +46 21",
+      "designations": [
+        "2MASS J04432127+4642059",
+        "Gaia DR3 254092090595748096",
+        "Gaia DR4 254092090595748096"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "lspm-j0754p0832": {
       "name": "LSPM J0754+0832",
       "designations": [
@@ -489077,6 +490756,28 @@
       ],
       "simbadId": "G 272-61B"
     },
+    "lw-hydrae-a": {
+      "name": "LW Hydrae A",
+      "designations": [
+        "HIP 62905",
+        "2MASS J12533279-2252224",
+        "BD-22 3467",
+        "Gaia DR3 3499149202247569536",
+        "Gaia DR4 3499149202247569536",
+        "LW Hya",
+        "LW Hydrae"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "lw-hydrae-b": {
+      "name": "LW Hydrae B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "m1-67": {
       "name": "M1-67",
       "designations": [
@@ -489137,6 +490838,36 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "PN A66   21"
+    },
+    "medusa-nebula-central-star": {
+      "name": "Medusa Nebula central star",
+      "designations": [
+        "2MASS J07290269+1314483",
+        "Gaia DR3 3163546505053645056",
+        "Gaia DR4 3163546505053645056"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "melnick-34-a": {
+      "name": "Melnick 34 A",
+      "designations": [
+        "2MASS J05384424-6906058",
+        "Gaia DR3 4657685534828257792",
+        "Gaia DR4 4657685534828257792",
+        "Melnick 34"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "melnick-34-b": {
+      "name": "Melnick 34 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "messier-105": {
       "name": "Messier 105",
@@ -489677,6 +491408,17 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "mwp-1-central-star": {
+      "name": "MWP 1 central star",
+      "designations": [
+        "2MASS J21170827+3412274",
+        "Gaia DR3 1855295171732158080",
+        "Gaia DR4 1855295171732158080"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "needle-galaxy": {
       "name": "Needle Galaxy",
       "designations": [
@@ -489732,6 +491474,27 @@
       ],
       "simbadId": "NGC  1360"
     },
+    "ngc-1360-central-star-a": {
+      "name": "NGC 1360 central star A",
+      "designations": [
+        "HIP 16566",
+        "2MASS J03331464-2552180",
+        "CPD-26 389",
+        "Gaia DR3 5084896688945791232",
+        "Gaia DR4 5084896688945791232",
+        "NGC 1360 central star"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ngc-1360-central-star-b": {
+      "name": "NGC 1360 central star B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "ngc-147": {
       "name": "NGC 147",
       "designations": [
@@ -489778,6 +491541,13 @@
       ],
       "simbadId": "NGC  2023"
     },
+    "ngc-2024-irs-2b": {
+      "name": "NGC 2024 IRS 2b",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "ngc-2071": {
       "name": "NGC 2071",
       "designations": [
@@ -489802,6 +491572,27 @@
       ],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "ngc-2392-central-star-a": {
+      "name": "NGC 2392 central star A",
+      "designations": [
+        "HD 59088",
+        "HIP 36369",
+        "2MASS J07291076+2054424",
+        "Eskimo Nebula central star",
+        "Gaia DR3 865037169677723904",
+        "Gaia DR4 865037169677723904"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ngc-2392-central-star-b": {
+      "name": "NGC 2392 central star B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
     "ngc-2403": {
@@ -489847,6 +491638,24 @@
       ],
       "sources": [
         "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-3132-central-star-a": {
+      "name": "HD 87877",
+      "designations": [
+        "2MASS J10070176-4026111",
+        "Gaia DR3 5420219732228461184",
+        "Gaia DR4 5420219732228461184"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ngc-3132-central-star-b": {
+      "name": "Southern Ring Nebula central star",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
     "ngc-3532": {
@@ -489898,6 +491707,45 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NGC  3603"
+    },
+    "ngc-3603-a1-a": {
+      "name": "NGC 3603-A1a",
+      "designations": [
+        "HD 97950",
+        "HD 97950 A1",
+        "2MASS J11150734-6115384",
+        "Gaia DR3 5337418019842027648",
+        "Gaia DR4 5337418019853102848",
+        "NGC 3603-A1"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ngc-3603-a1-b": {
+      "name": "NGC 3603-A1b",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ngc-3603-b": {
+      "name": "NGC 3603-B",
+      "designations": [
+        "HD 97950 B"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ngc-3603-c": {
+      "name": "NGC 3603-C",
+      "designations": [
+        "HD 97950 C"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "ngc-3603-nebula": {
       "name": "NGC 3603 Nebula",
@@ -490252,6 +492100,17 @@
       ],
       "simbadId": "M  97"
     },
+    "owl-nebula-central-star": {
+      "name": "Owl Nebula central star",
+      "designations": [
+        "2MASS J11144772+5501085",
+        "Gaia DR3 843950873117830528",
+        "Gaia DR4 843950873117830528"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "pa-30": {
       "name": "Pa 30",
       "designations": [
@@ -490304,6 +492163,17 @@
       "designations": [],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "pfp-1-central-star": {
+      "name": "PFP 1 central star",
+      "designations": [
+        "2MASS J07221769-0621459",
+        "Gaia DR3 3058094200264637312",
+        "Gaia DR4 3058094200264637312"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
     "phoenix-dwarf": {
@@ -490376,6 +492246,44 @@
       ],
       "sources": [
         "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "pismis-24-1-ne1": {
+      "name": "Pismis 24-1 NE1",
+      "designations": [
+        "HD 319718",
+        "2MASS J17244349-3411570",
+        "Gaia DR3 5976051202557751552",
+        "Gaia DR4 5976051202557751552",
+        "Pismis 24-1"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "pismis-24-1-ne2": {
+      "name": "Pismis 24-1 NE2",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "pismis-24-1-sw": {
+      "name": "Pismis 24-1 SW",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "pismis-24-17": {
+      "name": "Pismis 24-17",
+      "designations": [
+        "2MASS J17244473-3412027",
+        "Gaia DR3 5976057082372349568",
+        "Gaia DR4 5976057082372349568"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
     "pistol-nebula": {
@@ -496681,6 +498589,17 @@
       ],
       "simbadId": "PN PuWe    1"
     },
+    "puwe-1-central-star": {
+      "name": "PuWe 1 central star",
+      "designations": [
+        "2MASS J06193395+5536438",
+        "Gaia DR3 997854527884948992",
+        "Gaia DR4 997854527884948992"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "quintuplet-cluster": {
       "name": "Quintuplet Cluster",
       "designations": [
@@ -496696,6 +498615,24 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NAME Quintuplet Cluster"
+    },
+    "qx-puppis-a": {
+      "name": "QX Puppis A",
+      "designations": [
+        "OH 231.8+4.2",
+        "QX Pup",
+        "QX Puppis"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "qx-puppis-b": {
+      "name": "QX Puppis B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "r136": {
       "name": "R136",
@@ -496757,6 +498694,55 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ],
       "simbadId": "BAT99 108"
+    },
+    "r136a2": {
+      "name": "R136a2",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "r136a3": {
+      "name": "R136a3",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "r136b": {
+      "name": "R136b",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "r136c": {
+      "name": "R136c",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "r145-a": {
+      "name": "R145 A",
+      "designations": [
+        "HD 269928",
+        "2MASS J05385706-6906055",
+        "Gaia DR3 4657685500468567040",
+        "Gaia DR4 4657685500468567040",
+        "R145",
+        "RMC 145"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "r145-b": {
+      "name": "R145 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "rcw-49": {
       "name": "RCW 49",
@@ -496838,6 +498824,17 @@
       ],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "ring-nebula-central-star": {
+      "name": "Ring Nebula central star",
+      "designations": [
+        "Gaia DR3 2090486618786534784",
+        "Gaia DR4 2090486618786534784",
+        "NGC 6720 central star"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
     "rosette-nebula": {
@@ -497263,6 +499260,29 @@
       ],
       "simbadId": "RX J2155.3+5938"
     },
+    "ry-tauri": {
+      "name": "RY Tauri",
+      "designations": [
+        "HD 283571",
+        "HIP 20387",
+        "Gaia DR4 164551162164119424",
+        "RY Tau"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "s106-ir": {
+      "name": "S106 IR",
+      "designations": [
+        "2MASS J20272677+3722477",
+        "Gaia DR3 2057825007406686208",
+        "Gaia DR4 2057825007406686208"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "s2": {
       "name": "S2",
       "designations": [
@@ -497343,6 +499363,17 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "sao-244567": {
+      "name": "SAO 244567",
+      "designations": [
+        "2MASS J17162107-5929233",
+        "Gaia DR3 5915762510400725760",
+        "Gaia DR4 5915762510400725760"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "saturn-nebula": {
       "name": "Saturn Nebula",
       "designations": [
@@ -497359,6 +499390,18 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "NGC  7009"
+    },
+    "saturn-nebula-central-star": {
+      "name": "Saturn Nebula central star",
+      "designations": [
+        "HD 200516",
+        "2MASS J21041080-1121483",
+        "Gaia DR3 6889338034837425920",
+        "Gaia DR4 6889338034837425920"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "scorpius-x-1": {
       "name": "Scorpius X-1",
@@ -497714,6 +499757,17 @@
       ],
       "simbadId": "SH  2-68"
     },
+    "sh-2-68-central-star": {
+      "name": "Sh 2-68 central star",
+      "designations": [
+        "2MASS J18245841+0051359",
+        "Gaia DR3 4276328581046447104",
+        "Gaia DR4 4276328581046447104"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "sh-2-7": {
       "name": "Sh 2-7",
       "designations": [
@@ -497968,6 +500022,35 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "NGC   246"
+    },
+    "skull-nebula-central-star-a": {
+      "name": "Skull Nebula central star A",
+      "designations": [
+        "HIP 3678",
+        "2MASS J00470333-1152189",
+        "Gaia DR3 2376592910265354368",
+        "Gaia DR4 2376592910265354368",
+        "NGC 246 central star",
+        "Skull Nebula central star",
+        "WD 0044-121"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "skull-nebula-central-star-b": {
+      "name": "Skull Nebula central star B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "skull-nebula-central-star-c": {
+      "name": "Skull Nebula central star C",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "small-magellanic-cloud": {
       "name": "Small Magellanic Cloud",
@@ -498224,6 +500307,39 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "t-tauri-n": {
+      "name": "T Tauri N",
+      "designations": [
+        "HD 284419",
+        "HIP 20390",
+        "2MASS J04215943+1932063",
+        "Gaia DR3 48192969034959232",
+        "Gaia DR4 48192969034959232",
+        "T Tau N",
+        "T Tauri"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "t-tauri-sa": {
+      "name": "T Tauri Sa",
+      "designations": [
+        "T Tau Sa"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "t-tauri-sb": {
+      "name": "T Tauri Sb",
+      "designations": [
+        "T Tau Sb"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "tadpole-nebula": {
       "name": "Tadpole Nebula",
       "designations": [
@@ -498347,6 +500463,17 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "IC 2220"
+    },
+    "ton-320": {
+      "name": "Ton 320",
+      "designations": [
+        "2MASS J08270553+3130085",
+        "Gaia DR3 708990321934310784",
+        "Gaia DR4 708990321934310784"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "trapezium-theta1-orionis-a": {
       "name": "Theta1 Orionis A",
@@ -498723,6 +500850,52 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "twin-jet-nebula-central-star-a": {
+      "name": "Twin Jet Nebula central star A",
+      "designations": [
+        "2MASS J17053796-1008325",
+        "Gaia DR3 4335188603873318656",
+        "Gaia DR4 4335188603873318656",
+        "Twin Jet Nebula central star"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "twin-jet-nebula-central-star-b": {
+      "name": "Twin Jet Nebula central star B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ty-coronae-australis-a": {
+      "name": "TY Coronae Australis A",
+      "designations": [
+        "2MASS J19014081-3652337",
+        "Gaia DR3 6731200706257840384",
+        "Gaia DR4 6731200706257840384",
+        "TY Coronae Australis",
+        "TY CrA"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ty-coronae-australis-b": {
+      "name": "TY Coronae Australis B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "ty-coronae-australis-c": {
+      "name": "TY Coronae Australis C",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "tyc-6514-1745-1": {
       "name": "TYC 6514-1745-1",
       "designations": [
@@ -498909,6 +501082,29 @@
       ],
       "simbadId": "V* UY Sct"
     },
+    "v1610-cygni": {
+      "name": "V1610 Cygni",
+      "designations": [
+        "CRL 2688",
+        "V1610 Cyg"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "v2112-ophiuchi": {
+      "name": "V2112 Ophiuchi",
+      "designations": [
+        "HD 156697",
+        "HIP 84704",
+        "2MASS J17185279+0605077",
+        "Gaia DR3 4393468252064063616",
+        "Gaia DR4 4393468252064063616"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "v404-cygni": {
       "name": "V404 Cygni",
       "designations": [
@@ -498953,6 +501149,20 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "v496-persei": {
+      "name": "V496 Persei",
+      "designations": [
+        "HD 22114",
+        "HIP 16724",
+        "2MASS J03351187+3800546",
+        "Gaia DR3 222849914367767040",
+        "Gaia DR4 222849914367767040",
+        "V496 Per"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "v838-monocerotis": {
       "name": "V838 Monocerotis",
       "designations": [
@@ -498971,6 +501181,20 @@
       ],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "v901-orionis": {
+      "name": "V901 Orionis",
+      "designations": [
+        "HD 37776",
+        "HIP 26742",
+        "2MASS J05405637-0130257",
+        "Gaia DR3 3217413606922372992",
+        "Gaia DR4 3217413606922372992",
+        "V901 Ori"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
     "vdb-1": {
@@ -499349,6 +501573,36 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "vfts-102": {
+      "name": "VFTS 102",
+      "designations": [
+        "2MASS J05373924-6909510",
+        "Gaia DR3 4657690169119005312",
+        "Gaia DR4 4657690169119005312"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "vfts-352-a": {
+      "name": "VFTS 352 A",
+      "designations": [
+        "2MASS J05382845-6911191",
+        "Gaia DR3 4657678216202797440",
+        "Gaia DR4 4657678216202797440",
+        "VFTS 352"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "vfts-352-b": {
+      "name": "VFTS 352 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "vvv-j165507-19-421755-5": {
       "name": "VVV J165507.19-421755.5",
       "designations": [
@@ -499410,6 +501664,13 @@
       ],
       "simbadId": "V* VY CMa"
     },
+    "w40-irs-1a-south": {
+      "name": "W40 IRS 1A South",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "w44": {
       "name": "W44",
       "designations": [
@@ -499436,6 +501697,13 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "W 49a"
+    },
+    "w49nr1": {
+      "name": "W49nr1",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "w50": {
       "name": "Manatee Nebula",
@@ -499479,6 +501747,16 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "PN G197.4-06.4"
+    },
+    "wede-1-central-star": {
+      "name": "WeDe 1 central star",
+      "designations": [
+        "Gaia DR3 3341996555048041856",
+        "Gaia DR4 3341996555048041856"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "westerlund-1": {
       "name": "Westerlund 1",
@@ -499957,11 +502235,80 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "wr-20a-a": {
+      "name": "WR 20a A",
+      "designations": [
+        "2MASS J10235800-5745489",
+        "Gaia DR3 5255678160756667776",
+        "Gaia DR4 5255678160756667776",
+        "WR 20a"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-20a-b": {
+      "name": "WR 20a B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-20b": {
+      "name": "WR 20b",
+      "designations": [
+        "2MASS J10241839-5748297",
+        "Gaia DR3 5255677056923564544",
+        "Gaia DR4 5255677056923564544"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-25-a": {
+      "name": "WR 25 A",
+      "designations": [
+        "HD 93162",
+        "2MASS J10441038-5943111",
+        "Gaia DR3 5350357519345171200",
+        "Gaia DR4 5350357519345171200",
+        "WR 25"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-25-b": {
+      "name": "WR 25 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-25-c": {
+      "name": "WR 25 C",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "wr-7": {
       "name": "WR 7",
       "designations": [
         "HD 56925",
         "WR7"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-93": {
+      "name": "WR 93",
+      "designations": [
+        "HD 157504",
+        "2MASS J17250885-3411124",
+        "Gaia DR3 5976045567560658560",
+        "Gaia DR4 5976045567560658560"
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
@@ -500113,6 +502460,31 @@
       "designations": [
         "Gaia DR3 789430249033567744",
         "KV UMa"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "xy-persei-a": {
+      "name": "XY Persei A",
+      "designations": [
+        "HD 275877",
+        "HIP 17890",
+        "2MASS J03493638+3858556",
+        "Gaia DR3 223935338503901952",
+        "Gaia DR4 223935338503901952",
+        "XY Per A",
+        "XY Persei"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "xy-persei-b": {
+      "name": "XY Persei B",
+      "designations": [
+        "Gaia DR4 223935338501793664",
+        "XY Per B"
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"

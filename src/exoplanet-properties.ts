@@ -48,7 +48,7 @@ function measurementSpec(planet: ExtrasolarPlanet, field: string, id: string, la
     comparison: earthReference === undefined ? '' : `${prefix}${(value / earthReference).toLocaleString('en-US', { maximumSignificantDigits: 3 })}×Earth`,
     detail: `${detail}${measurement.estimated ? ' Calculated estimate in the archive, not a measured value.' : ''}${errors} ${measurement.source.label || 'NASA Exoplanet Archive'}; snapshot ${nearby.retrieved}.`,
     sourceUrl: measurement.source.url ?? undefined,
-    ...(field === 'pl_eqt' ? { temperatureK: [value] } : {}),
+    ...(field === 'pl_eqt' ? { temperatureK: value } : {}),
   }]
 }
 

@@ -1209,6 +1209,870 @@
           "label": "B"
         }
       ]
+    },
+    {
+      "id": "t-tauri-system",
+      "name": "T Tauri",
+      "components": [
+        {
+          "starId": "t-tauri-n",
+          "label": "N"
+        },
+        {
+          "starId": "t-tauri-sa",
+          "label": "Sa"
+        },
+        {
+          "starId": "t-tauri-sb",
+          "label": "Sb"
+        }
+      ]
+    },
+    {
+      "id": "hd-281159-system",
+      "name": "HD 281159",
+      "components": [
+        {
+          "starId": "hd-281159-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-281159-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-200775-system",
+      "name": "HD 200775",
+      "components": [
+        {
+          "starId": "hd-200775-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-200775-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "xy-persei-system",
+      "name": "XY Persei",
+      "components": [
+        {
+          "starId": "xy-persei-a",
+          "label": "A"
+        },
+        {
+          "starId": "xy-persei-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-36412-system",
+      "name": "HD 36412",
+      "components": [
+        {
+          "starId": "hd-36412-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-36412-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-176386-system",
+      "name": "HD 176386",
+      "components": [
+        {
+          "starId": "hd-176386-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-176386-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "ty-coronae-australis-system",
+      "name": "TY Coronae Australis",
+      "components": [
+        {
+          "starId": "ty-coronae-australis-a",
+          "label": "A"
+        },
+        {
+          "starId": "ty-coronae-australis-b",
+          "label": "B"
+        },
+        {
+          "starId": "ty-coronae-australis-c",
+          "label": "C"
+        }
+      ]
+    },
+    {
+      "id": "hd-44179-system",
+      "name": "HD 44179",
+      "components": [
+        {
+          "starId": "hd-44179-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-44179-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "qx-puppis-system",
+      "name": "QX Puppis",
+      "components": [
+        {
+          "starId": "qx-puppis-a",
+          "label": "A"
+        },
+        {
+          "starId": "qx-puppis-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hen-2-104-system",
+      "name": "Hen 2-104",
+      "components": [
+        {
+          "starId": "hen-2-104-a",
+          "label": "A"
+        },
+        {
+          "starId": "hen-2-104-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "herschel-36-system",
+      "name": "Herschel 36",
+      "components": [
+        {
+          "starId": "herschel-36-aa",
+          "label": "Aa"
+        },
+        {
+          "starId": "herschel-36-ab1",
+          "label": "Ab1"
+        },
+        {
+          "starId": "herschel-36-ab2",
+          "label": "Ab2"
+        }
+      ]
+    },
+    {
+      "id": "hd-168076-system",
+      "name": "HD 168076",
+      "components": [
+        {
+          "starId": "hd-168076-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-168076-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "cen-1a-system",
+      "name": "CEN 1a",
+      "components": [
+        {
+          "starId": "cen-1a-a",
+          "label": "A"
+        },
+        {
+          "starId": "cen-1a-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "cen-1b-system",
+      "name": "CEN 1b",
+      "components": [
+        {
+          "starId": "cen-1b-a",
+          "label": "A"
+        },
+        {
+          "starId": "cen-1b-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "bajamar-star-system",
+      "name": "Bajamar Star",
+      "components": [
+        {
+          "starId": "bajamar-star-a",
+          "label": "A"
+        },
+        {
+          "starId": "bajamar-star-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-15558-system",
+      "name": "HD 15558",
+      "components": [
+        {
+          "starId": "hd-15558-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-15558-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-17505-system",
+      "name": "HD 17505",
+      "components": [
+        {
+          "starId": "hd-17505-aa",
+          "label": "Aa"
+        },
+        {
+          "starId": "hd-17505-ab1",
+          "label": "Ab1"
+        },
+        {
+          "starId": "hd-17505-ab2",
+          "label": "Ab2"
+        }
+      ]
+    },
+    {
+      "id": "wr-20a-system",
+      "name": "WR 20a",
+      "components": [
+        {
+          "starId": "wr-20a-a",
+          "label": "A"
+        },
+        {
+          "starId": "wr-20a-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "pismis-24-1-system",
+      "name": "Pismis 24-1",
+      "components": [
+        {
+          "starId": "pismis-24-1-ne1",
+          "label": "NE1"
+        },
+        {
+          "starId": "pismis-24-1-ne2",
+          "label": "NE2"
+        },
+        {
+          "starId": "pismis-24-1-sw",
+          "label": "SW"
+        }
+      ]
+    },
+    {
+      "id": "ngc-3603-a1-system",
+      "name": "NGC 3603-A1",
+      "components": [
+        {
+          "starId": "ngc-3603-a1-a",
+          "label": "a"
+        },
+        {
+          "starId": "ngc-3603-a1-b",
+          "label": "b"
+        }
+      ]
+    },
+    {
+      "id": "hd-5005-system",
+      "name": "HD 5005",
+      "components": [
+        {
+          "starId": "hd-5005-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-5005-b",
+          "label": "B"
+        },
+        {
+          "starId": "hd-5005-c",
+          "label": "C"
+        },
+        {
+          "starId": "hd-5005-d",
+          "label": "D"
+        }
+      ]
+    },
+    {
+      "id": "dh-cephei-system",
+      "name": "DH Cephei",
+      "components": [
+        {
+          "starId": "dh-cephei-a",
+          "label": "A"
+        },
+        {
+          "starId": "dh-cephei-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-101205-system",
+      "name": "HD 101205",
+      "components": [
+        {
+          "starId": "hd-101205-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-101205-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-53367-system",
+      "name": "HD 53367",
+      "components": [
+        {
+          "starId": "hd-53367-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-53367-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-165052-system",
+      "name": "HD 165052",
+      "components": [
+        {
+          "starId": "hd-165052-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-165052-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-164816-system",
+      "name": "HD 164816",
+      "components": [
+        {
+          "starId": "hd-164816-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-164816-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-165246-system",
+      "name": "HD 165246",
+      "components": [
+        {
+          "starId": "hd-165246-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-165246-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-164492-system",
+      "name": "HD 164492",
+      "components": [
+        {
+          "starId": "hd-164492-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-164492-b",
+          "label": "B"
+        },
+        {
+          "starId": "hd-164492-c-cb",
+          "label": "Cb"
+        },
+        {
+          "starId": "hd-164492-c-ca1",
+          "label": "Ca1"
+        },
+        {
+          "starId": "hd-164492-c-ca2",
+          "label": "Ca2"
+        }
+      ]
+    },
+    {
+      "id": "hd-168075-system",
+      "name": "HD 168075",
+      "components": [
+        {
+          "starId": "hd-168075-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-168075-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-168137-system",
+      "name": "HD 168137",
+      "components": [
+        {
+          "starId": "hd-168137-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-168137-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-168183-system",
+      "name": "HD 168183",
+      "components": [
+        {
+          "starId": "hd-168183-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-168183-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "bd-13-4923-system",
+      "name": "BD-13 4923",
+      "components": [
+        {
+          "starId": "bd-13-4923-a",
+          "label": "A"
+        },
+        {
+          "starId": "bd-13-4923-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-46149-system",
+      "name": "HD 46149",
+      "components": [
+        {
+          "starId": "hd-46149-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-46149-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-93129-system",
+      "name": "HD 93129",
+      "components": [
+        {
+          "starId": "hd-93129-aa",
+          "label": "Aa"
+        },
+        {
+          "starId": "hd-93129-ab",
+          "label": "Ab"
+        },
+        {
+          "starId": "hd-93129-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-93250-system",
+      "name": "HD 93250",
+      "components": [
+        {
+          "starId": "hd-93250-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-93250-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-93205-system",
+      "name": "HD 93205",
+      "components": [
+        {
+          "starId": "hd-93205-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-93205-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-93403-system",
+      "name": "HD 93403",
+      "components": [
+        {
+          "starId": "hd-93403-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-93403-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "wr-25-system",
+      "name": "WR 25",
+      "components": [
+        {
+          "starId": "wr-25-a",
+          "label": "A"
+        },
+        {
+          "starId": "wr-25-b",
+          "label": "B"
+        },
+        {
+          "starId": "wr-25-c",
+          "label": "C"
+        }
+      ]
+    },
+    {
+      "id": "melnick-34-system",
+      "name": "Melnick 34",
+      "components": [
+        {
+          "starId": "melnick-34-a",
+          "label": "A"
+        },
+        {
+          "starId": "melnick-34-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "r145-system",
+      "name": "R145",
+      "components": [
+        {
+          "starId": "r145-a",
+          "label": "A"
+        },
+        {
+          "starId": "r145-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "vfts-352-system",
+      "name": "VFTS 352",
+      "components": [
+        {
+          "starId": "vfts-352-a",
+          "label": "A"
+        },
+        {
+          "starId": "vfts-352-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "cyg-ob2-8a-system",
+      "name": "Cyg OB2-8A",
+      "components": [
+        {
+          "starId": "cyg-ob2-8a-a",
+          "label": "A"
+        },
+        {
+          "starId": "cyg-ob2-8a-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "cyg-ob2-9-system",
+      "name": "Cyg OB2-9",
+      "components": [
+        {
+          "starId": "cyg-ob2-9-a",
+          "label": "A"
+        },
+        {
+          "starId": "cyg-ob2-9-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "cyg-ob2-5-system",
+      "name": "Cyg OB2-5",
+      "components": [
+        {
+          "starId": "cyg-ob2-5-a",
+          "label": "A"
+        },
+        {
+          "starId": "cyg-ob2-5-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "cyg-ob2-22-system",
+      "name": "Cyg OB2-22",
+      "components": [
+        {
+          "starId": "cyg-ob2-22-a",
+          "label": "A"
+        },
+        {
+          "starId": "cyg-ob2-22-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-17520-system",
+      "name": "HD 17520",
+      "components": [
+        {
+          "starId": "hd-17520-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-17520-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-101190-system",
+      "name": "HD 101190",
+      "components": [
+        {
+          "starId": "hd-101190-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-101190-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-101131-system",
+      "name": "HD 101131",
+      "components": [
+        {
+          "starId": "hd-101131-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-101131-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-101413-system",
+      "name": "HD 101413",
+      "components": [
+        {
+          "starId": "hd-101413-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-101413-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-101436-system",
+      "name": "HD 101436",
+      "components": [
+        {
+          "starId": "hd-101436-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-101436-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "ngc-1360-central-star-system",
+      "name": "NGC 1360 central star",
+      "components": [
+        {
+          "starId": "ngc-1360-central-star-a",
+          "label": "A"
+        },
+        {
+          "starId": "ngc-1360-central-star-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "in-comae-berenices-system",
+      "name": "IN Comae Berenices",
+      "components": [
+        {
+          "starId": "in-comae-berenices-a",
+          "label": "A"
+        },
+        {
+          "starId": "in-comae-berenices-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "twin-jet-nebula-central-star-system",
+      "name": "Twin Jet Nebula central star",
+      "components": [
+        {
+          "starId": "twin-jet-nebula-central-star-a",
+          "label": "A"
+        },
+        {
+          "starId": "twin-jet-nebula-central-star-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "ngc-2392-central-star-system",
+      "name": "Eskimo Nebula central star",
+      "components": [
+        {
+          "starId": "ngc-2392-central-star-a",
+          "label": "A"
+        },
+        {
+          "starId": "ngc-2392-central-star-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "lw-hydrae-system",
+      "name": "LW Hydrae",
+      "components": [
+        {
+          "starId": "lw-hydrae-a",
+          "label": "A"
+        },
+        {
+          "starId": "lw-hydrae-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "ngc-3132-central-star-system",
+      "name": "Southern Ring Nebula central star",
+      "components": [
+        {
+          "starId": "ngc-3132-central-star-a",
+          "label": "A"
+        },
+        {
+          "starId": "ngc-3132-central-star-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "skull-nebula-central-star-system",
+      "name": "Skull Nebula central star",
+      "components": [
+        {
+          "starId": "skull-nebula-central-star-a",
+          "label": "A"
+        },
+        {
+          "starId": "skull-nebula-central-star-b",
+          "label": "B"
+        },
+        {
+          "starId": "skull-nebula-central-star-c",
+          "label": "C"
+        }
+      ]
+    },
+    {
+      "id": "hd-38563-system",
+      "name": "HD 38563",
+      "components": [
+        {
+          "starId": "hd-38563-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-38563-b",
+          "label": "B"
+        }
+      ]
     }
   ]
 }

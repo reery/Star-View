@@ -1014,7 +1014,7 @@
    "note": "Mass from Pribulla et al. 2023, 2023MNRAS.524.4220P."
   },
   "msc-10444-6000-ac1": {
-   "expectedName": "HD 93206 Ac1",
+   "expectedName": "QZ Carinae Ac1",
    "systemId": "msc-10444-6000",
    "component": "Ac1",
    "fields": {
@@ -1031,7 +1031,7 @@
    "note": "Mass from Brož et al. 2022, 2022A&A...666A..24B."
   },
   "msc-10444-6000-ac2": {
-   "expectedName": "HD 93206 Ac2",
+   "expectedName": "QZ Carinae Ac2",
    "systemId": "msc-10444-6000",
    "component": "Ac2",
    "fields": {
@@ -1496,6 +1496,40 @@
     }
    },
    "note": "Mass from Kolbas et al. 2014, 2014MNRAS.444.3118K."
+  },
+  "hip-52526": {
+   "expectedName": "QZ Carinae Aa1",
+   "systemId": "msc-10444-6000",
+   "component": "Aa1",
+   "fields": {
+    "mass_solar": {
+     "value": 70.3,
+     "uncertainty": 5,
+     "status": "dynamical",
+     "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+     "sourceUrl": "https://arxiv.org/abs/2206.12160",
+     "section": "N-body model; Table 2 gives 5 solar masses of uncertainty for this star, and the alternative model finds 55",
+     "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
+    }
+   },
+   "note": "Mass from Brož et al. 2022, 2022A&A...666A..24B."
+  },
+  "msc-10444-6000-aa2": {
+   "expectedName": "QZ Carinae Aa2",
+   "systemId": "msc-10444-6000",
+   "component": "Aa2",
+   "fields": {
+    "mass_solar": {
+     "value": 8.8,
+     "uncertainty": 2,
+     "status": "dynamical",
+     "reference": "Brož et al. 2022, 2022A&A...666A..24B",
+     "sourceUrl": "https://arxiv.org/abs/2206.12160",
+     "section": "N-body model; follows from the published temperature through a main-sequence relation, since the star is too faint to be seen directly",
+     "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
+    }
+   },
+   "note": "Mass from Brož et al. 2022, 2022A&A...666A..24B."
   }
  },
  "held": [

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "retrieved": "2026-10-01",
   "checksumsSha256": {
-    "distance-overrides.csv": "7fb22802b0a2108565b3075bbdc1646529e07e3ac10058dad65a33fe8431e0c1",
+    "distance-overrides.csv": "10213180862c16c12d94304c46d58f01c4864568caac49716dc122dd8ecf90a7",
     "distance.adql": "7bb0f0f76c77eccb212a689467329f0e8c4f609b053d07836c7d2d16020a4a86",
     "distance.csv": "94ba6f5156e4ba964a75e7b7de76ea7ffadfbbc262d653f504d2164fe8c52e30",
     "fundamental.adql": "e8653daadd4e0fbac12c428caa0ccbb7807ae12ed253c4974317cafdecadfd02",
@@ -42,7 +42,9 @@
         "2023A&A...677A.163A",
         "2020ApJ...902...63J",
         "2026A&A...711L..12M",
-        "2017AJ....154...11H"
+        "2017AJ....154...11H",
+        "2017ApJ...834..142K",
+        "2022A&A...660A..11G"
       ]
     },
     "fundamental": {

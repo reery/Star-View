@@ -17801,7 +17801,7 @@
    "source": "Gaia DR4",
    "field": "temperature_k",
    "reason": "no reliable DR4 temperature",
-   "components": 241
+   "components": 240
   },
   {
    "source": "Gaia DR4",
@@ -17843,7 +17843,7 @@
    "source": "Gaia DR4 V",
    "field": "apparent_mag",
    "reason": "light shared with a companion",
-   "components": 531
+   "components": 530
   },
   {
    "source": "Gaia DR4 V",
@@ -17975,7 +17975,7 @@
    "source": "Main-sequence estimate",
    "field": "radius_solar",
    "reason": "brighter than M_V 4; may be evolved",
-   "components": 267
+   "components": 266
   },
   {
    "source": "Main-sequence estimate",
@@ -17999,7 +17999,7 @@
    "source": "Main-sequence estimate",
    "field": "temperature_k",
    "reason": "brighter than M_V 4; may be evolved",
-   "components": 267
+   "components": 266
   },
   {
    "source": "Main-sequence estimate",

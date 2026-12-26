@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "retrievedOn": "2026-10-19",
+  "retrievedOn": "2026-12-26",
   "systems": [
     {
       "systemId": "gj-725",
@@ -16925,22 +16925,12 @@
     },
     {
       "systemId": "msc-10444-6000",
-      "name": "HD 93206",
+      "name": "QZ Carinae",
       "orbits": [
         {
-          "periodYears": 40.323066392881586,
-          "eccentricity": 0.539,
-          "inclinationDeg": 92.1,
-          "nodeDeg": 326.7,
-          "argumentDeg": 295.7,
-          "periastronEpoch": 53738.8191,
-          "epochKind": "JD \u2212 2400000",
-          "grade": 5.0,
-          "reference": "Boz2022",
-          "catalog": "ORB6",
-          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
-          "nodeAmbiguous": true,
-          "argumentComponent": "Ac",
+          "systemId": "msc-10444-6000",
+          "primary": "Aa",
+          "secondary": "Ac",
           "primaryIds": [
             "hip-52526",
             "msc-10444-6000-aa2"
@@ -16949,65 +16939,95 @@
             "msc-10444-6000-ac1",
             "msc-10444-6000-ac2"
           ],
-          "primary": "Aa",
-          "secondary": "Ac",
-          "semiMajorAxisAu": 64.84848485,
-          "axisDerivation": {
-            "angularAxisArcsec": 0.0214,
-            "parallaxMas": 0.33,
-            "parallaxStarId": "hip-52526"
+          "periodYears": 40.323066392881586,
+          "semiMajorAxisAu": 60.7,
+          "eccentricity": 0.539,
+          "inclinationDeg": 92.1,
+          "nodeDeg": 326.7,
+          "argumentDeg": 329.0,
+          "periastronEpoch": 48927.6724,
+          "epochKind": "JD \u2212 2400000",
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Bro\u017e et al. 2022, Tables 2 and 3",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "nodeAmbiguous": true,
+          "argumentComponent": "Aa",
+          "scope": "Nominal N-body model of all four stars. The paper lists the longitude of pericentre and the true longitude at JD 2453738.8191; the argument of periastron and its date follow from them. The model keeps the Ac pair at the center, so the angles are those of Aa around Ac, Ac2 around Ac1 and Aa2 around Aa1. The physical axis belongs to the model\u2019s 2,836 pc.",
+          "uncertainties": {
+            "periodDays": 100,
+            "inclinationDeg": 1.0,
+            "nodeDeg": 1.0,
+            "argumentDeg": 10.0
           },
+          "axisDerivation": null,
           "id": "msc-10444-6000-0"
         },
         {
-          "periodYears": 0.016422724161533196,
-          "eccentricity": 0.1,
-          "inclinationDeg": null,
-          "nodeDeg": null,
-          "argumentDeg": 24.7,
-          "periastronEpoch": 43512.25,
-          "epochKind": "JD \u2212 2400000",
-          "grade": null,
-          "reference": "SB9_635 2001Obs...121....1S",
-          "catalog": "MSC",
-          "sourceUrl": "https://www.ctio.noirlab.edu/~atokovin/stars/newmsc-20260619.tar.gz",
-          "nodeAmbiguous": true,
-          "argumentComponent": "Ac2",
+          "systemId": "msc-10444-6000",
+          "primary": "Ac1",
+          "secondary": "Ac2",
           "primaryIds": [
             "msc-10444-6000-ac1"
           ],
           "secondaryIds": [
             "msc-10444-6000-ac2"
           ],
-          "primary": "Ac1",
-          "secondary": "Ac2",
-          "semiMajorAxisAu": null,
+          "periodYears": 0.016423268993839835,
+          "semiMajorAxisAu": 0.2513,
+          "eccentricity": 0.001,
+          "inclinationDeg": 93.0,
+          "nodeDeg": 326.5,
+          "argumentDeg": 16.9,
+          "periastronEpoch": 53734.1035,
+          "epochKind": "JD \u2212 2400000",
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Bro\u017e et al. 2022, Tables 2 and 3",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "nodeAmbiguous": true,
+          "argumentComponent": "Ac2",
+          "scope": "Nominal N-body model of all four stars. The paper lists the longitude of pericentre and the true longitude at JD 2453738.8191; the argument of periastron and its date follow from them. The model keeps the Ac pair at the center, so the angles are those of Aa around Ac, Ac2 around Ac1 and Aa2 around Aa1. The physical axis belongs to the model\u2019s 2,836 pc.",
+          "uncertainties": {
+            "periodDays": 2e-06,
+            "inclinationDeg": 1.0,
+            "nodeDeg": 1.0,
+            "argumentDeg": 10.0
+          },
           "axisDerivation": null,
           "id": "msc-10444-6000-1"
         },
         {
-          "periodYears": 0.05677590691307324,
-          "eccentricity": 0.398,
-          "inclinationDeg": null,
-          "nodeDeg": null,
-          "argumentDeg": 131.9,
-          "periastronEpoch": 42530.1719,
-          "epochKind": "JD \u2212 2400000",
-          "grade": null,
-          "reference": "SB9_1948 2001Obs...121....1S",
-          "catalog": "MSC",
-          "sourceUrl": "https://www.ctio.noirlab.edu/~atokovin/stars/newmsc-20260619.tar.gz",
-          "nodeAmbiguous": true,
-          "argumentComponent": "Aa2",
+          "systemId": "msc-10444-6000",
+          "primary": "Aa1",
+          "secondary": "Aa2",
           "primaryIds": [
             "hip-52526"
           ],
           "secondaryIds": [
             "msc-10444-6000-aa2"
           ],
-          "primary": "Aa1",
-          "secondary": "Aa2",
-          "semiMajorAxisAu": null,
+          "periodYears": 0.056767603011635866,
+          "semiMajorAxisAu": 0.6331,
+          "eccentricity": 0.414,
+          "inclinationDeg": 93.0,
+          "nodeDeg": 326.0,
+          "argumentDeg": 117.8,
+          "periastronEpoch": 53726.0041,
+          "epochKind": "JD \u2212 2400000",
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Bro\u017e et al. 2022, Tables 2 and 3",
+          "sourceUrl": "https://arxiv.org/abs/2206.12160",
+          "nodeAmbiguous": true,
+          "argumentComponent": "Aa2",
+          "scope": "Nominal N-body model of all four stars. The paper lists the longitude of pericentre and the true longitude at JD 2453738.8191; the argument of periastron and its date follow from them. The model keeps the Ac pair at the center, so the angles are those of Aa around Ac, Ac2 around Ac1 and Aa2 around Aa1. The physical axis belongs to the model\u2019s 2,836 pc.",
+          "uncertainties": {
+            "periodDays": 5e-05,
+            "inclinationDeg": 1.0,
+            "nodeDeg": 1.0,
+            "argumentDeg": 10.0
+          },
           "axisDerivation": null,
           "id": "msc-10444-6000-2"
         }

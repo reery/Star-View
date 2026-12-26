@@ -30,7 +30,7 @@ test('resets planet and moon rotation when reopened while preserving comparison 
   await expect(globe).toHaveAttribute('data-texture-ready', 'true')
   const snapshot = async (canvas: Locator) => {
     await canvas.evaluate((element) => (element as HTMLElement).blur())
-    return canvas.screenshot({ style: '.tooltip { visibility: hidden !important; }' })
+    return canvas.screenshot({ style: ':is(.tooltip, .planet-compare-buttons) { visibility: hidden !important; }' })
   }
   const initial = await snapshot(globe)
   await globe.focus()
@@ -250,6 +250,7 @@ test('runs with browser storage blocked and asks the welcome question on every v
     }
   })
   const welcome = page.locator('#welcome-tile')
+  await page.clock.install()
   await page.goto('/')
   await expect(page.locator('#scene-status')).toBeHidden()
   await awaitWelcome(page)

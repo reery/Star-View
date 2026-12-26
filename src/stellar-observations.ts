@@ -18,19 +18,20 @@ const systemLight = new Map(Object.entries(systemPhotometry).map(([systemId, { m
   const { magnitude_v, colors_minus_v, source, source_url, scope } = johnson
   const johnson_magnitudes = Object.fromEntries(Object.entries(colors_minus_v).map(([band, color]) =>
     [band, Math.round((magnitude_v + color) * 100) / 100]))
-  return [systemId, { map_star_id, magnitude_v, error_mag: null, johnson_magnitudes, source, source_url, scope }]
+  return [systemId, { map_star_id, magnitude_v, error_mag: null, ...(Object.keys(johnson_magnitudes).length && { johnson_magnitudes }), source, source_url, scope }]
 }))
 
 /** Preserve scoped observations without turning them into physical/motion inputs. */
 export function supplementStellarObservations(stars: readonly Star[]): Star[] {
   return stars.map((star) => {
     const entry = Object.hasOwn(reviewed, star.id) ? reviewed[star.id] : undefined
-    if (!entry) return star
+    // A member with its own V does not need the light it shares with the others.
+    const light = star.absolute_mag === null ? systemLight.get(starComponentIdentity(star.id)?.systemId ?? '') : undefined
+    if (light && star.unresolved_photometry) throw new Error(`Conflicting system photometry: ${star.id}`)
+    if (!entry) return light ? { ...star, unresolved_photometry: light } : star
     if (star.name !== entry.expected_name || !star.designations?.includes(entry.expected_designation)) {
       throw new Error(`Reviewed observation identity drifted: ${star.id}`)
     }
-    const light = systemLight.get(starComponentIdentity(star.id)?.systemId ?? '')
-    if (light && star.unresolved_photometry) throw new Error(`Conflicting system photometry: ${star.id}`)
     return {
       ...star,
       ...(light && { unresolved_photometry: light }),

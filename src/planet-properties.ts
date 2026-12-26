@@ -37,20 +37,18 @@ export interface PlanetSpec {
   readonly label: string
   readonly value: string
   readonly comparison: string
-  readonly earthRatios?: readonly number[]
-  readonly apparentMagnitudeV?: number
+  readonly earthRatio?: number
   readonly detail: string
   /** Plain-language meaning of the label; falls back to specDefinitions by id. */
   readonly definition?: string
   readonly sourceUrl?: string
-  readonly temperatureK?: readonly number[]
+  readonly temperatureK?: number
   /** The value in other units, shown in its tooltip. */
   readonly conversions?: readonly string[]
-  readonly pressurePa?: number
-  readonly pressureUpperLimit?: boolean
-  readonly pressureSignificantDigits?: number
 }
 
+/** The eight planets, from the Sun outward. */
+export const solarPlanets: readonly SolarPlanetDescription[] = definitions.planets
 const earth = definitions.earth
 
 const radiusDefinition = 'The distance from the center to the surface. For a squashed or irregular shape, it is the radius of a ball with the same volume.'
@@ -104,13 +102,6 @@ export const specDefinitions: Readonly<Record<string, string>> = {
 }
 const descriptions = new Map<string, PlanetDescription>([...definitions.planets, ...smallBodies].map((planet) => [planet.id, planet]))
 
-export function planetApparentMagnitudeRange() {
-  const planets = definitions.planets.flatMap((planet) => planet.brightestApparentMagnitudeV === null ? []
-    : [{ name: planet.name, magnitude: planet.brightestApparentMagnitudeV }])
-    .sort((a, b) => a.magnitude - b.magnitude)
-  return { brightest: planets[0]!, faintest: planets[planets.length - 1]! }
-}
-
 export function planetDescriptionForId(id: string): PlanetDescription | undefined {
   return descriptions.get(id) ?? extrasolarPlanetForId(id)
 }
@@ -135,18 +126,16 @@ export function planetPhysicalSpecs(planet: PlanetDescription): PlanetSpec[] {
   const source = isEarth ? 'NASA Earth fact sheet.' : `NASA ${planet.name} and Earth fact sheets.`
   const spec = (id: string, label: string, value: string, comparison: string, detail = ''): PlanetSpec =>
     ({ id, label, value, comparison: isEarth ? '' : comparison, detail: `${detail}${detail ? ' ' : ''}${source}` })
-  const ratioSpec = (id: string, label: string, value: string, amounts: number | readonly number[], reference: number, detail: string): PlanetSpec => {
-    const earthRatios = [amounts].flat().map((amount) => amount / reference)
-    return { ...spec(id, label, value, `${earthRatios.map((ratio) => ratioNumber(ratio)).join(' – ')}×Earth`, detail), earthRatios }
-  }
+  const ratioSpec = (id: string, label: string, value: string, amount: number, reference: number, detail: string): PlanetSpec =>
+    spec(id, label, value, `${ratioNumber(amount / reference)}×Earth`, detail)
   const surfaceArea = 4 * Math.PI * planet.meanRadiusKm ** 2
   const earthArea = 4 * Math.PI * earth.meanRadiusKm ** 2
   const magnitudeDifference = planet.absoluteMagnitudeV - earth.absoluteMagnitudeV
   const surfaceTemperature: PlanetSpec = planet.temperatureAtOneBarK !== undefined
-    ? { ...ratioSpec('surface-temperature', 'Temperature at 1 bar', `${number(planet.temperatureAtOneBarK, 0)} K`, planet.temperatureAtOneBarK, earth.meanSurfaceTemperatureK, planet.notes.surfaceTemperatures), temperatureK: [planet.temperatureAtOneBarK], definition: oneBar }
+    ? { ...spec('surface-temperature', 'Temperature at 1 bar', `${number(planet.temperatureAtOneBarK, 0)} K`, '', planet.notes.surfaceTemperatures), definition: oneBar }
     : planet.meanSurfaceTemperatureK !== undefined
-    ? { ...ratioSpec('surface-temperature', 'Mean surface temperature', `${number(planet.meanSurfaceTemperatureK, 0)} K`, planet.meanSurfaceTemperatureK, earth.meanSurfaceTemperatureK, planet.notes.surfaceTemperatures), temperatureK: [planet.meanSurfaceTemperatureK] }
-    : { ...ratioSpec('surface-temperature', 'Surface temperature', `${planet.surfaceTemperatureMinK} – ${planet.surfaceTemperatureMaxK} K`, [planet.surfaceTemperatureMinK!, planet.surfaceTemperatureMaxK!], earth.meanSurfaceTemperatureK, planet.notes.surfaceTemperatures), temperatureK: [planet.surfaceTemperatureMinK!, planet.surfaceTemperatureMaxK!], definition: 'The range from the coldest to the hottest temperatures at the ground.' }
+    ? spec('surface-temperature', 'Mean surface temperature', `${number(planet.meanSurfaceTemperatureK, 0)} K`, '', planet.notes.surfaceTemperatures)
+    : { ...spec('surface-temperature', 'Surface temperature', `${planet.surfaceTemperatureMinK} – ${planet.surfaceTemperatureMaxK} K`, '', planet.notes.surfaceTemperatures), definition: 'The range from the coldest to the hottest temperatures at the ground.' }
   return [
     ratioSpec('mean-diameter', 'Diameter', `${number(planet.meanRadiusKm * 2, 1)} km`, planet.meanRadiusKm, earth.meanRadiusKm, 'Twice the volumetric mean radius.'),
     ratioSpec('mean-radius', 'Radius', `${number(planet.meanRadiusKm, 1)} km`, planet.meanRadiusKm, earth.meanRadiusKm, 'Volumetric mean radius: the radius of a sphere with the same volume.'),
@@ -162,30 +151,18 @@ export function planetPhysicalSpecs(planet: PlanetDescription): PlanetSpec[] {
     { ...spec('orbit-inclination', 'Orbit inclination', `${number(planet.orbitInclinationDeg)}°`, '', 'Angle between the orbital plane and the ecliptic (Earth’s orbital plane). Earth defines 0°; this is not the inclination to the sky plane used for exoplanets.'), sourceUrl: `https://nssdc.gsfc.nasa.gov/planetary/factsheet/${planet.id}fact.html` },
     { ...spec('axial-inclination', 'Axial tilt', `${number(planet.axialTiltDeg)}°`, '', 'Axial tilt (obliquity): angle between the spin axis and the normal to the orbital plane. Values above 90° indicate retrograde rotation.'), sourceUrl: `https://nssdc.gsfc.nasa.gov/planetary/factsheet/${planet.id}fact.html` },
     ratioSpec('albedo', 'Albedo', number(planet.bondAlbedo), planet.bondAlbedo, earth.bondAlbedo, 'Bond albedo: fraction of total incident solar radiation reflected. Earth reference: 0.294.'),
-    { ...ratioSpec('temperature', 'Equilibrium temperature', `${number(planet.blackBodyTemperatureK, 1)} K`, planet.blackBodyTemperatureK, earth.blackBodyTemperatureK, 'Equivalent black-body equilibrium temperature, not a measured global surface average. Earth reference: 254 K.'), temperatureK: [planet.blackBodyTemperatureK] },
+    ratioSpec('temperature', 'Equilibrium temperature', `${number(planet.blackBodyTemperatureK, 1)} K`, planet.blackBodyTemperatureK, earth.blackBodyTemperatureK, 'Equivalent black-body equilibrium temperature, not a measured global surface average. Earth reference: 254 K.'),
     surfaceTemperature,
     spec('absolute-magnitude', 'Absolute magnitude', `${number(planet.absoluteMagnitudeV)} mag`, `${magnitudeDifference >= 0 ? '+' : '−'}${number(Math.abs(magnitudeDifference), 2)} mag vs Earth`, planet.notes.absoluteMagnitude),
-    { ...spec('apparent-magnitude', 'Apparent magnitude', planet.brightestApparentMagnitudeV === null ? 'N/A from Earth' : `${number(planet.brightestApparentMagnitudeV, 2)} mag`, '', `Brightness as seen from Earth; lower magnitudes are brighter. ${planet.notes.apparentMagnitude}`),
-      apparentMagnitudeV: planet.brightestApparentMagnitudeV ?? undefined },
+    spec('apparent-magnitude', 'Apparent magnitude', planet.brightestApparentMagnitudeV === null ? 'N/A from Earth' : `${number(planet.brightestApparentMagnitudeV, 2)} mag`, '', `Brightness as seen from Earth; lower magnitudes are brighter. ${planet.notes.apparentMagnitude}`),
   ]
 }
 
-export function planetAtmosphereSpecs(planet: SolarPlanetDescription): PlanetSpec[] {
-  if (planet.surfacePressurePa === null) return [{
-    id: 'surface-pressure', label: 'Surface pressure', value: 'No solid surface', comparison: '',
-    detail: `${planet.notes.atmosphere} NASA ${planet.name} fact sheet.`,
-  }]
-  const upperLimit = planet.surfacePressureUpperPa !== undefined
-  const pressure = planet.surfacePressurePa ?? planet.surfacePressureUpperPa!
-  const significantDigits = upperLimit ? 1 : planet.id === 'earth' ? 4 : planet.id === 'mars' ? 3 : 2
-  return [{
-    id: 'surface-pressure', label: 'Surface pressure',
-    value: `${upperLimit ? '≲' : ''}${scientificPlanetValue(pressure, significantDigits)} Pa`,
-    comparison: planet.id === 'earth' ? '' : `${upperLimit ? '≲' : ''}${upperLimit ? scientificPlanetValue(pressure / earth.surfacePressurePa, 3) + '×Earth' : `${ratioNumber(pressure / earth.surfacePressurePa)}×Earth`}`,
-    detail: planet.id === 'earth' ? `${planet.notes.atmosphere} NASA Earth fact sheet.` : `${planet.notes.atmosphere} Earth reference: 101,400 Pa. NASA ${planet.name} and Earth fact sheets.`,
-    pressurePa: pressure,
-    pressureUpperLimit: upperLimit,
-    pressureSignificantDigits: significantDigits,
-    earthRatios: [pressure / earth.surfacePressurePa],
-  }]
+export function planetPressureSpec(planet: SolarPlanetDescription): PlanetSpec {
+  const spec = { id: 'surface-pressure', label: 'Surface pressure', comparison: '' }
+  if (planet.surfacePressurePa === null) return { ...spec, value: 'No solid surface', detail: `${planet.notes.atmosphere} NASA ${planet.name} fact sheet.` }
+  const significantDigits = planet.surfacePressurePa === undefined ? 1 : planet.id === 'earth' ? 4 : planet.id === 'mars' ? 3 : 2
+  return { ...spec,
+    value: `${planet.surfacePressurePa === undefined ? '≲' : ''}${scientificPlanetValue(planet.surfacePressurePa ?? planet.surfacePressureUpperPa!, significantDigits)} Pa`,
+    detail: planet.id === 'earth' ? `${planet.notes.atmosphere} NASA Earth fact sheet.` : `${planet.notes.atmosphere} Earth reference: 101,400 Pa. NASA ${planet.name} and Earth fact sheets.` }
 }

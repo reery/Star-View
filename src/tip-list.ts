@@ -29,6 +29,13 @@ const exploreTip = (panel: string, text: Tip['text'], title: string, body: strin
  * Show me points at where a feature is; it opens a tab or card only when the feature sits inside it.
  * Tip texts mark up objects, [features] and *terms*, as `Tip.text` describes.
  */
+/** Shown once when the map is first ready, to a visitor who has never opened Filter. */
+export const START_STEP: Step = {
+  title: 'Start here',
+  body: 'Open [Filter] to add more objects to the map: constellation stars, *nebulae*, *star clusters* and stars farther away.',
+  target: '#filter-toggle',
+}
+
 export const TIPS: readonly Tip[] = [
   {
     id: 'object-info', feature: 'object-info', level: 'novice',

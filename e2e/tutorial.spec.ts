@@ -19,8 +19,24 @@ async function openWelcome(page: Page, isMobile: boolean) {
 test.describe('on a first visit', () => {
   test.use({ storageState: { cookies: [], origins: [] } })
 
+  test('points at Filter once, until it has been opened @mobile', async ({ page }) => {
+    await page.goto('/')
+    const tile = page.locator('.tutorial-tile')
+    await expect(page.locator('#tutorial-title')).toHaveText('Start here')
+    await expect(page.locator('.tutorial-arrow')).toBeVisible()
+    await page.locator('#filter-toggle').click()
+    await expect(tile).toHaveCount(0)
+    await expect(page.locator('#filter-panel')).toBeVisible()
+    await page.reload()
+    await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
+    await page.waitForTimeout(1_000)
+    await expect(tile).toHaveCount(0)
+  })
+
   test('welcomes once, loads the tour only on acceptance and remembers the answer @mobile', async ({ page, isMobile }) => {
+    await page.addInitScript(() => localStorage.setItem('star-view-tips', 'off'))
     const requests = tutorialRequests(page)
+    await page.clock.install()
     await page.goto('/')
     await awaitWelcome(page)
     await expect(page.locator('#welcome-heading')).toHaveText('Welcome to Star View')
@@ -47,6 +63,7 @@ test.describe('on a first visit', () => {
   })
 
   test('quitting the tour also keeps the tile away', async ({ page }) => {
+    await page.clock.install()
     await page.goto('/')
     await awaitWelcome(page)
     await page.locator('#welcome-yes').click()
@@ -58,16 +75,16 @@ test.describe('on a first visit', () => {
   })
 
   test('the welcome leaves for good after a minute', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('star-view-tips', 'off'))
+    await page.clock.install()
     await page.goto('/')
     await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
-    await page.clock.install()
-    await page.keyboard.press('Shift')
-    await page.clock.runFor(9_000)
+    await page.clock.fastForward(15_000)
     await expect(page.locator('#welcome-tile')).toBeHidden()
-    await page.clock.runFor(1_000)
+    await page.clock.fastForward(15_000)
     await expect(page.locator('#welcome-tile')).toBeVisible()
     await page.mouse.move(1, 1)
-    await page.clock.runFor(60_000)
+    await page.clock.fastForward(60_000)
     await expect(page.locator('#welcome-tile')).toBeHidden()
     expect(await page.evaluate(() => localStorage.getItem('star-view-welcome-answered'))).toBe('true')
   })

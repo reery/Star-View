@@ -11438,6 +11438,41 @@
           "text": "Johann Bayer’s 1603 atlas marks a φ Scorpii at a spot with no star, and shows nothing where 49 Lib lies. In his Uranographia, Bode later gave the letter to this star, but the name has since fallen out of use."
         }
       ]
+    },
+    "msc-10444-6000": {
+      "name": "QZ Carinae",
+      "introduction": "is HD 93206, four massive stars that shine as one of the brightest points in the Carina Nebula, about 7,700 light-years away. Together they give off roughly 900,000 times the light of the Sun.",
+      "wikipedia": "https://en.wikipedia.org/wiki/QZ_Carinae",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two pairs in a slow waltz",
+          "text": "The four stars form two tight pairs. Aa1 and Aa2 circle each other every 20.7 days, Ac1 and Ac2 every 6 days. The two pairs in turn travel around each other in about 40 years, some 60 times as far apart as the Earth and the Sun.",
+          "source": {
+            "title": "Brož et al. (2022) · Towards a consistent model of the hot quadruple system QZ Carinae II",
+            "url": "https://arxiv.org/abs/2206.12160"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The brighter star is the lighter one",
+          "text": "Ac1 has swollen so much that its gas streams over to Ac2. It is still the brighter of the two, but it now has 26 times the mass of the Sun, while its partner has grown to 32. The two also eclipse each other, so the whole system flickers with a six-day rhythm.",
+          "source": {
+            "title": "Mayer et al. (2022) · Towards a consistent model of the hot quadruple system QZ Carinae II",
+            "url": "https://arxiv.org/abs/2206.12160"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A heavyweight with a question mark",
+          "text": "The main star, Aa1, comes out at about 70 solar masses, while its companion Aa2 has less than 10. The authors wonder whether Aa1 once stripped gas from Aa2. A second version of their model gives Aa1 only 55 solar masses.",
+          "source": {
+            "title": "Brož et al. (2022) · Towards a consistent model of the hot quadruple system QZ Carinae II",
+            "url": "https://arxiv.org/abs/2206.12160"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-26"
     }
   }
 }

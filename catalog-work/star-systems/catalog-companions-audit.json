@@ -43281,7 +43281,7 @@
         "luminosity_solar": 16200.0,
         "radius_solar": 4.5,
         "metallicity_dex": -0.01,
-        "absolute_mag": -1.127936
+        "absolute_mag": -1.214159
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.73,
@@ -43290,9 +43290,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+tet01+Ori+A",
         "sourceStarId": "trapezium-theta1-orionis-a",
-        "sourceAbsoluteMagnitude": -1.127936,
-        "sourceDistancePc": 372.895479992,
-        "sourceNotes": "Trapezium Cluster landmark star; The four classical bright Trapezium systems at the heart of the Orion Nebula. SIMBAD identity * tet01 Ori A; SIMBAD compiled Johnson V=6.73; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: targeted literature values for temperature_k, mass_solar, luminosity_solar, radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2011A&A...532A...2N).",
+        "sourceAbsoluteMagnitude": -1.214159,
+        "sourceDistancePc": 387.999999992,
+        "sourceNotes": "Trapezium Cluster landmark star; The four classical bright Trapezium systems at the heart of the Orion Nebula. SIMBAD identity * tet01 Ori A; SIMBAD compiled Johnson V=6.73; star-cluster distance (Orion Nebula Cluster) distance; absolute V uses no extinction correction. Physical parameters: targeted literature values for temperature_k, mass_solar, luminosity_solar, radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2011A&A...532A...2N).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
@@ -43676,7 +43676,7 @@
         "mass_solar": 18.0,
         "luminosity_solar": 29500.0,
         "radius_solar": 5.6,
-        "absolute_mag": -1.47933
+        "absolute_mag": -1.244159
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.7,
@@ -43685,9 +43685,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+tet01+Ori+D",
         "sourceStarId": "trapezium-theta1-orionis-d",
-        "sourceAbsoluteMagnitude": -1.47933,
-        "sourceDistancePc": 432.380339992,
-        "sourceNotes": "Trapezium Cluster landmark star; The four classical bright Trapezium systems at the heart of the Orion Nebula. SIMBAD identity * tet01 Ori D; SIMBAD compiled Johnson V=6.7; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: targeted literature values for temperature_k, mass_solar, luminosity_solar, radius_solar.",
+        "sourceAbsoluteMagnitude": -1.244159,
+        "sourceDistancePc": 387.999999993,
+        "sourceNotes": "Trapezium Cluster landmark star; The four classical bright Trapezium systems at the heart of the Orion Nebula. SIMBAD identity * tet01 Ori D; SIMBAD compiled Johnson V=6.7; star-cluster distance (Orion Nebula Cluster) distance; absolute V uses no extinction correction. Physical parameters: targeted literature values for temperature_k, mass_solar, luminosity_solar, radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "withheldPhotometry": {
@@ -43995,7 +43995,7 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
         "temperature_k": 27500.0,
-        "absolute_mag": -1.227556
+        "absolute_mag": -1.554159
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.39,
@@ -44004,15 +44004,15 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+tet02+Ori+A",
         "sourceStarId": "hip-26235",
-        "sourceAbsoluteMagnitude": -1.227556,
-        "sourceDistancePc": 333.819099993,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.39 (2002yCat.2237....0D). SIMBAD identity * tet02 Ori A; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2018MNRAS.474.5287A).",
+        "sourceAbsoluteMagnitude": -1.554159,
+        "sourceDistancePc": 387.999999992,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.39 (2002yCat.2237....0D). SIMBAD identity * tet02 Ori A; star-cluster distance (Orion Nebula Cluster) distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2018MNRAS.474.5287A).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 5.32,
-        "distancePc": 333.819099993,
+        "distancePc": 387.999999992,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "spectralTypeConflict": {
@@ -44071,7 +44071,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 6.8,
-        "distancePc": 333.819099993,
+        "distancePc": 387.999999992,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "sourceSubtypes": [
@@ -44115,7 +44115,7 @@
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 8.28,
-        "distancePc": 333.819099993,
+        "distancePc": 387.999999992,
         "method": "Individual V and adopted component distance; no extinction correction"
       }
     },
@@ -76789,23 +76789,147 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "absolute_mag": -4.489112
+        "absolute_mag": -5.615339
       },
       "unresolvedPhotometry": {
         "magnitude_v": 6.24,
         "error_mag": null,
-        "scope": "HD 93206 catalog source; unresolved component contributions",
+        "scope": "QZ Carinae catalog source; unresolved component contributions",
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD++93206",
         "sourceStarId": "hip-52526",
-        "sourceAbsoluteMagnitude": -4.489112,
-        "sourceDistancePc": 1399.015300009,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.24 (2002yCat.2237....0D). SIMBAD identity HD  93206; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
+        "sourceAbsoluteMagnitude": -5.615339,
+        "sourceDistancePc": 2350.000000015,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=6.24 (2002yCat.2237....0D). SIMBAD identity HD  93206; associated-cluster distance (Carina Nebula) distance; absolute V uses no extinction correction.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "reviewedParallax": {
+        "parallaxMas": 0.4255,
+        "errorMas": 0.009,
+        "source": "Carina Nebula distance 2350 +/- 50 pc, Gaia EDR3 distances of its young clusters (Goeppl & Preibisch 2022)",
+        "mscParallax": 0.33,
+        "mscCode": "bib"
       },
       "withheldPhotometry": {
         "V": 7.32,
         "reason": "Unresolved parent flux; secondary brightness unavailable"
+      },
+      "reviewedLiterature": {
+        "expectedName": "QZ Carinae Aa1",
+        "systemId": "msc-10444-6000",
+        "component": "Aa1",
+        "fields": {
+          "mass_solar": {
+            "value": 70.3,
+            "uncertainty": 5,
+            "status": "dynamical",
+            "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+            "sourceUrl": "https://arxiv.org/abs/2206.12160",
+            "section": "N-body model; Table 2 gives 5 solar masses of uncertainty for this star, and the alternative model finds 55",
+            "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
+          }
+        },
+        "note": "Mass from Bro\u017e et al. 2022, 2022A&A...666A..24B.",
+        "adopted": {
+          "mass_solar": {
+            "value": 70.3,
+            "uncertainty": 5,
+            "status": "dynamical",
+            "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+            "sourceUrl": "https://arxiv.org/abs/2206.12160",
+            "section": "N-body model; Table 2 gives 5 solar masses of uncertainty for this star, and the alternative model finds 55",
+            "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
+          }
+        },
+        "retained": {},
+        "previousReview": {
+          "expectedName": "QZ Carinae Aa1",
+          "systemId": "msc-10444-6000",
+          "component": "Aa1",
+          "fields": {
+            "temperature_k": {
+              "value": 29564,
+              "uncertainty": 1000,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "radius_solar": {
+              "value": 28.3,
+              "uncertainty": 1,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "luminosity_solar": {
+              "value": 551000.0,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "From the published radius and temperature"
+            },
+            "apparent_mag": {
+              "value": 6.73,
+              "uncertainty": null,
+              "status": "decomposed-photometry",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "caveat": "Combined V 6.24 split by the published share of the V light, 0.635"
+            }
+          },
+          "note": "Temperature, radius and share of the visible light from Bro\u017e et al. 2022, whose model puts the system at 2,800 \u00b1 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model gives this star 55 instead of 70 M_sun at 2,450 pc.",
+          "adopted": {
+            "temperature_k": {
+              "value": 29564,
+              "uncertainty": 1000,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "radius_solar": {
+              "value": 28.3,
+              "uncertainty": 1,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "luminosity_solar": {
+              "value": 551000.0,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "From the published radius and temperature"
+            },
+            "apparent_mag": {
+              "value": 6.73,
+              "uncertainty": null,
+              "status": "decomposed-photometry",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "caveat": "Combined V 6.24 split by the published share of the V light, 0.635"
+            },
+            "absolute_mag": {
+              "value": -5.125502178,
+              "status": "derived",
+              "method": "Component Johnson V and adopted catalog distance; no extinction correction",
+              "inputs": {
+                "apparent_mag": 6.73,
+                "distance_pc": 2350.176263234
+              }
+            }
+          },
+          "retained": {}
+        }
       },
       "spectralSubtypes": {
         "spectralType": "O9I",
@@ -76858,12 +76982,154 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 0.4255,
+        "errorMas": 0.009,
+        "source": "Carina Nebula distance 2350 +/- 50 pc, Gaia EDR3 distances of its young clusters (Goeppl & Preibisch 2022)",
+        "mscParallax": 0.33,
+        "mscCode": "bib"
+      },
       "temperature_k": {
         "field": "temperature_k",
         "value": 20600,
         "status": "estimated",
         "reference": "Pecaut-Mamajek 2022.04.16",
         "spectralType": "B2V"
+      },
+      "reviewedLiterature": {
+        "expectedName": "QZ Carinae Aa2",
+        "systemId": "msc-10444-6000",
+        "component": "Aa2",
+        "fields": {
+          "mass_solar": {
+            "value": 8.8,
+            "uncertainty": 2,
+            "status": "dynamical",
+            "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+            "sourceUrl": "https://arxiv.org/abs/2206.12160",
+            "section": "N-body model; follows from the published temperature through a main-sequence relation, since the star is too faint to be seen directly",
+            "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
+          }
+        },
+        "note": "Mass from Bro\u017e et al. 2022, 2022A&A...666A..24B.",
+        "adopted": {
+          "mass_solar": {
+            "value": 8.8,
+            "uncertainty": 2,
+            "status": "dynamical",
+            "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+            "sourceUrl": "https://arxiv.org/abs/2206.12160",
+            "section": "N-body model; follows from the published temperature through a main-sequence relation, since the star is too faint to be seen directly",
+            "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
+          }
+        },
+        "retained": {},
+        "previousReview": {
+          "expectedName": "QZ Carinae Aa2",
+          "systemId": "msc-10444-6000",
+          "component": "Aa2",
+          "fields": {
+            "temperature_k": {
+              "value": 23446,
+              "uncertainty": 1000,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "replaces": {
+                "value": 20600.0
+              }
+            },
+            "radius_solar": {
+              "value": 4.34,
+              "uncertainty": 1,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "luminosity_solar": {
+              "value": 5130.0,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "From the published radius and temperature"
+            },
+            "apparent_mag": {
+              "value": 11.24,
+              "uncertainty": null,
+              "status": "decomposed-photometry",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "caveat": "Combined V 6.24 split by the published share of the V light, 0.010"
+            }
+          },
+          "note": "Temperature, radius and share of the visible light from Bro\u017e et al. 2022, whose model puts the system at 2,800 \u00b1 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model puts the system at 2,450 pc.",
+          "adopted": {
+            "temperature_k": {
+              "value": 23446,
+              "uncertainty": 1000,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "replaces": {
+                "value": 20600.0
+              }
+            },
+            "radius_solar": {
+              "value": 4.34,
+              "uncertainty": 1,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "luminosity_solar": {
+              "value": 5130.0,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "From the published radius and temperature"
+            },
+            "apparent_mag": {
+              "value": 11.24,
+              "uncertainty": null,
+              "status": "decomposed-photometry",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "caveat": "Combined V 6.24 split by the published share of the V light, 0.010"
+            },
+            "absolute_mag": {
+              "value": -0.615502178,
+              "status": "derived",
+              "method": "Component Johnson V and adopted catalog distance; no extinction correction",
+              "inputs": {
+                "apparent_mag": 11.24,
+                "distance_pc": 2350.176263234
+              }
+            }
+          },
+          "retained": {},
+          "replaced": {
+            "temperature_k": {
+              "value": 20600.0,
+              "sourceEvidence": {
+                "field": "temperature_k",
+                "value": 20600,
+                "status": "estimated",
+                "reference": "Pecaut-Mamajek 2022.04.16",
+                "spectralType": "B2V"
+              }
+            }
+          }
+        }
       },
       "spectralSubtypes": {
         "spectralType": "B2V",
@@ -76885,11 +77151,7 @@
           "rule": "pair label on both stars",
           "evidence": "orbit msc-10444-6000-2"
         }
-      ],
-      "systemLight": {
-        "mapStarId": "hip-52526",
-        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
-      }
+      ]
     },
     "msc-10444-6000-ac1": {
       "membership": {
@@ -76920,14 +77182,21 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 0.4255,
+        "errorMas": 0.009,
+        "source": "Carina Nebula distance 2350 +/- 50 pc, Gaia EDR3 distances of its young clusters (Goeppl & Preibisch 2022)",
+        "mscParallax": 0.33,
+        "mscCode": "bib"
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 7.32,
-        "distancePc": 3030.303030323,
+        "distancePc": 2350.176263234,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "reviewedLiterature": {
-        "expectedName": "HD 93206 Ac1",
+        "expectedName": "QZ Carinae Ac1",
         "systemId": "msc-10444-6000",
         "component": "Ac1",
         "fields": {
@@ -76953,7 +77222,126 @@
             "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
           }
         },
-        "retained": {}
+        "retained": {},
+        "previousReview": {
+          "expectedName": "QZ Carinae Ac1",
+          "systemId": "msc-10444-6000",
+          "component": "Ac1",
+          "fields": {
+            "temperature_k": {
+              "value": 29687,
+              "uncertainty": 1000,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "radius_solar": {
+              "value": 16.6,
+              "uncertainty": 1,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "luminosity_solar": {
+              "value": 193000.0,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "From the published radius and temperature"
+            },
+            "absolute_mag": {
+              "value": -3.975502178,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "Component V 7.88 at the adopted 2,350 pc; no extinction correction",
+              "replaces": {
+                "value": -4.535502178
+              }
+            },
+            "apparent_mag": {
+              "value": 7.88,
+              "uncertainty": null,
+              "status": "decomposed-photometry",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "caveat": "Combined V 6.24 split by the published share of the V light, 0.220",
+              "replaces": {
+                "value": 7.32
+              }
+            }
+          },
+          "note": "Temperature, radius and share of the visible light from Bro\u017e et al. 2022, whose model puts the system at 2,800 \u00b1 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model puts the system at 2,450 pc.",
+          "adopted": {
+            "temperature_k": {
+              "value": 29687,
+              "uncertainty": 1000,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "radius_solar": {
+              "value": 16.6,
+              "uncertainty": 1,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "luminosity_solar": {
+              "value": 193000.0,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "From the published radius and temperature"
+            },
+            "absolute_mag": {
+              "value": -3.975502178,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "Component V 7.88 at the adopted 2,350 pc; no extinction correction",
+              "replaces": {
+                "value": -4.535502178
+              }
+            },
+            "apparent_mag": {
+              "value": 7.88,
+              "uncertainty": null,
+              "status": "decomposed-photometry",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "caveat": "Combined V 6.24 split by the published share of the V light, 0.220",
+              "replaces": {
+                "value": 7.32
+              }
+            }
+          },
+          "retained": {},
+          "replaced": {
+            "absolute_mag": {
+              "value": -4.535502178,
+              "sourceEvidence": null
+            },
+            "apparent_mag": {
+              "value": 7.32,
+              "sourceEvidence": null
+            }
+          }
+        }
       }
     },
     "msc-10444-6000-ac2": {
@@ -76985,14 +77373,21 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 0.4255,
+        "errorMas": 0.009,
+        "source": "Carina Nebula distance 2350 +/- 50 pc, Gaia EDR3 distances of its young clusters (Goeppl & Preibisch 2022)",
+        "mscParallax": 0.33,
+        "mscCode": "bib"
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 8.61,
-        "distancePc": 3030.303030323,
+        "distancePc": 2350.176263234,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "reviewedLiterature": {
-        "expectedName": "HD 93206 Ac2",
+        "expectedName": "QZ Carinae Ac2",
         "systemId": "msc-10444-6000",
         "component": "Ac2",
         "fields": {
@@ -77018,7 +77413,126 @@
             "documentSha256": "ce47512a575b64c7709511b1b8e0b08ae929640f972ea66897febfe6ca6d15f6"
           }
         },
-        "retained": {}
+        "retained": {},
+        "previousReview": {
+          "expectedName": "QZ Carinae Ac2",
+          "systemId": "msc-10444-6000",
+          "component": "Ac2",
+          "fields": {
+            "temperature_k": {
+              "value": 32979,
+              "uncertainty": 1000,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "radius_solar": {
+              "value": 12.0,
+              "uncertainty": 1,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "luminosity_solar": {
+              "value": 153000.0,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "From the published radius and temperature"
+            },
+            "absolute_mag": {
+              "value": -3.425502178,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "Component V 8.43 at the adopted 2,350 pc; no extinction correction",
+              "replaces": {
+                "value": -3.245502178
+              }
+            },
+            "apparent_mag": {
+              "value": 8.43,
+              "uncertainty": null,
+              "status": "decomposed-photometry",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "caveat": "Combined V 6.24 split by the published share of the V light, 0.133",
+              "replaces": {
+                "value": 8.61
+              }
+            }
+          },
+          "note": "Temperature, radius and share of the visible light from Bro\u017e et al. 2022, whose model puts the system at 2,800 \u00b1 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model puts the system at 2,450 pc.",
+          "adopted": {
+            "temperature_k": {
+              "value": 32979,
+              "uncertainty": 1000,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "radius_solar": {
+              "value": 12.0,
+              "uncertainty": 1,
+              "status": "binary-dynamical-model",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc"
+            },
+            "luminosity_solar": {
+              "value": 153000.0,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "From the published radius and temperature"
+            },
+            "absolute_mag": {
+              "value": -3.425502178,
+              "uncertainty": null,
+              "status": "derived",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "method": "Component V 8.43 at the adopted 2,350 pc; no extinction correction",
+              "replaces": {
+                "value": -3.245502178
+              }
+            },
+            "apparent_mag": {
+              "value": 8.43,
+              "uncertainty": null,
+              "status": "decomposed-photometry",
+              "reference": "Bro\u017e et al. 2022, 2022A&A...666A..24B",
+              "sourceUrl": "https://arxiv.org/abs/2206.12160",
+              "section": "Tables 2 and 3, nominal N-body model with spectra, light curves and interferometry at 2,836 pc",
+              "caveat": "Combined V 6.24 split by the published share of the V light, 0.133",
+              "replaces": {
+                "value": 8.61
+              }
+            }
+          },
+          "retained": {},
+          "replaced": {
+            "absolute_mag": {
+              "value": -3.245502178,
+              "sourceEvidence": null
+            },
+            "apparent_mag": {
+              "value": 8.61,
+              "sourceEvidence": null
+            }
+          }
+        }
       },
       "spectralSubtypes": {
         "spectralType": "B0I",
@@ -177730,10 +178244,10 @@
         "mass_solar": 33.4,
         "luminosity_solar": 177827.941,
         "radius_solar": 9.4,
-        "absolute_mag": -2.844323,
-        "vx_kms": -21.423255,
-        "vy_kms": -12.171859,
-        "vz_kms": -3.791326
+        "absolute_mag": -2.814159,
+        "vx_kms": -21.406538,
+        "vy_kms": -12.158567,
+        "vz_kms": -3.851199
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.13,
@@ -177742,9 +178256,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+tet01+Ori+C",
         "sourceStarId": "trapezium-theta1-orionis-c",
-        "sourceAbsoluteMagnitude": -2.844323,
-        "sourceDistancePc": 393.427369992,
-        "sourceNotes": "Trapezium Cluster landmark star; The four classical bright Trapezium systems at the heart of the Orion Nebula. SIMBAD identity * tet01 Ori C; SIMBAD compiled Johnson V=5.13; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: targeted literature values for temperature_k, mass_solar, luminosity_solar, radius_solar.",
+        "sourceAbsoluteMagnitude": -2.814159,
+        "sourceDistancePc": 387.999999993,
+        "sourceNotes": "Trapezium Cluster landmark star; The four classical bright Trapezium systems at the heart of the Orion Nebula. SIMBAD identity * tet01 Ori C; SIMBAD compiled Johnson V=5.13; star-cluster distance (Orion Nebula Cluster) distance; absolute V uses no extinction correction. Physical parameters: targeted literature values for temperature_k, mass_solar, luminosity_solar, radius_solar.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "reviewedLiterature": {
@@ -206294,10 +206808,10 @@
       },
       "withheldIntegratedFields": {
         "temperature_k": 32200.0,
-        "absolute_mag": -6.49936,
-        "vx_kms": -18.981591,
-        "vy_kms": -11.704834,
-        "vz_kms": -19.703731
+        "absolute_mag": -5.114009,
+        "vx_kms": -20.701062,
+        "vy_kms": -12.2277,
+        "vz_kms": -14.773781
       },
       "unresolvedPhotometry": {
         "magnitude_v": 2.77,
@@ -206306,9 +206820,9 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+iot+Ori",
         "sourceStarId": "hip-26241",
-        "sourceAbsoluteMagnitude": -6.49936,
-        "sourceDistancePc": 714.285714272,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=2.77 (2002yCat.2237....0D). SIMBAD identity * iot Ori; inverse Hipparcos 2007 parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 1995A&AS..110..553S).",
+        "sourceAbsoluteMagnitude": -5.114009,
+        "sourceDistancePc": 377.399999992,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=2.77 (2002yCat.2237....0D). SIMBAD identity * iot Ori; bound-companion parallax (Iota Ori B) distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 1995A&AS..110..553S).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
       },
       "spectralClassification": {
@@ -328515,6 +329029,58 @@
       "systemId": "orb6-04184+2135-aa-ab"
     },
     {
+      "wds": "04220+1932",
+      "designation": "GHE   6AB",
+      "grade": "5",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "implicitPair": false,
+      "catalogIds": [
+        "t-tauri-n"
+      ],
+      "reference": "Sfr2020",
+      "decision": "covered-reviewed-system",
+      "relevantCatalogIds": [
+        "t-tauri-n"
+      ]
+    },
+    {
+      "wds": "04220+1932",
+      "designation": "GHE   6AB",
+      "grade": "5",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "implicitPair": false,
+      "catalogIds": [
+        "t-tauri-n"
+      ],
+      "reference": "Kiy2023",
+      "decision": "covered-reviewed-system",
+      "relevantCatalogIds": [
+        "t-tauri-n"
+      ]
+    },
+    {
+      "wds": "04220+1932",
+      "designation": "KRS   2Ba,Bb",
+      "grade": "4",
+      "labels": [
+        "Ba",
+        "Bb"
+      ],
+      "implicitPair": false,
+      "catalogIds": [
+        "t-tauri-n"
+      ],
+      "reference": "Sfr2020",
+      "decision": "withheld-unrelated-subsystem",
+      "relevantCatalogIds": []
+    },
+    {
       "wds": "04236+4226",
       "designation": "STT  80",
       "grade": "4",
@@ -331990,6 +332556,24 @@
       "systemId": "orb6-07043-1031-a-b"
     },
     {
+      "wds": "07044-1027",
+      "designation": "ZRR   1Aa,Ab",
+      "grade": "2",
+      "labels": [
+        "Aa",
+        "Ab"
+      ],
+      "implicitPair": false,
+      "catalogIds": [
+        "hd-53367-a"
+      ],
+      "reference": "Zrr2022",
+      "decision": "covered-reviewed-system",
+      "relevantCatalogIds": [
+        "hd-53367-a"
+      ]
+    },
+    {
       "wds": "07093-1021",
       "designation": "SNA   5",
       "grade": "5",
@@ -335463,6 +336047,24 @@
       ]
     },
     {
+      "wds": "10448-5934",
+      "designation": "SNA  18",
+      "grade": "4",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "implicitPair": true,
+      "catalogIds": [
+        "hd-93250-a"
+      ],
+      "reference": "LeB2017",
+      "decision": "covered-reviewed-system",
+      "relevantCatalogIds": [
+        "hd-93250-a"
+      ]
+    },
+    {
       "wds": "10454+3831",
       "designation": "HO  532AC",
       "grade": "4",
@@ -336213,6 +336815,24 @@
       "decision": "withheld-astrometric-or-nonvisual",
       "relevantCatalogIds": [
         "hip-56731"
+      ]
+    },
+    {
+      "wds": "11383-6322",
+      "designation": "I   422AB",
+      "grade": "5",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "implicitPair": false,
+      "catalogIds": [
+        "hd-101205-a"
+      ],
+      "reference": "Zas2009",
+      "decision": "covered-reviewed-system",
+      "relevantCatalogIds": [
+        "hd-101205-a"
       ]
     },
     {
@@ -342711,6 +343331,24 @@
       "decision": "covered-reviewed-system",
       "relevantCatalogIds": [
         "hip-89605"
+      ]
+    },
+    {
+      "wds": "18189-1348",
+      "designation": "SNA  91Aa,Ab",
+      "grade": "5",
+      "labels": [
+        "Aa",
+        "Ab"
+      ],
+      "implicitPair": false,
+      "catalogIds": [
+        "hd-168137-a"
+      ],
+      "reference": "LeB2017",
+      "decision": "covered-reviewed-system",
+      "relevantCatalogIds": [
+        "hd-168137-a"
       ]
     },
     {
@@ -352626,6 +353264,40 @@
       "decision": "pending-companion-classification"
     },
     {
+      "sb9": "177",
+      "component": "",
+      "spectra": [
+        "sdO",
+        ""
+      ],
+      "doubleLined": false,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "8.205",
+          "periodErrorDays": null,
+          "periastron": "40000.",
+          "periastronFlag": "0",
+          "k1Kms": "61.",
+          "k2Kms": null,
+          "eccentricity": "0.0",
+          "eccentricityError": null,
+          "argumentDeg": "0.0",
+          "argumentErrorDeg": null,
+          "systemicKms": "+108.",
+          "systemicErrorKms": null,
+          "grade": "1.0",
+          "bibcode": "1977MNRAS.178..409M",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "ngc-1360-central-star-a"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
+    },
+    {
       "sb9": "178",
       "component": "",
       "spectra": [
@@ -355571,6 +356243,40 @@
       ],
       "uniqueIdentity": true,
       "decision": "pending-companion-classification"
+    },
+    {
+      "sb9": "329",
+      "component": "",
+      "spectra": [
+        "dA7",
+        ""
+      ],
+      "doubleLined": false,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "16.789",
+          "periodErrorDays": null,
+          "periastron": "25878.62",
+          "periastronFlag": "0",
+          "k1Kms": "54.2",
+          "k2Kms": null,
+          "eccentricity": "0.12",
+          "eccentricityError": null,
+          "argumentDeg": "219.",
+          "argumentErrorDeg": null,
+          "systemicKms": "+28.6",
+          "systemicErrorKms": null,
+          "grade": "2.0",
+          "bibcode": "1971AJ.....76..544L",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "hd-36412-a"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
     },
     {
       "sb9": "331",
@@ -361652,6 +362358,112 @@
       "decision": "covered-reviewed-system"
     },
     {
+      "sb9": "634",
+      "component": "A",
+      "spectra": [
+        "O3V",
+        "O8"
+      ],
+      "doubleLined": true,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "6.0810",
+          "periodErrorDays": null,
+          "periastron": "42532.784",
+          "periastronFlag": "0",
+          "k1Kms": "139.1",
+          "k2Kms": "360.",
+          "eccentricity": "0.49",
+          "eccentricityError": null,
+          "argumentDeg": "12.",
+          "argumentErrorDeg": null,
+          "systemicKms": "+3.6",
+          "systemicErrorKms": null,
+          "grade": "3.0",
+          "bibcode": "1976ApJ...207..502C",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "2",
+          "periodDays": "6.08030000",
+          "periodErrorDays": "0.00004",
+          "periastron": "50499.089",
+          "periastronFlag": "0",
+          "k1Kms": "132.6",
+          "k2Kms": "313.6",
+          "eccentricity": ".37",
+          "eccentricityError": ".005",
+          "argumentDeg": "50.8",
+          "argumentErrorDeg": "0.9",
+          "systemicKms": "-2.9",
+          "systemicErrorKms": "0.9",
+          "grade": "5",
+          "bibcode": "2001MNRAS.326...85M",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "3",
+          "periodDays": "6.08030000",
+          "periodErrorDays": "0.00004",
+          "periastron": "50499.112",
+          "periastronFlag": "0",
+          "k1Kms": "144.5",
+          "k2Kms": "312.1",
+          "eccentricity": ".37",
+          "eccentricityError": ".01",
+          "argumentDeg": "52.0",
+          "argumentErrorDeg": "1.3",
+          "systemicKms": "-8.8",
+          "systemicErrorKms": "1.3",
+          "grade": "5",
+          "bibcode": "2001MNRAS.326...85M",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "4",
+          "periodDays": "6.0803",
+          "periodErrorDays": "0.0004",
+          "periastron": "50499.138",
+          "periastronFlag": "0",
+          "k1Kms": "131.5",
+          "k2Kms": "308.3",
+          "eccentricity": ".35",
+          "eccentricityError": ".01",
+          "argumentDeg": "55.7",
+          "argumentErrorDeg": "1.4",
+          "systemicKms": "2.2",
+          "systemicErrorKms": "1.1",
+          "grade": "5",
+          "bibcode": "2001MNRAS.326...85M",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "5",
+          "periodDays": "6.08205",
+          "periodErrorDays": "0.00033",
+          "periastron": "44113.818",
+          "periastronFlag": "0",
+          "k1Kms": "141.9",
+          "k2Kms": "324.8",
+          "eccentricity": "0.436",
+          "eccentricityError": "0.016",
+          "argumentDeg": "16.3",
+          "argumentErrorDeg": "1.8",
+          "systemicKms": "30.2",
+          "systemicErrorKms": "1.8",
+          "grade": null,
+          "bibcode": "1993Obs...113..256S",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "hd-93205-a"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
+    },
+    {
       "sb9": "635",
       "component": "Ab",
       "spectra": [
@@ -361737,6 +362549,76 @@
         "hip-52526"
       ],
       "uniqueIdentity": false,
+      "decision": "covered-reviewed-system"
+    },
+    {
+      "sb9": "636",
+      "component": "",
+      "spectra": [
+        "O5f",
+        "O7.5"
+      ],
+      "doubleLined": true,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "15.093",
+          "periodErrorDays": null,
+          "periastron": "39562.70",
+          "periastronFlag": "0",
+          "k1Kms": "80.0",
+          "k2Kms": "121.",
+          "eccentricity": "0.51",
+          "eccentricityError": null,
+          "argumentDeg": "352.2",
+          "argumentErrorDeg": null,
+          "systemicKms": "-9.3",
+          "systemicErrorKms": null,
+          "grade": "3.0",
+          "bibcode": "1969MNRAS.142..429T",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "2",
+          "periodDays": "15.09108",
+          "periodErrorDays": "0.00086",
+          "periastron": "43763.25",
+          "periastronFlag": "0",
+          "k1Kms": "79.1",
+          "k2Kms": "122.0",
+          "eccentricity": "0.524",
+          "eccentricityError": null,
+          "argumentDeg": "11.4",
+          "argumentErrorDeg": "8.9",
+          "systemicKms": "-38.4",
+          "systemicErrorKms": "5.1",
+          "grade": null,
+          "bibcode": "2001Obs...121....1S",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "3",
+          "periodDays": "15.093",
+          "periodErrorDays": "Fixed",
+          "periastron": "51355.643",
+          "periastronFlag": "0",
+          "k1Kms": "79.3",
+          "k2Kms": "139.0",
+          "eccentricity": "0.234",
+          "eccentricityError": "0.021",
+          "argumentDeg": "22.5",
+          "argumentErrorDeg": "4.4",
+          "systemicKms": "-14.8",
+          "systemicErrorKms": "1.2",
+          "grade": null,
+          "bibcode": "2000A&A...360.1003R",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "hd-93403-a"
+      ],
+      "uniqueIdentity": true,
       "decision": "covered-reviewed-system"
     },
     {
@@ -369156,6 +370038,94 @@
       "decision": "covered-reviewed-system"
     },
     {
+      "sb9": "1021",
+      "component": "",
+      "spectra": [
+        "O6.5V",
+        ""
+      ],
+      "doubleLined": true,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "6.140",
+          "periodErrorDays": null,
+          "periastron": "42939.5",
+          "periastronFlag": "0",
+          "k1Kms": "91.0",
+          "k2Kms": "104.0",
+          "eccentricity": "0.06",
+          "eccentricityError": null,
+          "argumentDeg": "5.3",
+          "argumentErrorDeg": null,
+          "systemicKms": "+3.0",
+          "systemicErrorKms": null,
+          "grade": "2.0",
+          "bibcode": "1978ApJ...224..558M",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "2",
+          "periodDays": "2.95510",
+          "periodErrorDays": "0.00001",
+          "periastron": "49871.75",
+          "periastronFlag": "0",
+          "k1Kms": "94.8",
+          "k2Kms": "104.7",
+          "eccentricity": ".09",
+          "eccentricityError": ".004",
+          "argumentDeg": "296.7",
+          "argumentErrorDeg": "3.5",
+          "systemicKms": "1.05",
+          "systemicErrorKms": "0.31",
+          "grade": "5",
+          "bibcode": "2002MNRAS.333..202A",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "3",
+          "periodDays": "2.955055",
+          "periodErrorDays": null,
+          "periastron": "49819.075",
+          "periastronFlag": "0",
+          "k1Kms": "95.6",
+          "k2Kms": "109.6",
+          "eccentricity": "0",
+          "eccentricityError": null,
+          "argumentDeg": "0",
+          "argumentErrorDeg": null,
+          "systemicKms": "-0.9",
+          "systemicErrorKms": "1.3",
+          "grade": "4",
+          "bibcode": "1998A&A...339..423M",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "4",
+          "periodDays": "2.955055",
+          "periodErrorDays": null,
+          "periastron": "49819.075",
+          "periastronFlag": "0",
+          "k1Kms": "95.6",
+          "k2Kms": "109.6",
+          "eccentricity": "0",
+          "eccentricityError": null,
+          "argumentDeg": "0",
+          "argumentErrorDeg": null,
+          "systemicKms": "-0.9",
+          "systemicErrorKms": "1.3",
+          "grade": null,
+          "bibcode": "1997Obs...117..295S",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "hd-165052-a"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
+    },
+    {
       "sb9": "1022",
       "component": "AB",
       "spectra": [
@@ -373592,6 +374562,40 @@
       "decision": "pending-companion-classification"
     },
     {
+      "sb9": "1243",
+      "component": "",
+      "spectra": [
+        "O7f",
+        "O6f"
+      ],
+      "doubleLined": true,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "6.5978",
+          "periodErrorDays": null,
+          "periastron": "40413.796",
+          "periastronFlag": "1",
+          "k1Kms": "84.",
+          "k2Kms": "362.",
+          "eccentricity": "0.0",
+          "eccentricityError": null,
+          "argumentDeg": "0.0",
+          "argumentErrorDeg": null,
+          "systemicKms": "-33.",
+          "systemicErrorKms": null,
+          "grade": "2.0",
+          "bibcode": "1976ApJ...204..797B",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "cyg-ob2-5-a"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
+    },
+    {
       "sb9": "1245",
       "component": "",
       "spectra": [
@@ -376316,6 +377320,58 @@
       ],
       "catalogIds": [
         "hip-112158"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
+    },
+    {
+      "sb9": "1399",
+      "component": "A",
+      "spectra": [
+        "O6n",
+        "O6n"
+      ],
+      "doubleLined": true,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "2.1110",
+          "periodErrorDays": null,
+          "periastron": "32759.807",
+          "periastronFlag": "0",
+          "k1Kms": "261.7",
+          "k2Kms": "321.4",
+          "eccentricity": "0.13",
+          "eccentricityError": null,
+          "argumentDeg": "107.4",
+          "argumentErrorDeg": null,
+          "systemicKms": "-35.4",
+          "systemicErrorKms": null,
+          "grade": "3.0",
+          "bibcode": "1949AJ.....54..135P",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "2",
+          "periodDays": "2.110912",
+          "periodErrorDays": null,
+          "periastron": "48143.64",
+          "periastronFlag": "0",
+          "k1Kms": "224.9",
+          "k2Kms": "261.3",
+          "eccentricity": "0.0",
+          "eccentricityError": null,
+          "argumentDeg": "1",
+          "argumentErrorDeg": null,
+          "systemicKms": "-33.4",
+          "systemicErrorKms": "3.2",
+          "grade": null,
+          "bibcode": "1997ApJ...490..328B",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "dh-cephei-a"
       ],
       "uniqueIdentity": true,
       "decision": "covered-reviewed-system"
@@ -380067,6 +381123,40 @@
       "decision": "pending-companion-classification"
     },
     {
+      "sb9": "1766",
+      "component": "",
+      "spectra": [
+        "O9.5I",
+        ""
+      ],
+      "doubleLined": false,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "4.05",
+          "periodErrorDays": "0.00",
+          "periastron": "49123.552",
+          "periastronFlag": "0",
+          "k1Kms": "72.2",
+          "k2Kms": null,
+          "eccentricity": "0.0",
+          "eccentricityError": "0.0",
+          "argumentDeg": "0.0",
+          "argumentErrorDeg": "0.0",
+          "systemicKms": "16.0",
+          "systemicErrorKms": "0.00",
+          "grade": "3",
+          "bibcode": "1999RMxAA..35...85B",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "hd-168183-a"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
+    },
+    {
       "sb9": "1776",
       "component": "Aa",
       "spectra": [
@@ -380270,6 +381360,92 @@
         "hip-105269"
       ],
       "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
+    },
+    {
+      "sb9": "1835",
+      "component": "AB",
+      "spectra": [
+        "Ae",
+        ""
+      ],
+      "doubleLined": true,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "2.8887763",
+          "periodErrorDays": "0.0000062",
+          "periastron": "48514.5008",
+          "periastronFlag": "0",
+          "k1Kms": "85.2",
+          "k2Kms": "164.6",
+          "eccentricity": "0",
+          "eccentricityError": null,
+          "argumentDeg": "0",
+          "argumentErrorDeg": null,
+          "systemicKms": "-4.5",
+          "systemicErrorKms": "0.2",
+          "grade": null,
+          "bibcode": "1995AJ....109.2156C",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "2",
+          "periodDays": "2.888739",
+          "periodErrorDays": "0.000014",
+          "periastron": "47231.735",
+          "periastronFlag": "0",
+          "k1Kms": "85.5",
+          "k2Kms": "162.24",
+          "eccentricity": "0.0216",
+          "eccentricityError": "0.0055",
+          "argumentDeg": "-18",
+          "argumentErrorDeg": "19",
+          "systemicKms": "-0.7",
+          "systemicErrorKms": "0.5",
+          "grade": null,
+          "bibcode": "1996A&A...310..228C",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "ty-coronae-australis-a"
+      ],
+      "uniqueIdentity": false,
+      "decision": "covered-reviewed-system"
+    },
+    {
+      "sb9": "1836",
+      "component": "AC",
+      "spectra": [
+        "Ae",
+        ""
+      ],
+      "doubleLined": true,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "270",
+          "periodErrorDays": "0.68",
+          "periastron": "46577",
+          "periastronFlag": "0",
+          "k1Kms": "5.07",
+          "k2Kms": "18.50",
+          "eccentricity": "0.507",
+          "eccentricityError": "0.043",
+          "argumentDeg": "153",
+          "argumentErrorDeg": "8",
+          "systemicKms": "-0.7",
+          "systemicErrorKms": "0.6",
+          "grade": null,
+          "bibcode": "1996A&A...310..228C",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "ty-coronae-australis-a"
+      ],
+      "uniqueIdentity": false,
       "decision": "covered-reviewed-system"
     },
     {
@@ -380825,6 +382001,58 @@
       "uniqueIdentity": true,
       "decision": "authored-spectroscopic-pair",
       "systemId": "sb9-1927"
+    },
+    {
+      "sb9": "1946",
+      "component": "A",
+      "spectra": [
+        "O5e",
+        ""
+      ],
+      "doubleLined": false,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "439.64",
+          "periodErrorDays": "0.26",
+          "periastron": "40683.6",
+          "periastronFlag": "0",
+          "k1Kms": "33.2",
+          "k2Kms": null,
+          "eccentricity": "0.58",
+          "eccentricityError": "0.05",
+          "argumentDeg": "117.6",
+          "argumentErrorDeg": "7.5",
+          "systemicKms": "-45.1",
+          "systemicErrorKms": "1.5",
+          "grade": null,
+          "bibcode": "2001Obs...121....1S",
+          "timeReference": "JD"
+        },
+        {
+          "orbit": "2",
+          "periodDays": "439.3",
+          "periodErrorDays": "1.0",
+          "periastron": "40681.0",
+          "periastronFlag": "0",
+          "k1Kms": "32.6",
+          "k2Kms": null,
+          "eccentricity": "0.54",
+          "eccentricityError": "0.05",
+          "argumentDeg": "116",
+          "argumentErrorDeg": "11",
+          "systemicKms": "-41.9",
+          "systemicErrorKms": "1.8",
+          "grade": "2",
+          "bibcode": "1981PASP...93..500G",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "hd-15558-a"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
     },
     {
       "sb9": "1947",
@@ -424187,16 +425415,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-26197",
-      "name": "HD 36959",
-      "simbadType": null,
-      "spectralType": "B1V",
-      "wdsIds": [
-        "WDS J05350-0600Ba,Bb"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-38010",
       "name": "HD 63465",
       "simbadType": null,
@@ -424504,6 +425722,16 @@
       "spectralType": "B2IV",
       "wdsIds": [
         "WDS J05366-0604A"
+      ],
+      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
+    },
+    {
+      "id": "hip-26197",
+      "name": "HD 36959",
+      "simbadType": null,
+      "spectralType": "B1V",
+      "wdsIds": [
+        "WDS J05350-0600Ba,Bb"
       ],
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
@@ -431185,8 +432413,8 @@
   "systems": 1929,
   "components": 4533,
   "selectedFieldCoverage": {
-    "individualApparentMagnitude": 2268,
-    "unresolvedSourcePhotometry": 1663,
+    "individualApparentMagnitude": 2270,
+    "unresolvedSourcePhotometry": 1661,
     "subtypes": 2854,
     "missingSubtypes": [
       "gj-105-c",
@@ -433487,13 +434715,13 @@
     ],
     "available": {
       "spectral_type": 2740,
-      "temperature_k": 2538,
-      "mass_solar": 981,
-      "luminosity_solar": 1071,
-      "radius_solar": 1374,
+      "temperature_k": 2541,
+      "mass_solar": 983,
+      "luminosity_solar": 1075,
+      "radius_solar": 1378,
       "metallicity_dex": 718,
       "age_gyr": 124,
-      "absolute_mag": 2268
+      "absolute_mag": 2270
     },
     "withoutProperties": [
       "cns5-1615",
@@ -446991,34 +448219,19 @@
         "age_gyr"
       ],
       "hip-52526": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
+        "age_gyr"
       ],
       "msc-10444-6000-aa2": [
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
+        "age_gyr"
       ],
       "msc-10444-6000-ac1": [
         "spectral_type",
-        "temperature_k",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
         "age_gyr"
       ],
       "msc-10444-6000-ac2": [
-        "temperature_k",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
         "age_gyr"
       ],
@@ -467871,8 +469084,8 @@
       "radius_solar": 680,
       "metallicity_dex": 522,
       "age_gyr": 223,
-      "absolute_mag": 946,
-      "apparent_mag": 946,
+      "absolute_mag": 945,
+      "apparent_mag": 945,
       "spectral_type": 351,
       "vx_kms": 64,
       "vy_kms": 64,
@@ -467880,25 +469093,25 @@
     }
   },
   "coverage": {
-    "temperature_k": 2538,
-    "mass_solar": 981,
-    "luminosity_solar": 1071,
-    "radius_solar": 1374,
+    "temperature_k": 2541,
+    "mass_solar": 983,
+    "luminosity_solar": 1075,
+    "radius_solar": 1378,
     "metallicity_dex": 718,
     "age_gyr": 124
   },
   "inputSha256": {
     "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-    "src/data/object-designations.json": "568ff4ef0604efff0a1a8d06a8054f4785cb86810a6e914988e1827494e10944",
-    "src/data/object-stats.json": "0d8939ef482c63491f6a4084c882bb02880cc85bbb6a8730fb533e2b0e1a69c5",
+    "src/data/object-designations.json": "bd113de65579ebc91efc6a4c4bc064b7817dfa3a9fd1398f12cea0d71d273bb8",
+    "src/data/object-stats.json": "603bc51f13e0dc45990589ceb35ae8c1246a97f218c8fdd5a8af0e54b0c3dd68",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
-    "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "0262de1a6599b5b24f2996625b56f4bc6e04c99dc05a3e4f3a7cca0cdf8d53c3",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "d05395b3e151f8f316f7affffe4007a7af0008ea46b1bcf53665f72191f7602e",
+    "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "8b9c99b1cd701b3eff08baf6556e021934d7895c72788b7224a31a77b9dd618b",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "1ecdebc8b4bc5bf9d5544cac2df56e2cd5ecd959ee3808d89183d8b42a28bffb",
     "src/data/catalogs/nearest-100/stars.csv": "dae99fa3d1c61791ec1c03d953deb15428062b3b3ca4c041b53c470f2427dac5",
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "c528e1b2314c18600d80b9405881d5c5d2567130bd2ce350695f9667fc9f68cf",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "7772845c7a03be2a16e884b8d30a025aa6143ff606723b6e508f4d3c2479db34",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "b362cc7b70d74dc206aebe88652c265367a2632dc2a116729039e433ee9c670e",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
@@ -467916,11 +469129,11 @@
     "catalog-work/star-systems/catalog-companions-reviewed.json": "3cd99f868e29d4c683634e5d7d608b90a66c6c860f0ed98b4ad4605bdc1397d7",
     "catalog-work/star-systems/adhara-b-simbad.txt": "4392455cb01b0101e38dd2404558b26d1913c10daf5dd0bcf42322508b4b4c81",
     "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b",
-    "src/data/compact-system-identities.json": "cbd9f88c94665fe33aa4289b8c3236ccb46839fcb7ee5aa6ea143eb5d47afc80",
+    "src/data/compact-system-identities.json": "45942f06cadf69b311f4823b2db658ccb5858ae83615f3f41ea88dff3a486805",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
     "catalog-work/star-systems/reviewed-companion-withdrawals.json": "9d8a81d208d180ff911ec33d2e2876d0c13abe0d4a1f5e6ad35aabcef4f00721",
     "catalog-work/star-systems/reviewed-msc-labels.json": "8212e2f3faff4fbcd87809c06a1eab6b82740c5f7e90f4de46cb81c626b70288",
-    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "ff0eea2942c72aa4469140ddc8f55da8637aa4c7d845b1eca982db7cfad1123f",
+    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "296526a10a000454a1fee8c96d9e9c22fe26e6206cc0af3e2d0c3f5bca4c6132",
     "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "e4b743817fcb1ead4ed720f699267b356e94168b1237ce0d6c7db6a8c282d110",
     "catalog-work/star-systems/msc-parallax-gaia-nss-20261201.csv": "7e8a6364416f68bdbd897097ffe3de9edf6f243577110795182a18defee92083",
     "catalog-work/star-systems/msc-parallax-hipparcos-20261201.csv": "0a653234e20963190e0a5010428101d5327128824357f1bd91f644a956c440b7",
@@ -467956,7 +469169,7 @@
     "catalog-work/nearby-admissions/admissions.json": "44e5350d0d3fc59306a4e414ac042155779c916fb16a9ba9d4d008c10e7ba963",
     "catalog-work/nearby-admissions/census-components.csv": "a83f437148487b1605a7cf07e93bac0818053f14110df89bdb9ebc4de22f9f8c",
     "catalog-work/nearby-admissions/imaged-pairs.csv": "a8e000e3358877b5dcd6542caad9cd6607e3765f3e23c57c7b2d6643df3e68c3",
-    "catalog-work/star-systems/reviewed-companion-literature.json": "aec6c7bfe343f6607afb144b9d47e39438cceeed69cf50de759b4141cf8142e5",
+    "catalog-work/star-systems/reviewed-companion-literature.json": "ea7ff149c0f66beab629ecbbe02a9f8cd3b7d50df1a0629f885d676696411a07",
     "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe",
     "catalog-work/star-systems/literature-components/piccotti-2020-ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
     "catalog-work/star-systems/literature-components/piccotti-2020-table1.dat": "f5c73a9e5b438837432968eafafdc53b94abd9ccbfe7c633765234cd15a6f89c",
@@ -468037,8 +469250,8 @@
     "catalog-work/shared-enrichment/source-manifest.json": "97a6d27dce46599e0b6e441b5073a7a099f784b10dcdee9d060fea9d0c0763d9",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/nearest-1000/individual-object-overrides.json": "7cebe87fc936f9f333170d86c73c9187829fe2e9aad16b2b4f28ef2b69c94c0e",
-    "catalog-work/star-systems/reviewed-published-masses.json": "ce8599a71e753d2db5ba40158555e6f491443ef5b0c670f5e4fee589085bd50c",
-    "catalog-work/star-systems/reviewed-component-fill.json": "d61fb41f15e54d22abd288d7e883b762af8c802e62deb817e8a1660083facfd6",
+    "catalog-work/star-systems/reviewed-published-masses.json": "8e452433779eed910be250ccfeb97df9c3d2aebaf5f220d627b89cc9a0c31608",
+    "catalog-work/star-systems/reviewed-component-fill.json": "600ddef9f02e2f8baa699c0b180df966b1fdc4e031e055da2f36e1cc7bd050ef",
     "catalog-work/component-fill/source-manifest.json": "53550b3c9087a4355d356ddf05490bbe90d2f1e9110f7c858dd67da9ea9125d7",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -468107,7 +469320,7 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "951a4f488407b2f6ed76a554207e1f27f9bcc91011275f37e45364a21dd36104",
+    "src/data/stellar-orbits.json": "9d07d76544b8e9cf2d08e57c7967b4d8d91874d7ee29fd8736fc1986408747dd",
     "catalog-work/star-systems/system-distance-gaia-dr3-20261218.csv": "1d0ae27e173790129661413e37a99a0a3c8b34210d5f2a6845e5cd88fb0fa1ab",
     "catalog-work/gaia-dr4/adopted-system-distances-20261218.json": "a39f7ca8354536e08247d13d7da43fa45dcae593bf942c3ade3f2ac8174ad211"
   }

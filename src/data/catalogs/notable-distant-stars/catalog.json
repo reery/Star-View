@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "notable-distant-stars",
   "label": "Notable distant stars",
-  "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, massive binaries, stars with distinctive nebulae, hypervelocity stars leaving the Milky Way and solar twin candidates, plus the Sun.",
+  "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, massive binaries, the stars that light nebulae with their companions, hypervelocity stars leaving the Milky Way and solar twin candidates, plus the Sun.",
   "epoch": 2000,
-  "objectCount": 120,
+  "objectCount": 347,
   "sources": [
     {
       "name": "ATNF Pulsar Catalogue v2.9.0; host pulsar positions and system astrometry",
@@ -107,6 +107,22 @@
       "url": "https://arxiv.org/abs/2112.07478"
     },
     {
+      "name": "Adam & Mugrauer 2014; Washington Double Star Catalog",
+      "url": "https://ui.adsabs.harvard.edu/abs/2014MNRAS.444.3459A"
+    },
+    {
+      "name": "Alecian et al. 2008",
+      "url": "https://arxiv.org/abs/0712.1746"
+    },
+    {
+      "name": "Aller et al. 2018",
+      "url": "https://arxiv.org/abs/1801.06032"
+    },
+    {
+      "name": "Almeida et al. 2015",
+      "url": "https://arxiv.org/abs/1509.08940"
+    },
+    {
       "name": "Antoniadis et al. 2012",
       "url": "https://arxiv.org/abs/1204.3948"
     },
@@ -131,6 +147,10 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...562A..71B"
     },
     {
+      "name": "Bonanos et al. 2004",
+      "url": "https://arxiv.org/abs/astro-ph/0405338"
+    },
+    {
       "name": "Brands et al. 2022",
       "url": "https://arxiv.org/abs/2202.11080"
     },
@@ -151,16 +171,36 @@
       "url": "https://arxiv.org/abs/astro-ph/0507549"
     },
     {
+      "name": "Clark et al. 2012",
+      "url": "https://arxiv.org/abs/1202.3991"
+    },
+    {
       "name": "Crawford et al. 2013",
       "url": "https://arxiv.org/abs/1308.4956"
+    },
+    {
+      "name": "Crowther et al. 2010",
+      "url": "https://arxiv.org/abs/1007.3284"
     },
     {
       "name": "Dai et al. 2017",
       "url": "https://arxiv.org/abs/1705.02593"
     },
     {
+      "name": "De Becker et al. 2006",
+      "url": "https://ui.adsabs.harvard.edu/abs/2006A%26A...456.1121D"
+    },
+    {
+      "name": "De Marco et al. 2022",
+      "url": "https://arxiv.org/abs/2301.02775"
+    },
+    {
       "name": "Demorest et al. 2010",
       "url": "https://arxiv.org/abs/1010.5788"
+    },
+    {
+      "name": "Deshmukh et al. 2026",
+      "url": "https://arxiv.org/abs/2607.12836"
     },
     {
       "name": "Durant et al. 2012",
@@ -195,20 +235,52 @@
       "url": "https://arxiv.org/abs/2612.04279"
     },
     {
+      "name": "Gaia DR3 GSP-Spec",
+      "url": "https://arxiv.org/abs/2208.00211"
+    },
+    {
       "name": "Gaia DR3; astrometry of single stars",
       "url": "https://arxiv.org/abs/2208.00211"
+    },
+    {
+      "name": "Gaia DR4 ESP-HS",
+      "url": "https://arxiv.org/abs/2612.04279"
     },
     {
       "name": "Gaia DR4; parallaxes, FLAME luminosities and synthetic V of solar twin candidates",
       "url": "https://arxiv.org/abs/2612.04279"
     },
     {
+      "name": "Galactic O-Star Spectroscopic Survey, Maíz Apellániz et al. 2016",
+      "url": "https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M"
+    },
+    {
       "name": "Geier et al. 2015",
       "url": "https://arxiv.org/abs/1503.01650"
     },
     {
+      "name": "Georgiev et al. 2008",
+      "url": "https://arxiv.org/abs/0802.3692"
+    },
+    {
+      "name": "Gianninas et al. 2011",
+      "url": "https://ui.adsabs.harvard.edu/abs/2011ApJ...743..138G"
+    },
+    {
+      "name": "González et al. 2017",
+      "url": "https://arxiv.org/abs/1701.03514"
+    },
+    {
+      "name": "Gosset et al. 2026",
+      "url": "https://arxiv.org/abs/2607.24390"
+    },
+    {
       "name": "Guo et al. 2021",
       "url": "https://arxiv.org/abs/2107.09474"
+    },
+    {
+      "name": "Guzmán-Díaz et al. 2021",
+      "url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...650A.182G"
     },
     {
       "name": "Habibi et al. 2017, Table 2",
@@ -219,12 +291,28 @@
       "url": "https://arxiv.org/abs/2503.09690"
     },
     {
+      "name": "Hillwig et al. 2006",
+      "url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...639.1069H"
+    },
+    {
       "name": "Hipparcos Catalogue (ESA 1997); Johnson V of solar twin candidates",
       "url": "https://ui.adsabs.harvard.edu/abs/1997ESASP1200.....E"
     },
     {
+      "name": "Hoffmeister et al. 2008",
+      "url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...686..310H"
+    },
+    {
+      "name": "Holgado et al. 2020",
+      "url": "https://ui.adsabs.harvard.edu/abs/2020A%26A...638A.157H"
+    },
+    {
       "name": "Jenkins et al. 2015, AJ 150, 56",
       "url": "https://arxiv.org/abs/1507.06723"
+    },
+    {
+      "name": "Johnston et al. 2021",
+      "url": "https://arxiv.org/abs/2102.08391"
     },
     {
       "name": "Kaplan et al. 2014",
@@ -255,16 +343,44 @@
       "url": "https://arxiv.org/abs/1502.01465"
     },
     {
+      "name": "Löbling et al. 2018",
+      "url": "https://arxiv.org/abs/1806.07279"
+    },
+    {
+      "name": "MONOS I, Maíz Apellániz et al. 2019",
+      "url": "https://arxiv.org/abs/1904.11385"
+    },
+    {
       "name": "Madura et al. (2013), Table 1",
       "url": "https://arxiv.org/abs/1310.0487"
+    },
+    {
+      "name": "Mahy et al. 2009",
+      "url": "https://ui.adsabs.harvard.edu/abs/2009A%26A...502..937M"
+    },
+    {
+      "name": "Massey et al. 2025",
+      "url": "https://arxiv.org/abs/2506.13522"
     },
     {
       "name": "Mata Sánchez et al. 2020",
       "url": "https://arxiv.org/abs/2004.02901"
     },
     {
+      "name": "Maíz Apellániz et al. 2007",
+      "url": "https://arxiv.org/abs/astro-ph/0612012"
+    },
+    {
+      "name": "Maíz Apellániz et al. 2017 and GOSSS",
+      "url": "https://arxiv.org/abs/1609.08521"
+    },
+    {
       "name": "Meléndez et al. 2012, A&A 543, A29",
       "url": "https://arxiv.org/abs/1204.2766"
+    },
+    {
+      "name": "Men'shchikov et al. 2002",
+      "url": "https://arxiv.org/abs/astro-ph/0206189"
     },
     {
       "name": "Mikolajewska et al. 2022",
@@ -275,8 +391,24 @@
       "url": "https://arxiv.org/abs/2102.09091"
     },
     {
+      "name": "Miszalski et al. 2018",
+      "url": "https://arxiv.org/abs/1703.10891"
+    },
+    {
+      "name": "Morrell et al. 2001",
+      "url": "https://arxiv.org/abs/astro-ph/0105014"
+    },
+    {
+      "name": "Méndez et al. 2012, as cited by Miszalski et al. 2019",
+      "url": "https://arxiv.org/abs/1903.07264"
+    },
+    {
       "name": "Najarro et al. 2009",
       "url": "https://arxiv.org/abs/0809.3185"
+    },
+    {
+      "name": "Napiwotzki 1999",
+      "url": "https://arxiv.org/abs/astro-ph/9908181"
     },
     {
       "name": "Negueruela et al. 2011",
@@ -303,8 +435,16 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...572A..48R"
     },
     {
+      "name": "Rauw et al. 2000",
+      "url": "https://ui.adsabs.harvard.edu/abs/2000A%26A...360.1003R"
+    },
+    {
       "name": "Reardon et al. 2024",
       "url": "https://arxiv.org/abs/2407.07132"
+    },
+    {
+      "name": "Reindl et al. 2017",
+      "url": "https://arxiv.org/abs/1609.07113"
     },
     {
       "name": "Richardson et al. 2026",
@@ -331,8 +471,24 @@
       "url": "https://arxiv.org/abs/2412.02850"
     },
     {
+      "name": "Sana et al. 2009",
+      "url": "https://arxiv.org/abs/0909.0486"
+    },
+    {
+      "name": "Sana et al. 2011",
+      "url": "https://arxiv.org/abs/1109.2899"
+    },
+    {
+      "name": "Sanchez-Bermudez et al. 2022",
+      "url": "https://arxiv.org/abs/2204.13075"
+    },
+    {
       "name": "Sanjurjo-Ferrín et al. 2026",
       "url": "https://arxiv.org/abs/2606.09579"
+    },
+    {
+      "name": "Schaefer et al. 2020",
+      "url": "https://arxiv.org/abs/2006.03183"
     },
     {
       "name": "Shahbaz et al. 2014",
@@ -343,8 +499,24 @@
       "url": "https://arxiv.org/abs/1708.07355"
     },
     {
+      "name": "Shenar et al. 2017",
+      "url": "https://arxiv.org/abs/1610.07614"
+    },
+    {
+      "name": "Shepard et al. 2022",
+      "url": "https://arxiv.org/abs/2204.07473"
+    },
+    {
       "name": "Siebert et al. 2026",
       "url": "https://arxiv.org/abs/2609.31362"
+    },
+    {
+      "name": "Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk)",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+    },
+    {
+      "name": "Sota et al. 2014",
+      "url": "https://ui.adsabs.harvard.edu/abs/2014ApJS..211...10S"
     },
     {
       "name": "Soubiran et al. 2022, A&A 663, A4",
@@ -363,8 +535,20 @@
       "url": "https://arxiv.org/abs/1708.09386"
     },
     {
+      "name": "Tehrani et al. 2019",
+      "url": "https://arxiv.org/abs/1901.04769"
+    },
+    {
       "name": "Thomas et al. 2021",
       "url": "https://arxiv.org/abs/2101.10563"
+    },
+    {
+      "name": "Vanko et al. 2013",
+      "url": "https://arxiv.org/abs/1302.4890"
+    },
+    {
+      "name": "Weidmann et al. 2020",
+      "url": "https://ui.adsabs.harvard.edu/abs/2020A%26A...640A..10W"
     },
     {
       "name": "Weßmayer et al. (2023), Table 2",
@@ -373,6 +557,14 @@
     {
       "name": "Wittkowski et al. 2012",
       "url": "https://arxiv.org/abs/1203.5194"
+    },
+    {
+      "name": "Wu et al. 2014",
+      "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...568L..13W"
+    },
+    {
+      "name": "Xiang et al. 2022 (LAMOST)",
+      "url": "https://ui.adsabs.harvard.edu/abs/2022A%26A...662A..66X"
     },
     {
       "name": "Zhang et al. 2025",
@@ -395,6 +587,6 @@
       "url": "https://arxiv.org/abs/1009.4579"
     }
   ],
-  "cutoffPolicy": "Explicitly reviewed members of notable systems only; no magnitude or distance cutoff. Luminous companions of compact objects are included with whichever individual values are published. Single stars that survived a historical supernova are included at their own Gaia distance. The S-stars that weigh Sagittarius A* share its position; GCIRS 7 is placed at its distance. Extreme giants, the most massive known stars and massive binaries are placed at the distance of their adopted values. Stars with distinctive nebulae share their adopted distances. Hypervelocity stars are placed at their spectroscopic distances. Solar twin candidates are placed at their own Gaia parallax distances. Sun is included only as the map origin.",
-  "snapshot": "J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed 2026-12-19."
+  "cutoffPolicy": "Explicitly reviewed members of notable systems only; no magnitude or distance cutoff. Luminous companions of compact objects are included with whichever individual values are published. Single stars that survived a historical supernova are included at their own Gaia distance. The S-stars that weigh Sagittarius A* share its position; GCIRS 7 is placed at its distance. Extreme giants, the most massive known stars and massive binaries are placed at the distance of their adopted values. Stars that light a nebula or belong to the cluster inside it take the distance of that nebula and keep their own Gaia DR4 astrometry. Hypervelocity stars are placed at their spectroscopic distances. Solar twin candidates are placed at their own Gaia parallax distances. Sun is included only as the map origin.",
+  "snapshot": "J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed 2026-12-26."
 }

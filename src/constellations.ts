@@ -4,6 +4,8 @@ import { starComponentIdentity } from './star-systems'
 import { completeLoadedCompanions as completeCatalogCompanions, loadConstellationCompanions } from './constellation-companions'
 import { constellationCharts } from './data/constellations'
 
+/** A position in a projected chart: x to the right, y down. */
+export interface Point { x: number; y: number }
 export interface SkyPosition { ra_deg: number; dec_deg: number }
 interface ConstellationStar extends SkyPosition { hip: number; name: string; magnitude_v: number; bayer: string | null; object: Star }
 export interface ConstellationChart {
@@ -89,23 +91,36 @@ export function objectSkyPosition(object: Star): SkyPosition | null {
   return { ra_deg: (Math.atan2(y!, x!) * 180 / Math.PI + 360) % 360, dec_deg: Math.atan2(z!, Math.hypot(x!, y!)) * 180 / Math.PI }
 }
 
-/** Whether a position lies inside the constellation's IAU outline, counting the borders a ray from it crosses. */
+const projectedOutlines = new WeakMap<ConstellationChart['boundaries'], readonly Point[][]>()
+
+/** The chart's IAU borders in its own projection, one line per boundary. They never change, so redraws share them. */
+export function projectedBoundaries({ center, boundaries }: Pick<ConstellationChart, 'center' | 'boundaries'>): readonly Point[][] {
+  let outline = projectedOutlines.get(boundaries)
+  if (!outline) projectedOutlines.set(boundaries, outline = boundaries.map(({ points }) => points.map((point) => projectConstellationPosition(point, center)!)))
+  return outline
+}
+
+/** Whether a ray to the right of a point crosses a segment; an odd count along an outline puts the point inside. */
+export function rayCrosses({ x, y }: Point, ax: number, ay: number, bx: number, by: number): boolean {
+  return ay > y !== by > y && x < ax + (y - ay) * (bx - ax) / (by - ay)
+}
+
+/** Whether a position lies inside the constellation's IAU outline. */
 export function constellationContains(chart: Pick<ConstellationChart, 'center' | 'boundaries'>, position: SkyPosition): boolean {
   const point = projectConstellationPosition(position, chart.center)
   if (!point) return false
   let inside = false
-  for (const { points } of chart.boundaries) {
-    const line = points.map((corner) => projectConstellationPosition(corner, chart.center)!)
+  for (const line of projectedBoundaries(chart)) {
     for (let index = 1; index < line.length; index++) {
       const a = line[index - 1]!, b = line[index]!
-      if (a.y > point.y !== b.y > point.y && point.x < a.x + (point.y - a.y) * (b.x - a.x) / (b.y - a.y)) inside = !inside
+      if (rayCrosses(point, a.x, a.y, b.x, b.y)) inside = !inside
     }
   }
   return inside
 }
 
 /** Gnomonic sky projection: north up, east left; null beyond the front hemisphere. */
-export function projectConstellationPosition(position: SkyPosition, center: SkyPosition): { x: number; y: number } | null {
+export function projectConstellationPosition(position: SkyPosition, center: SkyPosition): Point | null {
   const radians = Math.PI / 180
   const delta = (position.ra_deg - center.ra_deg) * radians
   const dec = position.dec_deg * radians, dec0 = center.dec_deg * radians

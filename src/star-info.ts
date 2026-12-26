@@ -81,6 +81,8 @@ interface ArticlePayload {
     name: string
     introduction: string
     wikipedia?: string
+    // Set on an article written or reviewed after the rest of its file.
+    reviewedAt?: string
     source?: InfoSource
     image?: Omit<InfoImage, 'src'> & { file: string }
     sections: { id: string; title: string; text: string; source?: InfoSource }[]
@@ -90,10 +92,10 @@ interface ArticlePayload {
 function articleContent(id: string, dataset: ArticlePayload): ObjectInfo {
   const { article } = dataset
   const wikipedia = article.wikipedia
-    ? { title: `Wikipedia: ${article.name} · reviewed ${dataset.reviewedAt}`, url: article.wikipedia }
+    ? { title: `Wikipedia: ${article.name} · reviewed ${article.reviewedAt ?? dataset.reviewedAt}`, url: article.wikipedia }
     : undefined
   const source = article.source
-    ? { ...article.source, title: `${article.source.title} · reviewed ${dataset.reviewedAt}` }
+    ? { ...article.source, title: `${article.source.title} · reviewed ${article.reviewedAt ?? dataset.reviewedAt}` }
     : wikipedia
   const file = article.image?.file
   const image = article.image && { ...article.image, src: ['nebulae', 'galaxies', 'star-clusters', 'compact-objects'].map((folder) => articleImages[`./assets/${folder}/${file}`]).find(Boolean)! }

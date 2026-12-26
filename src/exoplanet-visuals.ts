@@ -46,7 +46,8 @@ export function tidalLocking(planet: ExtrasolarPlanet, host: Star | undefined): 
 }
 
 interface ScaleOptions {
-  readonly value: number
+  /** Position of the planet's dot, if it has one. */
+  readonly value?: number
   /** Scale ends, left to right; a falling pair puts the largest value on the left. */
   readonly ends: readonly [number, number]
   readonly ticks?: readonly (readonly [label: string, value: number])[]
@@ -55,11 +56,18 @@ interface ScaleOptions {
   /** Only a lower limit is known: the bar fades out toward larger values. */
   readonly minimum?: boolean
   readonly className?: string
+  /** Even steps instead of a logarithmic scale. */
+  readonly linear?: boolean
+}
+
+/** Where a value sits between the ends of a scale, in percent. */
+export function scalePosition(at: number, [start, end]: readonly [number, number], linear = false): number {
+  return Math.max(0, Math.min(100, 100 * (linear ? (at - start) / (end - start) : Math.log(at / start) / Math.log(end / start))))
 }
 
 /** A logarithmic scale with reference ticks and a dot for the planet. */
-export function planetScale({ value, ends: [start, end], ticks = [], bands = [], estimated, minimum, className }: ScaleOptions): HTMLElement {
-  const position = (at: number) => Math.max(0, Math.min(100, 100 * Math.log(at / start) / Math.log(end / start)))
+export function planetScale({ value, ends, ticks = [], bands = [], estimated, minimum, className, linear }: ScaleOptions): HTMLElement {
+  const position = (at: number) => scalePosition(at, ends, linear)
   const scale = document.createElement('div')
   scale.className = `exoplanet-scale${className ? ` ${className}` : ''}`
   scale.setAttribute('aria-hidden', 'true')
@@ -79,10 +87,10 @@ export function planetScale({ value, ends: [start, end], ticks = [], bands = [],
     const [left, right] = [position(low), position(high)].sort((a, b) => a - b) as [number, number]
     add(name, left, right - left, label)
   }
-  const dot = position(value)
-  if (minimum) add('exoplanet-scale-minimum', dot, 100 - dot)
+  const dot = value === undefined ? undefined : position(value)
+  if (minimum && dot !== undefined) add('exoplanet-scale-minimum', dot, 100 - dot)
   for (const [label, at] of ticks) add('exoplanet-scale-tick', position(at), undefined, label)
-  add(`exoplanet-scale-dot${estimated ? ' is-estimated' : ''}`, dot)
+  if (dot !== undefined) add(`exoplanet-scale-dot${estimated ? ' is-estimated' : ''}`, dot)
   return scale
 }
 
@@ -90,7 +98,7 @@ export const likelyTypeScale = (radius: number) => planetScale({ value: radius, 
   bands: RADIUS_CLASSES.map((band) => ({ ...band, className: 'exoplanet-scale-class' })) })
 
 // Drawn from the app's own globes (src/assets/planet-sizes/README.md); extent is the image width over the globe's diameter.
-const sizeImages = import.meta.glob<string>('./assets/planet-sizes/*.webp', { eager: true, query: '?url', import: 'default' })
+export const globeImages = import.meta.glob<string>('./assets/planet-sizes/*.webp', { eager: true, query: '?url', import: 'default' })
 const sizeReferences = [{ id: 'moon', name: 'Moon', meanRadiusKm: 1737.4 }, ...planetDetails.planets]
   .map(({ id, name, meanRadiusKm }) => ({ id, name, radiusKm: meanRadiusKm, extent: id === 'saturn' ? 2.425 : 1.04 }))
   .sort((a, b) => a.radiusKm - b.radiusKm)
@@ -121,7 +129,7 @@ export function renderSizeComparison(planet: ExtrasolarPlanet, radius: number, e
     body.style.width = `${width}cqi`
     const image = document.createElement(id ? 'img' : 'span')
     if (image instanceof HTMLImageElement) {
-      image.src = sizeImages[`./assets/planet-sizes/${id}.webp`]!
+      image.src = globeImages[`./assets/planet-sizes/${id}.webp`]!
       image.alt = ''
     } else {
       image.className = `exoplanet-sphere${estimated ? ' is-estimated' : ''}`

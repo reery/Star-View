@@ -4,7 +4,7 @@ import { constellationRegions, placeNeighborNames, regionAt, skyBasis } from './
 import figures from './data/generated/constellation-figures/figures.json'
 
 const data = constellationRegions(figures as unknown as ConstellationFigures)
-const at = (ra_deg: number, dec_deg: number) => regionAt(data, skyBasis({ ra_deg, dec_deg }).center)
+const at = (ra_deg: number, dec_deg: number) => regionAt(data, skyBasis({ ra_deg, dec_deg }).center)?.name
 
 describe('constellation regions', () => {
   it('finds the region of a sky position, also at the poles, RA zero and both parts of Serpens', () => {
@@ -16,7 +16,7 @@ describe('constellation regions', () => {
   })
 
   it('covers the whole sky', () => {
-    for (let dec = -85; dec <= 85; dec += 10) for (let ra = 1.3; ra < 360; ra += 10) expect(at(ra, dec), `${ra} ${dec}`).not.toBeNull()
+    for (let dec = -85; dec <= 85; dec += 10) for (let ra = 1.3; ra < 360; ra += 10) expect(at(ra, dec), `${ra} ${dec}`).toBeDefined()
   })
 
   it('places names inside their regions without overlaps, and keeps them while they fit', () => {

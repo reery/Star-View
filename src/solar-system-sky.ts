@@ -3,7 +3,7 @@ import { eclipticVectorToWorld } from './earth-orbit'
 import { skyGridDirection } from './sky-grid'
 
 const RAD = Math.PI / 180
-const KM_PER_AU = 149_597_870.7
+export const KM_PER_AU = 149_597_870.7
 const EARTH_RADIUS_KM = 6378.137
 export const MOON_RADIUS_KM = 1737.4
 const SUN_RADIUS_KM = 695_700
@@ -76,6 +76,12 @@ const PLANETS: readonly PlanetDefinition[] = [
     absoluteMagnitude: () => -7.00,
   },
 ]
+
+/** A planet's J2000 orbit, for its card. */
+export function planetOrbit(id: string): { semiMajorAxisAu: number; eccentricity: number; perihelionLongitudeDeg: number } {
+  const [semiMajorAxisAu, eccentricity, , , perihelionLongitudeDeg] = (PLANETS.find((planet) => planet.id === id) ?? EARTH_MOON_BARYCENTER).elements
+  return { semiMajorAxisAu, eccentricity, perihelionLongitudeDeg }
+}
 
 // Meeus, Astronomical Algorithms (2nd ed.), Tables 47.A and 47.B, terms above 0.002°: multiples of D, M, M′, F,
 // then longitude (1e-6°) and distance (m), or latitude (1e-6°). Together with the additive terms, better than 1′.

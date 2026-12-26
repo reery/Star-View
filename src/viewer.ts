@@ -197,6 +197,8 @@ const BAND_BOOST_NEBULA_EXPOSURE = 0.3
 const LABEL_COVERS_FAINTER_MAG = 2.5
 /** Stars this close to an extended visibility base's center share its place (Alniyat Aa1 in Sh 2-9, Sgr A* in the Milky Way). */
 const EXTENDED_BASE_PLACE_PC = 1
+/** The largest center target (CSS px) of a mask-shaped shell. Past it only its arcs pick, so the objects inside stay selectable. */
+const SHELL_CENTER_PICK_PX = 24
 /** The share of a molecular cloud's equivalent radius that picks it. */
 const CLOUD_PICK_SHARE = 0.4
 /** How far the camera starts from an object too small to need more room. */
@@ -979,14 +981,14 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let lastSelectionDistanceUpdate = -Infinity
   let selectedId: string | null = null
   let selectedIndex = -1
-  /** Stars that glow like the selection: the selected one, or those in and lighting the selected nebula. */
+  /** Stars that glow like the selection: the selected one, or on the map also those in and lighting the selected nebula. */
   const selectionGlows = new Uint8Array(stars.length)
   function updateSelectionGlows(): void {
     selectionGlows.fill(0)
     if (selectedIndex < 0) return
     selectionGlows[selectedIndex] = 1
     const selected = stars[selectedIndex]!
-    if (!selected.nebula) return
+    if (!selected.nebula || observerViewEnabled) return
     const { kind, semi_axes_pc } = selected.nebula.shape
     // Shells and remnants are hollow: of the stars they enclose, only those at the center belong to them.
     const radius = Math.min(Math.max(...semi_axes_pc), kind === 'shell' || kind === 'filaments' ? EXTENDED_BASE_PLACE_PC : Infinity)
@@ -3221,11 +3223,16 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         const depth = projected.visible ? projected.depth : -pickPoint.copy(pickable[projected.index]!.position).applyMatrix4(camera.matrixWorldInverse).z
         if (depth <= 0) continue
         const radius = radii[order]! * projectionScale / depth
-        if (!projected.visible || Math.hypot(event.clientX - projected.x, event.clientY - projected.y) > radius) {
+        const shape = maskHit ? stars[projected.index]!.nebula!.shape : null
+        const isShell = shape?.kind === 'shell'
+        const centerRadius = isShell ? Math.min(radius, SHELL_CENTER_PICK_PX) : radius
+        if (!projected.visible || Math.hypot(event.clientX - projected.x, event.clientY - projected.y) > centerRadius) {
           if (!maskHit || !maskHit(camera.position, aim())) continue
         }
-        hits.push({ id: projected.id, depth, radius })
-        nearestDepth = Math.min(nearestDepth, depth)
+        // A shell counts from its far side, so the nebulae and clusters inside it win.
+        const hitDepth = isShell ? depth + shape!.semi_axes_pc[0] : depth
+        hits.push({ id: projected.id, depth: hitDepth, radius })
+        nearestDepth = Math.min(nearestDepth, hitDepth)
       }
     }
     // Where volumes overlap, the smallest target within 10% of the nearest depth wins.

@@ -254,7 +254,9 @@
         "astrometry_ref": "Brands et al. 2022, via SIMBAD",
         "radial_velocity_ref": null
       },
-      "note": "The most massive and most luminous star known, a hydrogen-rich Wolf–Rayet star in the R136 cluster at the heart of the Tarantula Nebula. Its mass is a model value and estimates disagree: 222 +29/−28 M_sun from evolutionary tracks (Brands et al. 2022), 303 +123/−79 M_sun from its surface gravity (Brands et al. 2022), 291 ± 46 M_sun from models matched to its helium abundance (Keszthelyi et al. 2025, https://arxiv.org/abs/2506.15230), and 150–200 M_sun from the lower luminosities of Kalari et al. 2022, so about 150–300 M_sun. Initial mass 273 +25/−36 M_sun and age 1.14 +0.17/−0.14 Myr (Brands et al. 2022). Kalari et al. 2022 found a visual companion of mid-O type at least 40 mas, about 2000 au, away."
+      "note": "The most massive and most luminous star known, a hydrogen-rich Wolf–Rayet star in the R136 cluster at the heart of the Tarantula Nebula. Its mass is a model value and estimates disagree: 222 +29/−28 M_sun from evolutionary tracks (Brands et al. 2022), 303 +123/−79 M_sun from its surface gravity (Brands et al. 2022), 291 ± 46 M_sun from models matched to its helium abundance (Keszthelyi et al. 2025, https://arxiv.org/abs/2506.15230), and 150–200 M_sun from the lower luminosities of Kalari et al. 2022, so about 150–300 M_sun. Initial mass 273 +25/−36 M_sun and age 1.14 +0.17/−0.14 Myr (Brands et al. 2022). Kalari et al. 2022 found a visual companion of mid-O type at least 40 mas, about 2000 au, away.",
+      "magnitude_v": 12.8,
+      "magnitude_v_note": "Johnson V 12.8 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk)"
     },
     {
       "id": "westerlund-1-w26",
@@ -329,7 +331,9 @@
         "label": "SIMBAD, WR 7 spectrum and astrometry",
         "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+7"
       },
-      "note": "Nitrogen-rich Wolf–Rayet star at the center of Thor’s Helmet."
+      "note": "Nitrogen-rich Wolf–Rayet star at the center of Thor’s Helmet.",
+      "magnitude_v": 11.504,
+      "magnitude_v_note": "Johnson V 11.504 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)"
     },
     {
       "id": "wr-124",
@@ -363,7 +367,9 @@
         "label": "SIMBAD, WR 124 spectrum and astrometry",
         "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+124"
       },
-      "note": "Hydrogen-bearing Wolf–Rayet star surrounded by the ejecta nebula M1-67."
+      "note": "Hydrogen-bearing Wolf–Rayet star surrounded by the ejecta nebula M1-67.",
+      "magnitude_v": 11.19,
+      "magnitude_v_note": "Johnson V 11.19 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)"
     },
     {
       "id": "wr-136",
@@ -396,7 +402,9 @@
         "label": "SIMBAD, WR 136 spectrum and astrometry",
         "url": "https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=WR+136"
       },
-      "note": "Wolf–Rayet star whose wind shapes the Crescent Nebula."
+      "note": "Wolf–Rayet star whose wind shapes the Crescent Nebula.",
+      "magnitude_v": 7.548,
+      "magnitude_v_note": "Johnson V 7.548 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)"
     },
     {
       "id": "v838-monocerotis",
@@ -464,7 +472,9 @@
       },
       "note": "Blue supergiant with a ring and bipolar outflows. Its projection against NGC 3603 led to a proposed cluster membership.",
       "temperature_k": 20900,
-      "temperature_note": "20,900 ± 500 K from spectroscopy"
+      "temperature_note": "20,900 ± 500 K from spectroscopy",
+      "magnitude_v": 12.301,
+      "magnitude_v_note": "Johnson V 12.301 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)"
     }
   ],
   "systems": [

@@ -83731,12 +83731,13 @@
       "simbadId": "* tet01 Ori A",
       "selection": "The four classical bright Trapezium systems at the heart of the Orion Nebula.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 372.89548,
-        "lowerPc": 363.46613,
-        "upperPc": 384.89432,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "3017364132050194688"
+        "method": "star-cluster distance (Orion Nebula Cluster)",
+        "distancePc": 388.0,
+        "lowerPc": 383.0,
+        "upperPc": 393.0,
+        "source": "Kounkel et al. 2017",
+        "sourceId": "2017ApJ...834..142K",
+        "note": "VLBA parallaxes of Orion Nebula Cluster members, 388 +/- 5 pc, the distance the Orion Nebula uses. The star's own parallaxes disagree with its neighbours in the Trapezium: Gaia DR3 2.643 +/- 0.072 mas (RUWE 1.48, 373 pc), Gaia DR4 2.511 +/- 0.035 mas (RUWE 1.94, 398 pc). Gaia DR4 values here are corrected by the release's tentative bias"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -83810,12 +83811,13 @@
       "simbadId": "* tet01 Ori B",
       "selection": "The four classical bright Trapezium systems at the heart of the Orion Nebula.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 374.72595,
-        "lowerPc": 368.36505,
-        "upperPc": 379.41064,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "3017364132049943680"
+        "method": "star-cluster distance (Orion Nebula Cluster)",
+        "distancePc": 388.0,
+        "lowerPc": 383.0,
+        "upperPc": 393.0,
+        "source": "Kounkel et al. 2017",
+        "sourceId": "2017ApJ...834..142K",
+        "note": "VLBA parallaxes of Orion Nebula Cluster members, 388 +/- 5 pc, the distance the Orion Nebula uses. The Trapezium is far less than a parsec across, but the star's own Gaia DR3 parallax placed it at 375 pc, 57 pc in front of Theta1 Ori D. The star is a tight multiple system that a single-star fit does not describe"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -83876,12 +83878,13 @@
       "simbadId": "* tet01 Ori C",
       "selection": "The four classical bright Trapezium systems at the heart of the Orion Nebula.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 393.42737,
-        "lowerPc": 373.5918,
-        "upperPc": 411.62833,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "3017364063330718080"
+        "method": "star-cluster distance (Orion Nebula Cluster)",
+        "distancePc": 388.0,
+        "lowerPc": 383.0,
+        "upperPc": 393.0,
+        "source": "Kounkel et al. 2017",
+        "sourceId": "2017ApJ...834..142K",
+        "note": "VLBA parallaxes of Orion Nebula Cluster members, 388 +/- 5 pc, the distance the Orion Nebula uses. The star's own parallaxes agree with it: Gaia DR3 2.501 +/- 0.135 mas (393 pc), Gaia DR4 2.576 +/- 0.062 mas (RUWE 1.29, 388 pc). Gaia DR4 values here are corrected by the release's tentative bias"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -83942,12 +83945,13 @@
       "simbadId": "* tet01 Ori D",
       "selection": "The four classical bright Trapezium systems at the heart of the Orion Nebula.",
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 432.38034,
-        "lowerPc": 425.9827,
-        "upperPc": 438.7479,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "3017364063330465152"
+        "method": "star-cluster distance (Orion Nebula Cluster)",
+        "distancePc": 388.0,
+        "lowerPc": 383.0,
+        "upperPc": 393.0,
+        "source": "Kounkel et al. 2017",
+        "sourceId": "2017ApJ...834..142K",
+        "note": "VLBA parallaxes of Orion Nebula Cluster members, 388 +/- 5 pc, the distance the Orion Nebula uses. The star's own Gaia DR3 parallax, 2.282 +/- 0.035 mas, placed it at 432 pc, 44 pc behind the nebula it sits in; Gaia DR4 moves it to 2.490 +/- 0.020 mas (402 pc). Gaia DR4 values here are corrected by the release's tentative bias"
       },
       "radialVelocity": {
         "status": "simbad-compiled",

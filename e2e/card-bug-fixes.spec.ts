@@ -119,11 +119,11 @@ test('shows sourced orbit inclinations and axial tilts for all eight planets', a
   ]
   for (const [id, orbit, axial] of planets) {
     await page.locator(`.planet-row[data-planet-id="${id}"] button`).click()
-    await page.locator('#planet-stats-toggle').click()
-    await expect(page.locator('[data-planet-spec="orbit-inclination"] .planet-fact-value')).toHaveText(orbit!)
-    await expect(page.locator('[data-planet-spec="axial-inclination"] .planet-fact-value')).toHaveText(axial!)
+    await page.locator('.planet-more > summary').click()
+    await expect(page.locator('[data-planet-spec="orbit-inclination"] dd')).toHaveText(orbit!)
+    await expect(page.locator('[data-planet-spec="axial-inclination"] dd')).toHaveText(axial!)
     await expect(page.locator('[data-planet-spec="axial-inclination"] dt button')).toHaveText('Axial tilt')
-    await page.locator('[data-planet-spec="orbit-inclination"] button').focus()
+    await page.locator('[data-planet-spec="orbit-inclination"] dt button').focus()
     await expect(page.locator('#planet-orbit-inclination-detail-tooltip')).toContainText('tilted compared with Earth’s orbit')
     await expect(page.locator('#planet-orbit-inclination-detail-tooltip')).toBeVisible()
     if (id === 'uranus') await page.locator('#planet-card').screenshot({ path: testInfo.outputPath('planet-inclinations.png') })

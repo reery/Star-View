@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-10-19",
+  "reviewedOn": "2026-12-26",
   "sourceUrl": "https://arxiv.org/html/2603.17011",
   "inputSha256": {
     "catalog-work/star-systems/literature-components/constellation-20261019-selected.json": "afc8cdc55981eabcf43557bb77aa94355c79c9ecd10ce84201bcd39b75344e2d",
@@ -274,6 +274,104 @@
         2.864595983697084,
         null
       ]
+    },
+    {
+      "systemId": "msc-10444-6000",
+      "primary": "Aa",
+      "secondary": "Ac",
+      "primaryIds": [
+        "hip-52526",
+        "msc-10444-6000-aa2"
+      ],
+      "secondaryIds": [
+        "msc-10444-6000-ac1",
+        "msc-10444-6000-ac2"
+      ],
+      "periodYears": 40.323066392881586,
+      "semiMajorAxisAu": 60.7,
+      "eccentricity": 0.539,
+      "inclinationDeg": 92.1,
+      "nodeDeg": 326.7,
+      "argumentDeg": 329.0,
+      "periastronEpoch": 48927.6724,
+      "epochKind": "JD − 2400000",
+      "grade": null,
+      "catalog": "Reviewed literature",
+      "reference": "Brož et al. 2022, Tables 2 and 3",
+      "sourceUrl": "https://arxiv.org/abs/2206.12160",
+      "nodeAmbiguous": true,
+      "argumentComponent": "Aa",
+      "scope": "Nominal N-body model of all four stars. The paper lists the longitude of pericentre and the true longitude at JD 2453738.8191; the argument of periastron and its date follow from them. The model keeps the Ac pair at the center, so the angles are those of Aa around Ac, Ac2 around Ac1 and Aa2 around Aa1. The physical axis belongs to the model’s 2,836 pc.",
+      "uncertainties": {
+        "periodDays": 100,
+        "inclinationDeg": 1.0,
+        "nodeDeg": 1.0,
+        "argumentDeg": 10.0
+      }
+    },
+    {
+      "systemId": "msc-10444-6000",
+      "primary": "Ac1",
+      "secondary": "Ac2",
+      "primaryIds": [
+        "msc-10444-6000-ac1"
+      ],
+      "secondaryIds": [
+        "msc-10444-6000-ac2"
+      ],
+      "periodYears": 0.016423268993839835,
+      "semiMajorAxisAu": 0.2513,
+      "eccentricity": 0.001,
+      "inclinationDeg": 93.0,
+      "nodeDeg": 326.5,
+      "argumentDeg": 16.9,
+      "periastronEpoch": 53734.1035,
+      "epochKind": "JD − 2400000",
+      "grade": null,
+      "catalog": "Reviewed literature",
+      "reference": "Brož et al. 2022, Tables 2 and 3",
+      "sourceUrl": "https://arxiv.org/abs/2206.12160",
+      "nodeAmbiguous": true,
+      "argumentComponent": "Ac2",
+      "scope": "Nominal N-body model of all four stars. The paper lists the longitude of pericentre and the true longitude at JD 2453738.8191; the argument of periastron and its date follow from them. The model keeps the Ac pair at the center, so the angles are those of Aa around Ac, Ac2 around Ac1 and Aa2 around Aa1. The physical axis belongs to the model’s 2,836 pc.",
+      "uncertainties": {
+        "periodDays": 2e-06,
+        "inclinationDeg": 1.0,
+        "nodeDeg": 1.0,
+        "argumentDeg": 10.0
+      }
+    },
+    {
+      "systemId": "msc-10444-6000",
+      "primary": "Aa1",
+      "secondary": "Aa2",
+      "primaryIds": [
+        "hip-52526"
+      ],
+      "secondaryIds": [
+        "msc-10444-6000-aa2"
+      ],
+      "periodYears": 0.056767603011635866,
+      "semiMajorAxisAu": 0.6331,
+      "eccentricity": 0.414,
+      "inclinationDeg": 93.0,
+      "nodeDeg": 326.0,
+      "argumentDeg": 117.8,
+      "periastronEpoch": 53726.0041,
+      "epochKind": "JD − 2400000",
+      "grade": null,
+      "catalog": "Reviewed literature",
+      "reference": "Brož et al. 2022, Tables 2 and 3",
+      "sourceUrl": "https://arxiv.org/abs/2206.12160",
+      "nodeAmbiguous": true,
+      "argumentComponent": "Aa2",
+      "scope": "Nominal N-body model of all four stars. The paper lists the longitude of pericentre and the true longitude at JD 2453738.8191; the argument of periastron and its date follow from them. The model keeps the Ac pair at the center, so the angles are those of Aa around Ac, Ac2 around Ac1 and Aa2 around Aa1. The physical axis belongs to the model’s 2,836 pc.",
+      "uncertainties": {
+        "periodDays": 5e-05,
+        "inclinationDeg": 1.0,
+        "nodeDeg": 1.0,
+        "argumentDeg": 10.0
+      }
     }
   ]
 }

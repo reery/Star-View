@@ -145,7 +145,7 @@ export function renderPlanetMoons(container: HTMLElement, planet: MoonHost,
       resetPlanetGlobe(globe)
       photograph.src = photo.image
       photograph.alt = photo.description
-      photograph.title = photo.credit
+      photograph.title = mediaCredit.title = photo.credit
     } else photograph.removeAttribute('src')
     const appearance = moonGlobeAppearances[moon.id]
     const showGlobe = (companion?: GlobeAppearance) => renderPlanetGlobe(globe, moon.id, companion, appearance && { ...appearance, meanRadiusKm: moon.meanRadiusKm ?? undefined })

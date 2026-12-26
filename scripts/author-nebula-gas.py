@@ -116,6 +116,11 @@ NEBULAE = {
     "barnards-loop": {"field": 1500, "center": [65, 0], "half": 660, "seed": 21, "ragged": 0.1, "threads": 0, "back": 1, "raise": 3, "veil": 0.35, "thin": 0.25,
                       "steps": 64, "contrast": 0.9, "detail": 64, "fine": 1.5, "round": 460, "colors": [[1.95, 0.41, 0.82], [2.1, 0.38, 0.76], [2.2, 0.32, 0.64]],
                       "bubbles": [[65, 0, 340, 430, 50]], "stars": [[190, -70, None, 0.35]]},
+    # A thin shell some 115 pc in radius (Chanot & Sivan 1983) and, in its lower half, the smaller one around Gamma Velorum: 70 pc in radius and
+    # 353 pc away in 3D dust maps (Gao et al. 2025). Naos and Gamma Velorum light it. So large and soft that few cells are enough.
+    "gum-nebula": {"field": 2700, "size": 96, "quality": 92, "center": [0, 0], "half": 1350, "seed": 5, "ragged": 0.12, "threads": 0, "back": 0.9, "raise": 4, "veil": 0.35, "thin": 0.2,
+                   "steps": 64, "contrast": 0.95, "detail": 48, "fine": 1.3, "round": 1050, "colors": [[1.95, 0.41, 0.82], [2.1, 0.38, 0.76], [2.2, 0.32, 0.64]],
+                   "bubbles": [[0, 0, 850, 1080, 50, 0], [-370, 120, 430, 660, 50, 0]], "stars": [[-342, 288, None, 0.4, -100], [-162, -118, None, 0.4, -175]]},
     # The gas that the runaway star Zeta Ophiuchi lights, about 12 pc in radius (McCallum et al. 2025). The L156 complex lies across its near side and
     # L204 toward its eastern edge (Tachihara et al. 2000), where the H-alpha map shows their lanes. The hollows and all depths are estimated.
     "sh-2-27": {"field": 900, "center": [5, 5], "half": 400, "seed": 21, "ragged": 0.16, "threads": 0.5, "dull": 0.85, "back": 0.8, "raise": 2.5, "veil": 0.06,
@@ -1695,6 +1700,14 @@ def filled(cells, gas):
     return box
 
 
+def shine(cells, gas):
+    """Mean optical depth of the brighter parts of the gas seen from the Sun, by which the map compares nebulae."""
+    light, dust = (top * (cells[kind].astype(np.float32) / 255) ** 2 * 2 / len(cells[kind]) for kind, top in (("gas", gas["light"]), ("smoke", gas["dust"])))
+    column = (light * np.exp(-np.cumsum(dust[..., 1:2], axis=0) * np.float32([0.62, 0.85, 1.15]))).sum(axis=0) @ np.float32([0.3, 0.5, 0.2])
+    lit = np.sort(column[column > 0.05 * column.max()])
+    return round(float(lit[-max(1, len(lit) // 4):].mean()), 3)
+
+
 def pack():
     """Notes the box that holds each nebula's gas, halves its cells, and gathers all nebulae in one coarse volume."""
     paths = sorted(OUTPUT.glob("*.json"))
@@ -1708,6 +1721,7 @@ def pack():
         size, coarser = gas["size"], gas["size"] // FAR_CELLS
         cells = {kind: unpacked(path.with_suffix(f".{kind}.webp"), size) for kind in far}
         gas["box"] = filled(cells, gas)
+        gas["shine"] = shine(cells, gas)
         path.write_text(json.dumps(file, ensure_ascii=False) + "\n")
         halve(path, cells)
         row, column = (FAR_CELLS * place for place in divmod(index, FAR_COLUMNS))
