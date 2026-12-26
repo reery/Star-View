@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Star } from './catalog-model'
-import { coneSelection, motionDirection, objectTypeCensus, radialVelocity, spectralGroup } from './graphs'
+import galaxies from './data/generated/overlays/galaxies.json'
+import { companionType, coneSelection, galaxyType, inPulsarClass, motionDirection, nebulaWidth, objectTypeCensus, radialVelocity, spectralGroup } from './graphs'
 
 const object = (id: string, type: Star['type'], temperature_k: number | null) => ({ id, type, temperature_k }) as Star
 
@@ -70,5 +71,49 @@ describe('motion direction', () => {
     expect([cone.key, cone.range]).toEqual(['48 24 10 lsr', [48, 24, 10, 1]])
     expect(cone.test(resting, 0)).toBe(true)
     expect(coneSelection(48, 24, 10, sun).test(resting, 0)).toBe(false)
+  })
+})
+
+describe('galaxy types', () => {
+  it('reads the broad type from the classification and leaves no catalog galaxy out', () => {
+    const type = (classification: string) => galaxyType({ galaxy: { classification } } as Star)
+    expect(type('Barred dwarf irregular galaxy')).toBe('Dwarf irregular')
+    expect(type('Active intermediate spiral galaxy')).toBe('Intermediate spiral')
+    expect(type('Compact elliptical galaxy')).toBe('Elliptical')
+    expect(type('Ultra-faint dwarf galaxy')).toBe('Dwarf spheroidal')
+    expect((galaxies.objects as unknown as Star[]).filter((star) => !galaxyType(star))).toEqual([])
+  })
+})
+
+describe('nebula width', () => {
+  it('spans the largest apparent size at the distance, or twice the mean radius of a cloud', () => {
+    // One degree at 1,000 pc.
+    expect(nebulaWidth({ nebula: { distance_pc: 1000, angular_size_arcmin: [60, 30] } } as Star)).toBeCloseTo(17.45, 2)
+    expect(nebulaWidth({ dark_nebula: { distance_pc: 1000, angular_diameter_arcmin: 60 } } as Star)).toBeCloseTo(17.45, 2)
+    expect(nebulaWidth({ molecular_cloud: { equivalent_radius_pc: 5 } } as Star)).toBe(10)
+    expect(nebulaWidth({} as Star)).toBeNull()
+  })
+})
+
+describe('companion types', () => {
+  it('reads the broad type from the companion’s description', () => {
+    const type = (companion: string | null) => companionType({ compact: { companion } } as Star)
+    expect(type('Probable helium white dwarf')).toBe('White dwarf')
+    expect(type('Pulsar PSR J0453+1559')).toBe('Neutron star')
+    expect(type('K7–M1 dwarf')).toBe('Main-sequence star')
+    expect(type('O6 V((f)) star')).toBe('Main-sequence star')
+    expect(type('K-type subgiant')).toBe('Giant or subgiant')
+    expect(type('Hot subdwarf (sdB star)')).toBe('Other or unclear')
+    expect(type('O9.5 III–B0 V Be star')).toBe('Other or unclear')
+    expect(type(null)).toBeNull()
+  })
+})
+
+describe('pulsar classes', () => {
+  it('keeps radio-quiet pulsars out of the radio class and counts probable members', () => {
+    const pulsar = (...pulsar_classes: string[]) => ({ compact: { pulsar_classes } }) as unknown as Star
+    expect(inPulsarClass(pulsar('Millisecond', 'Radio'), 'Radio')).toBe(true)
+    expect(inPulsarClass(pulsar('Radio-quiet'), 'Radio')).toBe(false)
+    expect(inPulsarClass(pulsar('Rotating radio transient (probable)'), 'Rotating radio transient')).toBe(true)
   })
 })

@@ -26,6 +26,7 @@ interface TopList extends TableSpec {
 interface TopListOptions {
   distanceUnit: DistanceUnit
   onSelect(object: TopListObject): void
+  isSelected(object: TopListObject): boolean
   // Hides every object but the shown list's, circles them, or both; null when neither is on.
   onFilter(filter: { objects: TopListObject[]; hide: boolean; ring: boolean } | null): void
   // Reports the shown list, whose page the URL names.
@@ -131,6 +132,25 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     highlight.setAttribute('aria-pressed', String(ring))
     options().onFilter(filtered && { hide, ring,
       objects: listEntries(filtered).flatMap((entry) => entry.object ? [entry.object] : []) })
+  }
+
+  const rowObject = (row: HTMLElement): TopListObject | null => {
+    const entries = row.dataset.group === undefined ? selected.entries! : selected.groups![Number(row.dataset.group)]!.entries
+    return entries[Number(row.dataset.entry)]!.object
+  }
+  // The last picked entry; it tells apart rows that share an object, such as planets of one host.
+  let picked: TopListObject | null = null
+  /** Marks the row of the selected object. */
+  const syncSelection = () => {
+    const { isSelected } = options()
+    const rows = [...tables.querySelectorAll<HTMLElement>('tr[data-entry]')]
+    const matches = rows.filter((row) => isSelected(rowObject(row)!))
+    const pickedRow = matches.find((row) => rowObject(row) === picked)
+    for (const row of rows) {
+      const current = pickedRow ? row === pickedRow : matches.includes(row)
+      row.classList.toggle('is-selected', current)
+      row.querySelector('.top-list-select')!.setAttribute('aria-current', String(current))
+    }
   }
 
   const button = (list: TopList) => {
@@ -270,6 +290,7 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       section.append(title, buildTable(group, group.entries, index))
       return section
     }) ?? [buildTable(selected, selected.entries!)])
+    syncSelection()
     const term = listTerms[selected.id]
     glossary.hidden = !term
     if (term) {
@@ -299,9 +320,11 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
   scroll.addEventListener('click', (event) => {
     const row = event.target instanceof Element ? event.target.closest<HTMLElement>('tr[data-entry]') : null
     if (!row) return
-    const entries = row.dataset.group === undefined ? selected.entries! : selected.groups![Number(row.dataset.group)]!.entries
-    const object = entries[Number(row.dataset.entry)]!.object
-    if (object) options().onSelect(object)
+    const object = rowObject(row)
+    if (!object) return
+    picked = object
+    syncSelection()
+    options().onSelect(object)
   }, { signal })
   // A link to one list opens it at its top.
   const open = (id?: string) => {
@@ -311,5 +334,5 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     render()
     if (changed) scroll.scrollTop = 0
   }
-  return { open }
+  return { open, syncSelection }
 }

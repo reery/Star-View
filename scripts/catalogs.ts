@@ -493,7 +493,8 @@ function generate(): void {
   const charts: Record<string, string> = {}
   const chartCompanions: Record<string, string> = {}
   // The observer sky's overlay: each figure's line stars with their motion, and every shared IAU border once.
-  const figures: ConstellationFigures = { constellations: [], boundaries: [] }
+  const figures: ConstellationFigures = { constellations: [], boundaries: [], boundarySides: [] }
+  const borderNames: [string, string][] = []
   const borderKey = (abbreviation: string) => abbreviation.toUpperCase().replace(/^SER\d$/, 'SER')
   for (const file of readdirSync(join(root, 'src/data/constellations')).filter((file) => file.endsWith('.json'))) {
     const chart = JSON.parse(readFileSync(join(root, 'src/data/constellations', file), 'utf8')) as ConstellationChart
@@ -506,8 +507,10 @@ function generate(): void {
         : { x_pc, y_pc, z_pc, vx_kms, vy_kms, vz_kms }),
       lines: chart.lines.flat().map((hip) => figureIndex.get(hip)!),
     })
-    for (const { neighbor_abbreviation, points } of chart.boundaries) {
-      if (borderKey(chart.abbreviation) < borderKey(neighbor_abbreviation)) figures.boundaries.push(points.flatMap(({ ra_deg, dec_deg }) => [ra_deg, dec_deg]))
+    for (const { neighbor, neighbor_abbreviation, points } of chart.boundaries) {
+      if (borderKey(chart.abbreviation) >= borderKey(neighbor_abbreviation)) continue
+      figures.boundaries.push(points.flatMap(({ ra_deg, dec_deg }) => [ra_deg, dec_deg]))
+      borderNames.push([chart.name, neighbor])
     }
     // Chart records are compared with component records, so both need the same source texts.
     charts[file] = JSON.stringify({ ...chart, stars: chart.stars.map((figure) => ({ ...figure, object: withReadableSources(figure.object) })),
@@ -516,6 +519,8 @@ function generate(): void {
       .map((star) => starComponentIdentity(star.id)?.canonicalStarId ?? star.id))
     chartCompanions[`${chart.name}.json`] = JSON.stringify(supplementObjectIdentities(supplementCompleted((companionData.stars as Star[]).filter((star) => needed.has(star.id))), identities, { preserveAuthoredNames: true })) + '\n'
   }
+  const figureOrder = new Map(figures.constellations.map(({ name }, index) => [name, index]))
+  figures.boundarySides = borderNames.map(([first, second]) => [figureOrder.get(first)!, figureOrder.get(second)!])
   requirePublicText({ ...charts, ...chartCompanions })
   writeGeneratedData('constellation-charts', charts)
   writeGeneratedData('constellation-companions', chartCompanions)

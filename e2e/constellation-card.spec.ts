@@ -299,15 +299,16 @@ test('shows a labelled Canis Major chart with orange selection, lock, and close 
     const viewHeight = (diagram as SVGSVGElement).viewBox.baseVal.height
     const neighbors = [...diagram.querySelectorAll('.constellation-neighbor')].map((label) => label.getBoundingClientRect())
     const magnifier = document.getElementById('constellation-magnify')!.getBoundingClientRect()
+    const grid = document.getElementById('constellation-grid')!.getBoundingClientRect()
     const borders = [...diagram.querySelectorAll('.constellation-boundary')].map((border) => border.getBoundingClientRect())
     return { figureFraction: (Math.max(...ys) - Math.min(...ys)) / viewHeight,
       bordersVisible: borders.every((border) => border.left >= chart.left && border.right <= chart.right && border.top >= chart.top && border.bottom <= chart.bottom),
       neighborsAtCorners: neighbors.every((label) => {
         const right = label.right > chart.right - chart.width / 4
-        // The right column starts below the magnifier.
-        const top = right ? magnifier.bottom : chart.top
-        return (right || label.left < chart.left + chart.width / 4) && label.top >= top
-          && (label.top < top + chart.height / 8 || label.bottom > chart.bottom - chart.height / 8)
+        // The right column stays between the magnifier and the grid button.
+        const top = right ? magnifier.bottom : chart.top, bottom = right ? grid.top : chart.bottom
+        return (right || label.left < chart.left + chart.width / 4) && label.top >= top && label.bottom <= bottom
+          && (label.top < top + chart.height / 8 || label.bottom > bottom - chart.height / 8)
       }) }
   })
   expect(framing.figureFraction).toBeGreaterThan(0.7)

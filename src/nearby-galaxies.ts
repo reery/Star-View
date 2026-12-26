@@ -147,7 +147,9 @@ const mappedFunctions = (thick: boolean) => `
         // Nuclei shine at 8 µm through star formation and hot dust more than through its amount.
         dust = structure.w * .9 * lanes * sqrt(lanes) * (.3 + .7*patches*patches) * (1. - .85*exp(-1.3*dot(p.xy,p.xy)));
 ${thick ? `        // Clouds wide enough to survive the long view along the disk ruffle its lane.
-        dust *= exp(structure.x * (4.5 * clumpsAt(p * vec3(.4, .4, 3.), .45) + 3.5 * clumpsAt(p.yxz * vec3(.5, .5, 8.), .45)));
+        // They are flat, so steps that climb past them from above would make them shimmer.
+        vec2 ruffle = vec2(4.5, 3.5) * (1. - smoothstep(.15, .55, climb / vec2(.15, .056)));
+        dust *= exp(structure.x * (ruffle.x * clumpsAt(p * vec3(.4, .4, 3.), .45) + ruffle.y * clumpsAt(p.yxz * vec3(.5, .5, 8.), .45)));
 ` : ''}        glow = vec4(young, .5*lanes*exp(-1.4*length(p.xy)), lanes*(.5 + .5*patches), .5*dust);
         mottle = .22*fine + .26*cloud + .18*grain;
       }

@@ -44,8 +44,8 @@ export function createGalaxyGlows(sources: readonly GlowSource[], mode: StarColo
       void main() {
         vec2 at = 2. * gl_PointCoord - 1.;
         float r = dot(at, at);
-        // A bright core in a soft halo that ends at the edge of the dot.
-        float shape = (.75 * exp(-14. * r) + .4 * exp(-3.5 * r)) * max(0., 1. - r);
+        // A crisp core in a faint halo that ends at the edge of the dot.
+        float shape = (.95 * exp(-26. * r) + .25 * exp(-5. * r)) * max(0., 1. - r);
         gl_FragColor = vec4(light * shape, max(max(light.r, light.g), light.b) * shape);
       }
     `,

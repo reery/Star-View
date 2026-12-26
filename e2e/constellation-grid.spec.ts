@@ -12,11 +12,9 @@ test('equatorial grids adapt to zoom independently in both constellation cards @
   await expect(page.locator('#constellation-grid')).toHaveAttribute('aria-pressed', 'false')
   await expect(card.locator('.constellation-grid')).toHaveCount(0)
   const gridBox = (await grid.boundingBox())!
-  const skyBox = (await page.locator('#constellation-sky').boundingBox())!
-  expect(gridBox.width).toBe(44)
-  expect(skyBox.x + skyBox.width).toBeCloseTo(gridBox.x)
-  const headingBox = (await card.locator('h2').boundingBox())!
-  expect(headingBox.x + headingBox.width <= gridBox.x || headingBox.y + headingBox.height <= gridBox.y).toBe(true)
+  const chartBox = (await page.locator('#constellation-chart').boundingBox())!
+  expect(chartBox.x + chartBox.width - gridBox.x - gridBox.width).toBeCloseTo(4, 0)
+  expect(chartBox.y + chartBox.height - gridBox.y - gridBox.height).toBeCloseTo(4, 0)
   await grid.click()
   await expect(grid).toHaveAttribute('aria-pressed', 'true')
   await expect(card.locator('.constellation-grid-label').first()).toBeVisible()
@@ -53,5 +51,84 @@ test('equatorial grids adapt to zoom independently in both constellation cards @
   await page.locator('#constellations-panel').screenshot({ path: testInfo.outputPath('discover-equatorial-grid.png') })
   await browserGrid.click()
   await expect(detail.locator('.constellation-grid')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
+test('shows all objects on the chart, drags the magnified chart and selects an object @mobile', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/constellations/orion')
+  await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
+  const detail = page.locator('#constellations-detail')
+  await detail.getByRole('button', { name: 'Show all objects', exact: true }).click()
+  const nebula = detail.getByRole('button', { name: 'Select Orion Nebula', exact: true })
+  await expect(nebula.locator('.constellation-object-icon')).toBeVisible()
+  await expect(detail.getByRole('button', { name: 'Select Betelgeuse', exact: true })).toHaveCount(1)
+  await page.locator('#discover-constellation-magnify').click()
+  const star = detail.locator('.constellation-star[data-hip="25336"]')
+  const chart = (await page.locator('#discover-constellation-chart').boundingBox())!
+  const before = Number(await star.getAttribute('data-x')), selected = await page.locator('#star-name').textContent()
+  const x = chart.x + chart.width / 2, y = chart.y + chart.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 40, y, { steps: 4 })
+  await page.mouse.up()
+  await expect.poll(async () => Number(await star.getAttribute('data-x')) - before).toBeCloseTo(40, -1)
+  await expect(page.locator('#star-name')).toHaveText(selected!)
+  await page.locator('#discover-constellation-magnify').click()
+  await nebula.press('Enter')
+  await expect(page.locator('#star-name')).toHaveText('Orion Nebula')
+  // Overlapping objects open as a list beside their circle.
+  const list = detail.locator('.constellation-cluster-list'), ring = detail.locator('.constellation-cluster-ring')
+  await nebula.dispatchEvent('pointerenter', { pointerType: 'mouse' })
+  const count = await detail.locator('.constellation-tooltip.is-visible').textContent()
+  expect(count).toMatch(/^\d+ objects$/)
+  await nebula.dispatchEvent('click')
+  await expect(ring).toHaveCount(1)
+  await expect(list.getByRole('button')).toHaveCount(parseInt(count!))
+  await expect(list.getByRole('button', { name: /^Orion Nebula/ })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(list).toHaveCount(0)
+  await expect(ring).toHaveCount(0)
+  await nebula.dispatchEvent('click')
+  const other = list.getByRole('button').filter({ hasNotText: 'Orion Nebula' }).first()
+  const name = await other.locator('span[title]').textContent()
+  await other.click()
+  await expect(list).toHaveCount(0)
+  await expect(page.locator('#star-name')).toHaveText(name!)
+  expect(errors).toEqual([])
+})
+
+test('neighbor names open their constellation and swipes step through them, also in Info @mobile', async ({ page, isMobile, browserName }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/constellations/orion')
+  await expect(page.locator('#scene')).toHaveAttribute('data-ready', 'true')
+  const detail = page.locator('#constellations-detail'), heading = page.locator('#discover-constellation-heading')
+  await expect(detail.locator('.constellation-boundary.is-neighbor')).toHaveCount(1)
+  const gemini = detail.getByRole('button', { name: 'Open Gemini', exact: true })
+  if (isMobile) await gemini.tap()
+  else await gemini.click()
+  await expect(heading).toHaveText('Gemini')
+  await expect(page).toHaveURL(/\/constellations\/gemini$/)
+  if (!isMobile || browserName !== 'chromium') return
+  const cdp = await page.context().newCDPSession(page)
+  const swipe = async (distance: number) => {
+    const box = (await detail.locator('.card-scroll-content').boundingBox())!
+    const x = box.x + box.width / 2 - distance / 2, y = box.y + box.height / 2
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+    for (let step = 1; step <= 6; step++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + distance * step / 6, y }] })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  }
+  await swipe(-130)
+  await expect(heading).toHaveText('Grus')
+  await swipe(130)
+  await expect(heading).toHaveText('Gemini')
+  await page.locator('#discover-constellation-info-toggle').tap()
+  await expect(detail.locator('#discover-constellation-info strong').first()).toHaveText('Gemini')
+  await swipe(-130)
+  await expect(heading).toHaveText('Grus')
+  await expect(detail.locator('#discover-constellation-info strong').first()).toHaveText('Grus')
+  await expect(page.locator('#discover-constellation-info-toggle')).toHaveAttribute('aria-pressed', 'true')
   expect(errors).toEqual([])
 })

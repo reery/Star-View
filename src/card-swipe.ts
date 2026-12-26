@@ -84,10 +84,16 @@ const scrollsSideways = (area: HTMLElement, target: Element) => anyUpTo(area, ta
 /**
  * Calls `onSwipe` with 1 for a swipe to the right across `area` and -1 for one to the left, once the finger
  * lifts far or fast enough. Vertical scrolling, fields and sideways scrollers keep their own touches.
+ * `onMove` follows the finger's sideways distance, and gets null once it lets go, before a completed swipe.
  */
-export function initializeSideSwipe(area: HTMLElement, onSwipe: (direction: 1 | -1) => void, signal: AbortSignal): void {
+export function initializeSideSwipe(area: HTMLElement, onSwipe: (direction: 1 | -1) => void, signal: AbortSignal, onMove?: (dx: number | null, completed: boolean) => void): void {
   let swipe: { x: number; y: number; target: Element; claimed: boolean; lastX: number; lastTime: number; speed: number } | undefined
+  const cancel = () => {
+    if (swipe?.claimed) onMove?.(null, false)
+    swipe = undefined
+  }
   area.addEventListener('touchstart', (event) => {
+    cancel()
     const touch = event.touches[0]!
     swipe = event.touches.length === 1 && event.target instanceof Element
       ? { x: touch.clientX, y: touch.clientY, target: event.target, claimed: false, lastX: touch.clientX, lastTime: event.timeStamp, speed: 0 }
@@ -107,6 +113,7 @@ export function initializeSideSwipe(area: HTMLElement, onSwipe: (direction: 1 | 
       swipe.claimed = true
     }
     event.preventDefault()
+    onMove?.(dx, false)
     if (event.timeStamp > swipe.lastTime) {
       swipe.speed = (touch.clientX - swipe.lastX) / (event.timeStamp - swipe.lastTime)
       swipe.lastX = touch.clientX
@@ -115,15 +122,16 @@ export function initializeSideSwipe(area: HTMLElement, onSwipe: (direction: 1 | 
   }, { passive: false, signal })
   area.addEventListener('touchend', (event) => {
     const active = swipe
+    if (!active?.claimed || event.touches.length) { cancel(); return }
     swipe = undefined
-    if (!active?.claimed || event.touches.length) return
     const dx = event.changedTouches[0]!.clientX - active.x
     const direction = dx < 0 ? -1 : 1
     const speed = event.timeStamp - active.lastTime > IDLE_MS ? 0 : active.speed * direction
-    if (speed <= RETURN_SPEED) return
-    if (Math.abs(dx) >= COMMIT_DISTANCE_PX || (speed >= FLICK_SPEED && Math.abs(dx) >= FLICK_DISTANCE_PX)) onSwipe(direction)
+    const completed = speed > RETURN_SPEED && (Math.abs(dx) >= COMMIT_DISTANCE_PX || (speed >= FLICK_SPEED && Math.abs(dx) >= FLICK_DISTANCE_PX))
+    onMove?.(null, completed)
+    if (completed) onSwipe(direction)
   }, { passive: true, signal })
-  area.addEventListener('touchcancel', () => { swipe = undefined }, { passive: true, signal })
+  area.addEventListener('touchcancel', cancel, { passive: true, signal })
 }
 
 const headingParts = (card: HTMLElement) => [...card.querySelector(':scope > .panel-heading')!.children] as HTMLElement[]
