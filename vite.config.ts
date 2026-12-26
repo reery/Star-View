@@ -1,5 +1,6 @@
+import { exec } from 'node:child_process'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
-import { extname, resolve, sep } from 'node:path'
+import { extname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { writeBrotliSidecars } from './scripts/brotli.ts'
@@ -178,6 +179,54 @@ function dataShardFiles(): Plugin {
   }
 }
 
+// `npm run dev` checks the catalogs only once at startup. Repeat the deployment's data checks in the
+// background while the server runs, so stale or invalid data shows up before a Cloudflare build fails.
+function catalogWarnings(): Plugin {
+  return {
+    name: 'star-view-catalog-warnings',
+    apply: (_, { command, isPreview }) => command === 'serve' && !isPreview && !process.env.VITEST,
+    configureServer(server) {
+      let timer: NodeJS.Timeout | undefined
+      let running = false
+      let warning = ''
+      const payload = () => ({ type: 'error' as const, err: { message: warning, stack: '', plugin: 'star-view-catalog-warnings' } })
+      const check = () => {
+        // A change during a run may have been missed by it, so check again afterwards.
+        if (running) return schedule()
+        running = true
+        exec('npm run --silent catalog:validate', { cwd: server.config.root, maxBuffer: Infinity }, (error, _, stderr) => {
+          running = false
+          const previous = warning
+          warning = error ? `Catalog checks failed, so a deployment may fail. Run: npm run catalog:regenerate\n\n${stderr.trim() || error.message}` : ''
+          if (warning === previous) return
+          if (warning) {
+            server.config.logger.error(warning, { timestamp: true })
+            server.ws.send(payload())
+          } else {
+            server.config.logger.info('Catalog checks pass again.', { timestamp: true })
+            // An empty update dismisses the browser overlay.
+            server.ws.send({ type: 'update', updates: [] })
+          }
+        })
+      }
+      // Wait for a pause in writes: regeneration touches many files over several seconds.
+      const schedule = () => {
+        clearTimeout(timer)
+        timer = setTimeout(check, 5000)
+      }
+      server.watcher.on('all', (_, file) => {
+        const path = relative(server.config.root, file).replaceAll(sep, '/')
+        if (/^(catalog-work|scripts|src\/data)\/|^public\/sitemap\.xml$/.test(path) && !path.includes('__pycache__')) schedule()
+      })
+      server.ws.on('connection', (socket) => {
+        if (warning) socket.send(JSON.stringify(payload()))
+      })
+      server.httpServer?.once('listening', schedule)
+      server.httpServer?.once('close', () => clearTimeout(timer))
+    },
+  }
+}
+
 // The start page links every Explore page in its crawlable summary; the Worker renders those pages from the emitted copy.
 function explorePages(): Plugin {
   const generated = new URL('./src/data/generated/explore-pages.json', import.meta.url)
@@ -304,7 +353,7 @@ function brotliAssets(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [contentSecurityPolicy(), projectInfo(), imprint(loadEnv(mode, process.cwd(), 'IMPRINT_')), preloadMainChunks(), dataShardFiles(), explorePages(), cloudflareAssetConfig(), brotliAssets()],
+  plugins: [contentSecurityPolicy(), projectInfo(), imprint(loadEnv(mode, process.cwd(), 'IMPRINT_')), preloadMainChunks(), dataShardFiles(), catalogWarnings(), explorePages(), cloudflareAssetConfig(), brotliAssets()],
   // Keep a manual-refresh option for long inspection sessions in Safari.
   server: {
     ...(mode === 'manual' ? { hmr: false } : {}),
