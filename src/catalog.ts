@@ -106,10 +106,18 @@ export function parseStarCatalog(csv: string, base?: readonly Star[]): Star[] {
     ids.add(id)
 
     let rawAstrometry: RawAstrometry | null = null
+    let velocityObservation: Star['radial_velocity_observation']
     if (hasRawAstrometry) {
       const rawValues = ['ra_deg', 'dec_deg', 'astrometry_epoch', 'parallax_mas', 'pm_ra_cosdec_masyr', 'pm_dec_masyr'] as const
       const hasAnyValue = RAW_ASTROMETRY_HEADERS.some((field) => row[field]?.trim())
-      if (hasAnyValue) {
+      // A star without a usable parallax can still have a measured radial velocity.
+      if (row.radial_velocity_kms?.trim() && !RAW_ASTROMETRY_HEADERS.some((field) => !field.startsWith('radial_velocity') && row[field]?.trim())) {
+        const reference = row.radial_velocity_ref?.trim()
+        if (!reference) invalid(record, 'radial_velocity_ref', 'is required when radial velocity is present.')
+        const error = numeric(row.radial_velocity_error_kms, 'radial_velocity_error_kms', record, true)
+        if (error !== null && error < 0) invalid(record, 'radial_velocity_error_kms', 'must be non-negative.')
+        velocityObservation = { value_kms: numeric(row.radial_velocity_kms, 'radial_velocity_kms', record), error_kms: error, reference }
+      } else if (hasAnyValue) {
         for (const field of rawValues) {
           if (!row[field]?.trim()) invalid(record, field, 'is required when raw astrometry is present.')
         }
@@ -173,6 +181,7 @@ export function parseStarCatalog(csv: string, base?: readonly Star[]): Star[] {
       epoch: numeric(row.epoch, 'epoch', record),
       notes: row.notes?.trim() ?? '',
       raw_astrometry: rawAstrometry,
+      ...(velocityObservation && { radial_velocity_observation: velocityObservation }),
     }
     if (star.metallicity_dex !== null) {
       if (star.metallicity_kind !== '[M/H]' && star.metallicity_kind !== '[Fe/H]') {

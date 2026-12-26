@@ -263,7 +263,7 @@ function motionFacts(star: Star, reference: Star | null, unit: DistanceUnit, com
     speed = radialVelocityKms(star)
     if (speed === null) return [missing(radialFact, unavailable(star)), missing(spaceFact, unavailable(star))]
     error = velocity ? star.raw_astrometry?.radial_velocity_error_kms ?? source?.radial_velocity_error_kms : observed ? observed.error_kms : source?.radial_velocity_error_kms
-    scope = velocity ? spaceMotionForStar(star).systemicMotion ? 'System bulk motion' : '' : observed ? 'Includes orbital motion' : 'System velocity'
+    scope = velocity ? spaceMotionForStar(star).systemicMotion ? 'System bulk motion' : '' : observed ? observed.observed_from ? 'Includes orbital motion' : '' : 'System velocity'
     if (velocity) {
       // Relative to the local standard of rest, the Sun's own peculiar motion adds to the star's.
       const offset = lsr ? galacticVelocityToWorld(SOLAR_PECULIAR_VELOCITY_KMS)! : new Vector3()

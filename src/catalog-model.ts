@@ -544,12 +544,12 @@ export interface Star {
   radial_velocity_observation?: {
     value_kms: number
     error_kms: number | null
-    uncertainty_kind: string
-    observed_from: string
-    observed_to: string
+    uncertainty_kind?: string
+    observed_from?: string
+    observed_to?: string
     reference: string
-    source_url: string
-    scope: string
+    source_url?: string
+    scope?: string
   }
   // Observed parent-source flux, kept separate from individual component V.
   // Never use for stellar luminosity, absolute magnitude or observer rendering.

@@ -677,6 +677,17 @@
      }
     },
     {
+     "name": "NGC 3603-B",
+     "value": 2540000.0,
+     "distance_pc": 7130.0,
+     "constellation": "Carina",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "ngc-3603-b",
+      "designation": null
+     }
+    },
+    {
      "name": "Melnick 34 B",
      "value": 2340000.0,
      "distance_pc": 49590.0,
@@ -695,6 +706,17 @@
      "object": {
       "catalog": "notable-distant-stars",
       "id": "r136b",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 3603-C",
+     "value": 1970000.0,
+     "distance_pc": 7130.0,
+     "constellation": "Carina",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "ngc-3603-c",
       "designation": null
      }
     },
@@ -817,28 +839,6 @@
       "catalog": "notable-distant-stars",
       "id": "bd-p60-2522",
       "designation": null
-     }
-    },
-    {
-     "name": "BD-13 4927",
-     "value": 400000.0,
-     "distance_pc": 1697.0,
-     "constellation": "Serpens",
-     "object": {
-      "catalog": "notable-distant-stars",
-      "id": "bd-13-4927",
-      "designation": null
-     }
-    },
-    {
-     "name": "HD 46150",
-     "value": 386000.0,
-     "distance_pc": 1421.0,
-     "constellation": "Monoceros",
-     "object": {
-      "catalog": "notable-distant-stars",
-      "id": "hd-46150",
-      "designation": "HIP 31130"
      }
     }
    ]

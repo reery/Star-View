@@ -5250,12 +5250,12 @@
       "count": 103,
       "metrics": {
         "mass": {
-          "value": 8.6831,
+          "value": 8.61826,
           "range": [
             5.09537,
             19.2
           ],
-          "count": 53
+          "count": 55
         },
         "gravity": {
           "value": 91.3261,
@@ -5567,12 +5567,12 @@
       "count": 103,
       "metrics": {
         "mass": {
-          "value": 6.88008,
+          "value": 6.8856,
           "range": [
             3.32,
             12.2
           ],
-          "count": 57
+          "count": 58
         },
         "gravity": {
           "value": 91.2784,
@@ -6194,12 +6194,12 @@
       "count": 80,
       "metrics": {
         "mass": {
-          "value": 5.18445,
+          "value": 5.17902,
           "range": [
             3.8,
             10.1
           ],
-          "count": 33
+          "count": 34
         },
         "gravity": {
           "value": 144.582,
@@ -6855,12 +6855,12 @@
       "count": 17,
       "metrics": {
         "mass": {
-          "value": 4.35,
+          "value": 4.30625,
           "range": [
             3.5,
             5.16
           ],
-          "count": 7
+          "count": 8
         },
         "gravity": {
           "value": 88.2416,
@@ -6904,12 +6904,12 @@
       "count": 45,
       "metrics": {
         "mass": {
-          "value": 3.94759,
+          "value": 3.94233,
           "range": [
             3.18,
             5
           ],
-          "count": 29
+          "count": 30
         },
         "gravity": {
           "value": 135.971,
@@ -7352,12 +7352,12 @@
       "count": 116,
       "metrics": {
         "mass": {
-          "value": 3.35023,
+          "value": 3.38175,
           "range": [
             2.3,
             4.96
           ],
-          "count": 57
+          "count": 59
         },
         "gravity": {
           "value": 112.967,
@@ -7384,12 +7384,12 @@
           "count": 45
         },
         "luminosityPerMass": {
-          "value": 48.5001,
+          "value": 49.2063,
           "range": [
             15.5,
             127.85
           ],
-          "count": 45
+          "count": 46
         }
       }
     },
@@ -7641,12 +7641,12 @@
       "count": 64,
       "metrics": {
         "mass": {
-          "value": 2.85816,
+          "value": 2.86099,
           "range": [
             1.798,
             4
           ],
-          "count": 35
+          "count": 36
         },
         "gravity": {
           "value": 117.043,
@@ -7673,12 +7673,12 @@
           "count": 28
         },
         "luminosityPerMass": {
-          "value": 33.062,
+          "value": 32.6384,
           "range": [
             12.4806,
             89.3866
           ],
-          "count": 28
+          "count": 29
         }
       }
     },
@@ -14245,12 +14245,12 @@
       "count": 39,
       "metrics": {
         "mass": {
-          "value": 2.12323,
+          "value": 2.10385,
           "range": [
             0.844,
             3.45
           ],
-          "count": 26
+          "count": 27
         },
         "gravity": {
           "value": 6.18516,
@@ -25535,44 +25535,44 @@
       "count": 4,
       "metrics": {
         "mass": {
-          "value": 25.3,
+          "value": 58.65,
           "range": [
             25.3,
-            25.3
+            92
           ],
-          "count": 1
+          "count": 2
         },
         "gravity": {
-          "value": 38.0645,
+          "value": 26.9155,
           "range": [
-            38.0645,
+            15.7665,
             38.0645
           ],
-          "count": 1
+          "count": 2
         },
         "escapeKms": {
-          "value": 845.577,
+          "value": 891.164,
           "range": [
             845.577,
-            845.577
+            936.75
           ],
-          "count": 1
+          "count": 2
         },
         "density": {
-          "value": 0.0144967,
+          "value": 0.00826165,
           "range": [
-            0.0144967,
+            0.00202656,
             0.0144967
           ],
-          "count": 1
+          "count": 2
         },
         "luminosityPerMass": {
-          "value": 17656.1,
+          "value": 21002,
           "range": [
             17656.1,
-            17656.1
+            24347.8
           ],
-          "count": 1
+          "count": 2
         }
       }
     },
@@ -25862,29 +25862,44 @@
       "count": 1,
       "metrics": {
         "mass": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 25.3,
+          "range": [
+            25.3,
+            25.3
+          ],
+          "count": 1
         },
         "gravity": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 54.3289,
+          "range": [
+            54.3289,
+            54.3289
+          ],
+          "count": 1
         },
         "escapeKms": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 924.232,
+          "range": [
+            924.232,
+            924.232
+          ],
+          "count": 1
         },
         "density": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 0.0247193,
+          "range": [
+            0.0247193,
+            0.0247193
+          ],
+          "count": 1
         },
         "luminosityPerMass": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 10434.8,
+          "range": [
+            10434.8,
+            10434.8
+          ],
+          "count": 1
         }
       }
     },

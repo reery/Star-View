@@ -4159,6 +4159,11 @@
       "value_solar": 3.6,
       "source": "guzman-diaz-2021"
     },
+    "bd-p69-1231": {
+      "value_solar": 2.96,
+      "source": "gaia-dr4-photometric",
+      "fills_blank": true
+    },
     "bright-dschubba": {
       "value_solar": 15.3,
       "source": "suffak-2020"
@@ -5992,6 +5997,11 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hd-101298": {
+      "value_solar": 25.3,
+      "source": "hohle-2010",
+      "fills_blank": true
+    },
     "hd-11154": {
       "value_solar": 2.92,
       "source": "gaia-dr4-spectroscopic",
@@ -6041,6 +6051,11 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hd-147889": {
+      "value_solar": 7.4,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
+    },
     "hd-150248": {
       "value_solar": 0.96,
       "source": "spina-2018"
@@ -6088,6 +6103,11 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "hd-198793": {
+      "value_solar": 4.26,
+      "source": "gaia-dr4-photometric",
+      "fills_blank": true
+    },
     "hd-200775-a": {
       "value_solar": 10.7,
       "source": "alecian-2008"
@@ -6128,9 +6148,24 @@
       "source": "gaia-dr4-spectroscopic",
       "fills_blank": true
     },
+    "hd-26514": {
+      "value_solar": 1.6,
+      "source": "gaia-dr4-spectroscopic",
+      "fills_blank": true
+    },
     "hd-31662a": {
       "value_solar": 1.3188322,
       "source": "gaia-dr3-flame"
+    },
+    "hd-36540": {
+      "value_solar": 4.0,
+      "source": "hohle-2010",
+      "fills_blank": true
+    },
+    "hd-37674": {
+      "value_solar": 5.0,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
     },
     "hd-38087": {
       "value_solar": 4.23,
@@ -6172,6 +6207,16 @@
     "hd-61555": {
       "value_solar": 4.79,
       "source": "zorec-2012",
+      "fills_blank": true
+    },
+    "hd-627": {
+      "value_solar": 3.79,
+      "source": "gaia-dr4-photometric",
+      "fills_blank": true
+    },
+    "hd-68982": {
+      "value_solar": 7.2,
+      "source": "tetzlaff-2011",
       "fills_blank": true
     },
     "hd-71150": {
@@ -24649,6 +24694,14 @@
       "value_solar": 2.4,
       "source": "de-marco-2022"
     },
+    "ngc-3603-b": {
+      "value_solar": 132.0,
+      "source": "crowther-2010"
+    },
+    "ngc-3603-c": {
+      "value_solar": 113.0,
+      "source": "crowther-2010"
+    },
     "orb6-01377-5714-a-b-b": {
       "value_solar": 2.02,
       "source": "kervella-2022-achernar"
@@ -24656,6 +24709,18 @@
     "orb6-16003-2237-a-b-b": {
       "value_solar": 8.2,
       "source": "miroshnichenko-2013"
+    },
+    "r136a2": {
+      "value_solar": 186.0,
+      "source": "brands-2022"
+    },
+    "r136a3": {
+      "value_solar": 179.0,
+      "source": "brands-2022"
+    },
+    "r136b": {
+      "value_solar": 92.0,
+      "source": "brands-2022"
     },
     "s2": {
       "value_solar": 13.6,
@@ -24672,6 +24737,16 @@
     "v404-cygni-c": {
       "value_solar": 1.2,
       "source": "burdge-2024"
+    },
+    "v496-persei": {
+      "value_solar": 4.3,
+      "source": "gaia-dr4-photometric",
+      "fills_blank": true
+    },
+    "v901-orionis": {
+      "value_solar": 6.4,
+      "source": "tetzlaff-2011",
+      "fills_blank": true
     },
     "xy-persei-a": {
       "value_solar": 3.71,

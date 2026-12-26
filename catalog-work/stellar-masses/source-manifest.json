@@ -13,13 +13,13 @@
       "label": "Tetzlaff et al. 2011, MNRAS 410, 190",
       "table": "J/MNRAS/410/190/table1",
       "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/MNRAS/410/190/table1&-out=HIP,Mass,e_Mass,SpType&-out.max=unlimited",
-      "rows": 1674
+      "rows": 1690
     },
     "hohle-2010": {
       "label": "Hohle et al. 2010, AN 331, 349",
       "table": "J/AN/331/349",
       "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AN/331/349&-out=HIP,plx,Mmed,e_Mmed,SpType&-out.max=unlimited",
-      "rows": 844
+      "rows": 855
     },
     "david-2015": {
       "label": "David & Hillenbrand 2015, ApJ 804, 146",
@@ -43,17 +43,19 @@
       "label": "Gaia DR4 FLAME (ap_xp, ap_rvs), matched through dr3_neighbourhood",
       "url": "https://gea.esac.esa.int/tap-server/tap/sync",
       "query": "gaia-dr4.adql",
-      "rows": 9204
+      "rows": 9250
     }
   },
   "checksumsSha256": {
     "casagrande-2011.csv": "ee8554b7e1b669a7a0b76dbe033ea7368617cc827eb6b1c5427d88a181690360",
     "david-2015.csv": "0fb5d9131735a286e9c443083637c4585ffcfde1555ba3855aad06987e6e4fb9",
     "gaia-dr4.adql": "6f2c9b9202cd341c6c275393ddfacf20eda4da52212a31beff803e90256cea5d",
-    "gaia-dr4.csv": "5458308062222fedb0378994cab4c8ecbf80212e2466a9c4debe141b5613e77a",
-    "hohle-2010.csv": "deaff56812b32473e83d799d999565670bfcb33e1a3aba0eef0a72103ad14a52",
+    "gaia-dr4.csv": "cc44cf9506d6d66561529f85addd46cda4388aff733e9296badaa9e8144c46e2",
+    "hohle-2010.csv": "20e19d862485f266cfa7d2406600ef21d8a8ccbabde06b19cf5e916e932d11c4",
     "hon-2021.csv": "043df939d1c452e033e8b0b74b10b63c1112164f47ceb39805215ce5078d2f2c",
-    "tetzlaff-2011.csv": "68c3bd45437fe7df8ab4dc020a175c1bd711fbff62a72ef4edbaa4afdf8b4377",
+    "tetzlaff-2011.csv": "9e1c4e020dd0e8a876ba1d4c0c2687a2a906c9181d972da1cafef9bccddc8407",
     "zorec-2012.csv": "3be148c3647fe993dd00a273a6a1d7e639fe67d619efc4c00463bc1b1ec3dfdc"
-  }
+  },
+  "extendedOn": "2026-12-26",
+  "extension": "Rows of the nebula stars added on 2026-12-26, from the VizieR mirrors at IDIA and China-VO and the ESA archive. Two Tetzlaff rows are left out: the Hipparcos distances of HD 290861 (143 pc) and RY Tauri (192 pc) are over 25 percent off the adopted ones. The DR4 row of BD+67 1300 is left out too: its mass (1.07 solar masses) is half the DR3 value (2.15)."
 }

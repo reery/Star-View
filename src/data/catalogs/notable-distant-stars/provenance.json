@@ -2205,10 +2205,10 @@
         "pm_ra_error_masyr": 0.0083,
         "pm_dec_masyr": -25.8232,
         "pm_dec_error_masyr": 0.0053,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -5.0,
+        "radial_velocity_error_kms": 4.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Iglesias et al. 2023, https://ui.adsabs.harvard.edu/abs/2023MNRAS.519.3958I"
       },
       "atmosphere_source": {
         "label": "Gaia DR4 ESP-HS",
@@ -2397,10 +2397,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 24.3,
+        "radial_velocity_error_kms": 1.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G"
       },
       "atmosphere_source": {
         "label": "Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk)",
@@ -2555,10 +2555,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -11.5,
+        "radial_velocity_error_kms": 4.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G"
       },
       "atmosphere_source": {
         "label": "Gaia DR4 ESP-HS",
@@ -3007,10 +3007,10 @@
         "pm_ra_error_masyr": 0.0037,
         "pm_dec_masyr": -26.8349,
         "pm_dec_error_masyr": 0.0037,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -31.7,
+        "radial_velocity_error_kms": 0.8,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191"
       },
       "atmosphere_source": {
         "label": "Gaia DR3 GSP-Spec",
@@ -3122,10 +3122,10 @@
         "pm_ra_error_masyr": 0.004,
         "pm_dec_masyr": 1.8218,
         "pm_dec_error_masyr": 0.0039,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -21.0,
+        "radial_velocity_error_kms": 2.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191"
       },
       "atmosphere_source": {
         "label": "Gaia DR4 ESP-HS",
@@ -3163,10 +3163,10 @@
         "pm_ra_error_masyr": 0.0089,
         "pm_dec_masyr": -0.1672,
         "pm_dec_error_masyr": 0.0076,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -10.95,
+        "radial_velocity_error_kms": 0.73,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191"
       },
       "atmosphere_source": {
         "label": "Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk)",
@@ -3200,10 +3200,10 @@
         "pm_ra_error_masyr": 0.0083,
         "pm_dec_masyr": 3.4079,
         "pm_dec_error_masyr": 0.0091,
-        "radial_velocity_kms": -26.0,
-        "radial_velocity_error_kms": 3.3,
+        "radial_velocity_kms": -9.25,
+        "radial_velocity_error_kms": 0.58,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G"
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191"
       },
       "atmosphere_source": {
         "label": "Gaia DR4 ESP-HS",
@@ -3279,10 +3279,10 @@
         "pm_ra_error_masyr": 0.007,
         "pm_dec_masyr": 5.0604,
         "pm_dec_error_masyr": 0.0077,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 10.6,
+        "radial_velocity_error_kms": 1.6,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191"
       },
       "atmosphere_source": {
         "label": "Gaia DR4 ESP-HS",
@@ -3562,10 +3562,10 @@
         "pm_ra_error_masyr": 0.0038,
         "pm_dec_masyr": 0.4572,
         "pm_dec_error_masyr": 0.004,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -33.1,
+        "radial_velocity_error_kms": 4.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Conti et al. 1977, https://ui.adsabs.harvard.edu/abs/1977ApJ...214..759C"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -3608,12 +3608,20 @@
         "radial_velocity_ref": null
       },
       "atmosphere_source": {
-        "label": "Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk)",
-        "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+        "label": "Crowther et al. 2010",
+        "url": "https://arxiv.org/abs/1007.3284"
       },
       "note": "Wolf–Rayet star in the core of the cluster NGC 3603, within two arcsec of NGC 3603-A1 and drawn at the core’s position. Spectral type from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk.",
       "magnitude_v": 11.33,
-      "magnitude_v_note": "Johnson V 11.33 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+      "magnitude_v_note": "Johnson V 11.33 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk",
+      "temperature_k": 42000,
+      "temperature_note": "42,000 ± 2,000 K from its spectrum",
+      "luminosity_solar": 2540000.0,
+      "luminosity_note": "2,540,000 L_sun, scaled from log L = 6.46 at 7.6 kpc to the adopted distance, Crowther et al. 2010, https://arxiv.org/abs/1007.3284",
+      "radius_solar": 31.7,
+      "radius_note": "Radius 31.7 R_sun, scaled from 33.8 R_sun at 7.6 kpc to the adopted distance:",
+      "mass_solar": 132,
+      "mass_note": "132 ± 13 M_sun from evolution models of massive stars at 7.6 kpc"
     },
     "ngc-3603-c": {
       "id": "ngc-3603-c",
@@ -3642,12 +3650,20 @@
         "radial_velocity_ref": null
       },
       "atmosphere_source": {
-        "label": "Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk)",
-        "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+        "label": "Crowther et al. 2010",
+        "url": "https://arxiv.org/abs/1007.3284"
       },
       "note": "Wolf–Rayet star in the core of the cluster NGC 3603, within two arcsec of NGC 3603-A1 and drawn at the core’s position. Spectral type from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk.",
       "magnitude_v": 11.89,
-      "magnitude_v_note": "Johnson V 11.89 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+      "magnitude_v_note": "Johnson V 11.89 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk",
+      "temperature_k": 44000,
+      "temperature_note": "44,000 ± 2,000 K from its spectrum",
+      "luminosity_solar": 1970000.0,
+      "luminosity_note": "1,970,000 L_sun, scaled from log L = 6.35 at 7.6 kpc to the adopted distance, Crowther et al. 2010, https://arxiv.org/abs/1007.3284",
+      "radius_solar": 24.6,
+      "radius_note": "Radius 24.6 R_sun, scaled from 26.2 R_sun at 7.6 kpc to the adopted distance:",
+      "mass_solar": 113,
+      "mass_note": "113 +11/−8 M_sun from evolution models of massive stars at 7.6 kpc"
     },
     "hd-42088": {
       "id": "hd-42088",
@@ -3752,10 +3768,10 @@
         "pm_ra_error_masyr": 0.0039,
         "pm_dec_masyr": -2.6579,
         "pm_dec_error_masyr": 0.0033,
-        "radial_velocity_kms": null,
+        "radial_velocity_kms": -7.8,
         "radial_velocity_error_kms": null,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Crampton & Fisher 1974, https://ui.adsabs.harvard.edu/abs/1974PDAO...14..283C"
       },
       "atmosphere_source": {
         "label": "Gaia DR4 ESP-HS",
@@ -3833,10 +3849,10 @@
         "pm_ra_error_masyr": 0.0086,
         "pm_dec_masyr": -0.9693,
         "pm_dec_error_masyr": 0.0069,
-        "radial_velocity_kms": null,
+        "radial_velocity_kms": 15.0,
         "radial_velocity_error_kms": null,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Evans et al. 2005, https://ui.adsabs.harvard.edu/abs/2005A%26A...437..467E"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -3918,10 +3934,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 34.0,
+        "radial_velocity_error_kms": 2.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Holgado et al. 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A..65H"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -3960,10 +3976,10 @@
         "pm_ra_error_masyr": 0.0081,
         "pm_dec_masyr": 0.1392,
         "pm_dec_error_masyr": 0.0063,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 32.5,
+        "radial_velocity_error_kms": 4.3,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Conti et al. 1977, https://ui.adsabs.harvard.edu/abs/1977ApJ...214..759C"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -4087,10 +4103,10 @@
         "pm_ra_error_masyr": 0.0052,
         "pm_dec_masyr": 2.5152,
         "pm_dec_error_masyr": 0.0052,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -4.0,
+        "radial_velocity_error_kms": 2.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Holgado et al. 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A..65H"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -4128,10 +4144,10 @@
         "pm_ra_error_masyr": 0.0055,
         "pm_dec_masyr": 2.228,
         "pm_dec_error_masyr": 0.0056,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 0.0,
+        "radial_velocity_error_kms": 9.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Holgado et al. 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A..65H"
       },
       "atmosphere_source": {
         "label": "Sota et al. 2014",
@@ -4175,9 +4191,11 @@
       "luminosity_note": "5,130,000 L_sun (log L = 6.71 ± 0.03), Brands et al. 2022",
       "radius_solar": 34.7,
       "radius_note": "Radius 34.7 +0.7/−0.8 R_sun:",
-      "note": "One of the most massive stars known, a neighbor of R136a1. Models give it about 186 M_sun (Brands et al. 2022). Spectral type from Brands et al. 2022, https://arxiv.org/abs/2202.11080.",
+      "note": "One of the most massive stars known, a neighbor of R136a1. Spectral type from Brands et al. 2022, https://arxiv.org/abs/2202.11080.",
       "magnitude_v": 13.4,
-      "magnitude_v_note": "Johnson V 13.4 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+      "magnitude_v_note": "Johnson V 13.4 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk",
+      "mass_solar": 186,
+      "mass_note": "186 +17/−15 M_sun from evolution models of massive stars"
     },
     "r136a3": {
       "id": "r136a3",
@@ -4213,9 +4231,11 @@
       "luminosity_note": "5,010,000 L_sun (log L = 6.7 ± 0.02), Brands et al. 2022",
       "radius_solar": 30.2,
       "radius_note": "Radius 30.2 ± 0.6 R_sun:",
-      "note": "One of the most massive stars known, a neighbor of R136a1. Models give it about 179 M_sun (Brands et al. 2022). Spectral type from Brands et al. 2022, https://arxiv.org/abs/2202.11080.",
+      "note": "One of the most massive stars known, a neighbor of R136a1. Spectral type from Brands et al. 2022, https://arxiv.org/abs/2202.11080.",
       "magnitude_v": 12.9,
-      "magnitude_v_note": "Johnson V 12.9 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+      "magnitude_v_note": "Johnson V 12.9 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk",
+      "mass_solar": 179,
+      "mass_note": "179 +16/−11 M_sun from evolution models of massive stars"
     },
     "r136b": {
       "id": "r136b",
@@ -4251,9 +4271,11 @@
       "luminosity_note": "2,240,000 L_sun (log L = 6.35 ± 0.03), Brands et al. 2022",
       "radius_solar": 40.0,
       "radius_note": "Radius 40.0 ± 0.8 R_sun:",
-      "note": "Hot supergiant in the core of R136. Models give it about 92 M_sun (Brands et al. 2022). Spectral type from Brands et al. 2022, https://arxiv.org/abs/2202.11080.",
+      "note": "Hot supergiant in the core of R136. Spectral type from Brands et al. 2022, https://arxiv.org/abs/2202.11080.",
       "magnitude_v": 13.3,
-      "magnitude_v_note": "Johnson V 13.3 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+      "magnitude_v_note": "Johnson V 13.3 from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk",
+      "mass_solar": 92,
+      "mass_note": "92 ± 5 M_sun from evolution models of massive stars"
     },
     "r136c": {
       "id": "r136c",
@@ -4347,10 +4369,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
+        "radial_velocity_kms": -11.0,
         "radial_velocity_error_kms": null,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Klochkova & Chentsov 2004, https://ui.adsabs.harvard.edu/abs/2004ARep...48.1005K"
       },
       "atmosphere_source": {
         "label": "Clark et al. 2012",
@@ -4385,10 +4407,10 @@
         "pm_ra_error_masyr": 0.0035,
         "pm_dec_masyr": -4.4285,
         "pm_dec_error_masyr": 0.0041,
-        "radial_velocity_kms": null,
+        "radial_velocity_kms": -27.6,
         "radial_velocity_error_kms": null,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kiminki et al. 2007, https://ui.adsabs.harvard.edu/abs/2007ApJ...664.1102K"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -4427,10 +4449,10 @@
         "pm_ra_error_masyr": 0.0043,
         "pm_dec_masyr": -3.8473,
         "pm_dec_error_masyr": 0.0046,
-        "radial_velocity_kms": null,
+        "radial_velocity_kms": -27.5,
         "radial_velocity_error_kms": null,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kiminki et al. 2007, https://ui.adsabs.harvard.edu/abs/2007ApJ...664.1102K"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -4470,10 +4492,10 @@
         "pm_ra_error_masyr": 0.0037,
         "pm_dec_masyr": -0.6152,
         "pm_dec_error_masyr": 0.0048,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -55.0,
+        "radial_velocity_error_kms": 9.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -4513,10 +4535,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -40.0,
+        "radial_velocity_error_kms": 6.7,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K"
       },
       "atmosphere_source": {
         "label": "Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk)",
@@ -4658,10 +4680,10 @@
         "pm_ra_error_masyr": 0.0053,
         "pm_dec_masyr": -0.8665,
         "pm_dec_error_masyr": 0.0043,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -38.0,
+        "radial_velocity_error_kms": 3.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Holgado et al. 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A..65H"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -4890,10 +4912,10 @@
         "pm_ra_error_masyr": 0.0068,
         "pm_dec_masyr": 0.4876,
         "pm_dec_error_masyr": 0.009,
-        "radial_velocity_kms": null,
+        "radial_velocity_kms": 5.0,
         "radial_velocity_error_kms": null,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Williams et al. 2011, https://ui.adsabs.harvard.edu/abs/2011AJ....142..146W"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -4932,10 +4954,10 @@
         "pm_ra_error_masyr": 0.0065,
         "pm_dec_masyr": 0.5438,
         "pm_dec_error_masyr": 0.0069,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 3.0,
+        "radial_velocity_error_kms": 2.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Holgado et al. 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A..65H"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -4975,10 +4997,10 @@
         "pm_ra_error_masyr": 0.0049,
         "pm_dec_masyr": 0.6919,
         "pm_dec_error_masyr": 0.0053,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -0.7,
+        "radial_velocity_error_kms": 1.8,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Conti et al. 1977, https://ui.adsabs.harvard.edu/abs/1977ApJ...214..759C"
       },
       "atmosphere_source": {
         "label": "Holgado et al. 2020",
@@ -5055,10 +5077,10 @@
         "pm_ra_error_masyr": 0.0071,
         "pm_dec_masyr": -1.4704,
         "pm_dec_error_masyr": 0.0057,
-        "radial_velocity_kms": null,
+        "radial_velocity_kms": 15.6,
         "radial_velocity_error_kms": null,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Crampton & Fisher 1974, https://ui.adsabs.harvard.edu/abs/1974PDAO...14..283C"
       },
       "atmosphere_source": {
         "label": "Xiang et al. 2022 (LAMOST)",
@@ -5135,10 +5157,10 @@
         "pm_ra_error_masyr": 0.009,
         "pm_dec_masyr": -3.4133,
         "pm_dec_error_masyr": 0.0066,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -15.0,
+        "radial_velocity_error_kms": 10.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W"
       },
       "atmosphere_source": {
         "label": "Gianninas et al. 2011",
@@ -5175,10 +5197,10 @@
         "pm_ra_error_masyr": 0.0063,
         "pm_dec_masyr": 3.6729,
         "pm_dec_error_masyr": 0.0072,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -42.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W"
       },
       "atmosphere_source": {
         "label": "Gianninas et al. 2011",
@@ -5495,10 +5517,10 @@
         "pm_ra_error_masyr": 0.0095,
         "pm_dec_masyr": 2.5273,
         "pm_dec_error_masyr": 0.0107,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -19.1,
+        "radial_velocity_error_kms": 2.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W"
       },
       "atmosphere_source": {
         "label": "Napiwotzki 1999",
@@ -5535,10 +5557,10 @@
         "pm_ra_error_masyr": 0.0098,
         "pm_dec_masyr": 1.217,
         "pm_dec_error_masyr": 0.0103,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 8.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W"
       },
       "atmosphere_source": {
         "label": "Napiwotzki 1999",
@@ -5756,10 +5778,10 @@
         "pm_ra_error_masyr": 0.0058,
         "pm_dec_masyr": -6.4549,
         "pm_dec_error_masyr": 0.0056,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -65.7,
+        "radial_velocity_error_kms": 0.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W"
       },
       "atmosphere_source": {
         "label": "Georgiev et al. 2008",
@@ -5896,10 +5918,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 12.6,
+        "radial_velocity_error_kms": 1.7,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Arkhipova et al. 2013, https://ui.adsabs.harvard.edu/abs/2013AstL...39..201A"
       },
       "atmosphere_source": {
         "label": "Reindl et al. 2017",
@@ -5934,10 +5956,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -23.6,
+        "radial_velocity_error_kms": 2.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W"
       },
       "atmosphere_source": {
         "label": "Weidmann et al. 2020",
@@ -5971,10 +5993,10 @@
         "pm_ra_error_masyr": 0.008,
         "pm_dec_masyr": 1.0493,
         "pm_dec_error_masyr": 0.0065,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -46.6,
+        "radial_velocity_error_kms": 0.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W"
       },
       "atmosphere_source": {
         "label": "Weidmann et al. 2020",
@@ -6213,10 +6235,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 19.2,
+        "radial_velocity_error_kms": 0.02,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Nguyen et al. 2012 (T Tauri N), https://ui.adsabs.harvard.edu/abs/2012ApJ...745..119N; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "t-tauri-n",
       "component": "N",
@@ -6254,10 +6276,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 19.2,
+        "radial_velocity_error_kms": 0.02,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Nguyen et al. 2012 (T Tauri N), https://ui.adsabs.harvard.edu/abs/2012ApJ...745..119N; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "t-tauri-sa",
       "component": "Sa",
@@ -6289,10 +6311,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 19.2,
+        "radial_velocity_error_kms": 0.02,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Nguyen et al. 2012 (T Tauri N), https://ui.adsabs.harvard.edu/abs/2012ApJ...745..119N; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "t-tauri-sb",
       "component": "Sb",
@@ -6396,10 +6418,10 @@
         "pm_ra_error_masyr": 0.013,
         "pm_dec_masyr": -1.281,
         "pm_dec_error_masyr": 0.0108,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -7.9,
+        "radial_velocity_error_kms": 0.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Alecian et al. 2008, https://arxiv.org/abs/0712.1746; shared systemic velocity approximation"
       },
       "id": "hd-200775-a",
       "component": "A",
@@ -6441,10 +6463,10 @@
         "pm_ra_error_masyr": 0.013,
         "pm_dec_masyr": -1.281,
         "pm_dec_error_masyr": 0.0108,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -7.9,
+        "radial_velocity_error_kms": 0.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Alecian et al. 2008, https://arxiv.org/abs/0712.1746; shared systemic velocity approximation"
       },
       "id": "hd-200775-b",
       "component": "B",
@@ -6565,10 +6587,10 @@
         "pm_ra_error_masyr": 0.0075,
         "pm_dec_masyr": -1.8219,
         "pm_dec_error_masyr": 0.0073,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 38.23,
+        "radial_velocity_error_kms": 0.42,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation"
       },
       "id": "hd-36412-a",
       "component": "A",
@@ -6602,10 +6624,10 @@
         "pm_ra_error_masyr": 0.0075,
         "pm_dec_masyr": -1.8219,
         "pm_dec_error_masyr": 0.0073,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 38.23,
+        "radial_velocity_error_kms": 0.42,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation"
       },
       "id": "hd-36412-b",
       "component": "B",
@@ -6633,10 +6655,10 @@
         "pm_ra_error_masyr": 0.0088,
         "pm_dec_masyr": -28.4042,
         "pm_dec_error_masyr": 0.0069,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 0.9,
+        "radial_velocity_error_kms": 1.1,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-176386-a",
       "component": "A",
@@ -6680,10 +6702,10 @@
         "pm_ra_error_masyr": 0.0088,
         "pm_dec_masyr": -28.4042,
         "pm_dec_error_masyr": 0.0069,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 0.9,
+        "radial_velocity_error_kms": 1.1,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-176386-b",
       "component": "B",
@@ -6713,10 +6735,10 @@
         "pm_ra_error_masyr": 0.0139,
         "pm_dec_masyr": -31.9022,
         "pm_dec_error_masyr": 0.0118,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -0.7,
+        "radial_velocity_error_kms": 0.6,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Corporon et al. 1996 (SB9), https://ui.adsabs.harvard.edu/abs/1996A%26A...310..228C; shared systemic velocity approximation"
       },
       "id": "ty-coronae-australis-a",
       "component": "A",
@@ -6758,10 +6780,10 @@
         "pm_ra_error_masyr": 0.0139,
         "pm_dec_masyr": -31.9022,
         "pm_dec_error_masyr": 0.0118,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -0.7,
+        "radial_velocity_error_kms": 0.6,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Corporon et al. 1996 (SB9), https://ui.adsabs.harvard.edu/abs/1996A%26A...310..228C; shared systemic velocity approximation"
       },
       "id": "ty-coronae-australis-b",
       "component": "B",
@@ -6797,10 +6819,10 @@
         "pm_ra_error_masyr": 0.0139,
         "pm_dec_masyr": -31.9022,
         "pm_dec_error_masyr": 0.0118,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -0.7,
+        "radial_velocity_error_kms": 0.6,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Corporon et al. 1996 (SB9), https://ui.adsabs.harvard.edu/abs/1996A%26A...310..228C; shared systemic velocity approximation"
       },
       "id": "ty-coronae-australis-c",
       "component": "C",
@@ -7035,10 +7057,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 5.72,
+        "radial_velocity_error_kms": 0.46,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Sanchez-Bermudez et al. 2022, https://arxiv.org/abs/2204.13075; shared systemic velocity approximation"
       },
       "id": "herschel-36-aa",
       "component": "Aa",
@@ -7073,10 +7095,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 5.72,
+        "radial_velocity_error_kms": 0.46,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Sanchez-Bermudez et al. 2022, https://arxiv.org/abs/2204.13075; shared systemic velocity approximation"
       },
       "id": "herschel-36-ab1",
       "component": "Ab1",
@@ -7106,10 +7128,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 5.72,
+        "radial_velocity_error_kms": 0.46,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Sanchez-Bermudez et al. 2022, https://arxiv.org/abs/2204.13075; shared systemic velocity approximation"
       },
       "id": "herschel-36-ab2",
       "component": "Ab2",
@@ -7139,10 +7161,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 25.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-168076-a",
       "component": "A",
@@ -7175,10 +7197,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 25.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-168076-b",
       "component": "B",
@@ -7407,10 +7429,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -45.1,
+        "radial_velocity_error_kms": 1.5,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Stickland & Lloyd 2001 (SB9), https://ui.adsabs.harvard.edu/abs/2001Obs...121....1S; shared systemic velocity approximation"
       },
       "id": "hd-15558-a",
       "component": "A",
@@ -7444,10 +7466,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -45.1,
+        "radial_velocity_error_kms": 1.5,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Stickland & Lloyd 2001 (SB9), https://ui.adsabs.harvard.edu/abs/2001Obs...121....1S; shared systemic velocity approximation"
       },
       "id": "hd-15558-b",
       "component": "B",
@@ -7475,10 +7497,10 @@
         "pm_ra_error_masyr": 0.0043,
         "pm_dec_masyr": -0.7016,
         "pm_dec_error_masyr": 0.0043,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -26.0,
+        "radial_velocity_error_kms": 4.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-17505-aa",
       "component": "Aa",
@@ -7512,10 +7534,10 @@
         "pm_ra_error_masyr": 0.0043,
         "pm_dec_masyr": -0.7016,
         "pm_dec_error_masyr": 0.0043,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -26.0,
+        "radial_velocity_error_kms": 4.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-17505-ab1",
       "component": "Ab1",
@@ -7543,10 +7565,10 @@
         "pm_ra_error_masyr": 0.0043,
         "pm_dec_masyr": -0.7016,
         "pm_dec_error_masyr": 0.0043,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -26.0,
+        "radial_velocity_error_kms": 4.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-17505-ab2",
       "component": "Ab2",
@@ -7574,10 +7596,10 @@
         "pm_ra_error_masyr": 0.003,
         "pm_dec_masyr": 2.799,
         "pm_dec_error_masyr": 0.0032,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 8.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Bonanos et al. 2004, https://arxiv.org/abs/astro-ph/0405338; shared systemic velocity approximation"
       },
       "id": "wr-20a-a",
       "component": "A",
@@ -7612,10 +7634,10 @@
         "pm_ra_error_masyr": 0.003,
         "pm_dec_masyr": 2.799,
         "pm_dec_error_masyr": 0.0032,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 8.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Bonanos et al. 2004, https://arxiv.org/abs/astro-ph/0405338; shared systemic velocity approximation"
       },
       "id": "wr-20a-b",
       "component": "B",
@@ -7823,10 +7845,10 @@
         "pm_ra_error_masyr": 0.0031,
         "pm_dec_masyr": -1.4935,
         "pm_dec_error_masyr": 0.0045,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -24.9,
+        "radial_velocity_error_kms": 3.5,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-5005-a",
       "component": "A",
@@ -7864,10 +7886,10 @@
         "pm_ra_error_masyr": 0.0031,
         "pm_dec_masyr": -1.4935,
         "pm_dec_error_masyr": 0.0045,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -24.9,
+        "radial_velocity_error_kms": 3.5,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-5005-b",
       "component": "B",
@@ -7897,10 +7919,10 @@
         "pm_ra_error_masyr": 0.0031,
         "pm_dec_masyr": -1.4935,
         "pm_dec_error_masyr": 0.0045,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -24.9,
+        "radial_velocity_error_kms": 3.5,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-5005-c",
       "component": "C",
@@ -7932,10 +7954,10 @@
         "pm_ra_error_masyr": 0.0031,
         "pm_dec_masyr": -1.4935,
         "pm_dec_error_masyr": 0.0045,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -24.9,
+        "radial_velocity_error_kms": 3.5,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-5005-d",
       "component": "D",
@@ -7965,10 +7987,10 @@
         "pm_ra_error_masyr": 0.0041,
         "pm_dec_masyr": -2.159,
         "pm_dec_error_masyr": 0.0044,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -33.4,
+        "radial_velocity_error_kms": 3.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Penny et al. 1997 (SB9), https://ui.adsabs.harvard.edu/abs/1997ApJ...490..328B; shared systemic velocity approximation"
       },
       "id": "dh-cephei-a",
       "component": "A",
@@ -8004,10 +8026,10 @@
         "pm_ra_error_masyr": 0.0041,
         "pm_dec_masyr": -2.159,
         "pm_dec_error_masyr": 0.0044,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -33.4,
+        "radial_velocity_error_kms": 3.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Penny et al. 1997 (SB9), https://ui.adsabs.harvard.edu/abs/1997ApJ...490..328B; shared systemic velocity approximation"
       },
       "id": "dh-cephei-b",
       "component": "B",
@@ -8105,10 +8127,10 @@
         "pm_ra_error_masyr": 0.0076,
         "pm_dec_masyr": 1.5722,
         "pm_dec_error_masyr": 0.0071,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 21.0,
+        "radial_velocity_error_kms": 4.3,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-53367-a",
       "component": "A",
@@ -8145,10 +8167,10 @@
         "pm_ra_error_masyr": 0.0076,
         "pm_dec_masyr": 1.5722,
         "pm_dec_error_masyr": 0.0071,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 21.0,
+        "radial_velocity_error_kms": 4.3,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-53367-b",
       "component": "B",
@@ -8178,10 +8200,10 @@
         "pm_ra_error_masyr": 0.0069,
         "pm_dec_masyr": -2.1068,
         "pm_dec_error_masyr": 0.0054,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 1.05,
+        "radial_velocity_error_kms": 0.31,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Arias et al. 2002 (SB9), https://ui.adsabs.harvard.edu/abs/2002MNRAS.333..202A; shared systemic velocity approximation"
       },
       "id": "hd-165052-a",
       "component": "A",
@@ -8215,10 +8237,10 @@
         "pm_ra_error_masyr": 0.0069,
         "pm_dec_masyr": -2.1068,
         "pm_dec_error_masyr": 0.0054,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 1.05,
+        "radial_velocity_error_kms": 0.31,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Arias et al. 2002 (SB9), https://ui.adsabs.harvard.edu/abs/2002MNRAS.333..202A; shared systemic velocity approximation"
       },
       "id": "hd-165052-b",
       "component": "B",
@@ -8313,10 +8335,10 @@
         "pm_ra_error_masyr": 0.0147,
         "pm_dec_masyr": -1.7422,
         "pm_dec_error_masyr": 0.0127,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -7.9,
+        "radial_velocity_error_kms": 0.1,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Johnston et al. 2021, https://arxiv.org/abs/2102.08391; shared systemic velocity approximation"
       },
       "id": "hd-165246-a",
       "component": "A",
@@ -8357,10 +8379,10 @@
         "pm_ra_error_masyr": 0.0147,
         "pm_dec_masyr": -1.7422,
         "pm_dec_error_masyr": 0.0127,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -7.9,
+        "radial_velocity_error_kms": 0.1,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Johnston et al. 2021, https://arxiv.org/abs/2102.08391; shared systemic velocity approximation"
       },
       "id": "hd-165246-b",
       "component": "B",
@@ -8578,10 +8600,10 @@
         "pm_ra_error_masyr": 0.0075,
         "pm_dec_masyr": -1.4967,
         "pm_dec_error_masyr": 0.006,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 27.0,
+        "radial_velocity_error_kms": 10.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-168075-a",
       "component": "A",
@@ -8614,10 +8636,10 @@
         "pm_ra_error_masyr": 0.0075,
         "pm_dec_masyr": -1.4967,
         "pm_dec_error_masyr": 0.006,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 27.0,
+        "radial_velocity_error_kms": 10.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "General Catalogue of Stellar Radial Velocities (Wilson 1953), https://ui.adsabs.harvard.edu/abs/1953GCRV..C......0W; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-168075-b",
       "component": "B",
@@ -8645,10 +8667,10 @@
         "pm_ra_error_masyr": 0.0091,
         "pm_dec_masyr": -1.7429,
         "pm_dec_error_masyr": 0.0072,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 19.0,
+        "radial_velocity_error_kms": 4.6,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-168137-a",
       "component": "A",
@@ -8682,10 +8704,10 @@
         "pm_ra_error_masyr": 0.0091,
         "pm_dec_masyr": -1.7429,
         "pm_dec_error_masyr": 0.0072,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 19.0,
+        "radial_velocity_error_kms": 4.6,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-168137-b",
       "component": "B",
@@ -8713,10 +8735,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 18.5,
+        "radial_velocity_error_kms": 0.8,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Sana et al. 2009, https://arxiv.org/abs/0909.0486; shared systemic velocity approximation"
       },
       "id": "hd-168183-a",
       "component": "A",
@@ -8750,10 +8772,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 18.5,
+        "radial_velocity_error_kms": 0.8,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Sana et al. 2009, https://arxiv.org/abs/0909.0486; shared systemic velocity approximation"
       },
       "id": "hd-168183-b",
       "component": "B",
@@ -8848,10 +8870,10 @@
         "pm_ra_error_masyr": 0.0225,
         "pm_dec_masyr": 0.2518,
         "pm_dec_error_masyr": 0.0138,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 36.6,
+        "radial_velocity_error_kms": 1.7,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-46149-a",
       "component": "A",
@@ -8885,10 +8907,10 @@
         "pm_ra_error_masyr": 0.0225,
         "pm_dec_masyr": 0.2518,
         "pm_dec_error_masyr": 0.0138,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 36.6,
+        "radial_velocity_error_kms": 1.7,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-46149-b",
       "component": "B",
@@ -9016,10 +9038,10 @@
         "pm_ra_error_masyr": 0.0043,
         "pm_dec_masyr": 3.06,
         "pm_dec_error_masyr": 0.0049,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -3.0,
+        "radial_velocity_error_kms": 4.6,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-93250-a",
       "component": "A",
@@ -9053,10 +9075,10 @@
         "pm_ra_error_masyr": 0.0043,
         "pm_dec_masyr": 3.06,
         "pm_dec_error_masyr": 0.0049,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -3.0,
+        "radial_velocity_error_kms": 4.6,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-93250-b",
       "component": "B",
@@ -9084,10 +9106,10 @@
         "pm_ra_error_masyr": 0.0056,
         "pm_dec_masyr": 2.9006,
         "pm_dec_error_masyr": 0.0057,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -2.9,
+        "radial_velocity_error_kms": 0.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Morrell et al. 2001, https://arxiv.org/abs/astro-ph/0105014; shared systemic velocity approximation"
       },
       "id": "hd-93205-a",
       "component": "A",
@@ -9120,10 +9142,10 @@
         "pm_ra_error_masyr": 0.0056,
         "pm_dec_masyr": 2.9006,
         "pm_dec_error_masyr": 0.0057,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -2.9,
+        "radial_velocity_error_kms": 0.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Morrell et al. 2001, https://arxiv.org/abs/astro-ph/0105014; shared systemic velocity approximation"
       },
       "id": "hd-93205-b",
       "component": "B",
@@ -9151,10 +9173,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -14.8,
+        "radial_velocity_error_kms": 1.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Rauw et al. 2000 (SB9), https://ui.adsabs.harvard.edu/abs/2000A%26A...360.1003R; shared systemic velocity approximation"
       },
       "id": "hd-93403-a",
       "component": "A",
@@ -9188,10 +9210,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -14.8,
+        "radial_velocity_error_kms": 1.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Rauw et al. 2000 (SB9), https://ui.adsabs.harvard.edu/abs/2000A%26A...360.1003R; shared systemic velocity approximation"
       },
       "id": "hd-93403-b",
       "component": "B",
@@ -9322,10 +9344,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 287.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Tehrani et al. 2019, https://arxiv.org/abs/1901.04769; shared systemic velocity approximation"
       },
       "id": "melnick-34-a",
       "component": "A",
@@ -9364,10 +9386,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 287.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Tehrani et al. 2019, https://arxiv.org/abs/1901.04769; shared systemic velocity approximation"
       },
       "id": "melnick-34-b",
       "component": "B",
@@ -9401,10 +9423,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 270.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Shenar et al. 2017, https://arxiv.org/abs/1610.07614; shared systemic velocity approximation"
       },
       "id": "r145-a",
       "component": "A",
@@ -9441,10 +9463,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 270.0,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Shenar et al. 2017, https://arxiv.org/abs/1610.07614; shared systemic velocity approximation"
       },
       "id": "r145-b",
       "component": "B",
@@ -9474,10 +9496,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 262.8,
+        "radial_velocity_error_kms": 1.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Almeida et al. 2015, https://arxiv.org/abs/1509.08940; shared systemic velocity approximation"
       },
       "id": "vfts-352-a",
       "component": "A",
@@ -9514,10 +9536,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 262.8,
+        "radial_velocity_error_kms": 1.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Almeida et al. 2015, https://arxiv.org/abs/1509.08940; shared systemic velocity approximation"
       },
       "id": "vfts-352-b",
       "component": "B",
@@ -9685,10 +9707,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -34.8,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Evans 1979, https://ui.adsabs.harvard.edu/abs/1979IAUS...30...57E; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "cyg-ob2-5-a",
       "component": "A",
@@ -9723,10 +9745,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -34.8,
+        "radial_velocity_error_kms": 5.0,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Evans 1979, https://ui.adsabs.harvard.edu/abs/1979IAUS...30...57E; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "cyg-ob2-5-b",
       "component": "B",
@@ -9821,10 +9843,10 @@
         "pm_ra_error_masyr": 0.0055,
         "pm_dec_masyr": -0.5193,
         "pm_dec_error_masyr": 0.0054,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -44.5,
+        "radial_velocity_error_kms": 3.5,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-17520-a",
       "component": "A",
@@ -9860,10 +9882,10 @@
         "pm_ra_error_masyr": 0.0055,
         "pm_dec_masyr": -0.5193,
         "pm_dec_error_masyr": 0.0054,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -44.5,
+        "radial_velocity_error_kms": 3.5,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-17520-b",
       "component": "B",
@@ -9893,10 +9915,10 @@
         "pm_ra_error_masyr": 0.0054,
         "pm_dec_masyr": 0.8453,
         "pm_dec_error_masyr": 0.0053,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -8.0,
+        "radial_velocity_error_kms": 5.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-101190-a",
       "component": "A",
@@ -9930,10 +9952,10 @@
         "pm_ra_error_masyr": 0.0054,
         "pm_dec_masyr": 0.8453,
         "pm_dec_error_masyr": 0.0053,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -8.0,
+        "radial_velocity_error_kms": 5.9,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-101190-b",
       "component": "B",
@@ -9961,10 +9983,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -14.0,
+        "radial_velocity_error_kms": 8.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-101131-a",
       "component": "A",
@@ -9998,10 +10020,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -14.0,
+        "radial_velocity_error_kms": 8.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-101131-b",
       "component": "B",
@@ -10097,10 +10119,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -3.0,
+        "radial_velocity_error_kms": 4.3,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-101436-a",
       "component": "A",
@@ -10134,10 +10156,10 @@
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": null,
         "pm_dec_error_masyr": null,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -3.0,
+        "radial_velocity_error_kms": 4.3,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "hd-101436-b",
       "component": "B",
@@ -10165,10 +10187,10 @@
         "pm_ra_error_masyr": 0.017,
         "pm_dec_masyr": 26.907,
         "pm_dec_error_masyr": 0.0166,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 50.47,
+        "radial_velocity_error_kms": 0.73,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Miszalski et al. 2018 (nebular lines), https://arxiv.org/abs/1703.10891; shared systemic velocity approximation"
       },
       "id": "ngc-1360-central-star-a",
       "component": "A",
@@ -10209,10 +10231,10 @@
         "pm_ra_error_masyr": 0.017,
         "pm_dec_masyr": 26.907,
         "pm_dec_error_masyr": 0.0166,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 50.47,
+        "radial_velocity_error_kms": 0.73,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Miszalski et al. 2018 (nebular lines), https://arxiv.org/abs/1703.10891; shared systemic velocity approximation"
       },
       "id": "ngc-1360-central-star-b",
       "component": "B",
@@ -10240,10 +10262,10 @@
         "pm_ra_error_masyr": 0.2221,
         "pm_dec_masyr": 1.5452,
         "pm_dec_error_masyr": 0.062,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -10.0,
+        "radial_velocity_error_kms": 1.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "in-comae-berenices-a",
       "component": "A",
@@ -10283,10 +10305,10 @@
         "pm_ra_error_masyr": 0.2221,
         "pm_dec_masyr": 1.5452,
         "pm_dec_error_masyr": 0.062,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -10.0,
+        "radial_velocity_error_kms": 1.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "in-comae-berenices-b",
       "component": "B",
@@ -10381,10 +10403,10 @@
         "pm_ra_error_masyr": 0.0072,
         "pm_dec_masyr": 0.7208,
         "pm_dec_error_masyr": 0.0042,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 84.2,
+        "radial_velocity_error_kms": 3.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation"
       },
       "id": "ngc-2392-central-star-a",
       "component": "A",
@@ -10423,10 +10445,10 @@
         "pm_ra_error_masyr": 0.0072,
         "pm_dec_masyr": 0.7208,
         "pm_dec_error_masyr": 0.0042,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": 84.2,
+        "radial_velocity_error_kms": 3.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; shared systemic velocity approximation"
       },
       "id": "ngc-2392-central-star-b",
       "component": "B",
@@ -10454,10 +10476,10 @@
         "pm_ra_error_masyr": 0.0079,
         "pm_dec_masyr": -13.9211,
         "pm_dec_error_masyr": 0.0075,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -40.8,
+        "radial_velocity_error_kms": 0.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "lw-hydrae-a",
       "component": "A",
@@ -10495,10 +10517,10 @@
         "pm_ra_error_masyr": 0.0079,
         "pm_dec_masyr": -13.9211,
         "pm_dec_error_masyr": 0.0075,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -40.8,
+        "radial_velocity_error_kms": 0.2,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "lw-hydrae-b",
       "component": "B",
@@ -10526,10 +10548,10 @@
         "pm_ra_error_masyr": 0.0048,
         "pm_dec_masyr": -0.2213,
         "pm_dec_error_masyr": 0.0055,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -9.6,
+        "radial_velocity_error_kms": 0.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "ngc-3132-central-star-a",
       "component": "A",
@@ -10569,10 +10591,10 @@
         "pm_ra_error_masyr": 0.0048,
         "pm_dec_masyr": -0.2213,
         "pm_dec_error_masyr": 0.0055,
-        "radial_velocity_kms": null,
-        "radial_velocity_error_kms": null,
+        "radial_velocity_kms": -9.6,
+        "radial_velocity_error_kms": 0.4,
         "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
-        "radial_velocity_ref": null
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; shared systemic velocity approximation from a compiled proxy"
       },
       "id": "ngc-3132-central-star-b",
       "component": "B",

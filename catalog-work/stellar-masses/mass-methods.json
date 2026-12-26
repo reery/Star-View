@@ -459,6 +459,22 @@
       "matches": [
         "Löbling et al. 2018"
       ]
+    },
+    "brands-2022": {
+      "reference": "Brands et al. 2022, A&A 663, A36",
+      "source_url": "https://arxiv.org/abs/2202.11080",
+      "scope": "Read from evolution models of massive stars that match the star's temperature and brightness.",
+      "matches": [
+        "Brands et al. 2022"
+      ]
+    },
+    "crowther-2010": {
+      "reference": "Crowther et al. 2010, MNRAS 408, 731",
+      "source_url": "https://arxiv.org/abs/1007.3284",
+      "scope": "Read from evolution models of massive stars that match the star's temperature and brightness.",
+      "matches": [
+        "Crowther et al. 2010"
+      ]
     }
   },
   "reviewed": {
@@ -725,6 +741,21 @@
     },
     "skull-nebula-central-star-a": {
       "source": "loebling-2018"
+    },
+    "r136a2": {
+      "source": "brands-2022"
+    },
+    "r136a3": {
+      "source": "brands-2022"
+    },
+    "r136b": {
+      "source": "brands-2022"
+    },
+    "ngc-3603-b": {
+      "source": "crowther-2010"
+    },
+    "ngc-3603-c": {
+      "source": "crowther-2010"
     }
   },
   "measuredSources": {

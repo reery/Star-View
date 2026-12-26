@@ -75,10 +75,10 @@ function catalogRecord(star: Star): Record<typeof CATALOG_HEADERS[number], strin
     pm_ra_error_masyr: raw?.pm_ra_error_masyr ?? null,
     pm_dec_masyr: raw?.pm_dec_masyr ?? null,
     pm_dec_error_masyr: raw?.pm_dec_error_masyr ?? null,
-    radial_velocity_kms: raw?.radial_velocity_kms ?? null,
-    radial_velocity_error_kms: raw?.radial_velocity_error_kms ?? null,
+    radial_velocity_kms: raw?.radial_velocity_kms ?? star.radial_velocity_observation?.value_kms ?? null,
+    radial_velocity_error_kms: raw?.radial_velocity_error_kms ?? star.radial_velocity_observation?.error_kms ?? null,
     astrometry_ref: raw?.astrometry_ref ?? null,
-    radial_velocity_ref: raw?.radial_velocity_ref ?? null,
+    radial_velocity_ref: raw?.radial_velocity_ref ?? star.radial_velocity_observation?.reference ?? null,
   }
 }
 
