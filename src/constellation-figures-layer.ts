@@ -14,6 +14,8 @@ export interface ConstellationFigures {
   constellations: { name: string; center: [number, number]; stars: FigureStar[]; lines: number[] }[]
   /** J2000 RA, Dec pairs along each IAU border, every border once. */
   boundaries: number[][]
+  /** The two constellations each border separates, as indices into `constellations`. */
+  boundarySides: [number, number][]
 }
 
 const FIGURE_COLOR = 0x6f9fd8

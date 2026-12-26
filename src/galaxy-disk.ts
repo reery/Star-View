@@ -88,7 +88,7 @@ export const diskRay = (radius: number) => `
 const layerFunctions = ({ radius, gas, stars, step }: NonNullable<DiskAppearance['layers']>) => `
       const int GAS_STEPS = 20;
       const int STAR_STEPS = 6;
-      float footprint = 0., stretch = 0.;
+      float footprint = 0., stretch = 0., climb = 0.;
       float noiseAt(vec2 p, float frequency) {
         // Fade unresolved octaves instead of letting subpixel lanes sparkle in motion.
         float fade = 1. - smoothstep(.045, .18, frequency * footprint);
@@ -146,6 +146,7 @@ ${diskRay(radius)}
             float size = (s + NEAR) * growth;
             vec3 p = eye + dir * s;
             stretch = size * spread;
+            climb = size * abs(dir.z);
             footprint = max(1.3 * s * pixel, .5 * stretch);
             float amount = layerPart(p.z, dir.z, size, ${(gas * Math.sqrt(Math.PI) / 2).toFixed(5)}) * part;
             if (amount < 1e-4) continue;

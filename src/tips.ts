@@ -127,6 +127,7 @@ export const TIP_FEATURES: readonly Feature[] = [
   deep('constellations', 'constellation', '#constellations-terms .glossary-term', byLabel),
   deep('constellations', 'constellation-search', '#constellations-search'),
   deep('constellations', 'constellation-info', '#discover-constellation-info-toggle, #constellation-info-toggle'),
+  deep('constellations', 'constellation-objects', '#discover-constellation-objects-toggle, #constellation-objects-toggle'),
   deep('constellations', 'constellation-chart', '#discover-constellation-grid, #discover-constellation-magnify, #constellation-grid, #constellation-magnify'),
   open('insights', '#insights-toggle, #insights-active', exploreTool),
   open('neighborhood', '#neighborhood-toggle, #neighborhood-active', exploreTool),

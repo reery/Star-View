@@ -2,7 +2,7 @@ import { SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Cloud, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Shapes, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
@@ -164,6 +164,7 @@ function icon(id: string, shape: IconNode): void {
 appendConstellationContent(element('constellation-card'))
 // The small card's header is full, so its magnifier sits in the chart's top-right corner, like a tool tile's buttons.
 element('constellation-card').querySelector('[data-constellation-part="constellation-sky"]')!.prepend(element('constellation-magnify'))
+element('constellation-chart').after(element('constellation-grid'))
 
 for (const { id } of document.querySelectorAll('[id$="-lock-icon"]')) icon(id, Lock)
 for (const { id } of document.querySelectorAll('[id$="-close-icon"]')) icon(id, X)
@@ -231,6 +232,7 @@ icon('discover-constellation-magnify-icon', Search)
 icon('discover-constellation-grid-icon', Globe)
 icon('discover-constellation-sky-icon', Earth)
 icon('discover-constellation-info-icon', BookOpen)
+icon('discover-constellation-objects-icon', Shapes)
 icon('reset-icon', Focus)
 icon('rotation-icon', Rotate3d)
 icon('hide-ui-icon', PanelRightClose)
@@ -312,6 +314,7 @@ icon('constellation-magnify-icon', Search)
 icon('constellation-grid-icon', Globe)
 icon('constellation-sky-icon', Earth)
 icon('constellation-info-icon', BookOpen)
+icon('constellation-objects-icon', Shapes)
 icon('planet-specs-icon', List)
 icon('planet-info-icon', BookOpen)
 icon('planet-moons-icon', Moon)
@@ -1300,7 +1303,7 @@ async function loadConstellationsPanel(): Promise<void> {
   const routedName = routedExplorePage?.kind === 'constellations' ? [...constellationCharts.keys()].find((name) => constellationSlug(name) === routedExplorePage.id) : undefined
   constellationBrowser = result.value.initializeConstellationBrowser(events.signal,
     () => ({ objects: stars, colorMode: starColorMode, starLook: { style: starStyle, brightness: starBrightness }, distanceUnit, onSelect: (object) => { void selectConstellationStar(object) },
-      infoLinks: infoLinks(null), onShow: (name) => {
+      loadObjects: loadAllObjects, onSelectListed: (object) => { void selectListedObject(object) }, infoLinks: infoLinks(null), onShow: (name) => {
         shownConstellation = name
         showExplorePage('constellations', explorePath('constellations', constellationSlug(name)), constellationPageTitle(name))
       } }),
@@ -1322,6 +1325,12 @@ async function loadTopListsPanel(): Promise<void> {
     onSelect: (object) => {
       if (!lockedPanels.has('top-lists')) togglePanelLock('top-lists')
       void selectTopListObject(object)
+    },
+    isSelected: (object) => {
+      if (starIndex.has(object.id)) return object.id === selectedId
+      const star = starById(selectedId)
+      const hip = object.designation === null ? null : hipNumber(object.designation)
+      return !!star && hip !== null && objectHipNumbers(star).includes(hip)
     },
     onFilter: (objects) => { void setTopListFilter(objects) },
     onShow: (id, title) => showExplorePage('top-lists', explorePath('lists', id), title) }))
@@ -1385,7 +1394,7 @@ function loadObjectCatalog(id: string): Promise<Star[]> {
 const KELVIN_PER_KEV = 1.160452e7
 
 /** The loaded record of a listed object, also when another catalog holds it under its HIP number. */
-function loadedTopListStar(object: import('./top-lists').TopListObject): Star | undefined {
+function loadedTopListStar(object: Pick<import('./top-lists').TopListObject, 'id' | 'designation'>): Star | undefined {
   const hip = object.designation === null ? null : hipNumber(object.designation)
   return starById(object.id) ?? (hip === null ? undefined : stars.find((star) => objectHipNumbers(star).includes(hip)))
 }
@@ -1435,6 +1444,21 @@ function syncTopListsIndicator(): void {
   indicator.setAttribute('aria-label', label)
   indicator.querySelector('.tooltip')!.textContent = label
   setActiveIndicator('top-lists-active', topListsMinimized || topListFilter !== null || topListRings !== null)
+}
+
+/** Every object of every catalog and overlay, also those the filter leaves out. */
+async function loadAllObjects(): Promise<Star[]> {
+  const largest = sliderCatalogs.at(-1)!.manifest.id
+  const [nearest, ...layers] = await Promise.all([largest, ...ADDITIVE_CATALOG_IDS].map(loadObjectCatalog))
+  const overlays = await Promise.all([...overlayLoaders.values()].map((load) => load()))
+  return [...mergedCatalogLayers(largest, nearest!, ...layers), ...overlays.flat()]
+}
+
+/** Selects an object of loadAllObjects, adding it to the map when the loaded catalogs leave it out. */
+async function selectListedObject(object: Star): Promise<void> {
+  const [hip] = objectHipNumbers(object)
+  const loaded = loadedTopListStar({ id: object.id, designation: hip === undefined ? null : `HIP ${hip}` })
+  await (loaded ? selectConstellationStar(loaded) : selectConstellationStar(object, new Map((await loadAllObjects()).map((star) => [star.id, star]))))
 }
 
 /** Prefer the loaded record of a merged identity; otherwise add the listed catalog record. */
@@ -1620,7 +1644,7 @@ function closeConstellationCard(restoreFocus = false): void {
   if (card.hidden) return
   card.hidden = true
   syncViewCenterInset()
-  constellationCardModule?.resetConstellationInfo(card)
+  constellationCardModule?.resetConstellationView(card)
   element('constellation-toggle').setAttribute('aria-expanded', 'false')
   if (restoreFocus) element('constellation-toggle').focus()
 }
@@ -1640,7 +1664,8 @@ function renderConstellationCard(star: Star): void {
   }
   constellationCardModule.renderConstellationCard(element('constellation-card'), star, activeConstellationChart, {
     objects: stars, colorMode: starColorMode, starLook: { style: starStyle, brightness: starBrightness }, distanceUnit, magnified: constellationMagnified, equatorialGrid: constellationEquatorialGrid,
-    onSelect: (object) => { void selectConstellationStar(object) }, infoLinks: infoLinks(null),
+    onSelect: (object) => { void selectConstellationStar(object) },
+    loadObjects: loadAllObjects, onSelectListed: (object) => { void selectListedObject(object) }, infoLinks: infoLinks(null),
   })
   syncObjectTypeLayout()
 }
@@ -3138,6 +3163,7 @@ function renderSelection(): void {
   syncVisibilityObserverLayout()
   syncViewCenterInset()
   objectList.setSelected(selectedId)
+  topLists?.syncSelection()
   updateReferenceControl()
   updateObserverControl()
   renderNeighborhood()

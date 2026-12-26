@@ -303,8 +303,8 @@
    Safari would stretch one on the header row over the whole table, and only blur: darkening would double where they
    overlap, so the backgrounds do that. A heading's layer leaves out its lit left edge, but covers its hairlines so no row shows
    through them unblurred, and redraws them on top. */
-:root[data-theme="glass"] .top-list thead { position: sticky; z-index: 1; top: 0; }
-:root[data-theme="glass"] .top-list-group .top-list thead { top: 36px; }
+:root[data-theme="glass"] .top-list thead { position: sticky; z-index: 1; top: -1px; }
+:root[data-theme="glass"] .top-list-group .top-list thead { top: 35px; }
 :root[data-theme="glass"] .top-list th { position: relative; top: auto; z-index: auto; background: #0000004d; }
 :root[data-theme="glass"] :is(.top-list th, .top-list-group .card-subgroup-heading)::before {
   content: '';
@@ -374,7 +374,7 @@
 
 /* Tooltips, menus (Tools, the map's context menu, saved views) and popovers (column filters, observer latitude and cone time, deleting browser data)
    are small frosted panes like the cards, with the same light rim; an arrow takes the pane's tone. */
-:root[data-theme="glass"] :is(.tooltip, .saved-view-context-menu, .object-column-filter, .browser-data-dialog) {
+:root[data-theme="glass"] :is(.tooltip, .saved-view-context-menu, .object-column-filter, .browser-data-dialog, .constellation-cluster-list) {
   --panel: #1c1d20;
   background: linear-gradient(180deg, #ffffff06, #ffffff00 45%), #1112159e;
   background-clip: padding-box;

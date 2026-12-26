@@ -89,6 +89,21 @@ export function objectSkyPosition(object: Star): SkyPosition | null {
   return { ra_deg: (Math.atan2(y!, x!) * 180 / Math.PI + 360) % 360, dec_deg: Math.atan2(z!, Math.hypot(x!, y!)) * 180 / Math.PI }
 }
 
+/** Whether a position lies inside the constellation's IAU outline, counting the borders a ray from it crosses. */
+export function constellationContains(chart: Pick<ConstellationChart, 'center' | 'boundaries'>, position: SkyPosition): boolean {
+  const point = projectConstellationPosition(position, chart.center)
+  if (!point) return false
+  let inside = false
+  for (const { points } of chart.boundaries) {
+    const line = points.map((corner) => projectConstellationPosition(corner, chart.center)!)
+    for (let index = 1; index < line.length; index++) {
+      const a = line[index - 1]!, b = line[index]!
+      if (a.y > point.y !== b.y > point.y && point.x < a.x + (point.y - a.y) * (b.x - a.x) / (b.y - a.y)) inside = !inside
+    }
+  }
+  return inside
+}
+
 /** Gnomonic sky projection: north up, east left; null beyond the front hemisphere. */
 export function projectConstellationPosition(position: SkyPosition, center: SkyPosition): { x: number; y: number } | null {
   const radians = Math.PI / 180

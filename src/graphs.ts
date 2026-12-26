@@ -1,14 +1,14 @@
-import { ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleX, ChevronsDownUp, ChevronsUpDown, Gauge, Globe, Layers, Rotate3d, RotateCcw, Sun, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
+import { ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleDot, CircleX, ChevronsDownUp, ChevronsUpDown, Cloud, Galaxy, Gauge, Globe, Layers, Moon, Rotate3d, RotateCcw, Sun, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
 import { Quaternion, Vector3 } from 'three'
 import { LIGHT_YEARS_PER_PARSEC, SOLAR_PECULIAR_VELOCITY_KMS, galacticVelocityToWorld, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
-import { STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
+import { COMPACT_OBJECT_TYPES, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
 import { choiceButtons } from './choice-buttons'
 import { significant } from './format'
 import { MAGNITUDE_VISIBILITY_GUIDES } from './magnitude-properties'
 import { clamp } from './math'
 import { luminosityRows, mkPoint, whiteDwarfClassification, whiteDwarfFamilies } from './mk-properties'
 import { FILTER_CATEGORIES, filterKeyForObject, type FilterKey } from './object-filter'
-import { superscript } from './planet-value'
+import { scientificPlanetValue, superscript } from './planet-value'
 import { svgNode } from './spectral-chart'
 import { spaceSpeed } from './star-paint'
 import type { StarSystem } from './star-systems'
@@ -33,7 +33,7 @@ interface GraphView { items: readonly GraphItem[]; objects: readonly Star[]; ste
 /**
  * `full` is the view before any graph selection, present when other graphs narrow this one; it shows behind the narrowed counts.
  * `chosen` is this graph's own selection. `bins` shifts the histogram bin width by that many steps; positive values give more, narrower bins.
- * `zoom` holds a zoomed scatter plot's log ends, low and high per axis. `turn` rotates the scene's frame into the direction globe's view, `coloring` picks its dot colors
+ * `zoom` holds a zoomed scatter plot's range, low and high per axis. `turn` rotates the scene's frame into the direction globe's view, `coloring` picks its dot colors
  * and `motionReference` what its motion is relative to.
  */
 interface GraphContext extends GraphOptions, GraphView {
@@ -75,7 +75,8 @@ const typeLabels = new Map<FilterKey | 'galaxy', string>([...FILTER_CATEGORIES.f
 const spectralGroups = ['O', 'B', 'A', 'F', 'G', 'K', 'M', 'L', 'T', 'Y', 'D'] as const
 const multiplicityLabels = ['Single', 'Binary', 'Triple', 'Quadruple', '5+ components']
 const svg = (icon: IconNode, size = 20) => createElement(icon, { width: size, height: size, 'stroke-width': 1.7, 'aria-hidden': 'true' })
-const number = (value: number) => significant(value).replace('-', '−')
+/** Values too large or small to read in full, such as magnetic fields, use powers of ten. */
+const number = (value: number) => (value && (Math.abs(value) >= 1e9 || Math.abs(value) < 1e-4) ? scientificPlanetValue(value, 3) : significant(value)).replace('-', '−')
 const isStellar = (star: Pick<Star, 'type'>) => STELLAR_OBJECT_TYPES.includes(star.type as never)
 const selections = new WeakMap<Element, Selection>()
 // Histogram columns and scatter plots rebuild a saved range, whose bins may differ once restored, with its key and label.
@@ -114,6 +115,16 @@ const typicalColor = (members: readonly Star[], colorMode: StarColorMode) => sta
 // Below about 2,000 K the scene switches to brown-dwarf colors.
 const temperatureColor = (temperature_k: number, colorMode: StarColorMode) =>
   starDisplayColor({ type: temperature_k < 2000 ? 'brown_dwarf' : 'star', temperature_k, spectral_type: null }, colorMode).getStyle()
+
+/** Thousands of dots share a few dozen temperature colors. */
+function temperatureShades(colorMode: StarColorMode): (temperature_k: number) => string {
+  const shades = new Map<number, string>()
+  return (temperature_k) => {
+    const step = Math.round(Math.log10(temperature_k) * 50)
+    if (!shades.has(step)) shades.set(step, temperatureColor(10 ** (step / 50), colorMode))
+    return shades.get(step)!
+  }
+}
 
 /** Groups the view, and the full view when other graphs narrow it; rows and colors follow the full view, so they stay put. */
 function groupBoth<K>(context: GraphContext, list: (view: GraphView) => readonly Star[], key: (star: Star) => K | null) {
@@ -176,12 +187,16 @@ const linearTicks = (min: number, max: number) => {
   const step = niceStep(max - min, 4)
   return Array.from({ length: Math.floor(max / step) - Math.ceil(min / step) + 1 }, (_, index) => (Math.ceil(min / step) + index) * step)
 }
-/** Decades, with 3× steps when fewer than three decades fit; wider axes keep about six decades, at multiples of the step, so labels stay legible. */
+/** Decades, with 3× steps when fewer than three decades fit and finer ones when that leaves a single tick; wider axes keep about six decades, at multiples of the step, so labels stay legible. */
 const logTicks = (min: number, max: number) => {
   const decades = Array.from({ length: Math.floor(max) - Math.floor(min) + 1 }, (_, index) => Math.floor(min) + index)
   const inside = (tick: number) => tick >= min - 1e-9 && tick <= max + 1e-9
   const shown = decades.filter(inside)
-  if (shown.length < 3) return decades.flatMap((decade) => [decade, decade + Math.log10(3)]).filter(inside)
+  if (shown.length < 3) {
+    const steps = (factors: readonly number[]) => decades.flatMap((decade) => factors.map((factor) => decade + Math.log10(factor))).filter(inside)
+    const thirds = steps([1, 3])
+    return thirds.length > 1 ? thirds : steps([1, 2, 3, 5])
+  }
   const every = Math.ceil(shown.length / 6)
   return shown.filter((decade) => decade % every === 0)
 }
@@ -399,7 +414,7 @@ function spectralClassBars(context: GraphContext): Node[] {
   ]
 }
 
-function distanceHistogram({ items, full, distanceUnit, referenceName, logScale, bins }: GraphContext): Node[] {
+function distanceHistogram({ items, full, distanceUnit, referenceName, logScale, bins }: GraphContext, member: (star: Star) => boolean = () => true): Node[] {
   const scale = distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
   if (logScale) {
     // The reference object and anything within 1 unit join the first bin.
@@ -408,14 +423,14 @@ function distanceHistogram({ items, full, distanceUnit, referenceName, logScale,
       values: items.map(({ distancePc }) => value(distancePc)), full: full?.items.map(({ distancePc }) => value(distancePc)), floor: 0, linearRanges: true, bins,
       label: (low, high) => `${low === -Infinity ? 'Within' : `${number(10 ** low)} to`} ${number(10 ** high)} ${distanceUnit} ${low === -Infinity ? 'of' : 'from'} ${referenceName}`,
       ticks: logTicks, tickLabels: logTickLabels,
-      select: (low, high) => (_, distancePc) => value(distancePc) >= low && value(distancePc) < high,
+      select: (low, high) => (star, distancePc) => member(star) && value(distancePc) >= low && value(distancePc) < high,
     })]
   }
   return [histogram({
     values: items.map(({ distancePc }) => distancePc * scale), full: full?.items.map(({ distancePc }) => distancePc * scale), bins,
     label: (low, high) => `${number(low)} to ${number(high)} ${distanceUnit} from ${referenceName}`,
     ticks: linearTicks, tickLabels: linearTickLabels,
-    select: (low, high) => (_, distancePc) => inRange(distancePc * scale, low, high),
+    select: (low, high) => (star, distancePc) => member(star) && inRange(distancePc * scale, low, high),
   })]
 }
 
@@ -617,13 +632,7 @@ function directionGlobe(context: GraphContext): Node[] {
   const speeds = [...velocities.values()].map(Math.abs).sort((a, b) => a - b)
   const limit = niceStep(speeds[Math.floor(speeds.length * 0.9)] ?? 1, 1)
   const temperatures = coloring === 'temperature' ? finite(all.map(({ star }) => logValue(star.temperature_k))) : []
-  // Thousands of dots share a few dozen temperature colors.
-  const shades = new Map<number, string>()
-  const shade = (temperature_k: number) => {
-    const step = Math.round(Math.log10(temperature_k) * 50)
-    if (!shades.has(step)) shades.set(step, temperatureColor(10 ** (step / 50), colorMode))
-    return shades.get(step)!
-  }
+  const shade = temperatureShades(colorMode)
   const color = coloring === 'plain' ? () => 'plain' : coloring === 'velocity'
     ? (star: Star) => velocityColor(Math.round(clamp(velocities.get(star)! / limit, -1, 1) * 10) / 10)
     : (star: Star) => star.temperature_k ? shade(star.temperature_k) : 'none'
@@ -777,77 +786,135 @@ function planetHostBars(context: GraphContext): Node[] {
   ])
 }
 
-const hrPoint = (star: Star) => {
-  const temperature = logValue(star.temperature_k), luminosity = logValue(star.luminosity_solar)
-  return temperature === null || luminosity === null ? null : [temperature, luminosity] as const
+/** One axis of a scatter plot. `at` places a value along it, rising to the right or top unless `flip` is set, and `from` reads it back; ticks are in placed units. */
+interface ScatterAxis {
+  title: string
+  value(star: Star): number | null | undefined
+  at(value: number): number
+  from(position: number): number
+  flip: boolean
+  ticks(low: number, high: number): number[]
+  tickLabels(ticks: readonly number[]): string[]
+  /** Range text between two values. */
+  label(low: number, high: number): string
 }
-const hrSelection = (t0: number, t1: number, l0: number, l1: number): Selection => ({
-  key: [t0, t1, l0, l1].map((end) => end.toPrecision(4)).join(' '), label: `${number(t0)} to ${number(t1)} K, ${number(l0)} to ${number(l1)} L☉`,
-  test: (star) => isStellar(star) && inRange(star.temperature_k, t0, t1) && inRange(star.luminosity_solar, l0, l1), range: [t0, t1, l0, l1],
-})
+/** Values show multiplied by `scale`, in `unit`. */
+function scatterAxis(name: string, unit: string, value: ScatterAxis['value'], { log = false, scale = 1, flip = false } = {}): ScatterAxis {
+  return {
+    title: `${name} (${unit})`, value, flip, label: (low, high) => `${number(low * scale)} to ${number(high * scale)} ${unit}`,
+    at: (shown) => log ? Math.log10(shown * scale) : shown * scale, from: (position) => (log ? 10 ** position : position) / scale,
+    ticks: log ? logTicks : linearTicks, tickLabels: log ? logTickLabels : linearTickLabels,
+  }
+}
+interface Scatter {
+  x: ScatterAxis
+  y: ScatterAxis
+  /** What the axes show, as in "temperature and luminosity". */
+  subject: string
+  /** The scene's color unless set. */
+  color?(star: Star): string
+  /** A landmark explained below the plot. A `light` one stays readable away from crowded dots. */
+  marker?: { star: Star | undefined; icon: IconNode; label: string; light?: boolean }
+  /** Ends of a dashed line within the shown range, as x and y values. */
+  guide?(x0: number, x1: number, y0: number, y1: number): readonly (readonly [number, number])[]
+  notes?: readonly string[]
+}
 
-/** Temperature against luminosity, hot stars left and bright ones on top; dragging a box selects the stars inside it. */
-function hrScatter({ items, stellar, full, chosen, sun, colorMode, zoom }: GraphContext): Node[] {
+/** Temperature against luminosity, hot stars left and bright ones on top. */
+function hrScatter(context: GraphContext): Node[] {
+  const shade = temperatureShades(context.colorMode)
+  return scatterPlot(context, {
+    x: scatterAxis('Temperature', 'K', (star) => isStellar(star) ? star.temperature_k : null, { log: true, flip: true }),
+    y: scatterAxis('Luminosity', 'L☉', (star) => isStellar(star) ? star.luminosity_solar : null, { log: true }),
+    subject: 'temperature and luminosity', color: (star) => shade(star.temperature_k!),
+    marker: { star: context.sun, icon: Sun, label: 'Sun' },
+  })
+}
+
+/** Two properties against each other; dragging a box selects the objects inside it. */
+function scatterPlot({ items, stellar, full, chosen, zoom, colorMode }: GraphContext, {
+  x: across, y: up, subject, color = (star) => starDisplayColor(star, colorMode).getStyle(), marker, guide, notes = [],
+}: Scatter): Node[] {
+  const select = (...range: [x0: number, x1: number, y0: number, y1: number]): Selection => {
+    const [x0, x1, y0, y1] = range
+    return {
+      key: range.map((end) => end.toPrecision(4)).join(' '), label: `${across.label(x0, x1)}, ${up.label(y0, y1)}`, range,
+      test: (star) => inRange(across.value(star), x0, x1) && inRange(up.value(star), y0, y1),
+    }
+  }
+  const pointOf = (star: Star) => {
+    const [x, y] = [across, up].map((axis) => {
+      const value = axis.value(star)
+      return typeof value === 'number' ? axis.at(value) : NaN
+    }) as [number, number]
+    return Number.isFinite(x) && Number.isFinite(y) ? [x, y] as const : null
+  }
   const plotted = (list: readonly GraphItem[]) => list.flatMap((item) => {
-    const point = isStellar(item.star) ? hrPoint(item.star) : null
+    const point = pointOf(item.star)
     return point ? [{ ...item, point }] : []
   })
   const shown = plotted(items), all = full ? plotted(full.items) : shown
-  if (!all.length) return missingNote(stellar.length, 'a temperature and luminosity')
+  if (!all.length) return missingNote(stellar.length, `a ${subject}`)
   // The axes span the full view, so they stay put while other graphs narrow this one.
   const extent = (axis: 0 | 1) => {
+    if (zoom) return [0, 1].map((end) => [across, up][axis]!.at(zoom[2 * axis + end]!)) as [number, number]
     const values = all.map(({ point }) => point[axis])
     const low = Math.min(...values), high = Math.max(...values), pad = Math.max(high - low, 0.5) * 0.04
     return [low - pad, high + pad] as const
   }
-  const [cool, hot] = zoom ? [zoom[0]!, zoom[1]!] : extent(0), [faint, bright] = zoom ? [zoom[2]!, zoom[3]!] : extent(1)
-  const x = (temperature: number) => (hot - temperature) / (hot - cool), y = (luminosity: number) => (bright - luminosity) / (bright - faint)
+  const [left, right] = across.flip ? extent(0).toReversed() as [number, number] : extent(0), [top, bottom] = up.flip ? extent(1) : extent(1).toReversed() as [number, number]
+  const x = (value: number) => (value - left) / (right - left), y = (value: number) => (value - top) / (bottom - top)
   const position = (fraction: number) => `${clamp(fraction, 0, 1) * 100}%`
+  const plotPoint = (point: readonly [number, number]) => `${(x(point[0]) * 1000).toFixed(1)} ${(y(point[1]) * 1000).toFixed(1)}`
 
-  // One path per temperature color keeps thousands of dots cheap to draw; 1,000 units span the plot.
+  // One path per color keeps thousands of dots cheap to draw; 1,000 units span the plot.
   const layer = (className: string, list: typeof all, colored: boolean) => {
-    const paths = new Map<number, string>()
-    for (const { point: [temperature, luminosity] } of list) {
-      const key = colored ? Math.round(temperature * 50) : 0
-      paths.set(key, `${paths.get(key) ?? ''}M${(x(temperature) * 1000).toFixed(1)} ${(y(luminosity) * 1000).toFixed(1)}h0`)
+    const paths = new Map<string, string>()
+    for (const { star, point } of list) {
+      const key = colored ? color(star) : ''
+      paths.set(key, `${paths.get(key) ?? ''}M${plotPoint(point)}h0`)
     }
     const group = svgNode('g', { class: className })
-    group.append(...[...paths].map(([key, d]) => svgNode('path', colored ? { d, stroke: temperatureColor(10 ** (key / 50), colorMode) } : { d })))
+    group.append(...[...paths].map(([key, d]) => svgNode('path', colored ? { d, stroke: key } : { d })))
     return group
   }
   // Dots outside this graph's own boxes recede, like unselected bars.
   const inside: typeof all = [], outside: typeof all = []
   for (const entry of shown) (!chosen.length || chosen.some(({ test }) => test(entry.star, entry.distancePc)) ? inside : outside).push(entry)
-  const chart = svgNode('svg', { viewBox: '0 0 1000 1000', preserveAspectRatio: 'none', role: 'img', 'aria-label': `${countText(shown.length)} by temperature and luminosity` })
+  const chart = svgNode('svg', { viewBox: '0 0 1000 1000', preserveAspectRatio: 'none', role: 'img', 'aria-label': `${countText(shown.length)} by ${subject}` })
+  const ends = (axis: ScatterAxis, a: number, b: number) => [axis.from(Math.min(a, b)), axis.from(Math.max(a, b))] as const
+  const line = guide?.(...ends(across, left, right), ...ends(up, top, bottom)) ?? []
+  if (line.length) chart.append(svgNode('path', { d: `M${line.map(([lineX, lineY]) => plotPoint([across.at(lineX), up.at(lineY)])).join('L')}`, class: 'graph-guide' }))
   if (full) chart.append(layer('graph-dots-full', all, false))
   chart.append(layer('graph-dots-muted', outside, true), layer('graph-dots', inside, true))
 
   const plot = document.createElement('div')
   plot.className = zoom ? 'graph-plot is-zoomed' : 'graph-plot'
   plot.title = 'Drag to select a region'
-  rangeSelections.set(plot, (t0, t1, l0, l1) => hrSelection(t0!, t1!, l0!, l1!))
-  const temperatureAt = (fraction: number) => 10 ** (hot - fraction * (hot - cool)), luminosityAt = (fraction: number) => 10 ** (bright - fraction * (bright - faint))
-  brushes.set(plot, (x0, y0, x1, y1) => hrSelection(temperatureAt(Math.max(x0, x1)), temperatureAt(Math.min(x0, x1)), luminosityAt(Math.max(y0, y1)), luminosityAt(Math.min(y0, y1))))
+  rangeSelections.set(plot, (x0, x1, y0, y1) => select(x0!, x1!, y0!, y1!))
+  const xAt = (fraction: number) => left + fraction * (right - left), yAt = (fraction: number) => top + fraction * (bottom - top)
+  brushes.set(plot, (x0, y0, x1, y1) => select(...ends(across, xAt(x0), xAt(x1)), ...ends(up, yAt(y0), yAt(y1))))
   plot.append(chart)
-  // A zoomed plot can leave the Sun out.
-  const sunPoint = sun && hrPoint(sun)
-  const sunShown = sunPoint && [x(sunPoint[0]), y(sunPoint[1])].every((fraction) => fraction >= 0 && fraction <= 1)
-  if (sunShown) {
-    const marker = document.createElement('span')
+  // A zoomed plot can leave the marker out.
+  const markerPoint = marker?.star && pointOf(marker.star)
+  const markerShown = markerPoint && [x(markerPoint[0]), y(markerPoint[1])].every((fraction) => fraction >= 0 && fraction <= 1)
+  if (markerShown) {
+    const element = document.createElement('span')
     // The Sun turns dark over the bright main sequence and keeps its light color where the dots recede.
-    marker.className = chosen.length && !chosen.some(({ test }) => test(sun, 0)) ? 'graph-plot-marker is-muted' : 'graph-plot-marker'
-    marker.title = 'Sun'
-    Object.assign(marker.style, { left: position(x(sunPoint[0])), top: position(y(sunPoint[1])) })
-    marker.append(svg(Sun, 12))
-    plot.append(marker)
+    element.className = marker!.light || (chosen.length && !chosen.some(({ test }) => test(marker!.star!, 0))) ? 'graph-plot-marker is-muted' : 'graph-plot-marker'
+    element.title = marker!.label
+    Object.assign(element.style, { left: position(x(markerPoint[0])), top: position(y(markerPoint[1])) })
+    element.append(svg(marker!.icon, 12))
+    plot.append(element)
   }
   // Each box removes from its upper left corner and resizes from its lower right one.
   plot.append(...chosen.flatMap((selection) => {
     if (selection.range?.length !== 4) return []
-    const [t0, t1, l0, l1] = selection.range.map(Math.log10) as [number, number, number, number]
+    const [x0, x1] = selection.range.slice(0, 2).map((end) => x(across.at(end))).sort((a, b) => a - b) as [number, number]
+    const [y0, y1] = selection.range.slice(2).map((end) => y(up.at(end))).sort((a, b) => a - b) as [number, number]
     const box = Object.assign(document.createElement('span'), { className: 'graph-brush', title: selection.label })
     box.dataset.key = selection.key
-    Object.assign(box.style, { left: position(x(t1)), right: position(1 - x(t0)), top: position(y(l1)), bottom: position(1 - y(l0)) })
+    Object.assign(box.style, { left: position(x0), right: position(1 - x1), top: position(y0), bottom: position(1 - y1) })
     const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'graph-brush-remove', title: `Remove ${selection.label}` })
     remove.setAttribute('aria-label', `Remove ${selection.label}`)
     remove.append(svg(CircleX, 16))
@@ -855,11 +922,12 @@ function hrScatter({ items, stellar, full, chosen, sun, colorMode, zoom }: Graph
     return [box]
   }))
 
-  const axis = (className: string, ticks: number[], place: (label: HTMLElement, tick: number) => void) => {
+  const axis = (className: string, { ticks: ticksIn, tickLabels }: ScatterAxis, [a, b]: readonly [number, number], place: (label: HTMLElement, tick: number) => void) => {
+    const ticks = ticksIn(Math.min(a, b), Math.max(a, b))
     const element = document.createElement('div')
     element.className = className
     element.setAttribute('aria-hidden', 'true')
-    const labels = logTickLabels(ticks)
+    const labels = tickLabels(ticks)
     element.append(...ticks.map((tick, index) => {
       const label = Object.assign(document.createElement('span'), { textContent: labels[index]! })
       place(label, tick)
@@ -873,28 +941,31 @@ function hrScatter({ items, stellar, full, chosen, sun, colorMode, zoom }: Graph
   const scatter = document.createElement('div')
   scatter.className = 'graph-scatter'
   scatter.append(
-    title('Luminosity (L☉)'),
-    axis('graph-axis graph-axis-y', logTicks(faint, bright), (label, tick) => { label.style.top = position(y(tick)) }),
+    title(up.title),
+    axis('graph-axis graph-axis-y', up, [top, bottom], (label, tick) => { label.style.top = position(y(tick)) }),
     plot,
     // Keep the outermost labels inside the card.
-    axis('graph-axis', logTicks(cool, hot), (label, tick) => {
+    axis('graph-axis', across, [left, right], (label, tick) => {
       label.style.left = position(x(tick))
       label.style.transform = `translateX(${x(tick) < 0.05 ? 0 : x(tick) > 0.95 ? -100 : -50}%)`
     }),
-    title('Temperature (K)'),
+    title(across.title),
   )
-  const missing = missingNote(stellar.length - shown.length, 'a temperature and luminosity')
-  if (!sunShown) return [scatter, ...missing]
-  // The Sun's key leads the line with the missing count.
-  const key = Object.assign(document.createElement('p'), { className: 'filter-hint graph-legend' })
-  key.append(svg(Sun, 12), ['Sun', ...missing.map(({ textContent }) => textContent)].join(' · '))
+  // The marker's key leads the line with the notes and the missing count.
+  const lines = [...markerShown ? [marker!.label] : [], ...notes, ...missingNote(stellar.length - shown.length, `a ${subject}`).map(({ textContent }) => textContent)]
+  if (!lines.length) return [scatter]
+  const key = hint(lines.join(' · '))
+  if (markerShown) {
+    key.classList.add('graph-legend')
+    key.prepend(svg(marker!.icon, 12))
+  }
   return [scatter, key]
 }
 
-function propertyHistogram({ stellar, full, bins }: GraphContext, value: (star: Star) => number | null | undefined, missing: string, options: Omit<Histogram, 'values' | 'full' | 'select' | 'bins'>): Node[] {
+function propertyHistogram({ stellar, full, bins }: GraphContext, value: (star: Star) => number | null | undefined, missing: string, options: Omit<Histogram, 'values' | 'full' | 'select' | 'bins'>, member: (star: Star) => boolean = isStellar): Node[] {
   const values = finite(stellar.map(value)), fullValues = full ? finite(full.stellar.map(value)) : undefined
   if (!(fullValues ?? values).length) return missingNote(stellar.length, missing)
-  const select = (low: number, high: number): ObjectTest => (star) => isStellar(star) && inRange(value(star), low, high)
+  const select = (low: number, high: number): ObjectTest => (star) => member(star) && inRange(value(star), low, high)
   return [histogram({ ...options, values, full: fullValues, select, bins }), ...missingNote(stellar.length - values.length, missing)]
 }
 
@@ -961,11 +1032,209 @@ function luminosityClassBars(context: GraphContext): Node[] {
   ]
 }
 
+const unitScale = (unit: DistanceUnit) => unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
+/** A graph of only the objects `member` keeps, whatever their type. */
+const graphOf = (member: (star: Star) => boolean, render: (context: GraphContext) => Node[]) => (context: GraphContext): Node[] => {
+  const only = ({ items }: GraphView): GraphView => {
+    const kept = items.filter(({ star }) => member(star)), objects = kept.map(({ star }) => star)
+    return { items: kept, objects, stellar: objects }
+  }
+  const members = { ...context, ...only(context), full: context.full && only(context.full) }
+  return (members.full ?? members).items.length ? render(members) : []
+}
+
+/** A positive property of the objects `member` keeps, on a log axis. */
+const logHistogram = (member: (star: Star) => boolean, value: (star: Star) => number | null | undefined, unit: string, missing: string, markers?: Histogram['markers']) =>
+  graphOf(member, (context) => propertyHistogram(context, (star) => logValue(value(star)), missing, { label: logRange(unit), ticks: logTicks, tickLabels: logTickLabels, markers }, member))
+
+const galaxyTypes = ['Elliptical', 'Dwarf elliptical', 'Dwarf spheroidal', 'Lenticular', 'Spiral', 'Intermediate spiral', 'Barred spiral', 'Irregular', 'Dwarf irregular', 'Transition dwarf'] as const
+// The first match counts, so the dwarfs and barred spirals come before the wider types their names contain.
+const galaxyTypePatterns: readonly (readonly [RegExp, typeof galaxyTypes[number]])[] = [
+  [/ultra-faint|spheroidal/i, 'Dwarf spheroidal'], [/transition/i, 'Transition dwarf'], [/dwarf elliptical/i, 'Dwarf elliptical'], [/dwarf (irregular|starburst)/i, 'Dwarf irregular'],
+  [/elliptical/i, 'Elliptical'], [/lenticular/i, 'Lenticular'], [/intermediate/i, 'Intermediate spiral'], [/barred/i, 'Barred spiral'], [/spiral/i, 'Spiral'],
+  [/irregular|starburst|peculiar/i, 'Irregular'],
+]
+/** The broad type behind a galaxy's plain-language classification. */
+export const galaxyType = (star: Pick<Star, 'galaxy'>) => galaxyTypePatterns.find(([pattern]) => star.galaxy && pattern.test(star.galaxy.classification))?.[1] ?? null
+
+const isGalaxy = (star: Star) => !!star.galaxy
+const MILKY_WAY_ID = 'milky-way'
+const milkyWay = ({ full, objects }: GraphContext) => (full?.objects ?? objects).find(({ id }) => id === MILKY_WAY_ID)
+const milkyWayMarker = (value: number | null | undefined) => typeof value === 'number' ? [{ value, icon: Galaxy, label: 'Milky Way' }] : []
+// Velocities are measured from the Sun, inside the Milky Way, so our own galaxy has none.
+const isOtherGalaxy = (star: Star) => isGalaxy(star) && star.id !== MILKY_WAY_ID
+
+function galaxyTypeBars(context: GraphContext): Node[] {
+  const { full, total, fullTotal, missing, tally } = groupBoth(context, ({ stellar }) => stellar, galaxyType)
+  return [
+    ...countBars(galaxyTypes.filter((type) => full.has(type)).map((type) => ({
+      label: type, ...tally(type), color: undefined, select: { key: type, label: type, test: (star: Star) => galaxyType(star) === type },
+    })), total, fullTotal),
+    ...missingNote(missing, 'a type'),
+  ]
+}
+
+/** Dwarfs without a sharp edge are listed with a smaller kind of diameter. */
+function halfLightNote({ stellar }: GraphContext): string[] {
+  const count = stellar.filter(({ galaxy }) => galaxy?.half_light_diameter).length
+  return count ? [`${count} faint ${count === 1 ? 'dwarf uses its' : 'dwarfs use their'} half-light diameter, the width that holds half the light`] : []
+}
+
+function galaxyDiameterHistogram(context: GraphContext): Node[] {
+  const { distanceUnit } = context
+  const diameter = (star: Star | undefined) => logValue(star?.galaxy && star.galaxy.diameter_pc * unitScale(distanceUnit))
+  return [
+    ...propertyHistogram(context, diameter, 'a diameter', { label: logRange(distanceUnit), ticks: logTicks, tickLabels: logTickLabels, markers: milkyWayMarker(diameter(milkyWay(context))) }, isGalaxy),
+    ...halfLightNote(context).map((note) => hint(`${note}.`)),
+  ]
+}
+
+const galaxyMagnitude = (star: Star | undefined) => star?.galaxy?.population?.absolute_v
+const galaxyMagnitudeHistogram = (context: GraphContext) => propertyHistogram(context, galaxyMagnitude, 'an absolute magnitude', {
+  label: magnitudeRange, ticks: linearTicks, tickLabels: linearTickLabels, markers: milkyWayMarker(galaxyMagnitude(milkyWay(context))),
+}, isGalaxy)
+
+const galaxyVelocityHistogram = (context: GraphContext) => [
+  ...propertyHistogram(context, (star) => star.galaxy?.radial_velocity_kms, 'a radial velocity', {
+    label: (low, high) => `${number(low)} to ${number(high)} km/s relative to the Sun`, ticks: linearTicks, tickLabels: linearTickLabels,
+  }, isGalaxy),
+  hint('Negative: moving toward the Sun, positive: moving away.'),
+]
+
+const PARSECS_PER_MPC = 1e6
+/** A round value between the main published measurements of the Hubble constant, 67 to 73 km/s per Mpc. */
+const HUBBLE_KMS_PER_MPC = 70
+/** Distance from the Sun against radial velocity, with the expansion of space as a line. */
+function hubbleDiagram(context: GraphContext): Node[] {
+  const { distanceUnit } = context
+  const scale = unitScale(distanceUnit) / PARSECS_PER_MPC, unit = distanceUnit === 'ly' ? 'million ly' : 'Mpc'
+  const perParsec = HUBBLE_KMS_PER_MPC / PARSECS_PER_MPC
+  return scatterPlot(context, {
+    x: scatterAxis('Distance from the Sun', unit, (star) => star.galaxy?.distance_pc, { scale }),
+    y: scatterAxis('Radial velocity', 'km/s', (star) => star.galaxy?.radial_velocity_kms),
+    subject: 'distance and radial velocity',
+    guide: (d0, d1, v0, v1) => {
+      const start = Math.max(d0, v0 / perParsec, 0), end = Math.min(d1, v1 / perParsec)
+      return end > start ? [start, end].map((distance) => [distance, distance * perParsec] as const) : []
+    },
+    notes: [`Line: expansion of space, about ${significant(perParsec / scale, 2)} km/s per ${unit}`],
+  })
+}
+
+/** Diameter against absolute magnitude, bright galaxies on top. */
+function galaxySizeScatter(context: GraphContext): Node[] {
+  const { distanceUnit } = context
+  return scatterPlot(context, {
+    x: scatterAxis('Diameter', distanceUnit, (star) => star.galaxy?.diameter_pc, { log: true, scale: unitScale(distanceUnit) }),
+    y: scatterAxis('Absolute magnitude', 'mag', galaxyMagnitude, { flip: true }),
+    subject: 'diameter and absolute magnitude',
+    marker: { star: milkyWay(context), icon: Galaxy, label: 'Milky Way', light: true }, notes: halfLightNote(context),
+  })
+}
+
+const nebulaTypes = [...NEBULA_OBJECT_TYPES, ...MOLECULAR_CLOUD_OBJECT_TYPES, 'bubble'] as const
+const isNebulous = (star: Star) => nebulaTypes.includes(star.type as never)
+/** Largest apparent size in arcminutes; clouds and bubbles are mapped in 3D and have none. */
+const angularSize = ({ nebula, dark_nebula }: Star) => nebula ? Math.max(...nebula.angular_size_arcmin) : dark_nebula?.angular_diameter_arcmin
+/** Width in parsecs: the largest apparent size at the object's distance, or twice the mean radius of a cloud or bubble. */
+export function nebulaWidth(star: Star): number | null {
+  const size = angularSize(star), distance = star.nebula?.distance_pc ?? star.dark_nebula?.distance_pc
+  if (size && distance) return 2 * distance * Math.tan(size / 120 * RADIANS)
+  const radius = star.molecular_cloud?.equivalent_radius_pc ?? star.bubble?.average_radius_pc
+  return radius ? 2 * radius : null
+}
+
+/** Counts the given object types, in their order. */
+const typeBars = (types: readonly FilterKey[]) => (context: GraphContext): Node[] => {
+  const { full, total, fullTotal, tally } = groupBoth(context, ({ objects }) => objects, objectType)
+  return countBars(types.filter((type) => full.has(type)).map((type) => ({
+    label: typeLabels.get(type)!, ...tally(type), select: { key: type, label: typeLabels.get(type)!, test: (star: Star) => star.type === type },
+  })), total, fullTotal)
+}
+
+const nebulaWidthHistogram = (context: GraphContext) => propertyHistogram(context, (star) => logValue((nebulaWidth(star) ?? 0) * unitScale(context.distanceUnit)), 'a width',
+  { label: logRange(context.distanceUnit), ticks: logTicks, tickLabels: logTickLabels }, isNebulous)
+
+function opacityClassBars(context: GraphContext): Node[] {
+  const opacity = (star: Star) => star.dark_nebula?.opacity_class ?? null
+  const { full, total, fullTotal, missing, tally } = groupBoth(context, ({ objects }) => objects, opacity)
+  return [
+    ...countBars([1, 2, 3, 4, 5, 6].filter((group) => full.has(group)).map((group) => ({
+      label: `${group}${group === 1 ? ' · faintest' : group === 6 ? ' · darkest' : ''}`, ...tally(group), color: undefined,
+      select: { key: String(group), label: `Class ${group}`, test: (star: Star) => opacity(star) === group },
+    })), total, fullTotal),
+    ...missingNote(missing, 'an opacity class'),
+  ]
+}
+
+const isCloud = (star: Star) => !!star.molecular_cloud
+
+/** A property of nebulae or clouds against their width, both on log axes. */
+const widthScatter = (name: string, unit: string, value: ScatterAxis['value'], notes?: readonly string[]) => (context: GraphContext): Node[] => scatterPlot(context, {
+  x: scatterAxis(name, unit, value, { log: true }),
+  y: scatterAxis('Width', context.distanceUnit, nebulaWidth, { log: true, scale: unitScale(context.distanceUnit) }),
+  subject: `${name.toLowerCase()} and width`, notes,
+})
+/** The middle of the published range on a log scale. */
+const remnantAge = ({ nebula }: Star) => nebula?.remnant && Math.sqrt(nebula.remnant.age_yr[0] * nebula.remnant.age_yr[1])
+
+const isCompact = (star: Star) => !!star.compact
+const isPulsar = (star: Star) => star.type === 'pulsar'
+const pulsarClasses = ['Radio', 'Millisecond', 'High-energy pulses', 'Radio-quiet', 'Rotating radio transient', 'Magnetar', 'X-ray isolated neutron star'] as const
+// Probable members count with their class.
+export const inPulsarClass = ({ compact }: Pick<Star, 'compact'>, name: string) => !!compact?.pulsar_classes.some((entry) => entry.replace(' (probable)', '') === name)
+
+// A pulsar can hold several classes, so the shares add up to more than 100%.
+function pulsarClassBars({ objects, full }: GraphContext): Node[] {
+  const count = (list: readonly Star[], name: string) => list.filter((star) => inPulsarClass(star, name)).length
+  return [
+    ...countBars(pulsarClasses.map((name) => ({
+      label: name, count: count(objects, name), full: count(full?.objects ?? objects, name), select: { key: name, label: name, test: (star: Star) => inPulsarClass(star, name) },
+    })).filter(({ full }) => full), objects.length, full?.objects.length),
+    hint('A pulsar can belong to several classes.'),
+  ]
+}
+
+const companionTypes = ['White dwarf', 'Neutron star', 'Main-sequence star', 'Giant or subgiant', 'Ultra-light or planet', 'Other or unclear'] as const
+// The first match counts. Be stars span several luminosity classes, and a subdwarf is a stripped core rather than a dwarf.
+const companionPatterns: readonly (readonly [RegExp, typeof companionTypes[number]])[] = [
+  [/white dwarf/i, 'White dwarf'], [/neutron star|^pulsar/i, 'Neutron star'], [/ultra-light/i, 'Ultra-light or planet'], [/giant/i, 'Giant or subgiant'],
+  [/subdwarf|\bBe star/i, 'Other or unclear'], [/main-sequence|dwarf|low-mass star|\d V(e|\b)/i, 'Main-sequence star'],
+]
+/** The broad type behind a companion's description; null without a known companion. */
+export const companionType = ({ compact }: Pick<Star, 'compact'>) => compact?.companion
+  ? companionPatterns.find(([pattern]) => pattern.test(compact.companion!))?.[1] ?? 'Other or unclear' : null
+
+function companionBars(context: GraphContext): Node[] {
+  const { full, total, fullTotal, missing, tally } = groupBoth(context, ({ objects }) => objects, companionType)
+  return [
+    ...countBars(companionTypes.filter((type) => full.has(type)).map((type) => ({
+      label: type, ...tally(type), color: undefined, select: { key: type, label: type, test: (star: Star) => companionType(star) === type },
+    })), total, fullTotal),
+    ...missingNote(missing, 'a known companion'),
+  ]
+}
+
+/** Rotation period against its rate of increase: young pulsars on top, old recycled ones at the lower left. */
+const pulsarSpinScatter = (context: GraphContext) => scatterPlot(context, {
+  x: scatterAxis('Rotation period', 's', (star) => star.compact?.rotation_period_s, { log: true }),
+  y: scatterAxis('Slowdown', 's/s', (star) => star.compact?.period_derivative, { log: true }),
+  subject: 'rotation period and measured slowdown',
+})
+
+// The Milky Way's central black hole is far heavier than every remnant of a star.
+const isStellarRemnant = (star: Star) => isCompact(star) && (star.mass_solar ?? 0) < 1000
+const compactMassHistogram = logHistogram(isStellarRemnant, (star) => star.mass_solar, 'M☉', 'a measured mass')
+const compactMassGraph = (context: GraphContext): Node[] => {
+  const giant = context.objects.find((star) => isCompact(star) && !isStellarRemnant(star))
+  return [...compactMassHistogram(context), ...giant ? [hint(`Not shown: ${giant.name}, ${number(giant.mass_solar!)} M☉.`)] : []]
+}
+
 export const topics: GraphTopic[] = [
   { id: 'star-distribution', title: 'Star distribution', icon: ChartPie, sections: [
     { id: 'object-types', title: 'Object types', icon: ChartBar, render: objectTypeBars },
     { id: 'spectral-classes', glossaryTerm: 'spectral-type', title: 'Spectral classes', icon: ChartBar, render: spectralClassBars },
-    { id: 'distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Distance', icon: ChartColumn, scalable: true, binned: true, render: distanceHistogram },
+    { id: 'distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Distance', icon: ChartColumn, scalable: true, binned: true, render: (context) => distanceHistogram(context) },
     { id: 'motion', title: ({ referenceName }) => `Motion relative to ${referenceName}`, short: 'Motion', icon: ChartBar, render: motionBars },
     { id: 'radial-velocity', glossaryTerm: 'radial-velocity', title: 'Radial velocity (km/s)', icon: ChartColumn, binned: true, render: radialVelocityHistogram },
     { id: 'space-speed', glossaryTerm: 'space-velocity', title: 'Speed through space (km/s)', icon: ChartColumn, binned: true, render: spaceSpeedHistogram },
@@ -986,6 +1255,38 @@ export const topics: GraphTopic[] = [
   { id: 'subtypes', title: 'Subtypes', icon: Layers, sections: [
     { id: 'white-dwarf-classes', title: 'White dwarf classes', icon: ChartBar, render: whiteDwarfClassBars },
     { id: 'luminosity-classes', glossaryTerm: 'luminosity-class', title: 'Luminosity classes', icon: ChartBar, render: luminosityClassBars },
+  ] },
+  { id: 'compact-objects', title: 'Pulsars and black holes', icon: CircleDot, sections: [
+    { id: 'compact-types', title: 'Object types', short: 'Compact object types', icon: ChartBar, render: graphOf(isCompact, typeBars(COMPACT_OBJECT_TYPES)) },
+    { id: 'compact-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Compact object distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isCompact, (context) => distanceHistogram(context, isCompact)) },
+    { id: 'compact-mass', glossaryTerm: 'mass', title: 'Mass (M☉)', short: 'Compact object mass', icon: ChartColumn, binned: true, render: compactMassGraph },
+    { id: 'pulsar-classes', glossaryTerm: 'pulsar', title: 'Pulsar classes', icon: ChartBar, render: graphOf(isPulsar, pulsarClassBars) },
+    { id: 'pulsar-spin', glossaryTerm: 'pulsar', title: 'Pulsar spin and slowdown', icon: ChartScatter, boxed: true, render: graphOf(isPulsar, pulsarSpinScatter) },
+    { id: 'pulsar-period', glossaryTerm: 'rotation', title: 'Pulsar rotation period (s)', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.rotation_period_s, 's', 'a rotation period') },
+    { id: 'pulsar-age', glossaryTerm: 'characteristic-age', title: 'Characteristic age (years)', short: 'Pulsar characteristic age', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.characteristic_age_yr, 'years', 'a characteristic age') },
+    { id: 'pulsar-field', glossaryTerm: 'magnetic-field', title: 'Pulsar magnetic field (G)', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.surface_magnetic_field_gauss, 'G', 'a magnetic field') },
+    { id: 'pulsar-speed', glossaryTerm: 'transverse-velocity', title: 'Speed across the sky (km/s)', short: 'Pulsar speed across the sky', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.transverse_velocity_kms, 'km/s', 'a measured speed') },
+    { id: 'compact-companions', glossaryTerm: 'binary', title: 'Companions', icon: ChartBar, render: graphOf(isCompact, companionBars) },
+    { id: 'compact-orbit', glossaryTerm: 'orbital-period', title: 'Orbital period (days)', icon: ChartColumn, binned: true, render: logHistogram(isCompact, (star) => star.compact?.orbital_period_days, 'days', 'an orbital period') },
+  ] },
+  { id: 'nebulae', title: 'Nebulae and clouds', icon: Cloud, sections: [
+    { id: 'nebula-types', title: 'Nebula and cloud types', icon: ChartBar, render: graphOf(isNebulous, typeBars(nebulaTypes)) },
+    { id: 'nebula-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Nebula distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isNebulous, (context) => distanceHistogram(context, isNebulous)) },
+    { id: 'nebula-width', title: ({ distanceUnit }) => `Width (${distanceUnit})`, short: 'Nebula width', icon: ChartColumn, binned: true, render: graphOf(isNebulous, nebulaWidthHistogram) },
+    { id: 'nebula-apparent-size', glossaryTerm: 'apparent-size', title: 'Apparent size (arcminutes)', icon: ChartColumn, binned: true, render: logHistogram((star) => !!angularSize(star), angularSize, 'arcminutes', 'an apparent size', [{ value: Math.log10(31), icon: Moon, label: 'Full Moon' }]) },
+    { id: 'dark-nebula-opacity', title: 'Dark nebula opacity', icon: ChartBar, render: graphOf((star) => !!star.dark_nebula, opacityClassBars) },
+    { id: 'cloud-mass', glossaryTerm: 'molecular_cloud', title: 'Molecular cloud mass (M☉)', icon: ChartColumn, binned: true, render: logHistogram(isCloud, (star) => star.mass_solar, 'M☉', 'a mass') },
+    { id: 'cloud-mass-width', title: 'Molecular cloud mass and width', icon: ChartScatter, boxed: true, render: graphOf(isCloud, widthScatter('Mass', 'M☉', (star) => star.mass_solar)) },
+    { id: 'remnant-age-width', title: 'Supernova remnant age and width', icon: ChartScatter, boxed: true, render: graphOf((star) => !!star.nebula?.remnant, widthScatter('Age', 'years', remnantAge, ['Uncertain ages show at the middle of their range'])) },
+  ] },
+  { id: 'galaxies', title: 'Galaxies', icon: Galaxy, sections: [
+    { id: 'galaxy-types', glossaryTerm: 'galaxy', title: 'Galaxy types', icon: ChartBar, render: graphOf(isGalaxy, galaxyTypeBars) },
+    { id: 'galaxy-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Galaxy distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isGalaxy, (context) => distanceHistogram(context, isGalaxy)) },
+    { id: 'galaxy-diameter', title: ({ distanceUnit }) => `Diameter (${distanceUnit})`, short: 'Galaxy diameter', icon: ChartColumn, binned: true, render: graphOf(isGalaxy, galaxyDiameterHistogram) },
+    { id: 'galaxy-magnitude', glossaryTerm: 'absolute-magnitude', title: 'Absolute magnitude', short: 'Galaxy absolute magnitude', icon: ChartColumn, binned: true, render: graphOf(isGalaxy, galaxyMagnitudeHistogram) },
+    { id: 'galaxy-velocity', glossaryTerm: 'radial-velocity', title: 'Radial velocity (km/s)', short: 'Galaxy radial velocity', icon: ChartColumn, binned: true, render: graphOf(isOtherGalaxy, galaxyVelocityHistogram) },
+    { id: 'hubble-diagram', glossaryTerm: 'redshift', title: 'Hubble diagram', icon: ChartScatter, boxed: true, render: graphOf(isOtherGalaxy, hubbleDiagram) },
+    { id: 'galaxy-size-brightness', title: 'Diameter and brightness', icon: ChartScatter, boxed: true, render: graphOf(isGalaxy, galaxySizeScatter) },
   ] },
 ]
 
@@ -1028,7 +1329,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const restFrames = new Set<string>()
   // Bin shifts per histogram, from fewest to most bins; absent means the default.
   const binShifts = new Map<string, number>()
-  // Log ends per zoomed scatter plot; they hold while boxes change, so a box stays put under the pointer.
+  // Range per zoomed scatter plot; it holds while boxes change, so a box stays put under the pointer.
   const zooms = new Map<string, readonly number[]>()
   // Column zoom per histogram, as its scale and the shown start; absent means unzoomed.
   const histogramZooms = new Map<string, { scale: number; start: number }>()
@@ -1455,7 +1756,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const start = (low: 'left' | 'top', high: 'right' | 'bottom', size: 'width' | 'height') => clamp((boxes.length
       ? ((Math.min(...boxes.map((box) => box[low])) + Math.max(...boxes.map((box) => box[high]))) / 2 - bounds[low]) / bounds[size] : 0.5) - 0.25, 0, 0.5)
     const x0 = start('left', 'right', 'width'), y0 = start('top', 'bottom', 'height')
-    return brushes.get(plot)!(x0, y0, x0 + 0.5, y0 + 0.5).range!.map(Math.log10)
+    return brushes.get(plot)!(x0, y0, x0 + 0.5, y0 + 0.5).range!
   }
   // Dragging across a scatter plot adds the box to its selection. Dragging a box moves it and dragging its corner handle resizes it
   // from the opposite corner, both within the plot. Capture starts only once the pointer moves, so a plain click still reaches a box's remove button.

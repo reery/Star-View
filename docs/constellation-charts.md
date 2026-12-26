@@ -56,17 +56,41 @@ with its colored icon and name, show distance with one decimal place below 50 ly
 and show apparent magnitude with one decimal place.
 The figure fills the chart, with neighboring regions indicated at the corners
 and a narrow margin keeping the full IAU outline visible.
-The magnifier beside the lock toggles a threefold closer view centered on the
+The magnifier beside the lock toggles a 3.5× closer view centered on the
 selected object, keeping star symbols and label sizes unchanged. It follows
 selection while active; switching it off restores the full constellation framing.
 Stars outside the close view are omitted from its controls, and neighboring
 region labels appear only in the full view.
-The globe button beside the magnifier toggles an equatorial grid in both the
+While zoomed in, dragging moves the chart; the view's center stops at the IAU
+outline, and the magnifier, another object or another constellation resets it.
+The globe button, in the chart's bottom-right corner in the selected-object card
+and beside the magnifier in Explore, toggles an equatorial grid in both the
 selected-object card and Explore's constellation browser. Right ascension is
 labeled in hours and minutes; declination is labeled in degrees. The grid uses
 the same J2000 projection as the stars, with finer coordinate intervals when
 magnified and spacing adapted to the chart size and declination. Each card
 keeps its own grid toggle state.
+Explore's chart also draws the IAU borders of the constellations around the shown
+one, from the observer sky's `constellation-figures` data, and puts each name inside
+the visible part of its region. A name shows when it fits there; direct neighbors
+always show in the full view. Names stay on their spot of sky while the chart is
+dragged, and selecting one opens that constellation. On touch screens, swiping
+sideways steps through the constellations listed in the sidebar, around its ends;
+Info stays open and shows the next article. A magnified chart keeps its drags.
+
+Show all objects, beside Info, plots every object of all catalogs and overlays in
+the constellation, also those the filter hides. Galaxies, star clusters, nebulae
+and clouds show their icon in the object's color; stars, pulsars and black holes
+draw as stars. The catalogs load when it is first switched on. Objects use their
+catalog constellation; molecular clouds without one are placed by their center
+within the IAU outline. Selecting an object adds it to the map if needed. Each
+card keeps its own toggle state. Where marks overlap, a click or tap circles the
+whole cluster and lists its objects beside it, nearest first, with their distances
+from the Sun; choosing one selects it. Hovering such a mark shows the number of
+objects instead of a single name. A cluster reaches at most 18 px from the
+clicked mark, so a crowded chart does not become one list. Enter and Space still
+select the focused object directly.
+
 Clicks and Enter/Space select exact star components. Stars absent from the active
 catalog are retained as explicit selections across refreshes, independently of
 overlay switches, so selection history and origin controls keep working.

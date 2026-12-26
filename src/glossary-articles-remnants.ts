@@ -33,7 +33,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Cosmic clocks', text: 'Most pulsars rotate about once a second and slow down gradually, but some spin hundreds of times per second, sped up by gas from a companion. A pulsar found in a binary in 1974 gave the first indirect evidence for gravitational waves, later earning a Nobel Prize.' },
     ],
     deeper: 'Radio pulses arrive first at high frequency and later at low, by an amount that reveals the free electrons along the way: the dispersion measure. Period P and slowdown rate Ṗ give the characteristic age, spin-down power and surface magnetic field, all under a simple magnetic-braking model.',
-    tools: ['list:fastest-pulsars', 'list:pioneer-plaque', 'band:radio'],
+    tools: ['graph:pulsar-spin', 'list:fastest-pulsars', 'list:pioneer-plaque', 'band:radio'],
     related: ['neutron_star', 'dispersion-measure', 'spin-down-power', 'characteristic-age', 'pulsar-glitch'],
   },
   black_hole: {

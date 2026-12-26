@@ -101,6 +101,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'Pinwheels, eggs and everything else', text: 'Spiral galaxies, such as the Milky Way, are rotating disks with bright arms around a central bulge of older stars. Elliptical galaxies range from nearly round to highly elongated; they hold little gas, so they form few new stars. Irregular galaxies, such as the Magellanic Clouds, fit neither group.' },
       { title: 'Island universes', text: 'In 1920, astronomers still debated whether the spiral “nebulae” were clouds inside the Milky Way or galaxies of their own. Edwin Hubble then found Cepheid variables in some of them and used these stars to estimate their distances. They were far too distant to be part of the Milky Way.' },
     ],
+    tools: ['graph:galaxy-types'],
     related: ['milky-way', 'star-cluster', 'black_hole', 'distance-ladder'],
   },
   'milky-way': {

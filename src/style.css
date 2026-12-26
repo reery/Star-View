@@ -1312,11 +1312,13 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .dock-card.object-type-card.constellation-card { width: min(380px, calc(var(--ui-width) - 402px)); }
 .panel-heading.constellation-heading { padding-right: 230px; }
 .panel-heading #constellation-info-toggle { right: 175px; border-radius: 0; }
-.panel-heading #constellation-sky { right: 131px; border-radius: 0; }
-.panel-heading #constellation-grid { right: 87px; border-radius: 0; }
+.panel-heading #constellation-objects-toggle { right: 131px; border-radius: 0; }
+.panel-heading #constellation-sky { right: 87px; border-radius: 0; }
 /* The small card's magnifier: a tool tile's quiet button in the chart's top-right corner. */
 .constellation-card [data-constellation-part="constellation-sky"] { position: relative; }
 .constellation-chart-button { position: absolute; z-index: 1; top: 4px; right: 4px; }
+/* The grid button follows the chart and is pulled up into its bottom-right corner. */
+.constellation-chart-grid { position: relative; z-index: 1; margin: -40px 4px 4px auto; }
 .globe-band-buttons { display: flex; }
 .globe-magnify { position: absolute; z-index: 1; top: 4px; left: 4px; display: flex; align-items: center; gap: 6px; pointer-events: none; }
 .globe-magnify > button { pointer-events: auto; }
@@ -1324,20 +1326,47 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 /* Isolated, so the star canvas blends with the chart alone: blending beyond it would cost the card's glass its blur in Chrome. */
 .constellation-chart { position: relative; isolation: isolate; margin: 0; background: #090b10; }
 .constellation-chart > svg { position: relative; width: 100%; height: auto; }
+.constellation-chart.is-pannable { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.constellation-chart.is-pannable:active { cursor: grabbing; }
 .constellation-star-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
 .constellation-line { stroke: var(--muted); stroke-width: 1; stroke-opacity: 0.55; }
 .constellation-boundary { fill: none; stroke: var(--muted); stroke-width: 0.8; stroke-dasharray: 5 7; stroke-opacity: 0.6; }
+.constellation-boundary.is-neighbor { stroke-opacity: 0.32; }
+.constellation-neighbor-link { cursor: pointer; }
+.constellation-neighbor-link > rect { fill: transparent; }
+.constellation-neighbor-link:focus-visible { outline: none; }
+.constellation-neighbor-link:focus-visible > rect { stroke: var(--accent); stroke-width: 1.5; }
+.constellation-neighbor-link:is(:focus-visible, :active) > .constellation-neighbor { fill: var(--accent-strong); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .constellation-neighbor-link:hover > .constellation-neighbor { fill: var(--accent-strong); opacity: 1; }
+}
 .constellation-grid { pointer-events: none; }
 .constellation-grid-line { fill: none; stroke: var(--muted); stroke-width: 0.7; stroke-opacity: 0.28; }
 .constellation-grid-label { fill: var(--muted); font-size: 11px; paint-order: stroke; stroke: #090b10; stroke-width: 3px; }
 .constellation-neighbor { fill: var(--muted); font-size: 11px; opacity: 0.8; paint-order: stroke; stroke: #090b10; stroke-width: 3px; }
 .constellation-star[role="button"] { cursor: pointer; }
+/* Show all objects: icons for galaxies, clusters, nebulae and clouds; stars draw on the canvas. */
+.constellation-object-icon { pointer-events: none; }
 .constellation-star-hit { fill: transparent; stroke: transparent; }
 .constellation-star[role="button"]:focus-visible { outline: none; }
 .constellation-star[role="button"]:focus-visible .constellation-star-hit, :root:not([data-tooltip-input="touch"]) .constellation-star[role="button"]:hover .constellation-star-hit, .constellation-star.is-previewed .constellation-star-hit { stroke: var(--constellation-star-color); stroke-width: 1; }
 .constellation-star-name, .constellation-bayer { fill: var(--ink); font-size: 12px; font-weight: 400; paint-order: stroke; stroke: #090b10; stroke-width: 4px; stroke-linejoin: round; }
 .constellation-selected-ring { fill: none; stroke: var(--accent-vibrant); stroke-width: 1.8; }
 .constellation-star.is-selected .constellation-star-name, .constellation-star.is-selected .constellation-bayer { fill: var(--accent-vibrant); font-size: var(--property-text-size); font-weight: 600; }
+.constellation-cluster-ring { fill: none; stroke: var(--accent-vibrant); stroke-width: 1.8; pointer-events: none; }
+.constellation-cluster-list { position: fixed; inset: auto; width: max-content; max-height: 176px; margin: 0; padding: 4px; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; box-shadow: var(--popover-shadow); font-size: 12px; }
+.constellation-cluster-list > button { display: grid; grid-template-columns: 12px minmax(0, 130px) auto; align-items: center; gap: 6px; width: 100%; min-height: 26px; padding: 2px 6px; color: inherit; font: inherit; text-align: left; background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.constellation-cluster-list > button > .star-swatch { justify-self: center; }
+.constellation-cluster-list > button > :nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.constellation-cluster-list > button > :last-child { color: var(--muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.constellation-cluster-list > button[aria-current="true"] { color: var(--accent-vibrant); }
+.constellation-cluster-list > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .constellation-cluster-list > button:hover { background: var(--panel-selected); }
+}
+@media (pointer: coarse) {
+  .constellation-cluster-list > button { min-height: 36px; }
+}
 .constellation-label-leader { stroke: var(--muted); stroke-width: 0.7; stroke-opacity: 0.5; }
 .constellation-star.is-selected .constellation-label-leader { stroke: var(--accent-vibrant); }
 .constellation-sources { padding: 10px 16px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.55; }
@@ -2246,9 +2275,10 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
   :is(.panel-heading.constellation-heading, #constellations-detail > .constellations-detail-heading)::after { content: ""; position: absolute; top: 43px; right: 0; left: 0; border-top: 1px solid var(--line); }
   :is(.panel-heading.constellation-heading, #constellations-detail > .constellations-detail-heading) > :is([data-constellation-part], #constellation-sky, #discover-constellation-sky):is(button) { top: 44px; right: auto; border-bottom-color: transparent; }
   .panel-heading :is(#constellation-info-toggle, #discover-constellation-info-toggle) { left: -1px; border-left-color: transparent; }
-  .panel-heading :is(#constellation-sky, #discover-constellation-sky) { left: 43px; }
-  .panel-heading :is(#constellation-grid, #discover-constellation-grid) { left: 87px; }
-  .panel-heading #discover-constellation-magnify { left: 131px; }
+  .panel-heading :is(#constellation-objects-toggle, #discover-constellation-objects-toggle) { left: 43px; }
+  .panel-heading :is(#constellation-sky, #discover-constellation-sky) { left: 87px; }
+  .panel-heading #discover-constellation-grid { left: 131px; }
+  .panel-heading #discover-constellation-magnify { left: 175px; }
   .moon-browser { --moon-media-height: 156px; }
   .planet-card { --globe-view-room: calc(var(--ui-width) - 78px); --globe-view-chrome: 158px; }
   #nebula-card { --globe-view-room: calc(var(--ui-width) - 78px); }
@@ -2370,10 +2400,11 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .control-dock[data-observer-open][data-open="constellations"] .constellations-card.is-maximized { height: calc(var(--ui-height) - 52px - var(--observer-panel-clearance, 0px)); }
 .constellations-detail { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
 .constellations-detail > .card-scroll-content { overflow-x: hidden; }
-.constellations-detail-heading { flex-shrink: 0; padding: 12px 186px 12px 60px; }
+.constellations-detail-heading { flex-shrink: 0; padding: 12px 230px 12px 60px; }
 .constellations-detail-heading #discover-constellation-grid { right: 43px; }
 .constellations-detail-heading #discover-constellation-sky { right: 87px; }
-.constellations-detail-heading #discover-constellation-info-toggle { right: 131px; }
+.constellations-detail-heading #discover-constellation-objects-toggle { right: 131px; }
+.constellations-detail-heading #discover-constellation-info-toggle { right: 175px; }
 .constellations-detail-heading h3 { font: inherit; }
 /* Top lists reuse the Explore shell; rows share the selected-object hover. */
 .top-lists-card .glossary-body { grid-template-columns: min(148px, 30%) minmax(0, 1fr); }
@@ -2384,8 +2415,9 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; scroll-padding-top: 84px; }
 .top-list { width: 100%; min-width: 420px; table-layout: fixed; border-collapse: collapse; font-size: 12px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 /* The section title and column titles stay on top until the next section pushes them away. A collapsed border would scroll off, so a shadow draws the line. */
-.top-list th { position: sticky; z-index: 1; top: 0; padding: 8px 6px 6px; color: var(--muted); background: var(--surface-heading); font-weight: 500; text-align: left; white-space: nowrap; box-shadow: inset 0 -1px var(--line); }
-.top-list-group .top-list th { top: 36px; }
+/* Pinned titles start 1px above the scrolling area, so no row shows over them when a phone scrolls by fractions of a pixel. */
+.top-list th { position: sticky; z-index: 1; top: -1px; padding: 8px 6px 6px; color: var(--muted); background: var(--surface-heading); font-weight: 500; text-align: left; white-space: nowrap; box-shadow: inset 0 -1px var(--line); }
+.top-list-group .top-list th { top: 35px; }
 .top-list td { padding: 7px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-list :is(th, td):first-child { padding-left: 12px; }
 .top-list :is(th, td):last-child { padding-right: 12px; }
@@ -2423,7 +2455,7 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 /* A 13-column sheet of 40px pictures; the border lies over the picture's edge. */
 .top-list-thumbnail { display: inline-block; width: 40px; height: 40px; margin: 0 12px 0 -52px; vertical-align: middle; background: #000 var(--thumbnails) 0 0 / 520px auto border-box; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 7px; }
 .top-list-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
-.top-list-group .card-subgroup-heading { position: sticky; z-index: 2; top: 0; height: 36px; margin: 0; padding: 7px 12px; }
+.top-list-group .card-subgroup-heading { position: sticky; z-index: 2; top: -1px; height: 36px; margin: 0; padding: 7px 12px; }
 .top-list-group-heading { display: flex; align-items: center; gap: 8px; }
 /* Marks of every size share one 14px slot, so the titles line up. */
 .top-list-kind-mark { width: var(--kind-size); height: var(--kind-size); margin-inline: calc((14px - var(--kind-size)) / 2); }
@@ -2483,9 +2515,9 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
   .top-list[data-list="largest-in-sky"] { min-width: 448px; }
 }
 .top-list tbody td:first-child { color: var(--muted); }
-.top-list tbody tr:not(.top-list-marker):hover td { background: var(--panel-selected); }
-.top-list tbody tr:not(.top-list-marker):hover td:first-child { border-radius: 5px 0 0 5px; }
-.top-list tbody tr:not(.top-list-marker):hover td:last-child { border-radius: 0 5px 5px 0; }
+.top-list tbody tr:is(:hover:not(.top-list-marker), .is-selected) td { background: var(--panel-selected); }
+.top-list tbody tr:is(:hover:not(.top-list-marker), .is-selected) td:first-child { border-radius: 5px 0 0 5px; }
+.top-list tbody tr:is(:hover:not(.top-list-marker), .is-selected) td:last-child { border-radius: 0 5px 5px 0; }
 .top-list tr[data-entry] { cursor: pointer; }
 .top-list tr[data-entry]:hover .top-list-thumbnail { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
 .top-list tr.is-missing { color: color-mix(in srgb, var(--muted) 65%, transparent); }
@@ -2620,12 +2652,12 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 .graph-globe { width: min(100%, 380px); height: auto; aspect-ratio: 1; margin: 0 auto; border: 0; cursor: grab; }
 .graph-globe > svg path { stroke-width: 3px; }
 .graph-globe-disc { fill: var(--panel); fill-opacity: 0.7; stroke: var(--line); vector-effect: non-scaling-stroke; }
-.graph-plot > svg path:is(.graph-globe-line, .graph-globe-axis) { stroke: var(--muted); stroke-width: 1.5px; stroke-linecap: butt; }
+.graph-plot > svg path:is(.graph-globe-line, .graph-globe-axis, .graph-guide) { stroke: var(--muted); stroke-width: 1.5px; stroke-linecap: butt; }
 /* Arrows and their labels are orange, apart from the plain dots; cones and their arrows are the brighter selection orange. */
 .graph-plot > svg path.graph-globe-axis { stroke: var(--accent); }
 .graph-plot > svg path.graph-globe-line.is-cone { stroke: var(--accent-vibrant); stroke-width: 1px; }
 .graph-plot > svg path.graph-globe-axis.is-cone { stroke: var(--accent-vibrant); }
-.graph-plot > svg path:is(.graph-globe-line, .graph-globe-axis).is-far { stroke-dasharray: 3 3; }
+.graph-plot > svg path:is(.graph-globe-line.is-far, .graph-globe-axis.is-far, .graph-guide) { stroke-dasharray: 3 3; }
 .graph-plot > svg path.graph-globe-axis { stroke-linejoin: round; }
 .graph-plot > svg path.graph-dot-none { stroke: var(--muted); }
 .graph-plot > svg path.graph-dot-plain { stroke: var(--ink); }
@@ -2655,6 +2687,12 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
   .constellations-card .glossary-heading::after { content: ""; position: absolute; top: 44px; right: 0; left: 0; border-top: 1px solid var(--line); }
   .constellations-card .glossary-heading h2 { display: flex; align-items: center; flex-basis: 100%; min-height: 45px; padding-right: 132px; }
   .constellations-card .glossary-search { flex-basis: 100%; }
+  /* Five buttons share the narrow second row. */
+  #constellations-detail > .constellations-detail-heading > [data-constellation-part]:is(button), #discover-constellation-sky { width: 20%; }
+  .panel-heading #discover-constellation-objects-toggle { left: 20%; }
+  .panel-heading #discover-constellation-sky { left: 40%; }
+  .panel-heading #discover-constellation-grid { left: 60%; }
+  .panel-heading #discover-constellation-magnify { left: 80%; }
   .constellations-card .glossary-body { grid-template-columns: minmax(84px, 30%) minmax(0, 1fr); }
   .constellations-card .constellation-visibility-charts { grid-template-columns: minmax(0, 1fr); }
   .constellations-card .constellation-visibility-stats > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }

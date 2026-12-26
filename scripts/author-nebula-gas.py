@@ -1033,6 +1033,8 @@ HD = {
     "cave-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "skull-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.35},
     "helix-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
+    "heart-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "soul-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
 }
 # What touch devices take instead, within the 64 MB that src/nebula-volume.ts allows them.
 TOUCH = {"size": 240, "steps": 160}

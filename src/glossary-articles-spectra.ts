@@ -83,6 +83,7 @@ export const glossaryArticles: Readonly<Record<string, GlossaryArticle>> = {
       { title: 'The discovery of expansion', text: 'In the 1920s, Edwin Hubble and others found that distant galaxies have redshifts that grow with distance. The universe is expanding. Almost all stars in Star View are too near for this to matter: their shifts come from their own motion, and it can go either way.' },
     ],
     deeper: 'z = Δλ / λ. At small values, z ≈ v/c. The light from the most distant galaxies known has been stretched to well over 10 times its original wavelength, with values above z = 14 measured by the James Webb Space Telescope.',
+    tools: ['graph:hubble-diagram'],
     related: ['doppler-effect', 'radial-velocity', 'distance-ladder'],
   },
 }

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { constellationSlug } from './explore-page'
 import { equatorialToGalacticPc, type Star } from './catalog-model'
-import { constellationCardAvailable, constellationStarObjects, loadConstellationChart, objectSkyPosition, projectConstellationPosition, type ConstellationChart } from './constellations'
+import { constellationCardAvailable, constellationContains, constellationStarObjects, loadConstellationChart, objectSkyPosition, projectConstellationPosition, type ConstellationChart } from './constellations'
 import culture from '../catalog-work/western-constellation-stars/stellarium-western-index.json'
 import { completeCatalogCompanions } from './stellar-companions'
 import { catalogMeasurement, missingCatalogMeasurements } from './catalog-source'
@@ -30,6 +30,19 @@ const object = (overrides: Partial<Star> = {}): Star => ({
 })
 
 describe('all 88 constellation charts', () => {
+  it('finds the constellation whose outline holds a position, also around the pole and in both parts of Serpens', async () => {
+    const holds = async (constellation: string, ra_deg: number, dec_deg: number) =>
+      constellationContains((await loadConstellationChart(object({ constellation })))!, { ra_deg, dec_deg })
+    expect(await holds('Orion', 83.82, -5.39)).toBe(true) // Orion Nebula
+    expect(await holds('Taurus', 83.82, -5.39)).toBe(false)
+    expect(await holds('Lepus', 83.82, -5.39)).toBe(false)
+    expect(await holds('Pisces', 0.5, 0)).toBe(true) // Beside RA zero
+    expect(await holds('Ursa Minor', 37.95, 89.26)).toBe(true) // Polaris
+    expect(await holds('Serpens', 236.07, 6.43)).toBe(true) // Unukalhai, in the head
+    expect(await holds('Serpens', 274.7, -13.8)).toBe(true) // Eagle Nebula, in the tail
+    expect(await holds('Serpens', 260, -10)).toBe(false) // Ophiuchus, between them
+  })
+
   it('opens charts for every supported object type and requires a known constellation', () => {
     expect(constellationCardAvailable(object())).toBe(true)
     expect(constellationCardAvailable(object({ type: 'pulsar' }))).toBe(true)
