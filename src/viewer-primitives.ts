@@ -96,6 +96,11 @@ export function budgetVisibleLabelIndices(
   return selected
 }
 
+/** The visibility base without a selection or lock: all stars shine as from the same distance, and as from the camera within it. */
+export const NOWHERE = { id: 'nothing', x_pc: NaN, y_pc: NaN, z_pc: NaN }
+/** That distance, about as far as the Large Magellanic Cloud: any nearer, giants would flood the zoomed-out map with light. */
+export const NOWHERE_DISTANCE_PC = 50_000
+
 /** The selection and origin stay eligible; extended nebulae, clouds, bubbles and clusters have no point magnitude to limit. */
 export function mapVisibilityTier(star: Star, observer: Star, selectedId: string | null, originId: string, magnitude: number, limit: number): VisibilityTier {
   if (isMapVisibilityBase(star, observer)) return 'base'

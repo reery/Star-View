@@ -49,6 +49,7 @@ import {
   projectMotionDirectionInto, projectSelectedAnchor, projectWorldPointInto, resortChanged, setHidden, setText,
   shouldRunOrdinaryLabelLayout, starApparentDiameter, starCoreShape, starCoreWhiteStrength, starHaloDiameter, starHaloEmphasis, starHaloOpacity,
   type MotionArrowGeometry, type PointerPosition, type ProjectedPickable,
+  NOWHERE, NOWHERE_DISTANCE_PC,
 } from './viewer-primitives'
 
 interface SkyPose {
@@ -1000,6 +1001,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     })
   }
   const selectedOffset = new Vector3()
+  /** The visibility base without a selection: every star shines as from the same distance, and brighter with the camera closer than that. */
+  const nowhere: Star = { ...sun, ...NOWHERE }
   let visibilityBaseStar = sun
   let visibilityBaseIndex = sunIndex
   let visibilityLocked = false
@@ -1550,7 +1553,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     baseDistancesFor = visibilityBaseStar
     const base = pickable[visibilityBaseIndex]!.position
     for (let index = 0; index < stars.length; index++) {
-      const distance = (sharesBasePlace(index, visibilityBaseStar) ? 0 : pickable[index]!.position.distanceTo(base)) || 10
+      const distance = visibilityBaseStar === nowhere ? NOWHERE_DISTANCE_PC
+        : (sharesBasePlace(index, visibilityBaseStar) ? 0 : pickable[index]!.position.distanceTo(base)) || 10
       if (distance === baseDistances[index]) continue
       baseDistances[index] = distance
       closeLightChanged[index] = 1
@@ -1581,6 +1585,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       }
       if (coreEnabled[index] && starFluxes.getX(index) > 0) brightest = Math.max(brightest, gain)
     }
+    // Seen from nowhere, a star glares once the camera is within 10 pc, as beside the visibility base.
+    if (visibilityBaseStar === nowhere) brightest = Math.max(1, brightest * (10 / NOWHERE_DISTANCE_PC) ** 2)
     const glare = Math.min(1, Math.log10(brightest) / 0.6)
     if (glare !== closeGlare) {
       closeGlare = glare
@@ -1596,7 +1602,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function syncCloseLight(time: number): void {
     // An extended object's center often holds its own star (Alniyat in Sh 2-9, Antares beside IC 4606), which looks
     // blinding from there. Observed from such an object, stars keep the bright cap; lifting it floods the view with glare.
-    const off = observerPoint() !== null || observerViewEnabled || cameraIsShip() || isExtended[visibilityBaseIndex] === 1
+    const off = observerPoint() !== null || observerViewEnabled || cameraIsShip() || (visibilityBaseStar !== nowhere && isExtended[visibilityBaseIndex] === 1)
     const switched = off !== closeLightOff
     const moved = switched || (!off && !camera.position.equals(closeLightPosition))
     if (moved && !switched && powerSavingMode && time - closeLightTime < 250) {
@@ -1929,7 +1935,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         const dx = star.x_pc - visibilityBase.x_pc
         const dy = star.y_pc - visibilityBase.y_pc
         const dz = star.z_pc - visibilityBase.z_pc
-        const distancePc = Math.sqrt(dx * dx + dy * dy + dz * dz)
+        const distancePc = visibilityBase === nowhere ? NOWHERE_DISTANCE_PC : Math.sqrt(dx * dx + dy * dy + dz * dz)
         // A shared-position component has no usable viewing distance. Its
         // intrinsic display magnitude also keeps its name in the label budget.
         apparentMagnitudes[index] = (distancePc === 0 || sharesBasePlace(index, visibilityBase)
@@ -2670,9 +2676,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     bubbleLayer?.setSelected(id)
     galacticCenter?.setSelected(id)
     obstacleBoundsDirty = true
-    if (star && (!star.cluster || glowOnlyClusters.has(star.id)) && !observerViewEnabled && !visibilityLocked) {
-      visibilityBaseStar = star
-      visibilityBaseIndex = selectedIndex
+    if ((!star?.cluster || glowOnlyClusters.has(star.id)) && !observerViewEnabled && !visibilityLocked) {
+      visibilityBaseStar = star ?? nowhere
+      // The grid and the distance from the viewer still follow the last base.
+      if (star) visibilityBaseIndex = selectedIndex
     }
     updatePresentation()
     for (const line of selectionLines) line.visible = false
@@ -4133,11 +4140,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       requestRender()
     },
     setVisibility(observerId, limit, hideFainter) {
-      const base = starsById.get(observerId)?.star
+      const base = observerId === NOWHERE.id ? nowhere : starsById.get(observerId)?.star
       if (!base || !Number.isFinite(limit) || limit < 0 || limit > MAX_MAGNITUDE_LIMIT) return
       if (base === visibilityBaseStar && limit === magnitudeLimit && hideFainter === hideFainterObjects) return
       visibilityBaseStar = base
-      visibilityBaseIndex = starsById.get(observerId)!.index
+      visibilityBaseIndex = starsById.get(observerId)?.index ?? visibilityBaseIndex
       magnitudeLimit = limit
       hideFainterObjects = hideFainter
       updatePresentation()
