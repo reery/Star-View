@@ -74,7 +74,7 @@ export function nebulaMaskHitTest(star: Star, observer: Vector3): ((origin: Vect
   const kernel = MASK_HIT_PIXELS * Math.max(2 * axes[1] / rows, 2 * axes[2] / columns)
   const depthTolerance = kernel / axes[0]
   // Simulated gas widens with depth around its frame's center, as drawn. In semi-axis units.
-  const frame = hasNebulaVolume(star) ? nebulaFrame(star) : null
+  const frame = hasNebulaVolume(star.id) ? nebulaFrame(star) : null
   const widening = frame ? axes[0] / (VIEW_DISTANCE * frame.radius) : 0
   const middleU = frame ? frame.center.y / axes[1] : 0
   const middleV = frame ? -frame.center.z / axes[2] : 0
