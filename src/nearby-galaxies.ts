@@ -36,6 +36,8 @@ interface Structure {
   flipped?: boolean
   /** Brightness of a mapped disk's old and young stars relative to the usual. */
   light?: [old: number, young: number]
+  /** A merging pair: its map is drawn out around the bodies and has a fourth panel for glowing hydrogen. */
+  merger?: boolean
   /** A thick disk, for galaxies seen from the side. */
   thick?: boolean
 }
@@ -81,6 +83,7 @@ export const nearbyStructures: Record<string, Structure> = {
   'messier-65': mapped('messier-65', { bulge: 1.8, reach: .4, dust: 1.2, light: [1.3, .5] }),
   'ngc-3628': mapped('ngc-3628', { bulge: 1.3, reach: .35, flat: .65, mixed: 1, dust: 2.4, light: [1.8, .35], thick: true, flipped: true }),
   'needle-galaxy': mapped('needle-galaxy', { bulge: 3, reach: .3, flat: .75, mixed: 1, dust: 1.6, light: [2, .35], thick: true }),
+  'antennae-galaxies': mapped('antennae-galaxies', { merger: true, bulge: 0, dust: 1.5, light: [.8, .75] }),
   'messier-58': mapped('messier-58', { bulge: 1.8, reach: .35, dust: .8, light: [1.2, .7] }),
   'messier-61': mapped('messier-61', { bulge: 1.1, reach: .25, dust: 1.1 }),
   'messier-88': mapped('messier-88', { bulge: 1.5, reach: .35, dust: 1.4 }),
@@ -160,15 +163,48 @@ ${thick ? `        // Clouds wide enough to survive the long view along the disk
       }
 `
 
+// A merging pair's map holds four panels, two by two. The middle .15 of its reach takes .66 of its width (MERGER_ZOOM in
+// scripts/author-galaxy-maps.py). Its detail is measured down to about 25 pc, so noise only roughens what is finer.
+const mergerFunctions = `
+      uniform sampler2D structureMap;
+      uniform vec2 shares;
+      float panel(vec2 p, vec2 index) {
+        vec2 x = p / 11.;
+        vec2 away = abs(x);
+        if (max(away.x, away.y) >= 1.) return 0.;
+        vec2 at = .5 + .5 * sign(x) * (min(away, .15) * 4.4 + max(away - .15, 0.) * .4);
+        float slope = max(away.x, away.y) < .15 ? 4.4 : .4;
+        float lod = log2(.7 * slope * footprint / 44. * float(textureSize(structureMap, 0).y));
+        return 3.4 * pow(textureLod(structureMap, (clamp(at, .005, .995) + index) / 2., clamp(lod, 0., 5.)).r, 2.15);
+      }
+      void gasAt(vec3 p, out float dust, out vec4 glow, out float mottle) {
+        float cloud = clumpsAt(p.yzx, .045);
+        float grain = clumpsAt(p, .012);
+        vec2 at = p.xy + .006 * vec2(cloud, grain);
+        float patches = max(0., 1. + .5*cloud + 1.1*grain);
+        float lanes = panel(at, vec2(0., 1.));
+        float hydrogen = panel(at, vec2(1.));
+        // Newborn stars clear the dust in front of them.
+        dust = structure.w * lanes * sqrt(lanes) * (.3 + .7*patches*patches) * (1. - .9*min(1., 1.5*hydrogen));
+        glow = vec4(1.5 * shares.y * panel(at, vec2(1., 0.)) * (.5 + .5*patches), .3*lanes, hydrogen * (.4 + .6*patches), .5*dust);
+        mottle = .1*cloud + .15*grain;
+      }
+      vec2 starsAt(vec3 p) {
+        float old = .75 * shares.x * panel(p.xy, vec2(0.));
+        float young = .4 * shares.y * panel(p.xy, vec2(1., 0.));
+        return vec2(old, old * young / (old + young + 1e-4));
+      }
+`
+
 export function nearbyAppearance(id: string, radius: number, structure: Structure): DiskAppearance {
-  const { pitch = 0, scatter = .2, bulge = 0, reach = 1, flat = 1, mixed = 0, bar, dust, burst = 0, jet = false, thick = !pitch && !structure.mapped } = structure
+  const { pitch = 0, scatter = .2, bulge = 0, reach = 1, flat = 1, mixed = 0, bar, dust, burst = 0, jet = false, merger = false, thick = !pitch && !structure.mapped } = structure
   // Ten model units from center to edge lets the disks share two shader programs,
   // even though their physical scales differ by a factor of 20. Spiral disks are
   // thin enough for their dust lanes to hide most of the starlight behind them;
   // dwarf and irregular disks are thick.
   return {
     sizePc: [2.4 * radius, 2.4 * radius, 2.4 * radius], unitPc: radius / 10,
-    profiles, volume: true, layers: { radius: 11, gas: thick ? .19 : structure.mapped ? .05 : .1, stars: thick ? .58 : .3, step: .22 },
+    profiles, volume: true, layers: { radius: 11, gas: thick ? .19 : merger ? .003 : structure.mapped ? .05 : .1, stars: thick ? .58 : merger ? .15 : .3, step: .22, ...(merger && { core: { reach: .5, edge: .06 } }) },
     structureMap: structure.mapped ? mapUrls[`./assets/galaxy-maps/${id}.avif`] : undefined,
     uniforms: {
       structure: { value: new Vector4(structure.mapped ? mixed : pitch, bulge, structure.mapped ? flat : bar, dust) },
@@ -182,7 +218,7 @@ export function nearbyAppearance(id: string, radius: number, structure: Structur
       uniform vec4 activity;
       uniform vec2 offset;
       uniform bool highEnergy;
-      ${structure.mapped ? mappedFunctions(thick) : `
+      ${merger ? mergerFunctions : structure.mapped ? mappedFunctions(thick) : `
       float radiusAt(vec2 p) {
         return length(vec2(p.x, (p.y + .42 * sin(p.x * .64) * (1. - structure.z)) / structure.z));
       }
@@ -246,23 +282,23 @@ ${structure.mapped ? `
         old = .46*glow.z + .1*stars.x;
         warm = glow.y + activity.y*front*exp(-b*4.);
       }
-      if (gamma && highEnergy) warm = front * exp(-b*1.35);
+${merger ? '      // Supernovae and young stars heat gas around the star-forming regions until it shines in X-rays.\n      if (xray) young += .45 * glow.z + .12 * stars.x;\n' : ''}      if (gamma && highEnergy) warm = front * exp(-b*1.35);
       vec3 extinction = (visibleLight ? vec3(.54,.87,1.15) : vec3(.85)) * absorption * 3.2*(1.-exp(-.65*dust));
       vec3 screen = exp(-extinction);
-      vec3 center = mix(vec3(${structure.mapped ? '1.,.85,.64' : '1.,.9,.78'}),vec3(1.,.62,.38),vivid);
+      vec3 center = mix(vec3(${structure.mapped ? '1.,.85,.64' : '1.,.9,.78'}),vec3(${merger ? '1.,.8,.58' : '1.,.62,.38'}),vivid);
       vec3 blue = mix(vec3(${structure.mapped ? '.52,.73,1.' : '.71,.84,1.'}),vec3(.39,.61,1.),vivid);
       // Late-type disks with little bulge are blue-white throughout, as in the plates.
       float late = 1. - smoothstep(.1,.6,structure.y);
-      vec3 body = mix(center,blue,min(1.,mix(.36,.45,late)+.6*stars.y/max(1e-5,stars.x)));
+      vec3 body = mix(center,blue,min(1.,${merger ? '.35*' : 'mix(.36,.45,late)+.6*'}stars.y/max(1e-5,stars.x)));
       vec3 light = visibleLight ? warm*center + old*body + young*blue : (warm+old)*longColor + young*shortColor;
 ${structure.mapped ? `
       light *= 1.35;
       // Hydrogen glows pink where young stars and dense gas meet.
-      if (visibleLight) light += .5 * min(1.4, young * glow.z) * mix(vec3(1.,.4,.52),vec3(1.,.16,.25),vivid);` : ''}
+      ${merger ? '// The glow levels off and outshines the starlight around it, so its color never burns out to white.\n      if (visibleLight) light *= 1. - .72 * (1. - exp(-1.2 * glow.z));\n      ' : ''}if (visibleLight) light += ${merger ? '(1. - exp(-.7 * glow.z))' : '.5 * min(1.4, young * glow.z)'} * mix(vec3(1.,${merger ? '.3,.5' : '.4,.52'}),vec3(1.,${merger ? '.2,.46' : '.16,.25'}),vivid);` : ''}
       // Wider than the lane's step jitter at grazing angles, which would otherwise flicker.
       float behindCore = ${structure.mapped ? 'smoothstep(-1.2,1.2,depth-lane)' : 'smoothstep(-4.,4.,depth-lane)'};
 ${structure.mapped ? `      // Along the disk, dust lies among the stars instead of in front of half of them.
-      float sideways = structure.x * (1. - smoothstep(.03, .25, abs(dir.z)));
+      float sideways = ${merger ? '.8' : 'structure.x * (1. - smoothstep(.03, .25, abs(dir.z)))'};
 ` : ''}      vec3 transmission = mix(vec3(1.),screen,(warm*behindCore+old*${structure.mapped ? 'mix(behind,.95,sideways)+mix(.4,.9,sideways)' : 'behind+.64'}*young)/max(1e-5,warm+old+young));
     `,
   }

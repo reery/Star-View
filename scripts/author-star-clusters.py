@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Author the star-cluster overlay: the open clusters Hyades, Pleiades, Beehive Cluster, Double Cluster, M67, NGC 3532
-and Trumpler 14, the globular clusters Omega Centauri, 47 Tucanae, M4, M13, M22, M15 and Terzan 5, and the super star
+"""Author the star-cluster overlay: the open clusters Hyades, Pleiades, Beehive Cluster, Double Cluster, M67, NGC 3532,
+Jewel Box and Trumpler 14, the globular clusters Omega Centauri, 47 Tucanae, Terzan 5, M3, M4, M5, M12, M13, M14, M15,
+M22, M68, M92, M107, NGC 2808, NGC 3201, NGC 4833, NGC 6397 and NGC 6752, and the super star
 clusters Westerlund 1 and 2, NGC 3603, the Arches and Quintuplet clusters, R136, RSGC1, Stephenson 2 and RSGC3.
 
 Open clusters: centers, member counts, masses, radii, proper motions and radial velocities come from the frozen
@@ -15,7 +16,8 @@ Globular clusters: centers, distances, masses, core, half-light and tidal radii,
 come from the frozen rows of Baumgardt's globular cluster database (Baumgardt & Vasiliev 2021 distances, Vasiliev &
 Baumgardt 2021 proper motions), metallicities from the frozen Carretta et al. (2009) rows and ages from the frozen
 VandenBerg et al. (2013) rows, all in catalog-work/star-clusters. Omega Centauri and Terzan 5, which hold stars of
-several ages, name dedicated studies instead.
+several ages, name dedicated studies instead. Apparent V magnitudes are the database's (Baumgardt et al. 2020). Absolute
+ones follow from the adopted distance and the frozen Harris (2010 edition) reddening, or a dedicated reddening study.
 
 Super star clusters: ages, photometric masses, core and effective (half-light) radii come from the frozen rows of the
 young-massive-cluster compilation of Portegies Zwart, McMillan & Gieles (2010), in catalog-work/star-clusters, unless a
@@ -186,6 +188,23 @@ CLUSTERS = [
         'palette': {'real': '#f2f0ff', 'exaggerated': '#d2d0ff'},
     },
     {
+        'id': 'jewel-box',
+        'name': 'Jewel Box',
+        'designations': ['NGC 4755', 'Kappa Crucis Cluster', 'Caldwell 94', 'Melotte 114', 'Collinder 264'],
+        'constellation': 'Crux',
+        'row': 'NGC_4755',
+        'metallicity': None,
+        # Mean of 56 stars; the error is their dispersion.
+        'radial_velocity': (-20, 5, source('Evans et al. (2005), VLT-FLAMES velocities of the cluster stars', 'https://doi.org/10.1051/0004-6361:20042446')),
+        'notes': 'A young cluster 1° from Mimosa, named for the contrast between its blue supergiants and the red supergiant DU Crucis. Gaia DR3 measured the radial velocities of only 10 members (−11.7 ± 7.3 km/s), so the velocity is the mean of 56 stars with VLT spectra (Evans et al. 2005). No spectroscopic [Fe/H] is adopted.',
+        'distance': ('hunt-reffert', 'Gaia DR3 parallaxes of 629 members', HUNT_REFFERT_2023),
+        'age_myr': 14, 'age_error_myr': 2,
+        'age_method': 'Isochrone fit to its main sequence and evolved stars',
+        'age_source': source('Bonatto et al. (2006)', 'https://doi.org/10.1051/0004-6361:20065092'),
+        'notable_members': [(NAKED_EYE, 'hip-62931', 'Kappa Cru'), (NAKED_EYE, 'hip-62894', 'HD 111904')],
+        'palette': {'real': '#dce6ff', 'exaggerated': '#b4c8ff'},
+    },
+    {
         'id': 'trumpler-14',
         'name': 'Trumpler 14',
         'designations': ['Tr 14', 'Villafranca O-002'],
@@ -218,11 +237,19 @@ SOURCES = [
     {'name': 'Fanelli et al. (2022); metallicity of the red supergiants around the Double Cluster', 'url': FANELLI_2022['url']},
     {'name': 'Reyes et al. (2025); asteroseismic age of Messier 67', 'url': 'https://doi.org/10.1093/mnras/staf353'},
     {'name': 'Fritzewski et al. (2019); isochrone age of NGC 3532', 'url': 'https://doi.org/10.1051/0004-6361/201833587'},
+    {'name': 'Bonatto et al. (2006); age of the Jewel Box', 'url': 'https://doi.org/10.1051/0004-6361:20065092'},
+    {'name': 'Evans et al. (2005); radial velocity of the Jewel Box', 'url': 'https://doi.org/10.1051/0004-6361:20042446'},
+    {'name': 'Johnson et al. (2019); metallicity of Messier 14', 'url': 'https://doi.org/10.1093/mnras/stz587'},
+    {'name': 'Arellano Ferro et al. (2022); age of Messier 14', 'url': 'https://doi.org/10.1093/mnras/stac054'},
     {'name': 'Maíz Apellániz et al. (2022); Gaia EDR3 distances of Trumpler 14, Westerlund 2 and NGC 3603', 'url': 'https://doi.org/10.1051/0004-6361/202142364'},
     {'name': 'Itrich et al. (2024); age of Trumpler 14', 'url': 'https://doi.org/10.1051/0004-6361/202347380'},
     {'name': 'Baumgardt et al.; globular cluster masses, core, half-light and tidal radii and radial velocities', 'url': 'https://people.smp.uq.edu.au/HolgerBaumgardt/globular/'},
     {'name': 'Baumgardt & Vasiliev (2021); globular cluster distances', 'url': 'https://doi.org/10.1093/mnras/stab1474'},
     {'name': 'Vasiliev & Baumgardt (2021); Gaia EDR3 globular cluster proper motions', 'url': 'https://doi.org/10.1093/mnras/stab1475'},
+    {'name': 'Baumgardt, Sollima & Hilker (2020); integrated V magnitudes of the globular clusters', 'url': 'https://doi.org/10.1017/pasa.2020.38'},
+    {'name': 'Harris (1996, 2010 edition); reddening of the globular clusters', 'url': 'https://doi.org/10.1086/118116'},
+    {'name': 'Hendricks et al. (2012); dust in front of Messier 4', 'url': 'https://doi.org/10.1088/0004-6256/144/1/25'},
+    {'name': 'Massari et al. (2012); reddening of Terzan 5', 'url': 'https://doi.org/10.1088/2041-8205/755/2/L32'},
     {'name': 'Carretta et al. (2009); globular cluster metallicities', 'url': 'https://doi.org/10.1051/0004-6361/200913003'},
     {'name': 'VandenBerg et al. (2013); globular cluster ages', 'url': 'https://doi.org/10.1088/0004-637X/775/2/134'},
     {'name': 'Clontz et al. (2024); ages of Omega Centauri subgiants', 'url': 'https://arxiv.org/abs/2409.13855'},
@@ -306,6 +333,8 @@ def record(cluster: dict, rows: dict, metallicities: dict, members_available: di
         'structure_source': HUNT_REFFERT_2024,
         'radial_velocity_kms': radial_velocity[0], 'radial_velocity_error_kms': radial_velocity[1],
         'radial_velocity_source': radial_velocity[2],
+        'apparent_v': None, 'apparent_v_error': None, 'apparent_v_source': None,
+        'absolute_v': None, 'absolute_v_error': None, 'absolute_v_source': None,
         'notable_members': [{'catalog': catalog, 'id': member, 'name': name} for catalog, member, name in cluster['notable_members']],
         'palette': cluster['palette'],
         'position_source': f'Hunt & Reffert (2023) Gaia DR3 member center (l = {longitude:.2f}°, b = {latitude:.2f}°) at the {distance_source["label"]} distance',
@@ -328,6 +357,10 @@ def record(cluster: dict, rows: dict, metallicities: dict, members_available: di
 BAUMGARDT_DATABASE = source('Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)', 'https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html')
 BAUMGARDT_VASILIEV_2021 = source('Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters', 'https://doi.org/10.1093/mnras/stab1474')
 VASILIEV_BAUMGARDT_2021 = source('Vasiliev & Baumgardt (2021), Gaia EDR3 view on Galactic globular clusters', 'https://doi.org/10.1093/mnras/stab1475')
+BAUMGARDT_2020 = source('Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry', 'https://doi.org/10.1017/pasa.2020.38')
+HARRIS_2010 = source('Harris (1996, 2010 edition)', 'https://doi.org/10.1086/118116')
+# A_V / E(B-V) of standard Milky Way dust.
+STANDARD_DUST_RATIO = 3.1
 CARRETTA_2009 = source('Carretta et al. (2009), a new metallicity scale for globular clusters', 'https://doi.org/10.1051/0004-6361/200913003')
 VANDENBERG_2013 = source('VandenBerg et al. (2013), ages of 55 globular clusters', 'https://doi.org/10.1088/0004-637X/775/2/134')
 VANDENBERG_METHODS = {
@@ -359,6 +392,8 @@ GLOBULARS = [
         'id': 'messier-4', 'name': 'Messier 4', 'row': 'NGC 6121', 'metallicity_row': 'NGC6121', 'age_row': '6121',
         'designations': ['M4', 'NGC 6121', 'Spider Globular Cluster'], 'constellation': 'Scorpius',
         'notes': 'The nearest globular cluster, 1.3° west of Antares. The pulsar PSR B1620-26, orbited by a white dwarf and a planet, lies just outside its core.',
+        # E(B-V) = 0.37 ± 0.01 with A_V / E(B-V) = 3.76 ± 0.07: the dust in front of it is not standard.
+        'extinction_v': (1.39, 0.05, source('Hendricks et al. (2012)', 'https://doi.org/10.1088/0004-6256/144/1/25')),
         'notable_members': [(COMPACT, 'psr-j1623m2631', 'PSR B1620-26')], 'palette': GLOBULAR_PALETTE,
     },
     {
@@ -387,12 +422,92 @@ GLOBULARS = [
         'age_myr': 12500, 'age_error_myr': 500,
         'age_method': 'Isochrone fit to the older of two main-sequence turnoffs in Webb and Hubble photometry',
         'age_source': source('Zullo et al. (2026)', 'https://doi.org/10.1051/0004-6361/202659349'),
+        # Average E(B-V) = 2.38 with standard dust; its patchy dust runs from 2.15 to 2.82, so 10 percent is assumed.
+        'extinction_v': (7.38, 0.74, source('average reddening quoted by Massari et al. (2012)', 'https://doi.org/10.1088/2041-8205/755/2/L32')),
         'notable_members': [(COMPACT, 'psr-j1748m2446ad', 'PSR J1748-2446ad')], 'palette': METAL_RICH_GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'messier-3', 'name': 'Messier 3', 'row': 'NGC 5272', 'metallicity_row': 'NGC5272', 'age_row': '5272',
+        'designations': ['M3', 'NGC 5272'], 'constellation': 'Canes Venatici',
+        'notes': 'One of the richest globular clusters of the northern sky, with more known variable stars than any other.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'messier-5', 'name': 'Messier 5', 'row': 'NGC 5904', 'metallicity_row': 'NGC5904', 'age_row': '5904',
+        'designations': ['M5', 'NGC 5904'], 'constellation': 'Serpens',
+        'notes': 'A bright, old globular cluster 22′ from the star 5 Serpentis, which lies in front of it. It holds seven known pulsars.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'messier-12', 'name': 'Messier 12', 'row': 'NGC 6218', 'metallicity_row': 'NGC6218', 'age_row': '6218',
+        'designations': ['M12', 'NGC 6218'], 'constellation': 'Ophiuchus',
+        'notes': 'A loose globular cluster, unusually poor in low-mass stars, which the Milky Way’s tides have stripped away.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'messier-14', 'name': 'Messier 14', 'row': 'NGC 6402', 
+        # The mean of 41 red giants; the error is their dispersion.
+        'metallicity': (-1.13, 0.05, source('Johnson et al. (2019), 41 red giants', 'https://doi.org/10.1093/mnras/stz587')),
+        'age_myr': 12500, 'age_error_myr': 500,
+        'age_method': 'Isochrones of 12 to 13 billion years compared with its color–magnitude diagram; the ± is their range',
+        'age_source': source('Arellano Ferro et al. (2022)', 'https://doi.org/10.1093/mnras/stac054'),
+        'center': 'Shawl & White (1986)',
+        'designations': ['M14', 'NGC 6402'], 'constellation': 'Ophiuchus',
+        'notes': 'A massive globular cluster dimmed by nearly two magnitudes of dust. [Fe/H] is the mean of 41 red giants with high-resolution spectra (Johnson et al. 2019); the Carretta et al. (2009) scale gives −1.39 from older data.',
+        'notable_members': [], 'palette': METAL_RICH_GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'messier-68', 'name': 'Messier 68', 'row': 'NGC 4590', 'metallicity_row': 'NGC4590', 'age_row': '4590',
+        'designations': ['M68', 'NGC 4590'], 'constellation': 'Hydra',
+        'notes': 'One of the most metal-poor globular clusters. A stream of its lost stars is called Fjörm.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'messier-92', 'name': 'Messier 92', 'row': 'NGC 6341', 'metallicity_row': 'NGC6341', 'age_row': '6341',
+        'designations': ['M92', 'NGC 6341'], 'constellation': 'Hercules',
+        'notes': 'One of the oldest and most metal-poor globular clusters of the Milky Way, trailed by a stream of its lost stars.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'messier-107', 'name': 'Messier 107', 'row': 'NGC 6171', 'metallicity_row': 'NGC6171', 'age_row': '6171',
+        'designations': ['M107', 'NGC 6171', 'Crucifix Cluster'], 'constellation': 'Ophiuchus',
+        'notes': 'A loose globular cluster 2.5° from Zeta Ophiuchi, kept inside the inner Milky Way by its orbit.',
+        'notable_members': [], 'palette': METAL_RICH_GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'ngc-2808', 'name': 'NGC 2808', 'row': 'NGC 2808', 'metallicity_row': 'NGC2808', 'age_row': '2808',
+        'designations': ['Melotte 95'], 'constellation': 'Carina',
+        'notes': 'One of the most massive globular clusters of the Milky Way, with several generations of stars that differ in helium. [Fe/H] is a mean over them.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'ngc-3201', 'name': 'NGC 3201', 'row': 'NGC 3201', 'metallicity_row': 'NGC3201', 'age_row': '3201',
+        'designations': ['Caldwell 79', 'Melotte 99'], 'constellation': 'Vela',
+        'notes': 'A loose globular cluster with a very high radial velocity. Two of its stars orbit unseen black holes.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'ngc-4833', 'name': 'NGC 4833', 'row': 'NGC 4833', 'metallicity_row': 'NGC4833', 'age_row': '4833',
+        'designations': ['Caldwell 105'], 'constellation': 'Musca',
+        'notes': 'A metal-poor globular cluster partly hidden by dust in the direction of the Coalsack.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'ngc-6397', 'name': 'NGC 6397', 'row': 'NGC 6397', 'metallicity_row': 'NGC6397', 'age_row': '6397',
+        'designations': ['Caldwell 86'], 'constellation': 'Ara',
+        'notes': 'The second-nearest globular cluster after Messier 4. Its core has collapsed.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+    },
+    {
+        'id': 'ngc-6752', 'name': 'NGC 6752', 'row': 'NGC 6752', 'metallicity_row': 'NGC6752', 'age_row': '6752',
+        'designations': ['Caldwell 93', 'Great Peacock Globular'], 'constellation': 'Pavo',
+        'notes': 'One of the brightest globular clusters in the sky, with a collapsed core.',
+        'notable_members': [], 'palette': GLOBULAR_PALETTE,
     },
 ]
 
 
-def globular_record(cluster: dict, rows: dict, metallicities: dict, ages: dict, members_available: dict[str, set[str]]) -> dict:
+def globular_record(cluster: dict, rows: dict, metallicities: dict, ages: dict, reddenings: dict, members_available: dict[str, set[str]]) -> dict:
     row = rows[cluster['row']]
     number = lambda key: float(row[key])
     ra, dec = number('RA_ICRS'), number('DE_ICRS')
@@ -408,6 +523,15 @@ def globular_record(cluster: dict, rows: dict, metallicities: dict, ages: dict, 
         age_myr, age_error, age_method, age_source = round(float(age['Age_Gyr']) * 1000), round(float(age['e_Age_Gyr']) * 1000), VANDENBERG_METHODS[age['Method']], VANDENBERG_2013
     else:
         age_myr, age_error, age_method, age_source = cluster['age_myr'], cluster['age_error_myr'], cluster['age_method'], cluster['age_source']
+    apparent_v, apparent_error = number('Vmag'), number('e_Vmag')
+    if 'extinction_v' in cluster:
+        extinction, extinction_error, extinction_source = cluster['extinction_v']
+    else:
+        # Harris gives his reddenings to 10 percent, and to no better than 0.01 mag.
+        reddening = float(reddenings[cluster['row']]['E(B-V)'])
+        extinction, extinction_error, extinction_source = STANDARD_DUST_RATIO * reddening, STANDARD_DUST_RATIO * max(0.1 * reddening, 0.01), HARRIS_2010
+    absolute_v = round(apparent_v - 5 * math.log10(distance_pc / 10) - extinction, 2)
+    absolute_error = round(math.hypot(apparent_error, 5 / math.log(10) * distance_error / distance_pc, extinction_error), 2)
     missing = [f'{catalog}/{member}' for catalog, member, _ in cluster['notable_members'] if member not in members_available[catalog]]
     if missing:
         raise SystemExit(f'{cluster["id"]}: notable members missing from their catalogs: {", ".join(missing)}')
@@ -423,9 +547,12 @@ def globular_record(cluster: dict, rows: dict, metallicities: dict, ages: dict, 
         'half_member_radius_pc': number('rhl_pc'), 'core_radius_pc': number('rc_pc'), 'tidal_radius_pc': number('rt_pc'),
         'structure_source': BAUMGARDT_DATABASE,
         'radial_velocity_kms': number('RV'), 'radial_velocity_error_kms': number('e_RV'), 'radial_velocity_source': BAUMGARDT_DATABASE,
+        'apparent_v': apparent_v, 'apparent_v_error': apparent_error, 'apparent_v_source': BAUMGARDT_2020,
+        'absolute_v': absolute_v, 'absolute_v_error': absolute_error,
+        'absolute_v_source': source(f'Apparent magnitude at the adopted distance, less {extinction:.2f} mag of dust: {extinction_source["label"]}', extinction_source['url']),
         'notable_members': [{'catalog': catalog, 'id': member, 'name': name} for catalog, member, name in cluster['notable_members']],
         'palette': cluster['palette'],
-        'position_source': f'Cluster center {"of Lanzoni et al. (2010)" if cluster["row"] == "Ter 5" else "of Goldsbury et al. (2010)"} at the Baumgardt & Vasiliev (2021) distance',
+        'position_source': f'Cluster center of {"Lanzoni et al. (2010)" if cluster["row"] == "Ter 5" else cluster.get("center", "Goldsbury et al. (2010)")} at the Baumgardt & Vasiliev (2021) distance',
         'model_note': 'The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative.',
     }
     return {
@@ -572,6 +699,8 @@ def super_record(cluster: dict, rows: dict, members_available: dict[str, set[str
         'half_member_radius_pc': float(row['reff_pc']), 'core_radius_pc': core, 'tidal_radius_pc': None,
         'structure_source': source(f'Portegies Zwart, McMillan & Gieles (2010), photometric log M = {log_mass:.2f}', PORTEGIES_ZWART_2010['url']),
         'radial_velocity_kms': None, 'radial_velocity_error_kms': None, 'radial_velocity_source': None,
+        'apparent_v': None, 'apparent_v_error': None, 'apparent_v_source': None,
+        'absolute_v': None, 'absolute_v_error': None, 'absolute_v_source': None,
         'notable_members': [{'catalog': catalog, 'id': member, 'name': name} for catalog, member, name in cluster['notable_members']],
         'palette': cluster['palette'],
         'position_source': f'{SIMBAD_CENTER} at the {distance_source["label"]} distance',
@@ -599,9 +728,10 @@ def files() -> dict[str, str]:
     globular_rows = read_tsv('baumgardt-globular-clusters.tsv', 'Cluster')
     globular_metallicities = read_tsv('carretta-2009.tsv', 'Cluster')
     ages = read_tsv('vandenberg-2013.tsv', 'NGC')
+    reddenings = read_tsv('harris-2010.tsv', 'Cluster')
     young_rows = read_tsv('portegies-zwart-2010.tsv', 'Name')
     objects = [record(cluster, rows, metallicities, members_available) for cluster in CLUSTERS] + [
-        globular_record(cluster, globular_rows, globular_metallicities, ages, members_available) for cluster in GLOBULARS] + [
+        globular_record(cluster, globular_rows, globular_metallicities, ages, reddenings, members_available) for cluster in GLOBULARS] + [
         super_record(cluster, young_rows, members_available) for cluster in SUPER_STAR_CLUSTERS]
     manifest = {
         'schemaVersion': 1,
@@ -612,8 +742,8 @@ def files() -> dict[str, str]:
         'objectCount': len(objects),
         'counts': {kind: sum(row['type'] == kind for row in objects) for kind in ('open_cluster', 'globular_cluster', 'super_star_cluster')},
         'sources': SOURCES,
-        'cutoffPolicy': 'Reviewed landmark open clusters: the Hyades, the Pleiades, the Beehive Cluster, the two halves of the Double Cluster, Messier 67, NGC 3532 and Trumpler 14; further open clusters follow from the Hunt & Reffert (2024) census. Reviewed landmark globular clusters: Omega Centauri, 47 Tucanae, Messier 4, Messier 13, Messier 22, Messier 15 and Terzan 5; further globular clusters follow from Baumgardt’s database. Super star clusters: the young massive clusters of Portegies Zwart et al. (2010) of at least 10^4 M☉ that are not open clusters of the app (h and χ Persei, Trumpler 14) or Galactic-center candidates without a dedicated record ([DBS2003] 179), and R136.',
-        'snapshot': 'J2000 Galactic frame; values reviewed 2026-11-18, super star clusters and Trumpler 14 on 2026-11-19.',
+        'cutoffPolicy': 'Reviewed landmark open clusters: the Hyades, the Pleiades, the Beehive Cluster, the two halves of the Double Cluster, Messier 67, NGC 3532, the Jewel Box and Trumpler 14; further open clusters follow from the Hunt & Reffert (2024) census. Reviewed landmark globular clusters: Omega Centauri, 47 Tucanae, Messier 4, Messier 13, Messier 22, Messier 15, Terzan 5, Messier 3, 5, 12, 14, 68, 92 and 107, NGC 2808, NGC 3201, NGC 4833, NGC 6397 and NGC 6752; further globular clusters follow from Baumgardt’s database. Super star clusters: the young massive clusters of Portegies Zwart et al. (2010) of at least 10^4 M☉ that are not open clusters of the app (h and χ Persei, Trumpler 14) or Galactic-center candidates without a dedicated record ([DBS2003] 179), and R136.',
+        'snapshot': 'J2000 Galactic frame; values reviewed 2026-11-18, super star clusters and Trumpler 14 on 2026-11-19, globular cluster magnitudes, the Jewel Box and twelve more globular clusters on 2026-12-26.',
     }
     dump = lambda value: json.dumps(value, indent=2, ensure_ascii=False) + '\n'
     return {

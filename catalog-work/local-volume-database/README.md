@@ -33,3 +33,14 @@ M49, M58, M59, M60, M61, M85, M88, M89, M90, M91, M98, M99, M105 and M109 are no
 - M88 takes the distance of the Virgo Cluster, 16.5 ± 1.6 Mpc ([Mei et al. 2007](https://doi.org/10.1086/509598)), because its rotation distances disagree (14 and 19 Mpc).
 
 M102 is left out: astronomers disagree about which galaxy Messier meant.
+
+## Spindle and Antennae Galaxies
+
+Added on 2026-12-26 without a database row of their own.
+
+- NGC 3115 takes 10.2 ± 0.54 Mpc from its red giants ([Peacock et al. 2015](https://arxiv.org/abs/1412.2752), statistical and systematic errors combined). The database has 9.68 Mpc from surface brightness fluctuations (Tonry et al. 2001); its velocity, 681 ± 6 km/s (Wegner et al. 2003), is adopted.
+- NGC 4038 and NGC 4039 share one record. Distance 20.92 ± 1.12 Mpc from Cepheids (modulus 31.603 ± 0.116, [Riess et al. 2022](https://doi.org/10.3847/2041-8213/ac5c5b)), velocity from RC3. RC3 has no color for NGC 4039, so the pair's V = 9.59 ± 0.16 uses that of NGC 4038.
+
+## Apparent magnitudes
+
+The database's `apparent_magnitude_v` is corrected for the Milky Way's dust, so it is not what the sky shows. `scripts/author-galaxies.py` ships RC3's total V magnitude as observed. Sixteen dwarfs and NGC 6744 have none; for them the database value gets the dust in front of it back (Schlafly & Finkbeiner 2011, from IRSA). Four galaxies ship without one: the Milky Way, NGC 3109, IC 342 and NGC 4945. For the last two, the database value would imply B − V of about 1.8, far redder than such spirals are.

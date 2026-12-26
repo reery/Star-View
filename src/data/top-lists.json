@@ -10407,6 +10407,21 @@
      }
     },
     {
+     "name": "Spindle Galaxy",
+     "value": 21360,
+     "distance_pc": 10200000.0,
+     "fields": [
+      "Lenticular galaxy",
+      "−21.27"
+     ],
+     "constellation": "Sextans",
+     "object": {
+      "catalog": "galaxies",
+      "id": "spindle-galaxy",
+      "designation": null
+     }
+    },
+    {
      "name": "Messier 105",
      "value": 17390,
      "distance_pc": 11070000.0,
@@ -10677,6 +10692,21 @@
      }
     },
     {
+     "name": "Antennae Galaxies",
+     "value": 121700,
+     "distance_pc": 20920000.0,
+     "fields": [
+      "Merging peculiar galaxies",
+      "−22.14"
+     ],
+     "constellation": "Corvus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "antennae-galaxies",
+      "designation": null
+     }
+    },
+    {
      "name": "Messier 109",
      "value": 55730,
      "distance_pc": 25200000.0,
@@ -10690,6 +10720,585 @@
       "id": "messier-109",
       "designation": null
      }
+    }
+   ]
+  },
+  {
+   "id": "star-clusters",
+   "title": "Star clusters",
+   "description": "Every star cluster in Star View, nearest first: open clusters such as the Pleiades, ancient globular clusters and massive young super star clusters.",
+   "method": "From Star View’s star-cluster overlay, nearest first. Masses of open and globular clusters count the stars within the tidal radius; those of super star clusters are estimated from their light. Apparent magnitudes are integrated V magnitudes.",
+   "groups": [
+    {
+     "title": "Open clusters",
+     "metric": "Mass",
+     "unit": "M☉",
+     "order": "distance",
+     "columns": [
+      "Age"
+     ],
+     "entries": [
+      {
+       "name": "Hyades",
+       "value": 193,
+       "distance_pc": 47.19,
+       "fields": [
+        "650 million yr"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "hyades",
+        "designation": null
+       }
+      },
+      {
+       "name": "Pleiades",
+       "value": 947,
+       "distance_pc": 135.7,
+       "fields": [
+        "125 million yr"
+       ],
+       "constellation": "Taurus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "pleiades",
+        "designation": null
+       }
+      },
+      {
+       "name": "Beehive Cluster",
+       "value": 945,
+       "distance_pc": 183.5,
+       "fields": [
+        "670 million yr"
+       ],
+       "constellation": "Cancer",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "beehive-cluster",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 3532",
+       "value": 4875,
+       "distance_pc": 471.9,
+       "fields": [
+        "300 million yr"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-3532",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 67",
+       "value": 2779,
+       "distance_pc": 837.3,
+       "fields": [
+        "3.95 billion yr"
+       ],
+       "constellation": "Cancer",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-67",
+        "designation": null
+       }
+      },
+      {
+       "name": "Jewel Box",
+       "value": 3926,
+       "distance_pc": 1978.0,
+       "fields": [
+        "14 million yr"
+       ],
+       "constellation": "Crux",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "jewel-box",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 869",
+       "value": 2402,
+       "distance_pc": 2280.0,
+       "fields": [
+        "14 million yr"
+       ],
+       "constellation": "Perseus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-869",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 884",
+       "value": 1656,
+       "distance_pc": 2293.0,
+       "fields": [
+        "14 million yr"
+       ],
+       "constellation": "Perseus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-884",
+        "designation": null
+       }
+      },
+      {
+       "name": "Trumpler 14",
+       "value": 892,
+       "distance_pc": 2363.0,
+       "fields": [
+        "1 million yr"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "trumpler-14",
+        "designation": null
+       }
+      }
+     ]
+    },
+    {
+     "title": "Globular clusters",
+     "metric": "Mass",
+     "unit": "M☉",
+     "order": "distance",
+     "columns": [
+      "Age",
+      "App. mag. (V)"
+     ],
+     "entries": [
+      {
+       "name": "Messier 4",
+       "value": 90400,
+       "distance_pc": 1850.0,
+       "fields": [
+        "11.5 billion yr",
+        "5.65"
+       ],
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-4",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 6397",
+       "value": 82400,
+       "distance_pc": 2480.0,
+       "fields": [
+        "13 billion yr",
+        "5.45"
+       ],
+       "constellation": "Ara",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-6397",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 22",
+       "value": 470000,
+       "distance_pc": 3300.0,
+       "fields": [
+        "12.5 billion yr",
+        "5.06"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-22",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 6752",
+       "value": 261000,
+       "distance_pc": 4120.0,
+       "fields": [
+        "12.5 billion yr",
+        "5.35"
+       ],
+       "constellation": "Pavo",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-6752",
+        "designation": null
+       }
+      },
+      {
+       "name": "47 Tucanae",
+       "value": 853000,
+       "distance_pc": 4520.0,
+       "fields": [
+        "11.8 billion yr",
+        "4.08"
+       ],
+       "constellation": "Tucana",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "47-tucanae",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 3201",
+       "value": 193000,
+       "distance_pc": 4740.0,
+       "fields": [
+        "11.5 billion yr",
+        "6.77"
+       ],
+       "constellation": "Vela",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-3201",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 12",
+       "value": 106000,
+       "distance_pc": 5110.0,
+       "fields": [
+        "13 billion yr",
+        "7.09"
+       ],
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-12",
+        "designation": null
+       }
+      },
+      {
+       "name": "Omega Centauri",
+       "value": 3940000,
+       "distance_pc": 5430.0,
+       "fields": [
+        "12.1 billion yr",
+        "3.50"
+       ],
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "omega-centauri",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 107",
+       "value": 61200,
+       "distance_pc": 5630.0,
+       "fields": [
+        "12 billion yr",
+        "8.28"
+       ],
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-107",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 4833",
+       "value": 186000,
+       "distance_pc": 6480.0,
+       "fields": [
+        "12.5 billion yr",
+        "7.19"
+       ],
+       "constellation": "Musca",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-4833",
+        "designation": null
+       }
+      },
+      {
+       "name": "Terzan 5",
+       "value": 1090000,
+       "distance_pc": 6620.0,
+       "fields": [
+        "12.5 billion yr",
+        "12.36"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "terzan-5",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 13",
+       "value": 484000,
+       "distance_pc": 7420.0,
+       "fields": [
+        "12 billion yr",
+        "5.81"
+       ],
+       "constellation": "Hercules",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-13",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 5",
+       "value": 392000,
+       "distance_pc": 7480.0,
+       "fields": [
+        "11.5 billion yr",
+        "5.95"
+       ],
+       "constellation": "Serpens",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-5",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 92",
+       "value": 273000,
+       "distance_pc": 8500.0,
+       "fields": [
+        "12.8 billion yr",
+        "6.51"
+       ],
+       "constellation": "Hercules",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-92",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 14",
+       "value": 595000,
+       "distance_pc": 9140.0,
+       "fields": [
+        "12.5 billion yr",
+        "7.87"
+       ],
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-14",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 2808",
+       "value": 791000,
+       "distance_pc": 10060.0,
+       "fields": [
+        "11 billion yr",
+        "6.13"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-2808",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 3",
+       "value": 409000,
+       "distance_pc": 10180.0,
+       "fields": [
+        "11.8 billion yr",
+        "6.39"
+       ],
+       "constellation": "Canes Venatici",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-3",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 68",
+       "value": 128000,
+       "distance_pc": 10400.0,
+       "fields": [
+        "12 billion yr",
+        "7.99"
+       ],
+       "constellation": "Hydra",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-68",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 15",
+       "value": 518000,
+       "distance_pc": 10710.0,
+       "fields": [
+        "12.8 billion yr",
+        "6.28"
+       ],
+       "constellation": "Pegasus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-15",
+        "designation": null
+       }
+      }
+     ]
+    },
+    {
+     "title": "Super star clusters",
+     "metric": "Mass",
+     "unit": "M☉",
+     "order": "distance",
+     "columns": [
+      "Age"
+     ],
+     "entries": [
+      {
+       "name": "Westerlund 1",
+       "value": 32000,
+       "distance_pc": 4230.0,
+       "fields": [
+        "3.5 million yr"
+       ],
+       "constellation": "Ara",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "westerlund-1",
+        "designation": null
+       }
+      },
+      {
+       "name": "Westerlund 2",
+       "value": 10000,
+       "distance_pc": 4440.0,
+       "fields": [
+        "2 million yr"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "westerlund-2",
+        "designation": null
+       }
+      },
+      {
+       "name": "Stephenson 2",
+       "value": 40000,
+       "distance_pc": 5800.0,
+       "fields": [
+        "17 million yr"
+       ],
+       "constellation": "Scutum",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "stephenson-2",
+        "designation": null
+       }
+      },
+      {
+       "name": "RSGC3",
+       "value": 32000,
+       "distance_pc": 6000.0,
+       "fields": [
+        "18 million yr"
+       ],
+       "constellation": "Aquila",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "rsgc-3",
+        "designation": null
+       }
+      },
+      {
+       "name": "RSGC1",
+       "value": 32000,
+       "distance_pc": 6600.0,
+       "fields": [
+        "12 million yr"
+       ],
+       "constellation": "Scutum",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "rsgc-1",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 3603",
+       "value": 13000,
+       "distance_pc": 7130.0,
+       "fields": [
+        "2 million yr"
+       ],
+       "constellation": "Carina",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-3603",
+        "designation": null
+       }
+      },
+      {
+       "name": "Quintuplet Cluster",
+       "value": 10000,
+       "distance_pc": 8277.0,
+       "fields": [
+        "4 million yr"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "quintuplet-cluster",
+        "designation": null
+       }
+      },
+      {
+       "name": "Arches Cluster",
+       "value": 20000,
+       "distance_pc": 8277.0,
+       "fields": [
+        "2 million yr"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "arches-cluster",
+        "designation": null
+       }
+      },
+      {
+       "name": "R136",
+       "value": 60000,
+       "distance_pc": 49590.0,
+       "fields": [
+        "1.5 million yr"
+       ],
+       "constellation": "Dorado",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "r136",
+        "designation": null
+       }
+      }
+     ]
     }
    ]
   }

@@ -170,6 +170,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 0.4,
+          "error": 0.06,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "NED J2000 center (l = 280.47°, b = -32.89°) at the Pietrzyński et al. (2019) distance",
         "model_note": "An inclined disk with the off-center bar, one dominant spiral arm and the Tarantula Nebula; the northeast side is nearer."
       }
@@ -248,6 +256,14 @@
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
             "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 2.25,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
         "position_source": "NED J2000 center (l = 302.80°, b = -44.30°) at the Graczyk et al. (2020) distance",
@@ -331,6 +347,14 @@
             "url": "https://arxiv.org/abs/astro-ph/0305042"
           }
         },
+        "apparent_v": {
+          "value": 3.44,
+          "error": 0.03,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "NED J2000 center (l = 121.17°, b = -21.57°) at the Li et al. (2021) distance",
         "model_note": "A disk tilted 77° to face-on, with its long axis at position angle 38°, a large bulge, the star-forming ring and dust lanes on the nearer northwest side."
       }
@@ -412,6 +436,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 5.72,
+          "error": 0.04,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "NED J2000 center (l = 133.61°, b = -31.33°) at the Breuval et al. (2023) distance",
         "model_note": "A loosely wound, patchy spiral tilted 54° to face-on, with its long axis at position angle 22°, a small nucleus and NGC 604."
       }
@@ -484,6 +516,14 @@
           "error_v": 0.3,
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 4.0,
+          "error": 0.3,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
@@ -581,6 +621,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 7.4,
+          "error": 0.2,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 825.2,
           "ellipticity": 0.29,
@@ -672,6 +720,14 @@
           "error_v": 0.14,
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 8.9,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
@@ -771,6 +827,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 10.8,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 257.1,
           "ellipticity": 0.266,
@@ -864,6 +928,14 @@
           "error_v": 0.05,
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 10.5,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
@@ -961,6 +1033,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 10.9,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 310.2,
           "ellipticity": 0.36,
@@ -1052,6 +1132,14 @@
           "error_v": 0.06,
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 11.1,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
@@ -1151,6 +1239,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 10.3,
+          "error": 0.3,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 274.2,
           "ellipticity": 0.3,
@@ -1247,6 +1343,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 12.2,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 153.2,
           "ellipticity": 0.07,
@@ -1330,6 +1434,14 @@
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
             "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 8.08,
+          "error": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
         "spheroid": {
@@ -1416,6 +1528,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 8.07,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 597.9,
           "ellipticity": 0.43,
@@ -1497,6 +1617,14 @@
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
             "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 9.18,
+          "error": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
         "spheroid": {
@@ -1581,6 +1709,14 @@
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
             "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 9.52,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
         "spheroid": {
@@ -1670,6 +1806,14 @@
           "feh": -1.49,
           "feh_error": 0.04
         },
+        "apparent_v": {
+          "value": 13.2,
+          "error": 0.4,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 289.3,
           "ellipticity": 0.3,
@@ -1755,6 +1899,14 @@
           "feh": -1.9,
           "feh_error": 0.04
         },
+        "apparent_v": {
+          "value": 11.1,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 3779.1,
           "ellipticity": 0.6,
@@ -1839,6 +1991,14 @@
           },
           "feh": -2.16,
           "feh_error": 0.04
+        },
+        "apparent_v": {
+          "value": 12.2,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
         },
         "spheroid": {
           "half_light_radius_pc": 1058.0,
@@ -1932,6 +2092,14 @@
           "feh": -1.05,
           "feh_error": 0.01
         },
+        "apparent_v": {
+          "value": 8.7,
+          "error": 0.2,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 25.35°, b = -18.39°) at the Higgs et al. (2021) distance",
         "model_note": "A short bar of blue stars with bright hydrogen bubbles across its northern end. Illustrative disk at position angle 10°, inclined 35°."
       }
@@ -2010,6 +2178,14 @@
           "half_light_radius_pc": 592.9,
           "surface_brightness_v": 22.28,
           "hi_mass_solar": 46800000.0
+        },
+        "apparent_v": {
+          "value": 10.38,
+          "error": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
         },
         "position_source": "Local Volume Database J2000 center (l = 118.97°, b = -3.34°) at the McQuinn et al. (2017) distance",
         "model_note": "Compact knots of hot stars behind patchy dust in the nearest known starburst. Illustrative disk at position angle 129°, inclined 35°."
@@ -2091,6 +2267,14 @@
           "hi_mass_solar": 61700000.0,
           "feh": -1.19,
           "feh_error": 0.01
+        },
+        "apparent_v": {
+          "value": 9.21,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
         },
         "position_source": "Local Volume Database J2000 center (l = 129.74°, b = -60.58°) at the Savino et al. (2022) distance",
         "model_note": "An unusually clear view of young stars and gas shells in a dust-poor dwarf. Illustrative disk at position angle 50°, inclined 30°."
@@ -2175,6 +2359,14 @@
           "feh": -1.28,
           "feh_error": 0.02
         },
+        "apparent_v": {
+          "value": 10.59,
+          "error": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 75.86°, b = -73.62°) at the Yan et al. (2025) distance",
         "model_note": "A long, isolated dwarf with young stars concentrated on one side. Illustrative disk at position angle 177°, inclined 65°."
       }
@@ -2257,6 +2449,14 @@
           "hi_mass_solar": 11000000.0,
           "feh": -1.6,
           "feh_error": 0.03
+        },
+        "apparent_v": {
+          "value": 12.59,
+          "error": 0.2,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
         },
         "position_source": "Local Volume Database J2000 center (l = 196.90°, b = 52.42°) at the Dolphin et al. (2002) distance",
         "model_note": "An isolated dwarf that formed most of its stars late. Illustrative disk at position angle 116°, inclined 52°."
@@ -2342,6 +2542,14 @@
           "hi_mass_solar": 398000.0,
           "feh": -1.74,
           "feh_error": 0.04
+        },
+        "apparent_v": {
+          "value": 15.2,
+          "error": 0.5,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
         },
         "spheroid": {
           "half_light_radius_pc": 167.0,
@@ -2436,6 +2644,14 @@
           },
           "feh": -2.52,
           "feh_error": 0.1
+        },
+        "apparent_v": {
+          "value": 15.6,
+          "error": 0.7,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
         },
         "spheroid": {
           "half_light_radius_pc": 24.1,
@@ -2532,6 +2748,14 @@
           "feh": -2.65,
           "feh_error": 0.07
         },
+        "apparent_v": {
+          "value": 14.4,
+          "error": 0.1,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 58.0,
           "ellipticity": 0.6,
@@ -2621,6 +2845,14 @@
           "surface_brightness_v": 22.11,
           "hi_mass_solar": 1780000000.0
         },
+        "apparent_v": {
+          "value": 8.13,
+          "error": 0.06,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 299.21°, b = -79.42°) at the Tully et al. (2009) distance",
         "model_note": "A small nucleus surrounded by loose, patchy arms traced by glowing gas. Illustrative disk at position angle 111°, inclined 43°."
       }
@@ -2700,6 +2932,14 @@
           "surface_brightness_v": 20.43,
           "hi_mass_solar": 1350000000.0
         },
+        "apparent_v": {
+          "value": 7.87,
+          "error": 0.06,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 332.88°, b = -75.73°) at the McConnachie (2012) distance",
         "model_note": "A nearly edge-on relative in shape to the Large Magellanic Cloud. Illustrative disk at position angle 101°, inclined 82°."
       }
@@ -2776,6 +3016,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           },
           "hi_mass_solar": 200000000.0
+        },
+        "apparent_v": {
+          "value": 11.03,
+          "error": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
         },
         "position_source": "Local Volume Database J2000 center (l = 143.68°, b = 11.24°) at the Tully et al. (2009) distance",
         "model_note": "Massive young star clusters drive gas out of this dwarf. Illustrative disk at position angle 119°, inclined 58°."
@@ -2866,6 +3114,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 6.94,
+          "error": 0.03,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 142.09°, b = 40.90°) at the Newman et al. (2024) distance",
         "model_note": "Two long spiral arms curl around a bright central bulge near Messier 82. Illustrative disk at position angle 157°, inclined 59°."
       }
@@ -2944,6 +3200,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           },
           "hi_mass_solar": 933000000.0
+        },
+        "apparent_v": {
+          "value": 8.41,
+          "error": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
         },
         "position_source": "Local Volume Database J2000 center (l = 141.40°, b = 40.57°) at the Tully et al. (2009) distance",
         "model_note": "A wind of glowing gas escapes above and below the dusty disk. Illustrative disk at position angle 66°, inclined 80°."
@@ -3032,6 +3296,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 6.84,
+          "error": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 309.52°, b = 19.42°) at the Tully et al. (2009) distance",
         "model_note": "A warped band of dust crosses a bright spheroid with jets from its active nucleus. Illustrative disk at position angle 125°, inclined 75°."
       }
@@ -3110,6 +3382,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           },
           "hi_mass_solar": 1910000000.0
+        },
+        "apparent_v": {
+          "value": 7.19,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
         },
         "position_source": "Local Volume Database J2000 center (l = 97.37°, b = -87.96°) at the Radburn-Smith et al. (2011) distance",
         "model_note": "A steeply tilted spiral with a dusty central starburst and a galactic wind. Illustrative disk at position angle 53°, inclined 78°."
@@ -3266,6 +3546,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 8.46,
+          "error": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 150.57°, b = 29.19°) at the Tully et al. (2009) distance",
         "model_note": "Short, patchy arms full of star-forming regions. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 124°, inclined 63°. Its thickness and finest detail are illustrative."
       }
@@ -3344,6 +3632,14 @@
           "error_v": 0.1,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.52,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -3426,6 +3722,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 8.24,
+          "error": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 123.36°, b = 76.01°) at the Tully et al. (2009) distance",
         "model_note": "A ring of newborn stars surrounds its bright center. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 116°, inclined 41°. Its thickness and finest detail are illustrative."
       }
@@ -3501,6 +3805,14 @@
           "error_v": 0.05,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 7.54,
+          "error": 0.04,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -3583,6 +3895,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 7.86,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 102.04°, b = 59.77°) at the Tully et al. (2009) distance",
         "model_note": "A large, lopsided spiral seen almost face-on. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 39°, inclined 18°. Its thickness and finest detail are illustrative."
       }
@@ -3658,6 +3978,14 @@
           "error_v": 0.16,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.19,
+          "error": 0.16,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -3741,6 +4069,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 8.36,
+          "error": 0.06,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 104.85°, b = 68.56°) at the Csörnyei et al. (2023) distance",
         "model_note": "Two bold spiral arms, one reaching toward the companion NGC 5195. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 172°, inclined 22°. Its thickness and finest detail are illustrative."
       }
@@ -3815,6 +4151,14 @@
           "error_v": 0.11,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.55,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -3906,6 +4250,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 8.41,
+          "error": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 138.32°, b = 68.84°) at the Reid, Pesce & Riess (2019) distance",
         "model_note": "Two extra arms of hot gas cross its normal spiral arms. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 150°, inclined 72°. Its thickness and finest detail are illustrative."
       }
@@ -3981,6 +4333,14 @@
           "error_v": 0.17,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.81,
+          "error": 0.11,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -4063,6 +4423,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 8.59,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 106.00°, b = 74.29°) at the Tully et al. (2009) distance",
         "model_note": "Many short, patchy arm segments wind around a bright center. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 102°, inclined 59°. Its thickness and finest detail are illustrative."
       }
@@ -4137,6 +4505,14 @@
           "error_v": null,
           "source": {
             "label": "Pace (2025), Local Volume Database v1.1.2",
+            "url": "https://doi.org/10.33232/001c.144859"
+          }
+        },
+        "apparent_v": {
+          "value": 8.4,
+          "error": null,
+          "source": {
+            "label": "Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back",
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
@@ -4228,6 +4604,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 8,
+          "error": 0.06,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 298.46°, b = 51.15°) at the McQuinn et al. (2016) distance",
         "model_note": "A ring of dust circles a huge, bright bulge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 90°, inclined 84°. Seen from the side, its pattern along the line of sight is illustrative."
       }
@@ -4304,6 +4688,14 @@
           "error_v": 0.11,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.39,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -4385,6 +4777,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.93,
+          "error": 0.18,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 140.38°, b = -17.42°) at the Tully et al. (2009) distance",
         "model_note": "A spiral like the Milky Way seen exactly from the side, split by its dust. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 22.5°, inclined 89°. Seen from the side, its pattern along the line of sight is illustrative."
       }
@@ -4460,6 +4860,14 @@
           "error_v": 0.16,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.92,
+          "error": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -4541,6 +4949,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.33,
+          "error": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 241.33°, b = 64.22°) at the Hoyt et al. (2019) distance",
         "model_note": "A calm, steeply tilted spiral of mostly old stars with a dark lane along its near edge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 174°, inclined 75°. Its thickness and finest detail are illustrative."
       }
@@ -4615,6 +5031,14 @@
           "error_v": 0.12,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.48,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -4696,6 +5120,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.58,
+          "error": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 230.76°, b = 86.44°) at the Tully et al. (2009) distance",
         "model_note": "A thin, long disk seen almost exactly from the side, with a small boxy bulge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 135.5°, inclined 87.5°. Seen from the side, its pattern along the line of sight is illustrative."
       }
@@ -4771,6 +5203,14 @@
           "error_v": 0.17,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.66,
+          "error": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -4852,6 +5292,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.65,
+          "error": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "NED J2000 center (l = 284.37°, b = 66.28°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
         "model_note": "A bright, nearly face-on spiral whose arms bend at sharp angles. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 132°, inclined 24°. Its thickness and finest detail are illustrative."
       }
@@ -4927,6 +5375,14 @@
           "error_v": 0.21,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.63,
+          "error": 0.04,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -5009,6 +5465,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.54,
+          "error": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "NED J2000 center (l = 288.47°, b = 75.62°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
         "model_note": "A tilted spiral that lost most of its gas in the Virgo Cluster. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 20°, inclined 68°. Its thickness and finest detail are illustrative."
       }
@@ -5084,6 +5548,14 @@
           "error_v": 0.09,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 10.15,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -5165,6 +5637,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.73,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 233.95°, b = 56.37°) at the Tully et al. (2009) distance",
         "model_note": "A bar inside a nearly closed ring of young stars. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 13°, inclined 45°. Its thickness and finest detail are illustrative."
       }
@@ -5243,6 +5723,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.25,
+          "error": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 234.44°, b = 57.01°) at the Hoyt et al. (2019) distance",
         "model_note": "A bright inner disk inside faint, uneven outer arms. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 172°, inclined 53°. Its thickness and finest detail are illustrative."
       }
@@ -5318,6 +5806,14 @@
           "error_v": 0.4,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 10.14,
+          "error": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -5400,6 +5896,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.87,
+          "error": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "NED J2000 center (l = 270.43°, b = 75.19°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
         "model_note": "A lopsided spiral with one long, unwound arm. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 68°, inclined 34°. Its thickness and finest detail are illustrative."
       }
@@ -5479,6 +5983,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 10.03,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 148.31°, b = 56.25°) at the Tully et al. (2023), Cosmicflows-4 distance",
         "model_note": "A dusty, mottled spiral seen nearly from the side, with hardly any bulge. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 80°, inclined 77°. Seen from the side, its pattern along the line of sight is illustrative."
       }
@@ -5554,6 +6066,14 @@
           "error_v": 0.42,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.83,
+          "error": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -5720,6 +6240,14 @@
             "url": "https://doi.org/10.33232/001c.144859"
           }
         },
+        "apparent_v": {
+          "value": 10.64,
+          "error": 0.3,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 311.32°, b = -3.81°) at the Karachentsev et al. (2013) distance",
         "model_note": "An active spiral hidden behind the plane of the Milky Way. The disk follows infrared survey images, seen from above, at position angle 40°, inclined 65°. Seen from the side, its pattern along the line of sight is illustrative."
       }
@@ -5794,6 +6322,14 @@
           "error_v": 0.2,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.71,
+          "error": 0.2,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -5875,6 +6411,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.11,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 113.95°, b = -83.56°) at the Jacobs et al. (2009) distance",
         "model_note": "A faint, steeply tilted spiral with a dark gap on one side of its disk. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 171°, inclined 76°. Seen from the side, its pattern along the line of sight is illustrative."
       }
@@ -5948,6 +6492,14 @@
           "error_v": 0.09,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.09,
+          "error": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -6028,6 +6580,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.58,
+          "error": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 136.85°, b = 72.40°) at the Tully et al. (2009) distance",
         "model_note": "A small galaxy forming stars almost everywhere at once. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 45°, inclined 47°. Its thickness and finest detail are illustrative."
       }
@@ -6101,6 +6661,14 @@
           "error_v": 0.17,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.78,
+          "error": 0.15,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -6181,6 +6749,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.63,
+          "error": 0.18,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 127.41°, b = 47.36°) at the Tully et al. (2009) distance",
         "model_note": "A large, faint, steeply tilted spiral with a few bright knots. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 162°, inclined 75°. Seen from the side, its pattern along the line of sight is illustrative."
       }
@@ -6256,6 +6832,14 @@
           "error_v": 0.17,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 10.38,
+          "error": 0.16,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -6406,6 +6990,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 11.47,
+          "error": 0.11,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 246.15°, b = 39.88°) at the Yan et al. (2025) distance",
         "model_note": "A squarish dwarf with groups of young stars at its rim. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 0°, inclined 36°. Its thickness and finest detail are illustrative."
       }
@@ -6480,6 +7072,14 @@
           "error_v": 0.15,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 11.33,
+          "error": 0.14,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -6562,8 +7162,106 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 12.59,
+          "error": 0.16,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "position_source": "Local Volume Database J2000 center (l = 94.78°, b = -43.55°) at the Savino et al. (2022) distance",
         "model_note": "A faint companion of the Andromeda Galaxy with a sprinkling of young stars. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 122°, inclined 58°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "antennae-galaxies",
+      "name": "Antennae Galaxies",
+      "designations": [
+        "NGC 4038",
+        "NGC 4039",
+        "Ringtail Galaxy",
+        "Arp 244",
+        "Caldwell 60",
+        "Caldwell 61",
+        "PGC 37967",
+        "PGC 37969"
+      ],
+      "spectral_type": null,
+      "constellation": "Corvus",
+      "x_pc": 4503587.0,
+      "y_pc": -14763742.5,
+      "z_pc": 14120765.2,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Two spirals in collision, trailing long tails of stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)m pec + SA(s)m pec",
+        "classification": "Merging peculiar galaxies",
+        "ra_deg": 180.4725,
+        "dec_deg": -18.877,
+        "distance_pc": 20920000,
+        "distance_error_pc": 1120000,
+        "distance_method": "Cepheid variables",
+        "distance_source": {
+          "label": "Riess et al. (2022)",
+          "url": "https://doi.org/10.3847/2041-8213/ac5c5b"
+        },
+        "diameter_pc": 121700.0,
+        "angular_size_deg": [
+          0.3333,
+          0.1
+        ],
+        "size_source": {
+          "label": "Lahén et al. (2018), extent of the tidal tails; width from the DESI Legacy Imaging Surveys",
+          "url": "https://arxiv.org/abs/1709.00010"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1624.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 60850.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 0,
+          "inclination_deg": 0
+        },
+        "population": {
+          "absolute_v": -22.14,
+          "error_v": 0.2,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, B magnitudes of both galaxies with the color of NGC 4038",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.59,
+          "error": 0.16,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, B magnitudes of both galaxies with the color of NGC 4038",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "Midpoint of the two NED J2000 nuclei (l = 286.96°, b = 42.45°) at the Riess et al. (2022) distance",
+        "model_note": "Two spirals in collision, trailing long tails of stars. The bodies follow a Hubble image and the tails visible-light survey images, as seen from the Sun; the tails are brightened. Their depth is unmeasured and drawn flat."
       }
     },
     {
@@ -6634,6 +7332,14 @@
           "error_v": 0.1,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.41,
+          "error": 0.06,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -6718,6 +7424,14 @@
           "error_v": 0.09,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.63,
+          "error": 0.06,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -6815,6 +7529,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 8.84,
+          "error": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 6097.9,
           "ellipticity": 0.19,
@@ -6896,6 +7618,14 @@
           "error_v": 0.09,
           "source": {
             "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.11,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
@@ -6983,6 +7713,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.75,
+          "error": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 2381.3,
           "ellipticity": 0.09,
@@ -7067,6 +7805,14 @@
             "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
           }
         },
+        "apparent_v": {
+          "value": 9.28,
+          "error": 0.03,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
         "spheroid": {
           "half_light_radius_pc": 2003.8,
           "ellipticity": 0.11,
@@ -7079,6 +7825,108 @@
         },
         "position_source": "NED J2000 center (l = 233.49°, b = 57.63°) at the Tully et al. (2023), Cosmicflows-4 distance",
         "model_note": "A smooth spheroid of old stars, 2,004 pc in half-light radius along its long axis at position angle 67°, with a 0.89 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "spindle-galaxy",
+      "name": "Spindle Galaxy",
+      "designations": [
+        "NGC 3115",
+        "Caldwell 53",
+        "UGCA 199",
+        "PGC 29265"
+      ],
+      "spectral_type": null,
+      "constellation": "Sextans",
+      "x_pc": -3089081.6,
+      "y_pc": -7562944.6,
+      "z_pc": 6107327.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A thin disk of old stars inside a bright, flattened halo, seen from the side.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "S0−",
+        "classification": "Lenticular galaxy",
+        "ra_deg": 151.30825,
+        "dec_deg": -7.718583,
+        "distance_pc": 10200000,
+        "distance_error_pc": 540000,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Peacock et al. (2015)",
+          "url": "https://arxiv.org/abs/1412.2752"
+        },
+        "diameter_pc": 21360.0,
+        "angular_size_deg": [
+          0.12,
+          0.0417
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 681.0,
+        "radial_velocity_error_kms": 6.0,
+        "radial_velocity_source": {
+          "label": "Wegner et al. (2003)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2003AJ....126.2268W/abstract"
+        },
+        "model_radius_pc": 10680.0,
+        "palette": {
+          "real": "#fff0e0",
+          "exaggerated": "#ffd49e"
+        },
+        "black_hole_mass": {
+          "value_solar": 1500000000.0,
+          "lower_error_solar": 500000000.0,
+          "upper_error_solar": 500000000.0,
+          "scope": "Central black hole; range of the results from the motions of stars and hot gas",
+          "source": {
+            "label": "Wrobel et al. (2025)",
+            "url": "https://arxiv.org/abs/2508.07042"
+          }
+        },
+        "population": {
+          "absolute_v": -21.27,
+          "error_v": 0.12,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.9,
+          "error": 0.04,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 2730.8,
+          "ellipticity": 0.66,
+          "position_angle_deg": 42.0,
+          "surface_brightness_v": 18.31,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 247.78°, b = 36.78°) at the Peacock et al. (2015) distance",
+        "model_note": "A smooth spheroid of old stars, 2,731 pc in half-light radius along its long axis at position angle 42°, with a 0.34 axis ratio."
       }
     }
   ]

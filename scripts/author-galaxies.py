@@ -434,7 +434,24 @@ V_TOTAL = {
     'messier-108': (10.03, .1), 'messier-109': (9.83, .13), 'ngc-1313': (8.71, .2), 'ngc-247': (9.11, .1), 'ngc-7793': (9.09, .05),
     'ngc-4449': (9.58, .13), 'ngc-4214': (9.78, .15), 'ngc-4236': (9.63, .18), 'ngc-4244': (10.38, .16), 'sextans-a': (11.47, .11),
     'sextans-b': (11.33, .14), 'pegasus-dwarf': (12.59, .16),
+    # NGC 4038 and NGC 4039 together, from their B magnitudes and the color of NGC 4038; RC3 lists none for NGC 4039.
+    'spindle-galaxy': (8.9, .04), 'antennae-galaxies': (9.59, .16),
     'ngc-891': (9.93, .18), 'messier-66': (8.92, .13), 'messier-65': (9.33, .05), 'ngc-3628': (9.48, .07), 'needle-galaxy': (9.58, .09),
+}
+# RC3 total V magnitudes and errors of the galaxies whose absolute magnitude comes from another source, as B minus B−V.
+V_SEEN = {
+    'large-magellanic-cloud': (.4, .06), 'small-magellanic-cloud': (2.25, .1), 'andromeda-galaxy': (3.44, .03), 'triangulum-galaxy': (5.72, .04),
+    'messier-32': (8.08, .05), 'messier-110': (8.07, .07), 'ngc-185': (9.18, .05), 'ngc-147': (9.52, .07), 'ic-10': (10.38, .13),
+    'ic-1613': (9.21, .1), 'wlm': (10.59, .09), 'leo-a': (12.59, .2), 'ngc-300': (8.13, .06), 'ngc-55': (7.87, .06), 'ngc-1569': (11.03, .09),
+    'messier-81': (6.94, .03), 'messier-82': (8.41, .09), 'centaurus-a': (6.84, .08), 'sculptor-galaxy': (7.19, .07), 'circinus-galaxy': (10.64, .3),
+}
+# Milky Way dust in front of galaxies without an RC3 V magnitude, in V (Schlafly & Finkbeiner 2011, IRSA). The database's magnitudes
+# are corrected for it, so it is added back. IC 342 and NGC 4945 are left out: their database values would make them far redder than
+# RC3's B magnitudes allow.
+DUST_V = {
+    'sagittarius-dwarf-galaxy': .431, 'fornax-dwarf-galaxy': .060, 'sculptor-dwarf-galaxy': .049, 'draco-dwarf-galaxy': .073, 'ursa-minor-dwarf-galaxy': .086,
+    'carina-dwarf-galaxy': .166, 'sextans-dwarf-galaxy': .128, 'leo-i-dwarf-galaxy': .096, 'leo-ii-dwarf-galaxy': .044, 'phoenix-dwarf': .043, 'antlia-ii': .391,
+    'crater-ii': .080, 'barnards-galaxy': .618, 'leo-t': .082, 'segue-1': .086, 'reticulum-ii': .048, 'ngc-6744': .114,
 }
 SBF = 'Surface brightness fluctuations'
 TULLY_FISHER = 'Rotation speed (Tully–Fisher relation)'
@@ -605,11 +622,20 @@ SHOWPIECES = [
     {'id': 'pegasus-dwarf', 'lvdb': 'pegasus_dirr', 'name': 'Pegasus Dwarf Irregular Galaxy',
      'designations': ['Pegasus Dwarf', 'Peg DIG', 'UGC 12613', 'DDO 216', 'PGC 71538'], 'constellation': 'Pegasus', 'morphology': 'dIrr/dSph', 'classification': 'Transition dwarf galaxy',
      'notes': 'A faint companion of the Andromeda Galaxy with a sprinkling of young stars.', 'axis_ratio': 10 ** .27, 'extinction_v': .182},
+    {'id': 'antennae-galaxies', 'name': 'Antennae Galaxies',
+     'designations': ['NGC 4038', 'NGC 4039', 'Ringtail Galaxy', 'Arp 244', 'Caldwell 60', 'Caldwell 61', 'PGC 37967', 'PGC 37969'], 'constellation': 'Corvus', 'morphology': 'SB(s)m pec + SA(s)m pec', 'classification': 'Merging peculiar galaxies',
+     'notes': 'Two spirals in collision, trailing long tails of stars.', 'axis_ratio': 20 / 6, 'extinction_v': .123,
+     'center': (180.4725, -18.877), 'center_label': 'Midpoint of the two NED J2000 nuclei', 'velocity': (1624, 5, 'deVaucouleurs1991'),
+     'size_source': source('Lahén et al. (2018), extent of the tidal tails; width from the DESI Legacy Imaging Surveys', 'https://arxiv.org/abs/1709.00010'),
+     'magnitude_source': source('de Vaucouleurs et al. (1991), RC3, B magnitudes of both galaxies with the color of NGC 4038', 'https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract'),
+     'model_note': 'Two spirals in collision, trailing long tails of stars. The bodies follow a Hubble image and the tails visible-light survey images, as seen from the Sun; the tails are brightened. Their depth is unmeasured and drawn flat.',
+     # Red giants and Supernova 2007sr agree (Schweizer et al. 2008); 13.3 Mpc (Saviane et al. 2008) misread the red giant tip.
+     'distance': (20_920_000, 1_120_000, 'Cepheid variables', source('Riess et al. (2022)', 'https://doi.org/10.3847/2041-8213/ac5c5b'))},
 ]
 for showpiece in SHOWPIECES:
     shape = GEOMETRY[showpiece['id']]
     major = shape['size_arcmin']
-    showpiece.update(size_arcmin=[major, round(major / showpiece.pop('axis_ratio'), 1)], size_source=RC3,
+    showpiece.update(size_arcmin=[major, round(major / showpiece.pop('axis_ratio'), 1)], size_source=showpiece.get('size_source', RC3),
                      angle=shape['position_angle_deg'], inclination=shape['inclination_deg'], v_total=V_TOTAL[showpiece['id']])
 
 
@@ -633,6 +659,10 @@ ELLIPTICALS = [
     {'id': 'messier-105', 'name': 'Messier 105', 'designations': ['M105', 'NGC 3379', 'UGC 5902', 'PGC 32256'], 'constellation': 'Leo', 'morphology': 'E1', 'classification': 'Elliptical galaxy',
      'notes': 'A round, regular elliptical, the largest in the M96 Group.', 'log_d25': 1.73, 'log_r25': 0.05, 'log_ae': 1.07, 'position_angle_2mass': 67, 'extinction_v': .065,
      'center': (161.956667, 12.581667), 'velocity': (918, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (11_070_000, 100_000, 'Tip of the red giant branch', COSMICFLOWS)},
+    {'id': 'spindle-galaxy', 'name': 'Spindle Galaxy', 'designations': ['NGC 3115', 'Caldwell 53', 'UGCA 199', 'PGC 29265'], 'constellation': 'Sextans', 'morphology': 'S0−', 'classification': 'Lenticular galaxy',
+     'notes': 'A thin disk of old stars inside a bright, flattened halo, seen from the side.', 'log_d25': 1.86, 'log_r25': 0.47, 'log_ae': 1.03, 'position_angle_2mass': 42, 'extinction_v': .125,
+     # Statistical and systematic errors (0.2 and 0.5 Mpc) combined. Surface brightness fluctuations give 9.7 ± 0.4 Mpc (Tonry et al. 2001).
+     'center': (151.308250, -7.718583), 'velocity': (681, 6, 'Wegner2003AJ....126.2268W'), 'distance': (10_200_000, 540_000, 'Tip of the red giant branch', source('Peacock et al. (2015)', 'https://arxiv.org/abs/1412.2752'))},
 ]
 for elliptical in ELLIPTICALS:
     major, ratio = 10 ** elliptical.pop('log_d25') / 10, 10 ** -elliptical.pop('log_r25')
@@ -671,7 +701,7 @@ def nearby_galaxy(spec: dict, row: dict) -> dict:
     galaxy = {
         **{key: spec[key] for key in ('id', 'name', 'designations', 'constellation', 'notes', 'morphology', 'classification')},
         'ra_deg': value('ra'), 'dec_deg': value('dec'),
-        'center_label': 'NED J2000 center' if 'center' in spec else 'Local Volume Database J2000 center',
+        'center_label': spec.get('center_label', 'NED J2000 center') if 'center' in spec else 'Local Volume Database J2000 center',
         'distance_pc': round(distance), 'distance_error_pc': None if 'distance' in spec else round(distance * math.log(10) / 5 * error('distance_modulus')),
         'distance_method': spec.get('distance_method') or DISTANCE_METHODS.get(row['ref_distance']),
         'distance_source': spec.get('distance_source') or REFERENCES.get(row['ref_distance']),
@@ -692,7 +722,7 @@ def nearby_galaxy(spec: dict, row: dict) -> dict:
             magnitude, error_v = spec['v_total']
             absolute = magnitude - spec['extinction_v'] - 5 * math.log10(distance / 10)
             error_v = math.hypot(error_v, 5 / math.log(10) * galaxy['distance_error_pc'] / distance)
-            galaxy['population'] = {'absolute_v': round(absolute, 2), 'error_v': round(error_v, 2), 'source': RC3_MAGNITUDE}
+            galaxy['population'] = {'absolute_v': round(absolute, 2), 'error_v': round(error_v, 2), 'source': spec.get('magnitude_source', RC3_MAGNITUDE)}
         else:
             # Without a measured total, the database's magnitude moves from its distance to the adopted one.
             galaxy['population'] = {'absolute_v': round(value('M_V') + modulus - 5 * math.log10(distance / 10), 2), 'error_v': None, 'source': LVDB_SOURCE}
@@ -749,6 +779,8 @@ def nearby_galaxy(spec: dict, row: dict) -> dict:
                                     f'{spec["angle"]}°, inclined {spec["inclination"]}°. '
                                     + ('Seen from the side, its pattern along the line of sight is illustrative.' if spec['inclination'] > 80 or 'arms' in GEOMETRY[spec['id']]
                                        else 'Its thickness and finest detail are illustrative.'))
+        if 'model_note' in spec:
+            galaxy['model_note'] = spec['model_note']
         return galaxy
     position_angle, structure_source = spec.get('position_angle') or (value('position_angle') % 180, REFERENCES[row['ref_structure']])
     galaxy.update({
@@ -768,6 +800,12 @@ def nearby_galaxy(spec: dict, row: dict) -> dict:
             'value_solar': 4.5e9, 'lower_error_solar': 1e9, 'upper_error_solar': 1e9,
             'scope': 'Central black hole from stellar motions',
             'source': source('Shen & Gebhardt (2010)', 'https://arxiv.org/abs/0910.4168'),
+        }
+    if spec['id'] == 'spindle-galaxy':
+        galaxy['black_hole_mass'] = {
+            'value_solar': 1.5e9, 'lower_error_solar': 5e8, 'upper_error_solar': 5e8,
+            'scope': 'Central black hole; range of the results from the motions of stars and hot gas',
+            'source': source('Wrobel et al. (2025)', 'https://arxiv.org/abs/2508.07042'),
         }
     if spec['id'] == 'leo-t':
         galaxy['model_note'] += ' A younger population lies inside the old stars, with neutral hydrogen visible in radio.'
@@ -825,12 +863,28 @@ def galactic_lb(position: list[float]) -> tuple[float, float]:
     return (math.degrees(math.atan2(y, x)) % 360, math.degrees(math.asin(z / math.hypot(x, y, z))))
 
 
+def apparent_v(galaxy: dict) -> dict | None:
+    """Integrated V magnitude as seen in the sky, through the Milky Way's dust; None without a reliable one."""
+    name = galaxy['id']
+    seen = V_SEEN.get(name) or V_TOTAL.get(name)
+    if isinstance(seen, tuple):
+        label = 'B magnitudes of both galaxies with the color of NGC 4038' if name == 'antennae-galaxies' else 'total V magnitude'
+        return {'value': seen[0], 'error': seen[1], 'source': source(f'de Vaucouleurs et al. (1991), RC3, {label}', RC3['url'])}
+    if name not in DUST_V:
+        return None
+    population = galaxy['population']
+    return {'value': round(population['absolute_v'] + 5 * math.log10(galaxy['distance_pc'] / 10) + DUST_V[name], 1), 'error': population['error_v'] and max(.1, round(population['error_v'], 1)),
+            'source': source('Pace (2025), Local Volume Database v1.1.2, with the dimming by Milky Way dust (Schlafly & Finkbeiner 2011) added back', LVDB_SOURCE['url'])}
+
+
 def record(galaxy: dict) -> dict:
+    if seen := apparent_v(galaxy):
+        galaxy = {**galaxy, 'apparent_v': seen}
     details = {key: galaxy[key] for key in (
         'morphology', 'classification', 'ra_deg', 'dec_deg', 'distance_pc', 'distance_error_pc', 'distance_method',
         'distance_source', 'diameter_pc', 'angular_size_deg', 'size_source', 'star_count', 'star_count_source', 'total_mass',
         'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source', 'model_radius_pc', 'palette',
-        'half_light_diameter', 'black_hole_mass', 'disk', 'population', 'spheroid', 'model_note') if key in galaxy}
+        'half_light_diameter', 'black_hole_mass', 'disk', 'population', 'apparent_v', 'spheroid', 'model_note') if key in galaxy}
     if galaxy['angular_size_deg'] is not None:
         # Isophotal major axis at the adopted distance.
         details['diameter_pc'] = round(2 * galaxy['distance_pc'] * math.tan(math.radians(galaxy['angular_size_deg'][0]) / 2), -1)
@@ -839,7 +893,7 @@ def record(galaxy: dict) -> dict:
         'distance_source', 'diameter_pc', 'angular_size_deg', 'size_source', 'star_count', 'star_count_source',
         *(['total_mass'] if 'total_mass' in galaxy else []),
         'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source', 'model_radius_pc', 'palette',
-        *(key for key in ('half_light_diameter', 'black_hole_mass', 'disk', 'population', 'spheroid') if key in galaxy)]}
+        *(key for key in ('half_light_diameter', 'black_hole_mass', 'disk', 'population', 'apparent_v', 'spheroid') if key in galaxy)]}
     x, y, z = sagittarius_a_star_pc() if galaxy['id'] == 'milky-way' else galactic_pc(galaxy['ra_deg'], galaxy['dec_deg'], galaxy['distance_pc'])
     longitude, latitude = galactic_lb([x, y, z])
     details['position_source'] = f'{galaxy.get("center_label", "NED J2000 center")} (l = {longitude:.2f}°, b = {latitude:.2f}°) at the {details["distance_source"]["label"]} distance' \
@@ -868,8 +922,8 @@ def files() -> dict[str, str]:
         'objectCount': len(objects),
         'counts': {'galaxy': len(objects)},
         'sources': SOURCES,
-        'cutoffPolicy': 'Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, and the Messier galaxies of Leo, Ursa Major and the Virgo Cluster.',
-        'snapshot': 'J2000 Galactic frame; values reviewed 2026-12-22.',
+        'cutoffPolicy': 'Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, the Spindle and Antennae Galaxies, and the Messier galaxies of Leo, Ursa Major and the Virgo Cluster.',
+        'snapshot': 'J2000 Galactic frame; values reviewed 2026-12-26.',
     }
     dump = lambda value: json.dumps(value, indent=2, ensure_ascii=False) + '\n'
     return {

@@ -227,13 +227,15 @@ function mountPortrait(group: SVGGElement, object: Star, fallback?: () => SVGEle
   }, instead)
 }
 
-/** Integrated V and, for globular clusters, horizontal-branch magnitudes: Harris (1996, 2010 edition); NGC 3603 and R136 from SIMBAD, rounded. */
-const CLUSTER_LIGHT: Record<string, { total: number; horizontalBranch?: number }> = {
-  '47-tucanae': { total: 3.95, horizontalBranch: 14.06 }, 'omega-centauri': { total: 3.68, horizontalBranch: 14.51 },
-  'messier-4': { total: 5.63, horizontalBranch: 13.45 }, 'messier-13': { total: 5.78, horizontalBranch: 14.9 },
-  'terzan-5': { total: 13.85, horizontalBranch: 22.26 }, 'messier-22': { total: 5.1, horizontalBranch: 14.15 },
-  'messier-15': { total: 6.2, horizontalBranch: 15.83 }, 'ngc-3603': { total: 9.1 }, r136: { total: 9.5 },
+/** Horizontal-branch V magnitudes of globular clusters: Harris (1996, 2010 edition). */
+const HORIZONTAL_BRANCH: Record<string, number> = {
+  '47-tucanae': 14.06, 'omega-centauri': 14.51, 'messier-4': 13.45, 'messier-13': 14.9, 'terzan-5': 22.26,
+  'messier-22': 14.15, 'messier-15': 15.83, 'messier-3': 15.64, 'messier-5': 15.07, 'messier-12': 14.6,
+  'messier-14': 17.3, 'messier-68': 15.68, 'messier-92': 15.1, 'messier-107': 15.7, 'ngc-2808': 16.22,
+  'ngc-3201': 14.76, 'ngc-4833': 15.6, 'ngc-6397': 12.87, 'ngc-6752': 13.7,
 }
+/** Integrated V magnitudes the catalog lacks: SIMBAD, rounded. */
+const CLUSTER_LIGHT: Record<string, number> = { 'ngc-3603': 9.1, r136: 9.5 }
 /** A globular cluster's brightest red giants outshine its horizontal branch by about this much in V. */
 export const GIANT_TIP = 2.8
 
@@ -245,18 +247,18 @@ function clusterTarget(object: Star & { cluster: NonNullable<Star['cluster']> })
   const base = { id: 'selected', name: object.name, size, sky: objectSkyPosition(object)!, objectId: object.id, modelled: true }
   const members = () => import('./object-portrait').then(({ clusterStars }) => clusterStars(object))
   if (object.type === 'open_cluster') return { ...base, cluster: { halfOf: 'stars', members } }
-  const light = CLUSTER_LIGHT[object.id]
-  if (!light) return { ...base, modelled: false, cluster: { halfOf: 'light', hidden: true } }
+  const total = object.cluster.apparent_v ?? CLUSTER_LIGHT[object.id], branch = HORIZONTAL_BRANCH[object.id]
+  if (total === undefined) return { ...base, modelled: false, cluster: { halfOf: 'light', hidden: true } }
   // Half of the light falls within the half-light radius.
-  const surface = light.total + 2.5 * Math.log10(2 * Math.PI * (size * 30) ** 2)
+  const surface = total + 2.5 * Math.log10(2 * Math.PI * (size * 30) ** 2)
   return {
     ...base, surface, mount: (group) => mountPortrait(group, object),
-    cluster: { halfOf: 'light', ...light.horizontalBranch !== undefined && { members, brightest: light.horizontalBranch - GIANT_TIP } },
+    cluster: { halfOf: 'light', ...branch !== undefined && { members, brightest: branch - GIANT_TIP } },
   }
 }
 
 /** Magnitude of a globular cluster's horizontal branch. */
-export const horizontalBranch = (id: string) => CLUSTER_LIGHT[id]?.horizontalBranch
+export const horizontalBranch = (id: string) => HORIZONTAL_BRANCH[id]
 
 const WIDEST_FIELD_DEG = 6
 const WIDEST_FIELD_TAN = Math.tan(WIDEST_FIELD_DEG * Math.PI / 180)

@@ -31,6 +31,7 @@ CATALOG_ORDER = ["western-constellation-stars", "nearest-1000", "nearest-5000", 
 COMPACT_REMNANTS = ROOT / "src/data/generated/overlays/compact-remnants.json"
 NEBULAE = ROOT / "src/data/generated/overlays/nebulae.json"
 GALAXIES = ROOT / "src/data/generated/overlays/galaxies.json"
+STAR_CLUSTERS = ROOT / "src/data/generated/overlays/star-clusters.json"
 COMPANIONS = ROOT / "src/data/stellar-companions.json"
 PLANETS = ROOT / "src/data/nearby-planets.json"
 DESIGNATIONS = ROOT / "src/data/object-designations.json"
@@ -519,6 +520,24 @@ def galaxies():
     return [entry(galaxy) for galaxy in sorted(json.loads(GALAXIES.read_text())["objects"], key=distance)]
 
 
+CLUSTER_KINDS = (("open_cluster", "Open clusters"), ("globular_cluster", "Globular clusters"), ("super_star_cluster", "Super star clusters"))
+
+
+def cluster_groups():
+    """Every star cluster by kind, nearest first, with its mass and age; globular clusters add their integrated apparent V magnitude."""
+    clusters = sorted(json.loads(STAR_CLUSTERS.read_text())["objects"], key=distance)
+
+    def fields(details, magnitude):
+        age = details["age_myr"]
+        text = f"{age / 1000:.3g} billion yr" if age >= 1000 else f"{age:g} million yr"
+        return [text, f"{details['apparent_v']:.2f}"] if magnitude else [text]
+    return [{"title": title, "metric": "Mass", "unit": "M☉", "order": "distance",
+             "columns": ["Age", "App. mag. (V)"] if kind == "globular_cluster" else ["Age"], "entries": [
+        computed({"catalog": "star-clusters", "id": cluster["id"], "designation": None}, cluster, cluster["cluster"]["mass_solar"],
+                 fields(cluster["cluster"], kind == "globular_cluster"))
+        for cluster in clusters if cluster["type"] == kind]} for kind, title in CLUSTER_KINDS]
+
+
 def spectral_class(star):
     match = re.search(r"([OBAFGKM])\d", star.get("spectral_type") or "")
     return match and match[1]
@@ -822,6 +841,11 @@ def build():
                    "from the Local Volume Database, those of the larger spirals from the Third Reference Catalogue of Bright Galaxies, "
                    "the Milky Way’s from Licquia et al. (2015) and the Andromeda Galaxy’s from van den Bergh (2003).",
          "entries": galaxies()},
+        {"id": "star-clusters", "title": "Star clusters",
+         "description": "Every star cluster in Star View, nearest first: open clusters such as the Pleiades, ancient globular clusters and massive young super star clusters.",
+         "method": "From Star View’s star-cluster overlay, nearest first. Masses of open and globular clusters count the stars within the tidal radius; "
+                   "those of super star clusters are estimated from their light. Apparent magnitudes are integrated V magnitudes.",
+         "groups": cluster_groups()},
     ]}
 
 

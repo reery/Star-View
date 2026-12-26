@@ -193,8 +193,8 @@ describe('Nearby galaxies', () => {
       'ic-342', 'ngc-2403', 'black-eye-galaxy', 'messier-94', 'messier-83', 'pinwheel-galaxy', 'whale-galaxy', 'whirlpool-galaxy', 'ngc-5195', 'messier-106',
       'fireworks-galaxy', 'sunflower-galaxy', 'ngc-6744', 'sombrero-galaxy', 'messier-74', 'ngc-891', 'messier-66', 'messier-65', 'ngc-3628', 'needle-galaxy',
       'messier-58', 'messier-61', 'messier-88', 'messier-90', 'messier-91', 'messier-95', 'messier-96', 'messier-98', 'messier-99', 'messier-108', 'messier-109',
-      'ngc-4945', 'circinus-galaxy', 'ngc-1313', 'ngc-247', 'ngc-7793', 'ngc-4449', 'ngc-4214', 'ngc-4236', 'ngc-4244', 'ngc-3109', 'sextans-a', 'sextans-b', 'pegasus-dwarf',
-      'messier-49', 'messier-59', 'messier-60', 'messier-85', 'messier-89', 'messier-105'])
+      'ngc-4945', 'circinus-galaxy', 'ngc-1313', 'ngc-247', 'ngc-7793', 'ngc-4449', 'ngc-4214', 'ngc-4236', 'ngc-4244', 'ngc-3109', 'sextans-a', 'sextans-b', 'pegasus-dwarf', 'antennae-galaxies',
+      'messier-49', 'messier-59', 'messier-60', 'messier-85', 'messier-89', 'messier-105', 'spindle-galaxy'])
     // Sagittarius A* lies just below the plane toward l = 0°; Andromeda at l = 121.2°, b = −21.6°.
     const center = galaxy('milky-way')
     expect(Math.hypot(center.x_pc, center.y_pc, center.z_pc)).toBeCloseTo(8277, 0)
@@ -382,7 +382,7 @@ describe('Nearby galaxies', () => {
       }
     }
     const dwarfs = galaxies.filter(({ galaxy: details }) => details!.spheroid).map(({ id }) => id)
-    expect(dwarfs).toHaveLength(25)
+    expect(dwarfs).toHaveLength(26)
     expect(new Set(dwarfs.map((id) => shown(id, 'visible').fragmentShader)).size).toBe(2)
     for (const band of ['ultraviolet', 'visible', 'near-infrared'] as const) expect(shown('draco-dwarf-galaxy', band).stars, band).toBe(true)
     for (const band of ['far-infrared', 'radio', 'x-ray', 'gamma'] as const) expect(shown('draco-dwarf-galaxy', band).stars, band).toBe(false)

@@ -34,7 +34,7 @@ Every page serves the app's interface, so Google can take pages for duplicates w
 - known planets,
 - membership in the nearest neighbors or nearest 100,
 - a curated catalog: Western constellation stars or notable distant stars,
-- an entry in an Explore top list, which covers every nebula and galaxy,
+- an entry in an Explore top list, which covers every nebula, galaxy and star cluster,
 - a star cluster or bubble.
 
 Molecular clouds have pages but are never listed: most are numbered segments of a survey.

@@ -13,11 +13,11 @@
     "catalog-work/nearest-1000/simbad.csv": "0d1ab9881afdfbbac62ea7d05d31cb0d8ca4c4235a4b14eb3d0e5b789a932dbd",
     "catalog-work/nearest-5000/simbad.csv": "d9810d3115ecb453f3566eb0c97afbace55f19b9b1efd942e4d51ef2766b4935",
     "catalog-work/object-designations/components.csv": "4e0c1bec3a3089dc6acc19a250b460c7a2876fcc0cfdf0b2595afe44f4166291",
-    "catalog-work/object-designations/extended.csv": "be0a94ca2f5c7eedfe571c132594ca18ef13fa05cde1be586ee993499d4eea5d",
+    "catalog-work/object-designations/extended.csv": "c4057ed5c60357a6245e293189cf4b1a8e736f06b1964bdde841d7644b7b732c",
     "catalog-work/object-designations/iau-names.csv": "ad39e5c1a6ec5d47f1da6f4595647ed2f5f663408d3d6500124ddf04cac188c9",
-    "catalog-work/object-designations/preferred-names.json": "be7a643e88b100900ba88b9f2afe76afaf867dc945f3d3e268fcc73665372c3e",
+    "catalog-work/object-designations/preferred-names.json": "5d49de811563e2047838d5f8cdf789d66fb8fdc702cbe9aaeec2fb55f567f8bc",
     "catalog-work/object-designations/simbad.csv": "d2f31fe2362ae8b8b56b672e93ab48e144457ed5795e3b90fb905ffc78bdea12",
-    "catalog-work/object-designations/source-manifest.json": "9f1844b96d63bdeed551a464c3f56c7e4aa879509294ea83ffe745536e0d688d",
+    "catalog-work/object-designations/source-manifest.json": "a6918f903ee535543cad915ad6b3461a70597a449def0189270b1e7a4698503f",
     "catalog-work/western-constellation-stars/simbad.csv": "c45f9d1adb165751c0cf8f77a28efc18dfef5427760de6be0dad20f4aff92ede",
     "src/data/catalogs/naked-eye-stars/provenance.json": "c4683f04ab36dfbf7a9fccebb5cb9c0578f954f828d1baf4469eb9777b271e34",
     "src/data/catalogs/naked-eye-stars/stars.csv": "1ecdebc8b4bc5bf9d5544cac2df56e2cd5ecd959ee3808d89183d8b42a28bffb",
@@ -33,10 +33,10 @@
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
     "src/data/overlays/compact-remnants/objects.json": "cdeefbdf7b249eede00c75f82743aac726c6f9114d391fce87511a2cc6c6c4b4",
-    "src/data/overlays/galaxies/objects.json": "3008621b4dc42f64273d5b66a66ef8d997fb1a2f8861599ca6f2a4126ee3a3f9",
+    "src/data/overlays/galaxies/objects.json": "53be190051e887f642a8933e53c836a2a4844ff7e85e4603ad93d2a958748a5c",
     "src/data/overlays/molecular-clouds/objects.json": "75ce67f68192655fa1949b8ba001cb3f367d0e808f486ef41f540e3e15d9de79",
     "src/data/overlays/nebulae/objects.json": "8e4cb4daf970b92431cc80036c2a056cce298de6be8d94e6b787ddc9f01cdb13",
-    "src/data/overlays/star-clusters/objects.json": "425908467313075c8c86e2fce12724d803fe86fab7d9441e65e8fe1459627a95",
+    "src/data/overlays/star-clusters/objects.json": "44c518bea38457e135aed0a9f235566a35a3c2f751ddc1abb87cc3544e551a46",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "src/data/stellar-companions.json": "2a445e42318bfde4a0bd6d0d9d5daae137b79336e3aa435c4f6eb4326d90a61b"
   },
@@ -4583,6 +4583,22 @@
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "antennae-galaxies": {
+      "name": "Antennae Galaxies",
+      "designations": [
+        "Arp 244",
+        "Caldwell 60",
+        "Caldwell 61",
+        "NGC 4038",
+        "NGC 4039",
+        "PGC 37967",
+        "PGC 37969",
+        "Ringtail Galaxy"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
       ]
     },
     "antlia-ii": {
@@ -484723,6 +484739,24 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "jewel-box": {
+      "name": "Jewel Box",
+      "designations": [
+        "[KPS2012] MWSC 2072",
+        "C 1250-600",
+        "Caldwell 94",
+        "Collinder 264",
+        "Kappa Crucis Cluster",
+        "Melotte 114",
+        "NGC 4755"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "NGC 4755"
+    },
     "kappa1-scl-a": {
       "name": "Kappa1 Scl A",
       "designations": [
@@ -490893,6 +490927,24 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "messier-107": {
+      "name": "Messier 107",
+      "designations": [
+        "[KPS2012] MWSC 2422",
+        "C 1629-129",
+        "Crucifix Cluster",
+        "GCl 44",
+        "M 107",
+        "M107",
+        "NGC 6171"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "M 107"
+    },
     "messier-108": {
       "name": "Messier 108",
       "designations": [
@@ -490930,6 +490982,23 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "messier-12": {
+      "name": "Messier 12",
+      "designations": [
+        "[KPS2012] MWSC 2464",
+        "C 1644-018",
+        "GCl 46",
+        "M 12",
+        "M12",
+        "NGC 6218"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "M 12"
+    },
     "messier-13": {
       "name": "Messier 13",
       "designations": [
@@ -490949,6 +491018,26 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "M  13"
+    },
+    "messier-14": {
+      "name": "Messier 14",
+      "designations": [
+        "HD 159974",
+        "[KPS2012] MWSC 2643",
+        "BD-03 4142",
+        "C 1735-032",
+        "GCl 72",
+        "GCRV 10179",
+        "M 14",
+        "M14",
+        "NGC 6402"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "M 14"
     },
     "messier-15": {
       "name": "Messier 15",
@@ -490990,6 +491079,26 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "M  22"
+    },
+    "messier-3": {
+      "name": "Messier 3",
+      "designations": [
+        "HD 119333",
+        "[KPS2012] MWSC 2152",
+        "BD+29 2450",
+        "C 1339+286",
+        "GCl 25",
+        "GCRV 8101",
+        "M 3",
+        "M3",
+        "NGC 5272"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "M 3"
     },
     "messier-32": {
       "name": "Messier 32",
@@ -491037,6 +491146,24 @@
       "sources": [
         "src/data/overlays/galaxies/objects.json"
       ]
+    },
+    "messier-5": {
+      "name": "Messier 5",
+      "designations": [
+        "[KPS2012] MWSC 2286",
+        "C 1516+022",
+        "GCl 34",
+        "GCRV 5244 E",
+        "M 5",
+        "M5",
+        "NGC 5904"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "M 5"
     },
     "messier-58": {
       "name": "Messier 58",
@@ -491132,6 +491259,26 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NGC  2682"
+    },
+    "messier-68": {
+      "name": "Messier 68",
+      "designations": [
+        "HD 110032",
+        "[KPS2012] MWSC 2059",
+        "C 1236-264",
+        "CD-26 9257",
+        "GCl 20",
+        "GCRV 7606",
+        "M 68",
+        "M68",
+        "NGC 4590"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "M 68"
     },
     "messier-74": {
       "name": "Messier 74",
@@ -491258,6 +491405,28 @@
       "sources": [
         "src/data/overlays/galaxies/objects.json"
       ]
+    },
+    "messier-92": {
+      "name": "Messier 92",
+      "designations": [
+        "HD 156711",
+        "[KPS2012] MWSC 2557",
+        "BD+43 2711",
+        "C 1715+432",
+        "GCl 59",
+        "GCRV 9983",
+        "M 92",
+        "M92",
+        "NGC 6341",
+        "PPM 56062",
+        "SAO 46606"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "M 92"
     },
     "messier-94": {
       "name": "Messier 94",
@@ -491618,6 +491787,26 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "ngc-2808": {
+      "name": "NGC 2808",
+      "designations": [
+        "HD 79627",
+        "[KPS2012] MWSC 1636",
+        "C 0911-646",
+        "CPD-64 1012",
+        "GCl 13",
+        "GCRV 3437 E",
+        "HR 3671",
+        "IRAS 09110-6439",
+        "Melotte 95"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "NGC 2808"
+    },
     "ngc-300": {
       "name": "NGC 300",
       "designations": [
@@ -491657,6 +491846,25 @@
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
+    },
+    "ngc-3201": {
+      "name": "NGC 3201",
+      "designations": [
+        "HD 89355",
+        "[KPS2012] MWSC 1788",
+        "C 1015-461",
+        "Caldwell 79",
+        "CD-45 5935",
+        "GCl 15",
+        "GCRV 3654 E",
+        "Melotte 99"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "NGC 3201"
     },
     "ngc-3532": {
       "name": "NGC 3532",
@@ -491811,6 +492019,22 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "ngc-4833": {
+      "name": "NGC 4833",
+      "designations": [
+        "[KPS2012] MWSC 2077",
+        "C 1256-706",
+        "Caldwell 105",
+        "GCl 21",
+        "GCRV 4564 E"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "NGC 4833"
+    },
     "ngc-4945": {
       "name": "NGC 4945",
       "designations": [
@@ -491843,6 +492067,20 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "ngc-6397": {
+      "name": "NGC 6397",
+      "designations": [
+        "C 1736-536",
+        "Caldwell 86",
+        "GCl 74"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "NGC 6397"
+    },
     "ngc-6726": {
       "name": "NGC 6726/6727",
       "designations": [
@@ -491867,6 +492105,21 @@
       "sources": [
         "src/data/overlays/galaxies/objects.json"
       ]
+    },
+    "ngc-6752": {
+      "name": "NGC 6752",
+      "designations": [
+        "C 1906-600",
+        "Caldwell 93",
+        "GCl 108",
+        "Great Peacock Globular"
+      ],
+      "sources": [
+        "catalog-work/object-designations/extended.csv",
+        "https://www.wikidata.org/wiki/Property:P3083",
+        "src/data/overlays/star-clusters/objects.json"
+      ],
+      "simbadId": "NGC 6752"
     },
     "ngc-7793": {
       "name": "NGC 7793",
@@ -500151,6 +500404,18 @@
       ],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "spindle-galaxy": {
+      "name": "Spindle Galaxy",
+      "designations": [
+        "Caldwell 53",
+        "NGC 3115",
+        "PGC 29265",
+        "UGCA 199"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
       ]
     },
     "ss-433": {

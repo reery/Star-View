@@ -65,11 +65,15 @@ const thumbnailSheets: Record<string, { url: string; ids: string[] }> = {
 const THUMBNAIL_COLUMNS = 13
 // Only the file names are used: they tell which nebulae have a high-detail model, without loading the models' code.
 const hdModels = import.meta.glob('./data/nebula-hd/*.json', { query: '?url&no-inline', import: 'default' })
+// A star cluster: dots crowding toward the center, as x, y and radius.
+const StarCluster: IconNode = [
+  [12, 12, 2], [8, 10, 1.3], [15.5, 9.5, 1.3], [9.5, 15.7, 1.3], [15, 15, 1.3], [12, 7, 1.1], [4.5, 13.5, 0.9], [19.5, 13, 0.9], [7, 5, 0.9], [17.5, 4.8, 0.9], [12.5, 20.5, 0.9], [18.5, 18.8, 0.9], [5.3, 18.8, 0.9],
+].map(([cx, cy, r]) => ['circle', { cx: cx!, cy: cy!, r: r!, fill: 'currentColor', stroke: 'none' }])
 // Collapsed sidebar icons; lists added later fall back to the Top lists trophy.
 const listIcons: Record<string, IconNode> = {
   largest: Maximize, brightest: StarIcon, 'most-luminous': Zap, 'largest-in-sky': Aperture, hottest: Flame, supernova: Sparkles, 'solar-type': Sun, 'solar-analogs': EqualApproximately, 'solar-twins': Equal, 'pioneer-plaque': Radio,
   'nearest-kinds': LayoutGrid, encounters: Merge, 'proper-motion': MoveUpRight, 'fastest-stars': Rocket, metallicity: Atom, oddities: Asterisk, planets: Orbit, 'fastest-pulsars': Gauge,
-  nebulae: Cloud, 'black-holes': CircleDot, galaxies: Galaxy,
+  nebulae: Cloud, 'black-holes': CircleDot, galaxies: Galaxy, 'star-clusters': StarCluster,
 }
 // Sidebar groups, like the Glossary's; lists keep this order within a group.
 export const listGroups: readonly (readonly [string, readonly string[]])[] = [
@@ -78,7 +82,7 @@ export const listGroups: readonly (readonly [string, readonly string[]])[] = [
   ['Motion', ['encounters', 'proper-motion', 'fastest-stars']],
   ['Near the Sun', ['nearest-kinds', 'planets']],
   ['Nebulae & remnants', ['nebulae', 'fastest-pulsars', 'pioneer-plaque', 'black-holes']],
-  ['Galaxies', ['galaxies']],
+  ['Galaxies & clusters', ['galaxies', 'star-clusters']],
 ]
 // Glossary term that explains a list's values, linked below the list after a question.
 const listTerms: Record<string, { question: string; id: string; title: string }> = {

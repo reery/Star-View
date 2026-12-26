@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-19",
+  "reviewedAt": "2026-12-26",
   "articles": {
     "hyades": {
       "name": "Hyades",
@@ -1048,6 +1048,541 @@
           "id": "2",
           "title": "Heart of the Carina Nebula",
           "text": "With nearby Trumpler 16, it is one of the main clusters of Carina OB1, the largest stellar association of the Carina Nebula. About 2,000 stars have been identified within its six light-years. Besides HD 93129 it holds HD 93128, an extremely hot and young main-sequence star. In a few hundred million years the cluster will probably dissipate."
+        }
+      ]
+    },
+    "jewel-box": {
+      "name": "Jewel Box",
+      "wikipedia": "https://en.wikipedia.org/wiki/Jewel_Box_(star_cluster)",
+      "introduction": "is a young open cluster about 6,500 light-years away in Crux, one of the showpieces of the southern sky. To the naked eye it is a hazy star 1° southeast of Mimosa; a telescope shows blue supergiants around a single red one. It is also known as NGC 4755 and the Kappa Crucis Cluster.",
+      "image": {
+        "file": "jewel-box.avif",
+        "width": 600,
+        "height": 601,
+        "alt": "Brilliant blue-white stars and one orange star against a dark sky.",
+        "caption": "ESO/Y. Beletsky · Very Large Telescope · 2009",
+        "credit": "ESO/Y. Beletsky. FORS1 instrument on the Very Large Telescope, released in October 2009. Resized from the 1280-pixel Commons rendition to 600 × 601 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: A Snapshot of the Jewel Box cluster with the ESO VLT",
+          "url": "https://commons.wikimedia.org/wiki/File:A_Snapshot_of_the_Jewel_Box_cluster_with_the_ESO_VLT.jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A piece of fancy jewellery",
+          "text": "John Herschel gave the cluster its name. Seen through a large enough telescope, he wrote, the very different colors of its stars give it “the effect of a superb piece of fancy jewellery”. Between 1834 and 1838 he recorded the positions of just over 100 of its stars."
+        },
+        {
+          "id": "2",
+          "title": "Traffic lights",
+          "text": "The brightest stars form the letter A. Three of the four in its crossbar are called the traffic lights for their colors, among them the red supergiant DU Crucis. HD 111904 marks the tip, and Kappa Crucis, which gives the cluster its other name, stands at one foot."
+        },
+        {
+          "id": "3",
+          "title": "Still making stars at first",
+          "text": "The first stars of the Jewel Box lit up about 14 million years ago, and star formation went on for about as long. Some 285 of its lightest stars have not yet settled into steady hydrogen burning.",
+          "source": {
+            "title": "Bonatto et al. (2006): Detection of Ks-excess stars in the 14 Myr open cluster NGC 4755",
+            "url": "https://arxiv.org/abs/astro-ph/0603394"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A nebula in a half-inch telescope",
+          "text": "Nicolas-Louis de Lacaille found the cluster in 1751–1752, while charting the southern sky from the Cape of Good Hope. His telescope was only 12 millimeters wide and showed a small nebula, yet he was the first to recognize it as a group of many stars."
+        }
+      ]
+    },
+    "messier-3": {
+      "name": "Messier 3",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_3",
+      "introduction": "is a globular cluster of about half a million stars, some 33,200 light-years away in Canes Venatici. No other globular cluster is known to hold as many variable stars. It is also known as NGC 5272.",
+      "image": {
+        "file": "messier-3.avif",
+        "width": 480,
+        "height": 488,
+        "alt": "A dense ball of blue and red stars.",
+        "caption": "NASA, ESA, and A. Sarajedini (Florida Atlantic University); processing: Gladys Kober (NASA/Catholic University of America) · Hubble · 2026",
+        "credit": "NASA, ESA, and A. Sarajedini (Florida Atlantic University); processing: Gladys Kober (NASA/Catholic University of America). Hubble image released in July 2026. Resized from the 1280-pixel Commons rendition to 480 × 488 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: NASA’s Hubble Spots Star-Spangled Cosmic Scene (M3)",
+          "url": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Hubble_Spots_Star-Spangled_Cosmic_Scene_(M3).jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A cluster that flickers",
+          "text": "Messier 3 holds at least 274 variable stars, more than any other known cluster. For some of them, the time between two peaks reveals how much light they really give off. Comparing that with how bright they look gives their distance, which makes such stars yardsticks for deep space.",
+          "source": {
+            "title": "NASA: Messier 3",
+            "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-3/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Two clusters in one?",
+          "text": "In 2020 Jae-Woo Lee sorted the red giants of Messier 3 by their carbon, nitrogen and iron, and found two groups that also differ in their layout and motion. He proposed that M3 is two globular clusters that merged, the smaller one supplying 23% of the stars.",
+          "source": {
+            "title": "Lee (2021): M3 is not a prototypical normal globular cluster",
+            "url": "https://arxiv.org/abs/2006.01274"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Messier’s first discovery",
+          "text": "Charles Messier found this cluster on 3 May 1764. It was the first object of his catalog that he discovered himself. He took it for a nebula without stars; William Herschel saw the stars around 1784."
+        }
+      ]
+    },
+    "messier-5": {
+      "name": "Messier 5",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_5",
+      "introduction": "is a globular cluster about 24,400 light-years away in Serpens. Under very good conditions it is just visible to the naked eye, as a faint star beside the brighter 5 Serpentis. It is also known as NGC 5904.",
+      "image": {
+        "file": "messier-5.avif",
+        "width": 480,
+        "height": 480,
+        "alt": "A crowded field of white, blue and orange stars, densest in the middle.",
+        "caption": "ESA/Hubble & NASA · Hubble · 2011",
+        "credit": "ESA/Hubble & NASA. Hubble image released in May 2011. Resized from the 1280-pixel Commons rendition to 480 × 480 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: Messier 5 - HST",
+          "url": "https://commons.wikimedia.org/wiki/File:Messier_5_-_HST.jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Pulsars in tight pairs",
+          "text": "Seven pulsars are known in Messier 5. A study of 34 years of radio data from Arecibo and FAST added the seventh, a “black widow” in a very tight orbit. Another, M5B, is probably an unusually heavy neutron star.",
+          "source": {
+            "title": "Zhang et al. (2023): Discovery and timing of millisecond pulsars in M5 with FAST and Arecibo",
+            "url": "https://arxiv.org/abs/2312.05835"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Young stars in an old crowd",
+          "text": "Most of the stars in Messier 5 formed more than 12 billion years ago, and its massive stars died long ago. Yet blue stars that look young hide among the old giants. These blue stragglers probably formed when stars collided, or when one star of a pair took gas from the other.",
+          "source": {
+            "title": "ESA/Hubble image description on Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Messier_5_-_HST.jpg"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Found by a comet hunter",
+          "text": "Gottfried Kirch came across the cluster in 1702 while observing a comet. Charles Messier noted it in 1764 as a nebula. William Herschel was the first to see single stars in it, in 1791, and counted about 200."
+        }
+      ]
+    },
+    "messier-12": {
+      "name": "Messier 12",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_12",
+      "introduction": "is a loose globular cluster about 16,700 light-years away in Ophiuchus that has lost most of its stars to the Milky Way. It lies only 3° from its neighbor Messier 10 and is also known as NGC 6218.",
+      "image": {
+        "file": "messier-12.avif",
+        "width": 600,
+        "height": 476,
+        "alt": "A round cluster of white and yellow stars, thinning out toward its edge.",
+        "caption": "Adam Block · astrophotograph · 2004",
+        "credit": "Adam Block. Astrophotograph published in 2004. Resized from the 1280-pixel Commons rendition to 600 × 476 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: M12 Adam Block",
+          "url": "https://commons.wikimedia.org/wiki/File:M12_Adam_Block.jpg"
+        },
+        "license": {
+          "title": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A million stolen stars",
+          "text": "Most star clusters teem with small, light stars. Messier 12 does not. In 2006 the Very Large Telescope measured more than 16,000 of its stars and found as many Sun-like stars as stars half as massive, where four times as many light ones were expected. The Milky Way has probably torn away about one million of them, four times as many as remain.",
+          "source": {
+            "title": "ESO: How to steal a million stars? (eso0604)",
+            "url": "https://www.eso.org/public/news/eso0604/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Living on borrowed time",
+          "text": "Each pass through the crowded inner Milky Way costs the cluster more stars. It is expected to last another 4.5 billion years or so, while a typical globular cluster lives for about 20 billion.",
+          "source": {
+            "title": "ESO: How to steal a million stars? (eso0604)",
+            "url": "https://www.eso.org/public/news/eso0604/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Neighbors in space",
+          "text": "Messier 12 and Messier 10 also lie close together in space, only a few thousand light-years apart. Seen from either one, the other would shine at about magnitude 4.5, an easy sight for the naked eye."
+        },
+        {
+          "id": "4",
+          "title": "A nebula without stars",
+          "text": "Charles Messier discovered the cluster on 30 May 1764 and described it as a “nebula without stars”. It takes a telescope of about 20 centimeters to show them. The cluster is so loose that it was once thought to be a dense open cluster."
+        }
+      ]
+    },
+    "messier-14": {
+      "name": "Messier 14",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_14",
+      "introduction": "is one of the more massive globular clusters of the Milky Way, about 29,800 light-years away in Ophiuchus. Dust on the way dims it, so it looks modest from Earth. It is also known as NGC 6402.",
+      "image": {
+        "file": "messier-14.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A compact round cluster, bright in the center, in a field of scattered stars.",
+        "caption": "NOIRLab/NSF/AURA · KPNO 0.9-meter telescope · 1998",
+        "credit": "NOIRLab/NSF/AURA. Kitt Peak 0.9-meter telescope, taken in April 1998. Resized from the 1280-pixel Commons rendition to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: Messier 14",
+          "url": "https://commons.wikimedia.org/wiki/File:Messier_14.jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The nova nobody saw",
+          "text": "In 1938 a star in Messier 14 flared up as a nova and reached about magnitude 9.2, more than five times as bright as the cluster’s brightest normal star. Nobody noticed until 1964, when old photographic plates were studied."
+        },
+        {
+          "id": "2",
+          "title": "The culprit found",
+          "text": "A 2024 study tracked the nova of 1938 down. The brightest X-ray source in Messier 14 lies where the nova appeared, and Hubble shows a variable star there that is bright in ultraviolet light. It is only the second classical nova recovered in a globular cluster of the Milky Way, after T Scorpii in Messier 80.",
+          "source": {
+            "title": "Exploration of faint X-ray and radio sources in M14: a UV-bright counterpart to Nova Ophiuchus 1938 (2024)",
+            "url": "https://arxiv.org/abs/2401.02854"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Stars rich in helium",
+          "text": "The stars of Messier 14 come in several populations. Hubble showed in 2022 that its hydrogen-burning stars split into two sequences because they differ in helium: in the most extreme group, helium makes up about 31% of the mass.",
+          "source": {
+            "title": "HST observations of the globular cluster NGC 6402 (M14) and its peculiar multiple populations (2022)",
+            "url": "https://arxiv.org/abs/2201.02546"
+          }
+        }
+      ]
+    },
+    "messier-68": {
+      "name": "Messier 68",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_68",
+      "introduction": "is a globular cluster about 33,900 light-years away in Hydra, and one of the poorest known in elements heavier than helium. It is also known as NGC 4590.",
+      "image": {
+        "file": "messier-68.avif",
+        "width": 480,
+        "height": 492,
+        "alt": "A dense swarm of white and bluish stars with a few orange giants.",
+        "caption": "ESA/Hubble & NASA · Hubble · 2012",
+        "credit": "ESA/Hubble & NASA. Hubble image. Resized from the 1280-pixel Commons rendition to 480 × 492 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: A Ten Billion Year Stellar Dance",
+          "url": "https://commons.wikimedia.org/wiki/File:A_Ten_Billion_Year_Stellar_Dance.jpg"
+        },
+        "license": {
+          "title": "CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A river of lost stars",
+          "text": "Messier 68 trails a long stream of stars that the Milky Way has pulled out of it, called Fjörm. In 2026 a study used 96 of these stars, with motions from Gaia and DESI, to weigh the disk of our Galaxy and to measure the shape of its dark matter halo, which came out slightly flattened.",
+          "source": {
+            "title": "Improved constraints on the Milky Way potential using the M68 stream and DESI (2026)",
+            "url": "https://arxiv.org/abs/2608.15334"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A visitor from far out",
+          "text": "The cluster follows a stretched orbit that carries it as far as 100,000 light-years from the center of the Galaxy. It may have arrived with a smaller galaxy that the Milky Way swallowed."
+        },
+        {
+          "id": "3",
+          "title": "Shapley’s variables",
+          "text": "Harlow Shapley found the first 28 variable stars of Messier 68 in 1919–1920. Fifty were known by 2015, most of them RR Lyrae stars, old stars that pulse regularly."
+        }
+      ]
+    },
+    "messier-92": {
+      "name": "Messier 92",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_92",
+      "introduction": "is one of the oldest globular clusters of the Milky Way, about 27,700 light-years away in Hercules. It is often overlooked because the brighter Messier 13 lies nearby. It is also known as NGC 6341.",
+      "image": {
+        "file": "messier-92.avif",
+        "width": 480,
+        "height": 480,
+        "alt": "Bright white and golden stars packed closely together.",
+        "caption": "NASA, STScI, WikiSky · Hubble · 2008",
+        "credit": "NASA, STScI, WikiSky. Hubble data, uploaded to Commons in 2008. Resized from the 1280-pixel Commons rendition to 480 × 480 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: M92 Hubble WikiSky",
+          "url": "https://commons.wikimedia.org/wiki/File:M92_Hubble_WikiSky.jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A tail across the sky",
+          "text": "In 2020 astronomers found a stream of stars 17° long coming out of Messier 92. It holds about a tenth as much mass in stars as the cluster itself. Simulations suggest it formed within the last 500 million years or so, a puzzle for a cluster this old, since it raises the question of where M92 came from.",
+          "source": {
+            "title": "The hidden past of M92 (2020)",
+            "url": "https://arxiv.org/abs/2009.04487"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A pole star cluster",
+          "text": "Earth’s axis slowly wobbles, so the north celestial pole wanders among the stars. About 12,000 years ago it passed less than one degree from Messier 92. It will do so again in about 14,000 years."
+        },
+        {
+          "id": "3",
+          "title": "Found twice",
+          "text": "Johann Elert Bode discovered the cluster on 27 December 1777. Charles Messier came across it on his own on 18 March 1781 and made it number 92 of his catalog. William Herschel first saw its single stars in 1783."
+        }
+      ]
+    },
+    "messier-107": {
+      "name": "Messier 107",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_107",
+      "introduction": "is a loose globular cluster about 18,400 light-years away in Ophiuchus, 2.5° from the star Zeta Ophiuchi. It is the last globular cluster of the Messier catalog, also known as NGC 6171 and the Crucifix Cluster.",
+      "image": {
+        "file": "messier-107.avif",
+        "width": 480,
+        "height": 480,
+        "alt": "A loose gathering of white and orange stars.",
+        "caption": "NASA, STScI, WikiSky · Hubble · 2008",
+        "credit": "NASA, STScI, WikiSky. Hubble data, uploaded to Commons in 2008. Resized from the 1280-pixel Commons rendition to 480 × 480 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: Messier 107 Hubble WikiSky",
+          "url": "https://commons.wikimedia.org/wiki/File:Messier_107_Hubble_WikiSky.jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A late entry",
+          "text": "Pierre Méchain, a colleague of Charles Messier, found the cluster in 1782; it was the last of the Messier objects to be discovered. It joined the catalog only in 1947, when the astronomer Helen Sawyer Hogg added Messier 104 to 109, all found by Méchain.",
+          "source": {
+            "title": "NASA: Messier 107",
+            "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-107/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "In and out of the bar",
+          "text": "Messier 107 never strays far from the middle of the Galaxy. Its orbit keeps it between about 9,200 and 12,400 light-years from the center, and it moves in and out of the central bar on the way."
+        }
+      ]
+    },
+    "ngc-2808": {
+      "name": "NGC 2808",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_2808",
+      "introduction": "is one of the most massive globular clusters of the Milky Way, about 32,800 light-years away in Carina, with more than a million stars. It changed the way astronomers think about such clusters, because its stars were not all made alike.",
+      "image": {
+        "file": "ngc-2808.avif",
+        "width": 480,
+        "height": 481,
+        "alt": "A tightly packed ball of golden stars, glowing at the center.",
+        "caption": "NASA, ESA, A. Sarajedini (University of Florida) and G. Piotto (University of Padua) · Hubble · 2007",
+        "credit": "NASA, ESA, A. Sarajedini (University of Florida) and G. Piotto (University of Padua). Hubble image released in May 2007. Resized from the 1280-pixel Commons rendition to 480 × 481 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: NGC 2808 HST",
+          "url": "https://commons.wikimedia.org/wiki/File:NGC_2808_HST.jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Three generations",
+          "text": "Globular clusters were thought to form all their stars at once. In 2007 a team led by Giampaolo Piotto showed with Hubble that the stars of NGC 2808 fall into three groups. All were born within 200 million years. The cluster may be massive enough to have held on to the gas from which the later stars formed."
+        },
+        {
+          "id": "2",
+          "title": "Split by helium",
+          "text": "What sets the groups apart is most likely helium. Stars with more of it burn hotter and bluer, so the band of hydrogen-burning stars splits into three separate branches.",
+          "source": {
+            "title": "Piotto et al. (2007): A triple main sequence in the globular cluster NGC 2808",
+            "url": "https://arxiv.org/abs/astro-ph/0703767"
+          }
+        },
+        {
+          "id": "3",
+          "title": "The heart of a lost galaxy?",
+          "text": "NGC 2808 may be the leftover core of a dwarf galaxy, nicknamed the Sausage, that collided with the Milky Way. Our Galaxy’s tides are pulling it apart, and it trails a long tail of stars."
+        }
+      ]
+    },
+    "ngc-3201": {
+      "name": "NGC 3201",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3201",
+      "introduction": "is a loose globular cluster about 15,500 light-years away in Vela. A star in it gave away the first black hole found in a globular cluster by its gravity alone. It is also known as Caldwell 79.",
+      "image": {
+        "file": "ngc-3201.avif",
+        "width": 480,
+        "height": 480,
+        "alt": "Bright white and orange stars scattered over a field of fainter ones.",
+        "caption": "NASA, STScI, WikiSky · Hubble · 2008",
+        "credit": "NASA, STScI, WikiSky. Hubble data, uploaded to Commons in 2008. Resized from the 1280-pixel Commons rendition to 480 × 480 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: NGC 3201 Hubble WikiSky",
+          "url": "https://commons.wikimedia.org/wiki/File:NGC_3201_Hubble_WikiSky.jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star circling nothing",
+          "text": "In 2018 astronomers using the MUSE instrument on the Very Large Telescope found a star in NGC 3201 that is flung back and forth every 167 days. It circles something unseen with about four times the mass of the Sun: a black hole that swallows nothing and gives off no light.",
+          "source": {
+            "title": "ESO: Odd behaviour of star reveals lonely black hole hiding in giant star cluster (eso1802)",
+            "url": "https://www.eso.org/public/news/eso1802/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A nest of black holes",
+          "text": "More may be hiding there. The motions of the cluster’s stars, measured by Hubble and Gaia, reveal about 1,000 solar masses of unseen matter near the center. Computer models explain it with roughly 100 black holes that have sunk to the middle.",
+          "source": {
+            "title": "Vitral et al. (2022): Stellar graveyards in NGC 3201 and NGC 6397",
+            "url": "https://arxiv.org/abs/2202.01599"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Racing away",
+          "text": "NGC 3201 recedes from us at nearly 500 km/s, faster than any other known globular cluster. That is still below the speed needed to escape the Milky Way."
+        }
+      ]
+    },
+    "ngc-4833": {
+      "name": "NGC 4833",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_4833",
+      "introduction": "is a globular cluster about 21,100 light-years away in Musca, seen through the dust near the Coalsack. It is also known as Caldwell 105.",
+      "image": {
+        "file": "ngc-4833.avif",
+        "width": 480,
+        "height": 473,
+        "alt": "A field of white, blue and orange stars, gathering toward the center.",
+        "caption": "ESA/Hubble and NASA · Hubble · 2016",
+        "credit": "ESA/Hubble and NASA. Hubble image released in August 2016. Resized from the 1280-pixel Commons rendition to 480 × 473 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: A sky full of stars NGC 4833",
+          "url": "https://commons.wikimedia.org/wiki/File:A_sky_full_of_stars_NGC_4833.jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Plunging past the center",
+          "text": "NGC 4833 follows a very stretched orbit that brings it close to the center of the Galaxy. The pull of the central bulge has probably cost it a large part of its original mass."
+        },
+        {
+          "id": "2",
+          "title": "Lacaille’s southern find",
+          "text": "Nicolas-Louis de Lacaille discovered the cluster during his journey to South Africa in 1751–1752. James Dunlop and John Herschel later had telescopes good enough to show its single stars."
+        }
+      ]
+    },
+    "ngc-6397": {
+      "name": "NGC 6397",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6397",
+      "introduction": "is the second-nearest globular cluster after Messier 4, about 8,100 light-years away in Ara. Under a dark sky it is visible to the naked eye. It is also known as Caldwell 86.",
+      "image": {
+        "file": "ngc-6397.avif",
+        "width": 480,
+        "height": 492,
+        "alt": "Golden and bluish stars, crowded in the middle of the frame.",
+        "caption": "NASA/ESA and the Hubble Heritage Team (AURA/STScI) · Hubble · 2003",
+        "credit": "NASA/ESA and the Hubble Heritage Team (AURA/STScI). Hubble Heritage image released in August 2003. Resized from the 1280-pixel Commons rendition to 480 × 492 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: P0321a",
+          "url": "https://commons.wikimedia.org/wiki/File:P0321a.jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A collapsed heart",
+          "text": "The core of NGC 6397 has collapsed: its stars have sunk together into an extremely dense knot. At least 20 globular clusters of the Milky Way have gone through this."
+        },
+        {
+          "id": "2",
+          "title": "Not one black hole, but hundreds of embers",
+          "text": "In 2021 star motions seen by Hubble and Gaia revealed a hidden mass in the core, and black holes were the first suspects. A closer study in 2022 found about 1,000 solar masses there and a better explanation: hundreds of massive white dwarfs, the burnt-out cores of stars.",
+          "source": {
+            "title": "Vitral et al. (2022): Stellar graveyards in NGC 3201 and NGC 6397",
+            "url": "https://arxiv.org/abs/2202.01599"
+          }
+        },
+        {
+          "id": "3",
+          "title": "The smallest stars",
+          "text": "In 2006 Hubble looked for the faintest stars of the cluster and found a clear cutoff. Below about 0.083 times the mass of the Sun, a ball of gas cannot keep hydrogen fusion going. What is lighter becomes a brown dwarf."
+        },
+        {
+          "id": "4",
+          "title": "A clock for the Milky Way",
+          "text": "In 2004 the Very Large Telescope measured beryllium in two stars of NGC 6397. The amount told astronomers how long after the first stars of the Galaxy the cluster was born, and put the age of the Milky Way at about 13.6 billion years."
+        }
+      ]
+    },
+    "ngc-6752": {
+      "name": "NGC 6752",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6752",
+      "introduction": "is one of the brightest globular clusters in the sky, about 13,400 light-years away in Pavo. It can be seen with the naked eye under a dark sky. It is also known as Caldwell 93 and the Great Peacock Globular.",
+      "image": {
+        "file": "ngc-6752.avif",
+        "width": 480,
+        "height": 480,
+        "alt": "Brilliant white stars crowding into a dense center, with orange giants around it.",
+        "caption": "NASA, STScI, WikiSky · Hubble · 2008",
+        "credit": "NASA, STScI, WikiSky. Hubble data, uploaded to Commons in 2008. Resized from the 1280-pixel Commons rendition to 480 × 480 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: NGC 6752 Hubble WikiSky",
+          "url": "https://commons.wikimedia.org/wiki/File:NGC_6752_Hubble_WikiSky.jpg"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A galaxy hiding behind it",
+          "text": "Luigi Bedin’s team aimed Hubble at the faintest stars of NGC 6752 and found a whole galaxy behind them. The dwarf galaxy Bedin I lies about 28 million light-years away and is a fifth the size of the Large Magellanic Cloud. Its stars are about 13 billion years old.",
+          "source": {
+            "title": "Bedin et al. (2019): Serendipitous discovery of a dwarf galaxy in the background of NGC 6752",
+            "url": "https://arxiv.org/abs/1902.00271"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Stars that collide",
+          "text": "The dense core of NGC 6752 is only about 1.3 light-years across, a sign that it has collapsed. Many of its stars come in pairs. The cluster also holds blue stragglers, which likely formed when smaller stars collided and merged."
+        },
+        {
+          "id": "3",
+          "title": "Dunlop’s bright nebula",
+          "text": "James Dunlop discovered the cluster from Parramatta in Australia on 30 June 1826. He described an irregular bright nebula that his telescope could resolve into many stars, highly compressed at the center."
         }
       ]
     }

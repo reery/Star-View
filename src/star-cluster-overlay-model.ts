@@ -49,6 +49,8 @@ function validDetails(value: unknown, type: StarClusterObjectType): value is Sta
     && errorOrMissing('age_error_myr') && errorOrMissing('mass_error_solar')
     && optionalMeasurement(details, 'metallicity_fe_h', 'metallicity_error_dex', 'metallicity_source')
     && optionalMeasurement(details, 'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source')
+    && optionalMeasurement(details, 'apparent_v', 'apparent_v_error', 'apparent_v_source')
+    && optionalMeasurement(details, 'absolute_v', 'absolute_v_error', 'absolute_v_source')
     && (superStar || details.radial_velocity_kms !== null)
     && (type === 'open_cluster'
       ? count(details.members_within_tidal_radius) && count(details.members_total) && validSource(details.members_source)

@@ -32,6 +32,7 @@ function validDetails(value: unknown): value is GalaxyDetails {
   const masses = [details.total_mass, details.black_hole_mass] as (Record<string, unknown> | undefined)[]
   const spheroid = details.spheroid as Record<string, unknown> | undefined
   const population = details.population as Record<string, unknown> | undefined
+  const apparent = details.apparent_v as Record<string, unknown> | undefined
   const disk = details.disk as Record<string, unknown> | undefined
   const velocity = details.radial_velocity_kms
   return ['morphology', 'classification', 'distance_method', 'position_source', 'model_note'].every((key) => text(details[key]))
@@ -52,6 +53,7 @@ function validDetails(value: unknown): value is GalaxyDetails {
         : positive(population.half_light_radius_pc) && finite(population.surface_brightness_v))
       && (population.hi_mass_solar === undefined || positive(population.hi_mass_solar))
       && (population.feh === undefined ? population.feh_error === undefined : finite(population.feh) && positive(population.feh_error))))
+    && (apparent === undefined || (finite(apparent.value) && (apparent.error === null || positive(apparent.error)) && validSource(apparent.source)))
     && (disk === undefined || (spheroid === undefined && finite(disk.position_angle_deg) && disk.position_angle_deg >= 0
       && disk.position_angle_deg < 180 && finite(disk.inclination_deg) && disk.inclination_deg >= 0 && disk.inclination_deg <= 90))
     && (spheroid === undefined || (positive(spheroid.half_light_radius_pc) && finite(spheroid.surface_brightness_v)

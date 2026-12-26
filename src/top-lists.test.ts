@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { constellationCharts } from './data/constellations'
 import data from './data/top-lists.json'
+import clusterObjects from './data/overlays/star-clusters/objects.json'
 import planets from './data/nearby-planets.json'
 import { listGroups } from './top-lists'
 
@@ -76,6 +77,13 @@ describe('top lists', () => {
       const [radial, tangential] = entry.fields!.map(number)
       expect(Math.hypot(radial!, tangential!), entry.name).toBeCloseTo(entry.value!, -0.5)
     }
+  })
+
+  it('lists every star cluster by kind', () => {
+    const groups = lists.find((list) => list.title === 'Star clusters')!.groups!
+    expect(groups.map(({ title, entries }) => [title, entries.length])).toEqual(
+      [['Open clusters', 'open_cluster'], ['Globular clusters', 'globular_cluster'], ['Super star clusters', 'super_star_cluster']]
+        .map(([title, type]) => [title, clusterObjects.objects.filter((object) => object.type === type).length]))
   })
 
   it('opens each listed planet from its own host', () => {

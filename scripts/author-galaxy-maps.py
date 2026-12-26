@@ -9,7 +9,9 @@ proper motions. A disk seen from the side keeps its measured light along the dis
 (pitch, strength, patchiness) fill its depth, or break the streaks of a steeply tilted one. With `healed`, the spots of
 removed stars, including those in `mask_arcmin`, take their light from around them and their fine detail from the
 opposite side of the disk. `hot_core` is the radius of an active nucleus that shines in the dust's band. Bands in
-`smooth` are too faint to resolve and keep only their fall-off from the center. The positions of the brightest
+`smooth` are too faint to resolve and keep only their fall-off from the center. `tails` marks a merging pair without a
+disk: its map is the view from the Sun, with a fourth panel for glowing hydrogen, and the paths (arcminutes east and north)
+mark where its tidal tails run. The positions of the brightest
 star-forming regions go to a JSON file. The survey images are cached outside the repository. The maps are PNG files,
 encoded to AVIF with macOS sips.
 
@@ -29,6 +31,7 @@ from pathlib import Path
 
 import numpy as np
 from astropy.io import fits
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 MAPS = ROOT / 'src/assets/galaxy-maps'
@@ -43,6 +46,10 @@ GAIA = 'https://gea.esac.esa.int/tap-server/tap/sync'
 PIXELS = 768
 SIZE = 256
 SHARP_SIZE = 1024
+# A merging pair's panels, the share of its reach that is drawn out and the share of the map it takes, and the width its photograph is reduced to.
+MERGER_SIZE = 1536
+MERGER_ZOOM = .15, .66
+CLOSE_PIXELS = 860
 # The map reaches this many model radii from the center.
 REACH = 1.1
 # Panel values are (value / CAP) ** (1 / GAMMA); src/nearby-galaxies.ts undoes it.
@@ -209,6 +216,101 @@ def doubled(data: np.ndarray) -> np.ndarray:
     part = at - low
     data = data[low] * (1 - part[:, None]) + data[low + 1] * part[:, None]
     return data[:, low] * (1 - part) + data[:, low + 1] * part
+
+
+def at(data: np.ndarray, column: np.ndarray, row: np.ndarray) -> np.ndarray:
+    """The image between its pixels."""
+    height, width = data.shape
+    column, row = np.clip(column, 0, width - 1.001), np.clip(row, 0, height - 1.001)
+    i, j = row.astype(int), column.astype(int)
+    a, b = row - i, column - j
+    return (1 - a) * ((1 - b) * data[i, j] + b * data[i, j + 1]) + a * ((1 - b) * data[i + 1, j] + b * data[i + 1, j + 1])
+
+
+def merger(name: str, spec: dict, cache: Path) -> tuple[np.ndarray, list, str]:
+    """A merging pair as seen from the Sun, in four panels: old stars, young stars, dust and glowing hydrogen.
+
+    A color photograph (`close`) gives the bodies' detail, visible surveys their outskirts and the tidal tails. The map is
+    drawn out around the bodies: its middle MERGER_ZOOM[0] of the reach takes MERGER_ZOOM[1] of its width, as src/nearby-galaxies.ts undoes.
+    """
+    inner, wide = MERGER_ZOOM
+    axis = (np.arange(MERGER_SIZE) + .5) / MERGER_SIZE * 2 - 1
+    axis = np.sign(axis) * np.where(np.abs(axis) < wide, np.abs(axis) * inner / wide, inner + (np.abs(axis) - wide) * (1 - inner) / (1 - wide))
+    # In arcminutes; one model radius is half the pair's apparent length.
+    north, east = np.meshgrid(axis * REACH * spec['size_arcmin'] / 2, axis * REACH * spec['size_arcmin'] / 2)
+    away = np.hypot(east, north)
+
+    close = spec['close']
+    path = cache / f'{name}_close.jpg'
+    if not path.exists():
+        with urllib.request.urlopen(close['url'], timeout=60) as response:
+            path.write_bytes(response.read())
+    with Image.open(path) as photo:
+        arcsec = close['arcsec'] * photo.width / CLOSE_PIXELS
+        photo = photo.convert('RGB').resize((CLOSE_PIXELS, round(CLOSE_PIXELS * photo.height / photo.width)), Image.Resampling.LANCZOS)
+        red, green, blue = np.moveaxis((np.asarray(photo, float) / 255) ** 2.2, 2, 0)
+    light = (red + green + blue) / 3
+    lit = np.clip((blur(light, 3) - .004) / .02, 0, 1)
+    # Glowing hydrogen is pink: bright in red and blue but not in green, unlike stars behind dust.
+    hydrogen = np.maximum(np.minimum(red, 1.15 * blue) - green, 0)
+    young = np.maximum(blue - .72 * red, 0) + .5 * np.maximum(light - blur(light, 6), 0)
+    # Its own glow is no starlight.
+    young = np.maximum(young - .8 * hydrogen, 0)
+    # Dust reddens the light behind it, and its lanes are darker than what surrounds them on every side. Compared as
+    # logarithms, the even fall-off at the galaxies' edges is no lane.
+    reddening = np.log((blur(red, 1) + .004) / (blur(blue, 1) + .004))
+    lanes = blur(np.log(light + .004), 13) - np.log(blur(light, 1) + .004)
+    dust = lit * np.maximum(1.1 * np.maximum(reddening - .8, 0) + 1.5 * np.maximum(lanes - .06, 0), 0)
+    old = blur(np.minimum(red, blur(red, 3.5)) * np.exp(np.minimum(.5 * blur(dust, 3), 1)), 6)
+    x = (CLOSE_PIXELS - 1) / 2 - ((east - close['east_arcmin']) * 60) / arcsec
+    y = (light.shape[0] - 1) / 2 - ((north - close['north_arcmin']) * 60) / arcsec
+    margin = np.minimum(np.minimum(x, CLOSE_PIXELS - 1 - x), np.minimum(y, light.shape[0] - 1 - y)) / CLOSE_PIXELS
+    inside = np.clip(margin / .12, 0, 1)
+    inside = inside * inside * (3 - 2 * inside)
+
+    trace = np.full(east.shape, np.inf)
+    for tail in spec['tails']:
+        for (e0, n0), (e1, n1) in zip(tail, tail[1:]):
+            along = np.clip(((east - e0) * (e1 - e0) + (north - n0) * (n1 - n0)) / ((e1 - e0) ** 2 + (n1 - n0) ** 2), 0, 1)
+            trace = np.minimum(trace, np.hypot(east - e0 - along * (e1 - e0), north - n0 - along * (n1 - n0)))
+    tail = np.clip((1.3 - trace) / .6, 0, 1)
+    tail = tail * tail * (3 - 2 * tail) * np.clip((away - 1) / 2.6, 0, 1)
+    body = np.clip((3.4 - away) / 1.2, 0, 1)
+    result = {}
+    for band, visible, near, tail_light in (('old', 'red', old, spec['tail_light'][0]), ('young', 'green', young, spec['tail_light'][1])):
+        data = image(cache, name, visible, spec)
+        scale = data.shape[0] / 1.25 / spec['size_arcmin']
+        x_wide, y_wide = data.shape[0] / 2 - .5 - east * scale, data.shape[0] / 2 - .5 + north * scale
+        # Foreground stars stand out from the smooth outskirts and tails.
+        smooth = data[::2, ::2]
+        smooth = blur(median(without(smooth, without_stars(smooth, 5, .25)[1], 9), 4), 2)
+        wide_light = at(smooth, x_wide / 2, y_wide / 2)
+        wide_light = np.maximum(wide_light - np.median(wide_light[(trace > 1.3) & (trace < 2.2) & (away > 4)]), 0)
+        near = at(near, x, y)
+        level = np.percentile(near[away < 1.2], 97)
+        edge = (inside > .2) & (inside < .8) & (wide_light > 0)
+        outskirts = wide_light * near[edge].sum() / wide_light[edge].sum() * (1 if band == 'old' else .5)
+        faint = np.minimum(wide_light / np.percentile(wide_light[(tail > .9) & (away > 3)], 80), 2)
+        result[band] = np.maximum((near * inside + outskirts * body * (1 - inside)) / level, 0) ** .8
+        result[band] = np.maximum(result[band], tail_light * (faint * tail) ** .8)
+    for band, near in (('dust', dust), ('hydrogen', hydrogen)):
+        near = at(near, x, y) * inside
+        result[band] = near / np.percentile(near[away < 1.2], 97)
+    # The giant star-forming regions, from the photograph.
+    peaks = blur(hydrogen / hydrogen.max() + .5 * young / young.max(), 1.5)
+    peaks = peaks / np.percentile(peaks, 99.5)
+    rows, columns = np.indices(peaks.shape)
+    regions = []
+    for _ in range(spec.get('regions', 110)):
+        row, column = np.unravel_index(np.argmax(peaks), peaks.shape)
+        value = peaks[row, column]
+        if value < .12:
+            break
+        place = (((light.shape[0] - 1) / 2 - row) * arcsec / 60 + close['north_arcmin'], ((CLOSE_PIXELS - 1) / 2 - column) * arcsec / 60 + close['east_arcmin'])
+        regions.append([*(round(float(k) / (spec['size_arcmin'] / 2), 4) for k in place), round(min(4, float(value)), 2)])
+        peaks[(columns - column) ** 2 + (rows - row) ** 2 < 75] = 0
+    encoded = [np.clip(result[band] / CAP, 0, 1) ** (1 / GAMMA) for band in ('old', 'young', 'dust', 'hydrogen')]
+    return np.vstack([np.hstack(encoded[:2]), np.hstack(encoded[2:])]), regions, f'{len(regions)} regions'
 
 
 def radii(size: int = SIZE) -> np.ndarray:
@@ -435,7 +537,7 @@ def write_png(path: Path, gray: np.ndarray) -> None:
 def author(task: tuple[str, str]) -> tuple[str, list, str]:
     name, directory = task
     cache = Path(directory)
-    gray, regions, note = panels(name, GALAXIES[name], cache)
+    gray, regions, note = (merger if 'tails' in GALAXIES[name] else panels)(name, GALAXIES[name], cache)
     png, avif = cache / f'{name}.png', MAPS / f'{name}.avif'
     write_png(png, gray)
     subprocess.run(['sips', '-s', 'format', 'avif', '-s', 'formatOptions', '62', str(png), '--out', str(avif)], check=True, capture_output=True)
@@ -453,8 +555,8 @@ def main() -> int:
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda job: image(cache, *job), [
             (name, band, GALAXIES[name]) for name in names
-            for band in ('old', 'young', 'fine-dust' if GALAXIES[name].get('fine_dust') else 'dust',
-                         *(('dust',) if GALAXIES[name].get('fine_dust') else ()), *(('green', 'red') if GALAXIES[name].get('sharp') else ()))]))
+            for band in (() if 'tails' in GALAXIES[name] else ('old', 'young', 'fine-dust' if GALAXIES[name].get('fine_dust') else 'dust',
+                         *(('dust',) if GALAXIES[name].get('fine_dust') else ()))) + ((('green', 'red') if GALAXIES[name].get('sharp') else ()))]))
     regions = json.loads(REGIONS.read_text()) if REGIONS.exists() else {}
     with ProcessPoolExecutor(4) as pool:
         for name, found, note in pool.map(author, [(name, str(cache)) for name in names]):

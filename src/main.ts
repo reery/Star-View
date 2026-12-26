@@ -402,8 +402,8 @@ let nakedEyeRestoreFilter: SavedFilter | null = null
 // Nebulae, clusters and galaxies carry no integrated magnitude, so the naked-eye view lists the ones a dark sky shows.
 const NAKED_EYE_EXTENDED_IDS: ReadonlySet<string> = new Set([
   'orion-nebula', 'carina-nebula', 'lagoon-nebula',
-  'hyades', 'pleiades', 'beehive-cluster', 'ngc-869', 'ngc-884', 'ngc-3532',
-  'omega-centauri', '47-tucanae', 'messier-4', 'messier-13', 'messier-22',
+  'hyades', 'pleiades', 'beehive-cluster', 'ngc-869', 'ngc-884', 'ngc-3532', 'jewel-box',
+  'omega-centauri', '47-tucanae', 'messier-4', 'messier-13', 'messier-22', 'messier-5', 'ngc-6397', 'ngc-6752',
   'milky-way', 'large-magellanic-cloud', 'small-magellanic-cloud', 'andromeda-galaxy', 'triangulum-galaxy',
 ])
 /** The Neighborhood keeps its center while active, so selecting a neighbor does not move it. */
@@ -3555,6 +3555,8 @@ function renderGalaxyProperties(galaxy: GalaxyDetails): void {
     text(`galaxy-${id}`, value ?? '')
     element(`galaxy-${id}`).title = source ?? ''
   }
+  const apparent = galaxy.apparent_v
+  property('apparent', apparent && measurement(apparent.value, apparent.error, 'mag', 2), apparent?.source.label)
   property('absolute', population && measurement(population.absolute_v, population.error_v, 'mag', 2), population?.source.label)
   property('hi', population?.hi_mass_solar ? `${scientificPlanetValue(population.hi_mass_solar, 3)} M☉` : undefined, population?.source.label)
   property('iron', population?.feh !== undefined ? measurement(population.feh, population.feh_error ?? null, 'dex', 2) : undefined, population?.source.label)
@@ -3667,6 +3669,12 @@ function renderStarClusterProperties(cluster: StarClusterDetails): void {
   element('cluster-tidal-radius-row').hidden = tidal === null
   text('cluster-tidal-radius', tidal === null ? '' : `${extent(tidal)} · ${formatNumber(2 * Math.atan(tidal / cluster.distance_pc) * 180 / Math.PI, 1)}° across the sky`)
   element('cluster-tidal-radius').title = cluster.structure_source.label
+  for (const kind of ['apparent', 'absolute'] as const) {
+    const value = cluster[`${kind}_v`]
+    element(`cluster-${kind}-row`).hidden = value === null
+    text(`cluster-${kind}`, measurement(value, cluster[`${kind}_v_error`], 'mag', 2))
+    element(`cluster-${kind}`).title = cluster[`${kind}_v_source`]?.label ?? ''
+  }
   element('cluster-metallicity-row').hidden = cluster.metallicity_fe_h === null
   text('cluster-metallicity', measurement(cluster.metallicity_fe_h, cluster.metallicity_error_dex, 'dex', 2))
   element('cluster-metallicity').title = cluster.metallicity_source?.label ?? ''

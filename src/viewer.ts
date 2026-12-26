@@ -349,12 +349,13 @@ function lineBetween(points: Vector3[], color: number, dashed = false): Line {
   return line
 }
 
+/** Places the points relative to the line's own position, so they stay precise far from the Sun. */
 function updateLinePoints(line: Line, points: readonly Vector3[]): void {
   const positions = line.geometry.getAttribute('position')
   if (!positions || positions.count !== points.length) return
   for (let index = 0; index < points.length; index++) {
     const point = points[index]!
-    positions.setXYZ(index, point.x, point.y, point.z)
+    positions.setXYZ(index, point.x - line.position.x, point.y - line.position.y, point.z - line.position.z)
   }
   positions.needsUpdate = true
   if (!(line.material instanceof LineDashedMaterial)) return
@@ -611,7 +612,17 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   }
   const starGeometry = new BufferGeometry()
   const starPositionAttribute = new Float32BufferAttribute(pickable.length * 3, 3).setUsage(DynamicDrawUsage)
-  pickable.forEach((star, index) => star.position.toArray(starPositionAttribute.array, index * 3))
+  // The GPU's 32-bit positions are too coarse for close-ups far from the Sun, where stars and guides would tremble,
+  // so theirs are relative to a point near the camera.
+  const renderOrigin = new Vector3()
+  function updateStarPositions(): void {
+    for (let index = 0; index < pickable.length; index++) {
+      const { position } = pickable[index]!
+      starPositionAttribute.setXYZ(index, position.x - renderOrigin.x, position.y - renderOrigin.y, position.z - renderOrigin.z)
+    }
+    starPositionAttribute.needsUpdate = true
+  }
+  updateStarPositions()
   starGeometry.setAttribute('position', starPositionAttribute)
   const starColorAttribute = new Float32BufferAttribute(starColors.length * 3, 3)
   starColors.forEach((color, index) => color.toArray(starColorAttribute.array, index * 3))
@@ -851,7 +862,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if (!lightFront) return
     lightFrontLayer!.set(lightFront, pickable[sunIndex]!.position)
     const { source, radiusPc } = lightFront
-    starLightFront.set(source.x, source.y, source.z, Math.max(1e-9, radiusPc))
+    starLightFront.set(source.x - renderOrigin.x, source.y - renderOrigin.y, source.z - renderOrigin.z, Math.max(1e-9, radiusPc))
   }
   const solarSystemSky = createSolarSystemSkyLayer(container, starMaterial, haloMaterial, () => requestRender())
   let solarSystemSkyEnabled = false
@@ -951,8 +962,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (!object.visible || !(object instanceof Line) || !(object.material instanceof LineDashedMaterial)) continue
       const positions = object.geometry.getAttribute('position')
       if (!positions || positions.count < 2) continue
-      guideDashStart.fromBufferAttribute(positions, 0).project(camera)
-      guideDashEnd.fromBufferAttribute(positions, positions.count - 1).project(camera)
+      guideDashStart.fromBufferAttribute(positions, 0).add(object.position).project(camera)
+      guideDashEnd.fromBufferAttribute(positions, positions.count - 1).add(object.position).project(camera)
       const projectedLength = Math.hypot(
         (guideDashEnd.x - guideDashStart.x) * width / 2,
         (guideDashEnd.y - guideDashStart.y) * height / 2,
@@ -1042,7 +1053,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const OBSERVER_ZOOM_DURATION_MS = 360
   /** Per frame at 60 fps: a flick coasts for about a third of a second's worth of its speed. */
   const SKY_GLIDE_DAMPING = 0.05
-  /** Slower releases, about 50 px/s, stay put. A tap that stops a glide with more than this left does nothing else. */
+  /** Slower releases, about 50 px/s, stay put. A tap or click that stops a glide with more than this left does nothing else. */
   const SKY_GLIDE_MIN_PX = 16
   /** A 100 px wheel notch zooms by about 10%. */
   const OBSERVER_ZOOM_PER_PIXEL = 0.001
@@ -1206,7 +1217,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let renderStats: ReturnType<typeof createRenderStats> | null = null
   let controlsInteracting = false
   let controlsSettling = false
-  /** The observer's sky coasts on after a finger flicked it. */
+  /** The observer's sky coasts on after a flick. */
   let skyGliding = false
   const focusTarget = new Vector3()
   let labelSizesDirty = true
@@ -1695,6 +1706,23 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return observerViewEnabled ? observerViewAnchorIndex ?? referenceIndex : referenceIndex
   }
 
+  function updateSelectionLines(): void {
+    updateLinePoints(selectionDistanceLine, selectionDistancePoints)
+    updateLinePoints(selectionPlaneLine, selectionPlanePoints)
+    updateLinePoints(selectionHeightLine, selectionHeightPoints)
+    updateLinePoints(selectionFootMarker, selectionMarkerPoints)
+  }
+
+  /** Moves the origin to the camera once that is so far from it, for what it views at `viewDistance`, that rounding could show. */
+  function updateRenderOrigin(viewDistance: number): void {
+    if (camera.position.distanceTo(renderOrigin) <= Math.max(10, 100 * viewDistance)) return
+    renderOrigin.copy(camera.position)
+    for (const object of [starPoints, halos, rings, ...selectionLines]) object.position.copy(renderOrigin)
+    updateStarPositions()
+    updateSelectionLines()
+    placeLightFront()
+  }
+
   function updateSelectionGuides(updateDistanceText = false): void {
     if (selectedId === null) {
       if (updateDistanceText) options.onSelectedDistance?.(null)
@@ -1715,10 +1743,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (updateDistanceText) options.onSelectedDistance?.(distance)
       return
     }
-    updateLinePoints(selectionDistanceLine, selectionDistancePoints)
-    updateLinePoints(selectionPlaneLine, selectionPlanePoints)
-    updateLinePoints(selectionHeightLine, selectionHeightPoints)
-    updateLinePoints(selectionFootMarker, selectionMarkerPoints)
+    updateSelectionLines()
     selectionDistanceLine.visible = distance > 1e-9
     selectionPlaneLine.visible = planeDistance > 1e-9
     selectionHeightLine.visible = selectionFootMarker.visible = height > 1e-9
@@ -1743,7 +1768,6 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       const position = pickable[index]!.position.copy(basePositions[index]!)
       const yearlyMotion = yearlyMotionVectors[index]
       if (yearlyMotion) position.addScaledVector(yearlyMotion, simulationYears)
-      starPositionAttribute.setXYZ(index, position.x, position.y, position.z)
     }
     if (galacticCenter) {
       galacticCenter.setYear(galacticCenterYear + simulationYears)
@@ -1751,7 +1775,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         pickable[index]!.position.copy(pickable[galacticCenterIndex]!.position).add(galacticCenter.offset(stars[index]!.id)!)
       }
     }
-    starPositionAttribute.needsUpdate = true
+    updateStarPositions()
     constellationFigures.setYears(simulationYears)
     baseDistancesFor = null
     if (neighborhood && updateNeighborhoodMembership()) updatePresentation()
@@ -2636,7 +2660,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return Math.hypot(theta, phi) * renderHeight * camera.zoom / (2 * Math.tan(camera.fov * Math.PI / 360))
   }
 
-  /** Lets the sky coast from the speed the finger left it at, slowing down like a map on a phone. */
+  /** Lets the sky coast from the speed the drag left it at, slowing down like a map on a phone. */
   function startSkyGlide(): void {
     // Each frame turns by the remaining rotation times the damping, so this keeps the speed under the weaker damping.
     const stretch = DRAG_DAMPING / SKY_GLIDE_DAMPING
@@ -3003,7 +3027,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     milkyWay.setMagnification(magnification)
     milkyWay.setSunDistance(offset.length())
     milkyWay.update(camera)
-    drawPasses()
+    drawPasses(0)
     const image = copyDrawing(), middle = projectOverlayPoint(direction.clone().multiplyScalar(1e6).add(position))!
     const focal = camera.projectionMatrix.elements[5]! * renderHeight / 2
     position.copy(held.position)
@@ -3382,7 +3406,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   function onControlsEnd(): void {
     controlsInteracting = false
     controlsSettling = true
-    if (observerViewEnabled && controls.enableDamping && pressEvent?.pointerType === 'touch') startSkyGlide()
+    if (observerViewEnabled && controls.enableDamping) startSkyGlide()
     captureFollowTarget()
     requestRender()
   }
@@ -3418,7 +3442,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     requestRender()
   }, { signal: events.signal })
   /** Draws the frame's passes; returns the draw calls of the offscreen galaxy and nebula passes. */
-  function drawPasses(): number {
+  function drawPasses(viewDistance = camera.position.distanceTo(controls.target)): number {
+    updateRenderOrigin(viewDistance)
     milkyWay.renderOffscreen(renderer, camera)
     nebulaLayer?.renderOffscreen(renderer, camera)
     // Transparent stars sample gas depth after the resolved pass (2.4).

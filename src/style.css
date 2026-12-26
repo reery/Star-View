@@ -2496,6 +2496,10 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .top-list-groups.has-metrics .top-list { min-width: 460px; }
 .top-list-groups:has(.top-list-fields) { grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); }
 .top-list-groups .top-list.has-thumbnails { min-width: 620px; }
+.top-list-groups.has-metrics:has(.top-list[data-list="star-clusters"]) { grid-template-columns: minmax(640px, 1fr); }
+.top-list-groups.has-metrics .top-list-group .top-list[data-list="star-clusters"] { min-width: 640px; }
+.top-list[data-list="star-clusters"] .top-list-field-1 { width: 104px; }
+.top-list[data-list="star-clusters"] :is(th, td):nth-child(5) { padding-left: 18px; }
 .top-list .top-list-hd { width: 44px; }
 /* The last column takes the spare width, so the values stay beside the name. */
 .top-list:is(.top-list-ranked, [data-list="nebulae"]) col:nth-child(2) { width: 236px; }

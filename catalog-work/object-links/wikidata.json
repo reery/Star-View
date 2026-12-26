@@ -14596,6 +14596,11 @@
   "sim": "* J Cen"
  },
  {
+  "item": "Q725477",
+  "article": "Jewel Box (star cluster)",
+  "sim": "NGC 4755"
+ },
+ {
   "item": "Q3304953",
   "article": "K Centauri",
   "sim": "* K Cen"
@@ -15679,6 +15684,38 @@
  {
   "parent": "Q321",
   "parentArticle": "Milky Way",
+  "item": "Q4755",
+  "parentClass": "Q1519541",
+  "article": "Messier 107",
+  "sim": "M 107"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q4755",
+  "parentClass": "Q2490",
+  "article": "Messier 107",
+  "sim": "M 107"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q11307",
+  "parentClass": "Q1519541",
+  "article": "Messier 12",
+  "sim": "M 12"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q11307",
+  "parentClass": "Q2490",
+  "article": "Messier 12",
+  "sim": "M 12"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
   "item": "Q11312",
   "parentClass": "Q1519541",
   "article": "Messier 13",
@@ -15691,6 +15728,22 @@
   "parentClass": "Q2490",
   "article": "Messier 13",
   "sim": "M 13"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q11320",
+  "parentClass": "Q1519541",
+  "article": "Messier 14",
+  "sim": "M 14"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q11320",
+  "parentClass": "Q2490",
+  "article": "Messier 14",
+  "sim": "M 14"
  },
  {
   "parent": "Q321",
@@ -15727,6 +15780,22 @@
  {
   "parent": "Q321",
   "parentArticle": "Milky Way",
+  "item": "Q78384126",
+  "parentClass": "Q1519541",
+  "article": "Messier 3",
+  "sim": "M 3"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q78384126",
+  "parentClass": "Q2490",
+  "article": "Messier 3",
+  "sim": "M 3"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
   "item": "Q11212",
   "parentClass": "Q1519541",
   "article": "Messier 4",
@@ -15743,6 +15812,22 @@
  {
   "parent": "Q321",
   "parentArticle": "Milky Way",
+  "item": "Q11217",
+  "parentClass": "Q1519541",
+  "article": "Messier 5",
+  "sim": "M 5"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q11217",
+  "parentClass": "Q2490",
+  "article": "Messier 5",
+  "sim": "M 5"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
   "item": "Q13997",
   "parentClass": "Q1519541",
   "article": "Messier 67",
@@ -15755,6 +15840,22 @@
   "parentClass": "Q2490",
   "article": "Messier 67",
   "sim": "NGC 2682"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q14000",
+  "parentClass": "Q1519541",
+  "article": "Messier 68",
+  "sim": "M 68"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q14000",
+  "parentClass": "Q2490",
+  "article": "Messier 68",
+  "sim": "M 68"
  },
  {
   "parent": "Q16742",
@@ -15779,6 +15880,22 @@
   "parentClass": "Q2490",
   "article": "Messier 78",
   "sim": "M 78"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q78262275",
+  "parentClass": "Q1519541",
+  "article": "Messier 92",
+  "sim": "M 92"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q78262275",
+  "parentClass": "Q2490",
+  "article": "Messier 92",
+  "sim": "M 92"
  },
  {
   "item": "Q13105",
@@ -16168,6 +16285,22 @@
  {
   "parent": "Q321",
   "parentArticle": "Milky Way",
+  "item": "Q939452",
+  "parentClass": "Q1519541",
+  "article": "NGC 2808",
+  "sim": "NGC 2808"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q939452",
+  "parentClass": "Q2490",
+  "article": "NGC 2808",
+  "sim": "NGC 2808"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
   "item": "Q641074",
   "parentClass": "Q1519541",
   "article": "NGC 281",
@@ -16187,6 +16320,22 @@
   "sim": "NGC 3132"
  },
  {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q840010",
+  "parentClass": "Q1519541",
+  "article": "NGC 3201",
+  "sim": "NGC 3201"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q840010",
+  "parentClass": "Q2490",
+  "article": "NGC 3201",
+  "sim": "NGC 3201"
+ },
+ {
   "item": "Q372496",
   "article": "NGC 3532",
   "sim": "NGC 3532"
@@ -16197,6 +16346,22 @@
   "sim": "NGC 3603"
  },
  {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q840301",
+  "parentClass": "Q1519541",
+  "article": "NGC 4833",
+  "sim": "NGC 4833"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q840301",
+  "parentClass": "Q2490",
+  "article": "NGC 4833",
+  "sim": "NGC 4833"
+ },
+ {
   "item": "Q639464",
   "article": "NGC 6334",
   "sim": "NGC 6334"
@@ -16205,6 +16370,38 @@
   "item": "Q840800",
   "article": "NGC 6357",
   "sim": "NGC 6357"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q757175",
+  "parentClass": "Q1519541",
+  "article": "NGC 6397",
+  "sim": "NGC 6397"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q757175",
+  "parentClass": "Q2490",
+  "article": "NGC 6397",
+  "sim": "NGC 6397"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q267072",
+  "parentClass": "Q1519541",
+  "article": "NGC 6752",
+  "sim": "NGC 6752"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q267072",
+  "parentClass": "Q2490",
+  "article": "NGC 6752",
+  "sim": "NGC 6752"
  },
  {
   "parent": "Q1327951",

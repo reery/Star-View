@@ -12,7 +12,7 @@ import { streamWhenLoaded } from './content-stream'
 import { infoSeeAlso, renderObjectInfoContent, type InfoInline, type ObjectInfo } from './object-info-content'
 import { objectHipNumbers } from './designations'
 import { attachPopoverTooltip } from './popover-tooltips'
-import { MISSING_VALUE, quantity } from './format'
+import { quantity } from './format'
 import { starComponentIdentity } from './star-systems'
 import { svgNode as svg } from './spectral-chart'
 import { hideTouchTooltip, registerTouchTooltip, showTouchTooltip, touchTooltipOpen, usingTouchTooltips } from './touch-tooltips'
@@ -363,7 +363,7 @@ function drawChart(root: HTMLElement, object: Star | null, chart: ConstellationC
       tooltip.append(heading)
       const metrics = [
         ['Distance from Sun', distanceFromSun(physical, options.distanceUnit)],
-        ['Apparent magnitude', apparentMagnitude === null ? MISSING_VALUE : apparentMagnitude.toFixed(1)],
+        ...(apparentMagnitude === null ? [] : [['Apparent magnitude', apparentMagnitude.toFixed(1)]]),
       ]
       for (const [term, value] of metrics) {
         const row = document.createElement('span'), label = document.createElement('span'), measurement = document.createElement('strong')

@@ -36,7 +36,10 @@ export interface DiskAppearance {
   /** Supplies the shader with the nebulae's three-dimensional noise. */
   volume?: boolean
   /** A disk’s extent in shader units. Its functions supply gasAt and starsAt, whose sums along the ray the shader receives. */
-  layers?: { radius: number; gas: number; stars: number; step: number }
+  layers?: { radius: number; gas: number; stars: number; step: number
+    /** For small bodies in a wide disk: samples crowd within this distance of its center, and the gas layer, thin enough
+     * to stay sharp from above, grows to `edge` where it is seen from the side. */
+    core?: { reach: number; edge: number } }
   /** Image of the disk's measured structure, bound to structureMap once the galaxy is first shown; a missing one is black. */
   structureMap?: string
 }
@@ -85,9 +88,11 @@ export const diskRay = (radius: number) => `
 // Every sample stays fixed in the disk, so lanes keep their shape as the camera
 // moves past, over and through them. Grazing rays take longer steps; patterns
 // narrower than a step blend into their average instead of breaking up.
-const layerFunctions = ({ radius, gas, stars, step }: NonNullable<DiskAppearance['layers']>) => `
-      const int GAS_STEPS = 20;
-      const int STAR_STEPS = 6;
+const layerFunctions = ({ radius, gas, stars, step, core }: NonNullable<DiskAppearance['layers']>) => {
+  const gasHeight = (share: number, digits: number) => core ? `(gasHeight * ${share.toFixed(5)})` : (share * gas).toFixed(digits)
+  return `
+      const int GAS_STEPS = ${core ? 32 : 20};
+      const int STAR_STEPS = ${core ? 18 : 6};
       float footprint = 0., stretch = 0., climb = 0.;
       float noiseAt(vec2 p, float frequency) {
         // Fade unresolved octaves instead of letting subpixel lanes sparkle in motion.
@@ -111,7 +116,13 @@ const layerFunctions = ({ radius, gas, stars, step }: NonNullable<DiskAppearance
 ${diskRay(radius)}
       // Sample positions crowd toward the camera on long paths that start beside it.
       const float NEAR = .6;
-      float stepAt(vec2 range, float u) { return (range.x + NEAR) * pow((range.y + NEAR) / (range.x + NEAR), u) - NEAR; }
+${core ? `      float middle = 0.;
+      float spacingAt(float s) { return length(vec2(${core.reach.toFixed(3)}, s - middle)); }
+      vec2 crowded(vec2 range) { return asinh((range - middle) / ${core.reach.toFixed(3)}); }
+      float stepAt(vec2 range, float u) { vec2 ends = crowded(range); return middle + ${core.reach.toFixed(3)} * sinh(mix(ends.x, ends.y, u)); }
+      float growthOf(vec2 range, float count) { vec2 ends = crowded(range); return (ends.y - ends.x) / count; }` : `      float stepAt(vec2 range, float u) { return (range.x + NEAR) * pow((range.y + NEAR) / (range.x + NEAR), u) - NEAR; }
+      float spacingAt(float s) { return s + NEAR; }
+      float growthOf(vec2 range, float count) { return log((range.y + NEAR) / (range.x + NEAR)) / count; }`}
       float stepCount(vec2 range, float spread, float size, float most) {
         return clamp(2.5 + (range.y - range.x) * spread / size, 2.5, most);
       }
@@ -128,12 +139,14 @@ ${diskRay(radius)}
         dust = mottle = behind = lane = 0.;
         glow = vec4(0.);
         stars = vec2(0.);
-        float spread = length(dir.xy);
-        vec2 range = crossing(dir, ${(1.7 * gas).toFixed(3)});
+${core ? `        middle = -dot(eye, dir);
+        float gasHeight = mix(${core.edge.toFixed(4)}, ${gas.toFixed(4)}, smoothstep(.04, .4, abs(dir.z)));
+` : ''}        float spread = length(dir.xy);
+        vec2 range = crossing(dir, ${gasHeight(1.7, 3)});
         float weight = 1e-5, spreadT = 0.;
         if (range.y > range.x) {
-          float count = stepCount(range, spread, max(${step.toFixed(3)}, 2. * range.x * pixel), float(GAS_STEPS));
-          float growth = log((range.y + NEAR) / (range.x + NEAR)) / count;
+          float count = stepCount(range, spread, max(${(core ? step / 4 : step).toFixed(3)}, 2. * range.x * pixel), float(GAS_STEPS));
+          float growth = growthOf(range, count);
           // Long grazing steps would line up into scan lines. Stagger them between pixels.
           float shift = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5)
                       * .8 * smoothstep(.6, 1., count / float(GAS_STEPS));
@@ -143,12 +156,12 @@ ${diskRay(radius)}
             float part = min(1., count - float(i));
             if (part <= 0.) break;
             float s = stepAt(range, at / count);
-            float size = (s + NEAR) * growth;
+            float size = spacingAt(s) * growth;
             vec3 p = eye + dir * s;
             stretch = size * spread;
             climb = size * abs(dir.z);
             footprint = max(1.3 * s * pixel, .5 * stretch);
-            float amount = layerPart(p.z, dir.z, size, ${(gas * Math.sqrt(Math.PI) / 2).toFixed(5)}) * part;
+            float amount = layerPart(p.z, dir.z, size, ${gasHeight(Math.sqrt(Math.PI) / 2, 5)}) * part;
             if (amount < 1e-4) continue;
             float lanes; vec4 light; float spots;
             gasAt(p, lanes, light, spots);
@@ -159,24 +172,24 @@ ${diskRay(radius)}
             lane += lanes * amount * s;
             spreadT += lanes * amount * s * s;
           }
-          mottle /= weight + ${(0.15 * gas).toFixed(4)};
+          mottle /= weight + ${gasHeight(0.15, 4)};
         }
         lane /= max(dust, 1e-6);
-        float soft = sqrt(max(0., spreadT / max(dust, 1e-6) - lane * lane)) + ${gas.toFixed(3)};
+        float soft = sqrt(max(0., spreadT / max(dust, 1e-6) - lane * lane)) + ${gasHeight(1, 3)};
         // Match the light of a path straight through the layer, then let it grow
         // more slowly toward edge-on, as the projected light of the disk does.
-        float gain = column * length(vec2(dir.z, .04)) / ${(gas * Math.sqrt(Math.PI)).toFixed(5)};
+        float gain = column * length(vec2(dir.z, .04)) / ${gasHeight(Math.sqrt(Math.PI), 5)};
         dust *= gain;
         glow *= gain;
         range = crossing(dir, ${(2 * stars).toFixed(3)});
         if (range.y > range.x) {
-          float count = stepCount(range, spread, ${(step * 8).toFixed(3)}, float(STAR_STEPS));
-          float growth = log((range.y + NEAR) / (range.x + NEAR)) / count;
+          float count = stepCount(range, spread, ${(step * (core ? 2 : 8)).toFixed(3)}, float(STAR_STEPS));
+          float growth = growthOf(range, count);
           for (int i = 0; i < STAR_STEPS; i++) {
             float part = min(1., count - float(i));
             if (part <= 0.) break;
             float s = stepAt(range, (float(i) + .5) / count);
-            float size = (s + NEAR) * growth;
+            float size = spacingAt(s) * growth;
             vec3 p = eye + dir * s;
             stretch = size * spread;
             vec2 light = starsAt(p) * layerPart(p.z, dir.z, size, ${(stars * Math.sqrt(Math.PI) / 2).toFixed(5)}) * part;
@@ -188,6 +201,7 @@ ${diskRay(radius)}
         }
       }
 `
+}
 
 // The back faces bound the rays, including when flying inside the galaxy. Only
 // the small bright regions need individual puffs. The same dust field absorbs

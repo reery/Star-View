@@ -74,6 +74,12 @@
           "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
           "url": "https://doi.org/10.1051/0004-6361/202346285"
         },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "western-constellation-stars",
@@ -198,6 +204,12 @@
           "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
           "url": "https://doi.org/10.1051/0004-6361/202346285"
         },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "western-constellation-stars",
@@ -327,6 +339,12 @@
           "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
           "url": "https://doi.org/10.1051/0004-6361/202346285"
         },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "western-constellation-stars",
@@ -435,6 +453,12 @@
           "label": "Dalessandro et al. (2021), HARPS-N velocities of the cluster stars",
           "url": "https://doi.org/10.3847/1538-4357/abda43"
         },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [],
         "palette": {
           "real": "#dce6ff",
@@ -517,6 +541,12 @@
           "label": "Dalessandro et al. (2021), HARPS-N velocities of the cluster stars",
           "url": "https://doi.org/10.3847/1538-4357/abda43"
         },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "naked-eye-stars",
@@ -606,6 +636,12 @@
           "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
           "url": "https://doi.org/10.1051/0004-6361/202346285"
         },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [],
         "palette": {
           "real": "#fff0d6",
@@ -688,6 +724,12 @@
           "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
           "url": "https://doi.org/10.1051/0004-6361/202346285"
         },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "naked-eye-stars",
@@ -700,6 +742,102 @@
           "exaggerated": "#d2d0ff"
         },
         "position_source": "Hunt & Reffert (2023) Gaia DR3 member center (l = 289.54°, b = 1.40°) at the Hunt & Reffert (2023), Gaia DR3 cluster census distance",
+        "model_note": "The glow stands in for the faint members that the catalogs do not hold: a Plummer sphere with the published half-member radius, cut at the tidal radius. It fades as the camera comes close enough to see the member stars. Its colors are illustrative."
+      }
+    },
+    {
+      "type": "open_cluster",
+      "id": "jewel-box",
+      "name": "Jewel Box",
+      "designations": [
+        "NGC 4755",
+        "Kappa Crucis Cluster",
+        "Caldwell 94",
+        "Melotte 114",
+        "Collinder 264"
+      ],
+      "spectral_type": null,
+      "constellation": "Crux",
+      "x_pc": 1082.456925,
+      "y_pc": -1653.776308,
+      "z_pc": 86.282997,
+      "vx_kms": -47.638,
+      "vy_kms": -7.804,
+      "vz_kms": -10.525,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A young cluster 1° from Mimosa, named for the contrast between its blue supergiants and the red supergiant DU Crucis. Gaia DR3 measured the radial velocities of only 10 members (−11.7 ± 7.3 km/s), so the velocity is the mean of 56 stars with VLT spectra (Evans et al. 2005). No spectroscopic [Fe/H] is adopted. Space velocity from the mean Gaia DR3 proper motion of the members (Hunt & Reffert 2023) and this radial velocity.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 193.41377314,
+        "dec_deg": -60.37098487,
+        "distance_pc": 1978.417,
+        "distance_error_pc": 3.239,
+        "distance_method": "Gaia DR3 parallaxes of 629 members",
+        "distance_source": {
+          "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
+          "url": "https://doi.org/10.1051/0004-6361/202346285"
+        },
+        "age_myr": 14,
+        "age_error_myr": 2,
+        "age_method": "Isochrone fit to its main sequence and evolved stars",
+        "age_source": {
+          "label": "Bonatto et al. (2006)",
+          "url": "https://doi.org/10.1051/0004-6361:20065092"
+        },
+        "metallicity_fe_h": null,
+        "metallicity_error_dex": null,
+        "metallicity_source": null,
+        "members_within_tidal_radius": 724,
+        "members_total": 724,
+        "members_source": {
+          "label": "Hunt & Reffert (2024), Gaia DR3 cluster masses and radii",
+          "url": "https://doi.org/10.1051/0004-6361/202348662"
+        },
+        "mass_solar": 3926,
+        "mass_error_solar": 423,
+        "half_member_radius_pc": 2.25,
+        "core_radius_pc": null,
+        "tidal_radius_pc": 20.2,
+        "structure_source": {
+          "label": "Hunt & Reffert (2024), Gaia DR3 cluster masses and radii",
+          "url": "https://doi.org/10.1051/0004-6361/202348662"
+        },
+        "radial_velocity_kms": -20,
+        "radial_velocity_error_kms": 5,
+        "radial_velocity_source": {
+          "label": "Evans et al. (2005), VLT-FLAMES velocities of the cluster stars",
+          "url": "https://doi.org/10.1051/0004-6361:20042446"
+        },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
+        "notable_members": [
+          {
+            "catalog": "naked-eye-stars",
+            "id": "hip-62931",
+            "name": "Kappa Cru"
+          },
+          {
+            "catalog": "naked-eye-stars",
+            "id": "hip-62894",
+            "name": "HD 111904"
+          }
+        ],
+        "palette": {
+          "real": "#dce6ff",
+          "exaggerated": "#b4c8ff"
+        },
+        "position_source": "Hunt & Reffert (2023) Gaia DR3 member center (l = 303.21°, b = 2.50°) at the Hunt & Reffert (2023), Gaia DR3 cluster census distance",
         "model_note": "The glow stands in for the faint members that the catalogs do not hold: a Plummer sphere with the published half-member radius, cut at the tidal radius. It fades as the camera comes close enough to see the member stars. Its colors are illustrative."
       }
     },
@@ -770,6 +908,12 @@
           "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
           "url": "https://doi.org/10.1051/0004-6361/202346285"
         },
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [],
         "palette": {
           "real": "#dfe6ff",
@@ -848,6 +992,18 @@
           "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
           "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
         },
+        "apparent_v": 3.5,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -10.55,
+        "absolute_v_error": 0.06,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.37 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
         "notable_members": [],
         "palette": {
           "real": "#fff0d8",
@@ -925,6 +1081,18 @@
           "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
           "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
         },
+        "apparent_v": 4.08,
+        "apparent_v_error": 0.05,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -9.32,
+        "absolute_v_error": 0.06,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.12 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
         "notable_members": [],
         "palette": {
           "real": "#ffe6c2",
@@ -1001,6 +1169,18 @@
         "radial_velocity_source": {
           "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
           "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 5.65,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -7.08,
+        "absolute_v_error": 0.07,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 1.39 mag of dust: Hendricks et al. (2012)",
+          "url": "https://doi.org/10.1088/0004-6256/144/1/25"
         },
         "notable_members": [
           {
@@ -1086,6 +1266,18 @@
           "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
           "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
         },
+        "apparent_v": 5.81,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -8.6,
+        "absolute_v_error": 0.06,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.06 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
         "notable_members": [],
         "palette": {
           "real": "#fff0d8",
@@ -1162,6 +1354,18 @@
         "radial_velocity_source": {
           "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
           "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 5.06,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -8.59,
+        "absolute_v_error": 0.12,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 1.05 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
         },
         "notable_members": [],
         "palette": {
@@ -1240,6 +1444,18 @@
           "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
           "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
         },
+        "apparent_v": 6.28,
+        "apparent_v_error": 0.07,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -9.18,
+        "absolute_v_error": 0.08,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.31 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
         "notable_members": [],
         "palette": {
           "real": "#fff0d8",
@@ -1316,6 +1532,18 @@
           "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
           "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
         },
+        "apparent_v": 12.36,
+        "apparent_v_error": 0.08,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -9.12,
+        "absolute_v_error": 0.75,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 7.38 mag of dust: average reddening quoted by Massari et al. (2012)",
+          "url": "https://doi.org/10.1088/2041-8205/755/2/L32"
+        },
         "notable_members": [
           {
             "catalog": "compact-remnants",
@@ -1328,6 +1556,1060 @@
           "exaggerated": "#ffc77a"
         },
         "position_source": "Cluster center of Lanzoni et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "messier-3",
+      "name": "Messier 3",
+      "designations": [
+        "M3",
+        "NGC 5272"
+      ],
+      "spectral_type": null,
+      "constellation": "Canes Venatici",
+      "x_pc": 1476.42579,
+      "y_pc": 1339.537444,
+      "z_pc": 9982.895688,
+      "vx_kms": 54.231,
+      "vy_kms": -124.478,
+      "vz_kms": -141.424,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "One of the richest globular clusters of the northern sky, with more known variable stars than any other. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 205.548416,
+        "dec_deg": 28.377277,
+        "distance_pc": 10180,
+        "distance_error_pc": 80,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 11750,
+        "age_error_myr": 250,
+        "age_method": "Isochrone fit to the turnoff and subgiant branch (vertical method)",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.5,
+        "metallicity_error_dex": 0.05,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 409000,
+        "mass_error_solar": 7000,
+        "half_member_radius_pc": 3.4,
+        "core_radius_pc": 0.98,
+        "tidal_radius_pc": 129.25,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": -147.2,
+        "radial_velocity_error_kms": 0.27,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 6.39,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -8.68,
+        "absolute_v_error": 0.05,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.03 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "messier-5",
+      "name": "Messier 5",
+      "designations": [
+        "M5",
+        "NGC 5904"
+      ],
+      "spectral_type": null,
+      "constellation": "Serpens",
+      "x_pc": 5109.148966,
+      "y_pc": 344.608928,
+      "z_pc": 5452.361097,
+      "vx_kms": 290.362,
+      "vy_kms": -162.622,
+      "vz_kms": -188.41,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A bright, old globular cluster 22′ from the star 5 Serpentis, which lies in front of it. It holds seven known pulsars. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 229.638412,
+        "dec_deg": 2.081028,
+        "distance_pc": 7480,
+        "distance_error_pc": 60,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 11500,
+        "age_error_myr": 250,
+        "age_method": "Isochrone fit to the turnoff and subgiant branch (vertical method)",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.33,
+        "metallicity_error_dex": 0.02,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 392000,
+        "mass_error_solar": 4000,
+        "half_member_radius_pc": 3.52,
+        "core_radius_pc": 1.13,
+        "tidal_radius_pc": 81.29,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": 53.5,
+        "radial_velocity_error_kms": 0.25,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 5.95,
+        "apparent_v_error": 0.03,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -8.51,
+        "absolute_v_error": 0.05,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.09 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "messier-12",
+      "name": "Messier 12",
+      "designations": [
+        "M12",
+        "NGC 6218"
+      ],
+      "spectral_type": null,
+      "constellation": "Ophiuchus",
+      "x_pc": 4409.30036,
+      "y_pc": 1240.659669,
+      "z_pc": 2265.156489,
+      "vx_kms": 37.939,
+      "vy_kms": -137.584,
+      "vz_kms": -92.498,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A loose globular cluster, unusually poor in low-mass stars, which the Milky Way’s tides have stripped away. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 251.809067,
+        "dec_deg": -1.948528,
+        "distance_pc": 5110,
+        "distance_error_pc": 50,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 13000,
+        "age_error_myr": 500,
+        "age_method": "Mean of two isochrone fits to the turnoff and subgiant branch",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.33,
+        "metallicity_error_dex": 0.02,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 106000,
+        "mass_error_solar": 2000,
+        "half_member_radius_pc": 2.72,
+        "core_radius_pc": 1.16,
+        "tidal_radius_pc": 45.62,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": -41.67,
+        "radial_velocity_error_kms": 0.14,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 7.09,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -7.04,
+        "absolute_v_error": 0.07,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.59 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "messier-14",
+      "name": "Messier 14",
+      "designations": [
+        "M14",
+        "NGC 6402"
+      ],
+      "spectral_type": null,
+      "constellation": "Ophiuchus",
+      "x_pc": 8231.631713,
+      "y_pc": 3213.330171,
+      "z_pc": 2335.454676,
+      "vx_kms": 35.505,
+      "vy_kms": -273.03,
+      "vz_kms": 12.924,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A massive globular cluster dimmed by nearly two magnitudes of dust. [Fe/H] is the mean of 41 red giants with high-resolution spectra (Johnson et al. 2019); the Carretta et al. (2009) scale gives −1.39 from older data. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 264.400651,
+        "dec_deg": -3.245916,
+        "distance_pc": 9140,
+        "distance_error_pc": 250,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 12500,
+        "age_error_myr": 500,
+        "age_method": "Isochrones of 12 to 13 billion years compared with its color–magnitude diagram; the ± is their range",
+        "age_source": {
+          "label": "Arellano Ferro et al. (2022)",
+          "url": "https://doi.org/10.1093/mnras/stac054"
+        },
+        "metallicity_fe_h": -1.13,
+        "metallicity_error_dex": 0.05,
+        "metallicity_source": {
+          "label": "Johnson et al. (2019), 41 red giants",
+          "url": "https://doi.org/10.1093/mnras/stz587"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 595000,
+        "mass_error_solar": 29000,
+        "half_member_radius_pc": 3.54,
+        "core_radius_pc": 2.0,
+        "tidal_radius_pc": 73.95,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": -60.71,
+        "radial_velocity_error_kms": 0.45,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 7.87,
+        "apparent_v_error": 0.06,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -8.79,
+        "absolute_v_error": 0.2,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 1.86 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#ffe6c2",
+          "exaggerated": "#ffc77a"
+        },
+        "position_source": "Cluster center of Shawl & White (1986) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "messier-68",
+      "name": "Messier 68",
+      "designations": [
+        "M68",
+        "NGC 4590"
+      ],
+      "spectral_type": null,
+      "constellation": "Hydra",
+      "x_pc": 4156.524042,
+      "y_pc": -7309.14924,
+      "z_pc": 6120.42852,
+      "vx_kms": -181.453,
+      "vy_kms": 36.951,
+      "vz_kms": 9.142,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "One of the most metal-poor globular clusters. A stream of its lost stars is called Fjörm. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 189.866577,
+        "dec_deg": -26.744057,
+        "distance_pc": 10400,
+        "distance_error_pc": 100,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 12000,
+        "age_error_myr": 250,
+        "age_method": "Isochrone fit to the turnoff and subgiant branch (vertical method)",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -2.27,
+        "metallicity_error_dex": 0.04,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 128000,
+        "mass_error_solar": 6000,
+        "half_member_radius_pc": 4.44,
+        "core_radius_pc": 1.86,
+        "tidal_radius_pc": 78.28,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": -93.11,
+        "radial_velocity_error_kms": 0.18,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 7.99,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -7.25,
+        "absolute_v_error": 0.05,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.16 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "messier-92",
+      "name": "Messier 92",
+      "designations": [
+        "M92",
+        "NGC 6341"
+      ],
+      "spectral_type": null,
+      "constellation": "Hercules",
+      "x_pc": 2574.557686,
+      "y_pc": 6482.217462,
+      "z_pc": 4858.241399,
+      "vx_kms": -34.056,
+      "vy_kms": -212.749,
+      "vz_kms": 90.998,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "One of the oldest and most metal-poor globular clusters of the Milky Way, trailed by a stream of its lost stars. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 259.280762,
+        "dec_deg": 43.135944,
+        "distance_pc": 8500,
+        "distance_error_pc": 70,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 12750,
+        "age_error_myr": 250,
+        "age_method": "Isochrone fit to the turnoff and subgiant branch (vertical method)",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -2.35,
+        "metallicity_error_dex": 0.05,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 273000,
+        "mass_error_solar": 5000,
+        "half_member_radius_pc": 2.03,
+        "core_radius_pc": 0.29,
+        "tidal_radius_pc": 113.0,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": -120.55,
+        "radial_velocity_error_kms": 0.27,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 6.51,
+        "apparent_v_error": 0.03,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -8.2,
+        "absolute_v_error": 0.05,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.06 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "messier-107",
+      "name": "Messier 107",
+      "designations": [
+        "M107",
+        "NGC 6171",
+        "Crucifix Cluster"
+      ],
+      "spectral_type": null,
+      "constellation": "Ophiuchus",
+      "x_pc": 5173.05812,
+      "y_pc": 304.91727,
+      "z_pc": 2200.771488,
+      "vx_kms": -0.811,
+      "vy_kms": -158.498,
+      "vz_kms": -64.929,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A loose globular cluster 2.5° from Zeta Ophiuchi, kept inside the inner Milky Way by its orbit. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 248.132752,
+        "dec_deg": -13.053778,
+        "distance_pc": 5630,
+        "distance_error_pc": 80,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 12000,
+        "age_error_myr": 750,
+        "age_method": "Isochrone fit to the turnoff and subgiant branch (vertical method)",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.03,
+        "metallicity_error_dex": 0.02,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 61200,
+        "mass_error_solar": 1700,
+        "half_member_radius_pc": 2.58,
+        "core_radius_pc": 0.52,
+        "tidal_radius_pc": 35.14,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": -34.71,
+        "radial_velocity_error_kms": 0.18,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 8.28,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -6.5,
+        "absolute_v_error": 0.11,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 1.02 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#ffe6c2",
+          "exaggerated": "#ffc77a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "ngc-2808",
+      "name": "NGC 2808",
+      "designations": [
+        "Melotte 95"
+      ],
+      "spectral_type": null,
+      "constellation": "Carina",
+      "x_pc": 2083.883919,
+      "y_pc": -9644.036676,
+      "z_pc": -1963.054865,
+      "vx_kms": 45.348,
+      "vy_kms": -102.934,
+      "vz_kms": 23.066,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "One of the most massive globular clusters of the Milky Way, with several generations of stars that differ in helium. [Fe/H] is a mean over them. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 138.012909,
+        "dec_deg": -64.863495,
+        "distance_pc": 10060,
+        "distance_error_pc": 110,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 11000,
+        "age_error_myr": 380,
+        "age_method": "Isochrone fit to the turnoff and subgiant branch (vertical method)",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.18,
+        "metallicity_error_dex": 0.04,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 791000,
+        "mass_error_solar": 8000,
+        "half_member_radius_pc": 2.45,
+        "core_radius_pc": 0.74,
+        "tidal_radius_pc": 160.53,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": 103.57,
+        "radial_velocity_error_kms": 0.27,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 6.13,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -9.56,
+        "absolute_v_error": 0.08,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.68 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "ngc-3201",
+      "name": "NGC 3201",
+      "designations": [
+        "Caldwell 79",
+        "Melotte 99"
+      ],
+      "spectral_type": null,
+      "constellation": "Vela",
+      "x_pc": 589.672984,
+      "y_pc": -4648.956733,
+      "z_pc": 712.100464,
+      "vx_kms": 239.226,
+      "vy_kms": -453.013,
+      "vz_kms": 141.9,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A loose globular cluster with a very high radial velocity. Two of its stars orbit unseen black holes. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 154.403427,
+        "dec_deg": -46.412476,
+        "distance_pc": 4740,
+        "distance_error_pc": 40,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 11500,
+        "age_error_myr": 380,
+        "age_method": "Mean of two isochrone fits to the turnoff and subgiant branch",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.51,
+        "metallicity_error_dex": 0.02,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 193000,
+        "mass_error_solar": 3000,
+        "half_member_radius_pc": 5.17,
+        "core_radius_pc": 1.66,
+        "tidal_radius_pc": 82.34,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": 495.39,
+        "radial_velocity_error_kms": 0.06,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 6.77,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -7.35,
+        "absolute_v_error": 0.09,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.74 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "ngc-4833",
+      "name": "NGC 4833",
+      "designations": [
+        "Caldwell 105"
+      ],
+      "spectral_type": null,
+      "constellation": "Musca",
+      "x_pc": 3551.318935,
+      "y_pc": -5344.353067,
+      "z_pc": -903.561906,
+      "vx_kms": -106.296,
+      "vy_kms": -307.183,
+      "vz_kms": -49.463,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A metal-poor globular cluster partly hidden by dust in the direction of the Coalsack. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 194.891342,
+        "dec_deg": -70.876503,
+        "distance_pc": 6480,
+        "distance_error_pc": 80,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 12500,
+        "age_error_myr": 500,
+        "age_method": "Mean of two isochrone fits to the turnoff and subgiant branch",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.89,
+        "metallicity_error_dex": 0.05,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 186000,
+        "mass_error_solar": 4000,
+        "half_member_radius_pc": 3.26,
+        "core_radius_pc": 1.27,
+        "tidal_radius_pc": 77.06,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": 201.99,
+        "radial_velocity_error_kms": 0.4,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 7.19,
+        "apparent_v_error": 0.03,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -7.86,
+        "absolute_v_error": 0.11,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.99 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "ngc-6397",
+      "name": "NGC 6397",
+      "designations": [
+        "Caldwell 86"
+      ],
+      "spectral_type": null,
+      "constellation": "Ara",
+      "x_pc": 2252.113502,
+      "y_pc": -902.376925,
+      "z_pc": -513.907246,
+      "vx_kms": -69.267,
+      "vy_kms": -145.449,
+      "vz_kms": -137.482,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The second-nearest globular cluster after Messier 4. Its core has collapsed. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 265.175385,
+        "dec_deg": -53.674335,
+        "distance_pc": 2480,
+        "distance_error_pc": 20,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 13000,
+        "age_error_myr": 250,
+        "age_method": "Mean of two isochrone fits to the turnoff and subgiant branch",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.99,
+        "metallicity_error_dex": 0.02,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 82400,
+        "mass_error_solar": 1400,
+        "half_member_radius_pc": 2.17,
+        "core_radius_pc": 0.14,
+        "tidal_radius_pc": 49.64,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": 18.51,
+        "radial_velocity_error_kms": 0.08,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 5.45,
+        "apparent_v_error": 0.04,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -7.08,
+        "absolute_v_error": 0.07,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.56 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
+        "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
+      }
+    },
+    {
+      "type": "globular_cluster",
+      "id": "ngc-6752",
+      "name": "NGC 6752",
+      "designations": [
+        "Caldwell 93",
+        "Great Peacock Globular"
+      ],
+      "spectral_type": null,
+      "constellation": "Pavo",
+      "x_pc": 3406.391307,
+      "y_pc": -1481.642577,
+      "z_pc": -1782.030733,
+      "vx_kms": -38.336,
+      "vy_kms": -79.776,
+      "vz_kms": 53.182,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "One of the brightest globular clusters in the sky, with a collapsed core. Space velocity from the Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) and the mean radial velocity of the members.",
+      "raw_astrometry": null,
+      "cluster": {
+        "ra_deg": 287.717102,
+        "dec_deg": -59.984554,
+        "distance_pc": 4120,
+        "distance_error_pc": 40,
+        "distance_method": "Gaia EDR3 parallaxes combined with kinematic, photometric and earlier distances",
+        "distance_source": {
+          "label": "Baumgardt & Vasiliev (2021), accurate distances to Galactic globular clusters",
+          "url": "https://doi.org/10.1093/mnras/stab1474"
+        },
+        "age_myr": 12500,
+        "age_error_myr": 250,
+        "age_method": "Mean of two isochrone fits to the turnoff and subgiant branch",
+        "age_source": {
+          "label": "VandenBerg et al. (2013), ages of 55 globular clusters",
+          "url": "https://doi.org/10.1088/0004-637X/775/2/134"
+        },
+        "metallicity_fe_h": -1.55,
+        "metallicity_error_dex": 0.01,
+        "metallicity_source": {
+          "label": "Carretta et al. (2009), a new metallicity scale for globular clusters",
+          "url": "https://doi.org/10.1051/0004-6361/200913003"
+        },
+        "members_within_tidal_radius": null,
+        "members_total": null,
+        "members_source": null,
+        "mass_solar": 261000,
+        "mass_error_solar": 3000,
+        "half_member_radius_pc": 2.86,
+        "core_radius_pc": 0.3,
+        "tidal_radius_pc": 66.41,
+        "structure_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "radial_velocity_kms": -26.01,
+        "radial_velocity_error_kms": 0.12,
+        "radial_velocity_source": {
+          "label": "Baumgardt et al., Fundamental parameters of Galactic globular clusters (N-body fits)",
+          "url": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html"
+        },
+        "apparent_v": 5.35,
+        "apparent_v_error": 0.05,
+        "apparent_v_source": {
+          "label": "Baumgardt, Sollima & Hilker (2020), integrated V magnitudes from star-by-star photometry",
+          "url": "https://doi.org/10.1017/pasa.2020.38"
+        },
+        "absolute_v": -7.85,
+        "absolute_v_error": 0.06,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.12 mag of dust: Harris (1996, 2010 edition)",
+          "url": "https://doi.org/10.1086/118116"
+        },
+        "notable_members": [],
+        "palette": {
+          "real": "#fff0d8",
+          "exaggerated": "#ffd69a"
+        },
+        "position_source": "Cluster center of Goldsbury et al. (2010) at the Baumgardt & Vasiliev (2021) distance",
         "model_note": "The glow stands in for the cluster’s stars: an Elson–Fall–Freeman profile fitted to the published core and half-light radii, cut at the tidal radius. Its brightest giants are drawn as stars that resolve as the camera comes close; their number, places and colors are illustrative."
       }
     },
@@ -1392,6 +2674,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "notable-distant-stars",
@@ -1468,6 +2756,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [],
         "palette": {
           "real": "#dae4ff",
@@ -1538,6 +2832,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [],
         "palette": {
           "real": "#dae4ff",
@@ -1608,6 +2908,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [],
         "palette": {
           "real": "#dae4ff",
@@ -1678,6 +2984,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "notable-distant-stars",
@@ -1754,6 +3066,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "notable-distant-stars",
@@ -1830,6 +3148,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [],
         "palette": {
           "real": "#ffd9bc",
@@ -1901,6 +3225,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [
           {
             "catalog": "notable-distant-stars",
@@ -1977,6 +3307,12 @@
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
         "radial_velocity_source": null,
+        "apparent_v": null,
+        "apparent_v_error": null,
+        "apparent_v_source": null,
+        "absolute_v": null,
+        "absolute_v_error": null,
+        "absolute_v_source": null,
         "notable_members": [],
         "palette": {
           "real": "#ffd9bc",

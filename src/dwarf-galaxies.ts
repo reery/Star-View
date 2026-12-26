@@ -29,6 +29,8 @@ interface DwarfDetails {
   twist?: (scale: number) => { angle: number; ellipticity: number }
   /** Inclination of the long axis to the sky, its end at the position angle being the far one. */
   tilt?: number
+  /** A round body seen from the side, as deep as it is long. */
+  oblate?: true
   bodies?: readonly { kind: DwarfBody['kind']; at: readonly [number, number]; size: number; ellipticity: number; angle: number; light: number }[]
   points?: readonly DwarfPoint[]
   /** Dust and gas clouds: east, north, radius and density. */
@@ -132,6 +134,13 @@ const DWARFS: Record<string, DwarfDetails> = {
   'messier-85': { profile: GIANT, blue: .06, xray: .02 },
   'messier-89': { profile: GIANT, blue: .04, xray: .05, points: [{ at: [0, 0, 0], radius: 20, radio: .5, xray: .5 }] },
   'messier-105': { profile: GIANT, blue: .04, xray: .01 },
+  // A thin disk of old stars, seen from the side, crosses the flattened halo. Gas falling toward the black hole glows in X-rays,
+  // and its nucleus in radio (Wong et al. 2011, Wrobel & Nyland 2012).
+  'spindle-galaxy': {
+    profile: GIANT, blue: .04, xray: .02, oblate: true,
+    bodies: [{ kind: 'old', at: [0, 0], size: 2900, ellipticity: .93, angle: 42, light: 2.6 }],
+    points: [{ at: [0, 0, 0], radius: 20, radio: .5, xray: .5 }],
+  },
 }
 
 // Display weights, not fluxes: core and old body, young stars, then blue and red resolved stars. Hot horizontal-branch
@@ -151,7 +160,7 @@ const MAX_BODIES = 6
 const MAX_POINTS = 2
 const MAX_CLOUDS = 8
 
-function ellipsoid(kind: DwarfBody['kind'], center: Vec3, halfLight: number, ellipticity: number, angleDeg: number, light: number, tiltDeg = 0): DwarfBody {
+function ellipsoid(kind: DwarfBody['kind'], center: Vec3, halfLight: number, ellipticity: number, angleDeg: number, light: number, tiltDeg = 0, oblate = false): DwarfBody {
   const [sin, cos] = [Math.sin(angleDeg * DEG), Math.cos(angleDeg * DEG)]
   const [rise, run] = [Math.sin(tiltDeg * DEG), Math.cos(tiltDeg * DEG)]
   const short = halfLight * (1 - ellipticity)
@@ -160,19 +169,19 @@ function ellipsoid(kind: DwarfBody['kind'], center: Vec3, halfLight: number, ell
   return {
     kind, center, light,
     axes: [[sin * run, cos * run, rise], [cos, -sin, 0], [-sin * rise, -cos * rise, run]],
-    sizes: [long, short, tiltDeg ? short : Math.sqrt(halfLight * short)],
+    sizes: [long, short, oblate ? long : tiltDeg ? short : Math.sqrt(halfLight * short)],
   }
 }
 
 function dwarfBodies({ id, galaxy }: DwarfSource): DwarfBody[] {
   const { half_light_radius_pc: halfLight, ellipticity, position_angle_deg: angle } = galaxy.spheroid!
-  const { profile = [[1, 2]], twist, tilt, bodies = [] } = DWARFS[id] ?? {}
+  const { profile = [[1, 2]], twist, tilt, oblate, bodies = [] } = DWARFS[id] ?? {}
   return [
     ...profile.map(([scale, light]) => {
       const shape = twist?.(scale) ?? { angle, ellipticity }
-      return ellipsoid(scale < 0.3 ? 'core' : 'old', [0, 0, 0], scale * halfLight, shape.ellipticity, shape.angle, light, tilt)
+      return ellipsoid(scale < 0.3 ? 'core' : 'old', [0, 0, 0], scale * halfLight, shape.ellipticity, shape.angle, light, tilt, oblate)
     }),
-    ...bodies.map(({ kind, at, size, light, ...shape }) => ellipsoid(kind, [...at, 0], size, shape.ellipticity, shape.angle, light)),
+    ...bodies.map(({ kind, at, size, light, ...shape }) => ellipsoid(kind, [...at, 0], size, shape.ellipticity, shape.angle, light, 0, oblate)),
   ]
 }
 
