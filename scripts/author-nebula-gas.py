@@ -686,6 +686,19 @@ NEBULAE = {
     # Chandra; all depths are estimated.
     "g1-9p0-3": {"field": 3, "center": [-0.12, -0.03], "half": 1.4, "seed": 21, "raise": 9, "detail": 80, "fine": 1.6, "sheet": 0.75, "top": 99.98, "thin": 0.2, "plain": True, "colors": [[0.6, 1.0, 1.9], [1.3, 0.9, 1.7]],
                  "shocks": [[-0.12, -0.03, 0, 0.72], [0.18, -0.06, 0, 0.62], [-0.42, 0.02, 0, 0.6], [0.55, -0.08, 0, 0.32], [-0.84, 0.05, 0, 0.27]], "layers": [[1.0, 0.03], [0.94, 0.05], [0.85, 0.07], [0.73, 0.09]]},
+    # A pulsar's wind in the shape of a hand: jet, wrist, palm, thumb and four fingers, with the torn debris of RCW 89 at their tips (Gaensler et al. 2002; Romani et
+    # al. 2023). They follow Chandra; that the jet comes toward us is likely, all depths are estimated.
+    "msh-15-52": {"field": 24, "size": 240, "center": [1.4, 0.3], "half": 11, "seed": 31, "ragged": 0.04, "threads": 0, "back": 1, "raise": 16, "detail": 200, "contrast": 1.2, "fine": 2.6, "round": 9.6, "top": 99.99, "thin": 0.04,
+                  "colors": [[0.45, 0.85, 1.0], [0.8, 1.2, 1.4]], "stars": [], "bubbles": [], "scattered": [[0, 0, 2.6, 0]], "reach": 4, "streaks": [0.97, 0.24, 0.45], "opaque": 1, "fray": [0.25, 6],
+                  "rings": [[0.72, 0.16, 0.3, 60, 0, 1.6, 0, 0, 0, 0]],
+                  "clouds": [[[0, 0, 0, 0.35], [-1.3, -0.1, -0.4, 0.42], [-2.9, 0, -1, 0.7], [-4.6, 0.6, -1.6, 1], [-7, 2.7, -2.4, 1.3]],
+                             [[-0.3, -1.6, 0.8, 1], [-2.4, -2.3, 0.6, 1.2], [-4.2, -1.4, 0, 1.2]], [[-1, 1.3, 0.9, 1], [-3.8, 2.2, 0.3, 1], [-6.3, 3, -0.6, 1]],
+                             [[1.8, -0.3, 0.9, 1.2], [1.7, 1.3, 1, 1.4], [0.4, 2.6, 0.4, 1.2]], [[2.9, 1.8, 0.5, 0.9], [3.1, 0, 0.7, 0.9]],
+                             [[1.4, 0.2, -0.6, 0.5], [1.05, -1.6, -0.8, 0.55], [1.8, -2.5, -1.1, 0.55], [2.8, -3.3, -1.3, 0.35]], [[-0.4, -2, -0.4, 0.8], [1, -2.5, -0.9, 0.6], [2.7, -3.3, -1.3, 0.35]],
+                             [[2.6, 2.1, 0.6, 0.6], [5.3, 3.2, 1.3, 0.45], [7, 3.3, 1.7, 0.5]], [[2.9, 0.9, 1.4, 0.6], [5.6, 0.9, 2.1, 0.34], [7.1, 1.2, 2.5, 0.5]],
+                             [[2.9, 0, 0.4, 0.6], [5.3, -0.4, 1, 0.42], [7, -0.3, 1.5, 0.6]], [[3.2, -1, -0.4, 0.55], [5.2, -1.6, 0, 0.42], [6.9, -1.9, 0.4, 0.5]],
+                             [[8.1, 4.5, 0.6, 0.45], [7.4, 3.3, 1.4, 0.6]], [[6.8, 3, 1.6, 0.6], [7, 1.4, 3.2, 0.55], [6.8, 0, 3, 0.6], [6.6, -2.1, 1.4, 0.5]],
+                             [[7.9, 3.4, 0, 0.5], [8.2, 0.9, 0.7, 0.6], [7.8, -0.9, 0.3, 0.5], [7.3, -2.3, 0, 0.5]], [[5.8, 2, 3, 0.45], [5.7, 1.1, 2.9, 0.45]]]},
     # Hundreds of straight threads of sulfur that fly out from the star, between 700 and 1300 km/s since 1181, around an empty middle (Cunningham et al. 2024). Slightly
     # more lies on the far side. Each thread is simulated.
     "pa-30": {"field": 4.6, "size": 240, "center": [0, 0], "half": 1.95, "seed": 21, "ragged": 0.05, "threads": 0, "back": 1, "raise": 4, "detail": 30, "contrast": 2.8, "swept": 0.05, "rays": [23, 50], "plain": True, "round": 1.6, "top": 99.998, "thin": 0.2,
@@ -1042,6 +1055,8 @@ HD = {
     "soul-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "omega-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "north-america-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "tarantula-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "msh-15-52": {"size": 384, "waves": 240, "steps": 256, "wisps": 0.45},
 }
 # What touch devices take instead, within the 64 MB that src/nebula-volume.ts allows them.
 TOUCH = {"size": 240, "steps": 160}
@@ -1622,6 +1637,17 @@ def measured_points(directory, name):
     return flux, *(offset / nebulae.adopted_distance(entry)[0] * 10800 / np.pi for offset in offsets)
 
 
+def catalogued(name, center):
+    """The volume's center from the catalogued position, where the model still counts from an earlier one."""
+    entry = next(entry for entry in json.loads((Path(__file__).resolve().parents[1] / "catalog-work/nebulae/additions.json").read_text())["objects"] if entry["id"] == name)
+    if "model_origin_deg" not in entry:
+        return center
+    from astropy.coordinates import SkyCoord
+    origin, position = (SkyCoord(*place, unit="deg").galactic for place in (entry["model_origin_deg"], (entry["ra_deg"], entry["dec_deg"])))
+    east, north = origin.spherical_offsets_to(position)
+    return round(center[0] - north.arcmin, 3), round(center[1] - east.arcmin, 3)
+
+
 def steered(directory, name):
     """The simulated light and dust, with the broad light and color seen from the Sun scaled to the photograph's."""
     settings = NEBULAE[name]
@@ -1765,7 +1791,7 @@ def main():
         encode = lambda volume, top: np.round(255 * np.sqrt(np.clip(volume / top, 0, 1))).astype(np.uint8)
         Image.fromarray(slices(encode(light, tops[0]))).save(output / f"{file}.gas.webp", quality=settings.get("quality", QUALITY["gas"]), method=6)
         Image.fromarray(slices(encode(dust, tops[1]))[..., 0]).convert("RGB").save(output / f"{file}.smoke.webp", quality=QUALITY["smoke"], method=6)
-        north, east = settings["center"]
+        north, east = catalogued(name, settings["center"])
         gas = {"size": len(light), "half": settings["half"], "north": north, "east": east, **{key: settings[key] for key in ("depth", "steps", "focus") if key in settings}, "light": round(tops[0], 3), "dust": round(tops[1], 3)}
         if args.hd:
             # The app takes the picture of the warm dust from the usual volume.

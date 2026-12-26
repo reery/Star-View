@@ -72,13 +72,15 @@ function validDarkNebula(value: unknown): value is DarkNebulaDetails {
   if (!value || typeof value !== 'object') return false
   const details = value as Record<string, unknown>
   const range = details.distance_range_pc
+  const host = details.host_nebula as Record<string, unknown> | undefined
   return text(details.catalog)
     && finite(details.galactic_longitude_deg) && (details.galactic_longitude_deg as number) >= 0 && (details.galactic_longitude_deg as number) < 360
     && finite(details.galactic_latitude_deg) && Math.abs(details.galactic_latitude_deg as number) <= 90
     && finitePositive(details.angular_diameter_arcmin)
     && (details.opacity_class === null || (Number.isInteger(details.opacity_class) && (details.opacity_class as number) >= 1 && (details.opacity_class as number) <= 6))
     && finitePositive(details.distance_pc) && pair(range) && range[0] <= (details.distance_pc as number) && (details.distance_pc as number) <= range[1]
-    && (details.parent_cloud_id === null ? details.geometry !== null
+    && (host !== undefined ? !!host && text(host.id) && text(host.name) && details.parent_cloud_id === null && details.geometry === null
+      : details.parent_cloud_id === null ? details.geometry !== null
       : details.geometry === null || !!(details.geometry as DustGeometry)?.radius_pc)
     && (details.parent_cloud_id === null || text(details.parent_cloud_id))
     && (details.geometry === null || validGeometry(details.geometry))

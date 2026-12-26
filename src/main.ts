@@ -1537,6 +1537,14 @@ function closeNebulaCard(restoreFocus = false): void {
   if (restoreFocus) element('nebula-toggle').focus()
 }
 
+/** The nebula whose simulated gas draws a dark cloud such as the Horsehead, once its catalog is loaded. */
+const hostNebula = (star: Star) => starById(star.dark_nebula?.host_nebula?.id ?? null)
+
+function showNebulaModel(star: Star, cloudModel: CloudExtent | undefined): void {
+  const host = hostNebula(star)
+  nebulaCard?.show(host ?? star, distanceUnit, cloudModel, host && star)
+}
+
 async function toggleNebulaCard(): Promise<void> {
   const card = element('nebula-card')
   if (!card.hidden) return closeNebulaCard(true)
@@ -1552,7 +1560,7 @@ async function toggleNebulaCard(): Promise<void> {
   nebulaCard = result.value[0].createNebulaCard(card, () => stars, loadObjectCatalog)
   nebulaCard.setPowerSaving(powerSavingMode)
   nebulaCard.setColorMode(starColorMode)
-  nebulaCard.show(star, distanceUnit, selectedCloudModel?.star === star ? selectedCloudModel.model : cloudExtent(star, starById))
+  showNebulaModel(star, selectedCloudModel?.star === star ? selectedCloudModel.model : cloudExtent(star, starById))
   card.querySelector('.card-scroll-content')!.scrollTop = 0
   element('nebula-close').focus({ preventScroll: true })
 }
@@ -3041,8 +3049,9 @@ element('galaxy-black-hole-row').addEventListener('click', () => {
   if (selectedId === 'milky-way') void selectTopListObject({ catalog: compactOverlayManifest.id, id: GALACTIC_CENTER_ID, designation: null })
 }, { signal: events.signal })
 element('dark-nebula-cloud').addEventListener('click', () => {
-  const cloud = starById(selectedId)?.dark_nebula?.parent_cloud_id
-  if (cloud) void selectTopListObject({ catalog: molecularCloudOverlayManifest.id, id: cloud, designation: null })
+  const { parent_cloud_id: cloud, host_nebula: host } = starById(selectedId)?.dark_nebula ?? {}
+  if (host) void selectTopListObject({ catalog: nebulaOverlayManifest.id, id: host.id, designation: null })
+  else if (cloud) void selectTopListObject({ catalog: molecularCloudOverlayManifest.id, id: cloud, designation: null })
 }, { signal: events.signal })
 element('parent-remnant').addEventListener('click', () => {
   const remnant = selectedId === null ? undefined : remnantLinks[selectedId]
@@ -3361,8 +3370,9 @@ function renderSelection(): void {
   }
   const cloudModel = molecularCloudObject ? cloudExtent(star, starById) : undefined
   selectedCloudModel = { star, model: cloudModel }
-  element('nebula-row').hidden = !nebula && !cloudModel
-  if (nebula || cloudModel) {
+  const host = hostNebula(star)
+  element('nebula-row').hidden = !nebula && !cloudModel && !host
+  if (nebula || cloudModel || host) {
     const [depth, major, minor] = nebula?.shape.semi_axes_pc ?? [0, 0, 0]
     const offsets = nebula?.shape.layer_offsets_pc ?? []
     const deepPc = 2 * depth + (offsets.length ? Math.max(...offsets) - Math.min(...offsets) : 0)
@@ -3370,13 +3380,18 @@ function renderSelection(): void {
       const value = pc * (distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1)
       return value.toLocaleString('en-US', value < 0.1 ? { maximumSignificantDigits: 2 } : { maximumFractionDigits: 1 })
     }
-    const dimensions = (cloudModel?.dimensions ?? [2 * major, 2 * minor, deepPc]).map(extent)
+    // A dark cloud inside a nebula has one catalogued size.
+    const dimensions = (host ? [2 * darkNebula!.distance_pc * Math.tan(darkNebula!.angular_diameter_arcmin / 120 * Math.PI / 180)]
+      : cloudModel?.dimensions ?? [2 * major, 2 * minor, deepPc]).map(extent)
     text('nebula-extent', `${dimensions.join(' × ')} ${distanceUnit}`)
     element('nebula-toggle').setAttribute('aria-label', `Explore the 3D model of ${star.name}`)
-    for (const [index, axis] of ['major', 'minor', 'depth'].entries()) text(`nebula-${axis}`, `${dimensions[index]} ${distanceUnit}`)
-    element('nebula-major').previousElementSibling!.textContent = cloudModel ? 'Width' : 'Major axis'
+    for (const [index, axis] of ['major', 'minor', 'depth'].entries()) {
+      element(`nebula-${axis}`).parentElement!.hidden = index >= dimensions.length
+      text(`nebula-${axis}`, `${dimensions[index]} ${distanceUnit}`)
+    }
+    element('nebula-major').previousElementSibling!.textContent = host ? 'Size' : cloudModel ? 'Width' : 'Major axis'
     element('nebula-minor').previousElementSibling!.textContent = cloudModel ? 'Height' : 'Minor axis'
-    nebulaCard?.show(star, distanceUnit, cloudModel)
+    showNebulaModel(star, cloudModel)
   } else closeNebulaCard()
   if (nebula) {
     const arcsec = Math.max(...nebula.angular_size_arcmin) < 1
@@ -3458,10 +3473,11 @@ function renderSelection(): void {
     element('dark-nebula-host-row').hidden = !!darkNebula.members || (projectedDust && !parent)
     const range = darkNebula.distance_range_pc.map((pc) => Math.round(pc * (distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1)))
     text('dark-nebula-distance-range', `${range.join('–')} ${distanceUnit}`)
-    element('dark-nebula-cloud').hidden = !parent
-    element('dark-nebula-own-dust').hidden = !!parent
-    text('dark-nebula-cloud', parent?.name ?? '')
-    element('dark-nebula-cloud').setAttribute('aria-label', parent ? `Select ${parent.name}` : '')
+    const partOf = darkNebula.host_nebula?.name ?? parent?.name
+    element('dark-nebula-cloud').hidden = !partOf
+    element('dark-nebula-own-dust').hidden = !!partOf
+    text('dark-nebula-cloud', partOf ?? '')
+    element('dark-nebula-cloud').setAttribute('aria-label', partOf ? `Select ${partOf}` : '')
     const arcmin = darkNebula.angular_diameter_arcmin
     text('dark-nebula-angular-size', arcmin >= 120 ? `${(arcmin / 60).toLocaleString('en-US')}°` : `${arcmin.toLocaleString('en-US')}′`)
     text('dark-nebula-opacity', darkNebula.opacity_class === null ? '' : `${darkNebula.opacity_class} of 6`)

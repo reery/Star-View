@@ -70,7 +70,7 @@ const CRAB_ID = 'crab-nebula'
 const frames: Record<string, readonly [number, number, number]> = {
   'lagoon-nebula': [31, 0, 7],
   'trifid-nebula': [9, 2.5, -1.5],
-  'omega-nebula': [14, -5.5, 7],
+  'omega-nebula': [14, -1.6, 1.16],
   'carina-nebula': [38, -5, 2],
   'rosette-nebula': [44, -1.2, -12.5],
   'north-america-nebula': [102, 4, -4],
@@ -138,7 +138,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   'butterfly-nebula': [2.2, 0.6, -0.1],
   'ant-nebula': [0.8, 0, 0],
   'ngc-2392': [0.42, 0, 0],
-  'cassiopeia-a': [2.1, 0.6, 0.35],
+  'cassiopeia-a': [2.1, -0.04, 0.12],
   [CRAB_ID]: [3.1, 0, 0],
   'ngc-1333': [8, 3.6, -1.9],
   'ngc-2023': [4.6, 0, -0.2],
@@ -152,7 +152,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   'toby-jug-nebula': [2.5, 0, 0],
   'ic-348': [8, -0.4, 1.3],
   'tychos-supernova-remnant': [4.7, -0.5, 0],
-  'keplers-supernova-remnant': [2.3, -0.1, -0.55],
+  'keplers-supernova-remnant': [2.3, -0.26, -0.16],
   'sn-1006': [17, -1, 0.5],
   [SN_1987A_ID]: [0.0435, 0, 0],
   'puppis-a': [27, -1, 1],
@@ -165,6 +165,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   hoinga: [145, 20, 4],
   'monogem-ring': [790, -140, 60],
   'g1-9p0-3': [1.1, -0.12, -0.03],
+  'msh-15-52': [9, 1.4, 0.3],
   'pa-30': [1.65, 0, 0],
   'v838-monocerotis-light-echo': [1.08, 0.1, 0],
   'wr-104-pinwheel': [0.006, 0, 0],
@@ -264,7 +265,7 @@ export const VIEW_DISTANCE = 4.3
 // The last eight: IC 1590, NGC 7380, the clusters of Sh 2-252, NGC 1893, Collinder 249, Canis Major R1, the cluster around BD+46 3474 and Cepheus OB3b.
 const CLUSTER_OFFSETS: Record<string, readonly [number, number]> = {
   'rosette-nebula': [-2.9, -11.4], 'trifid-nebula': [2, -5.2], 'lagoon-nebula': [-6, 5], 'carina-nebula': [2, -5],
-  'omega-nebula': [-0.5, 3.5], 'tarantula-nebula': [0.7, 0.8], 'north-america-nebula': [5, -35],
+  'omega-nebula': [3.4, -2.34], 'tarantula-nebula': [0.7, 0.8], 'north-america-nebula': [5, -35],
   'cygnus-x': [-12, 43], 'sh-2-277': [-8.3, -5.9], 'eagle-nebula': [1.6, -1.5],
   'rcw-49': [-0.2, -2.5], w51: [1.8, 11.4], 'sh-2-64': [-0.7, -1], w49a: [0.4, 0.05],
   'cone-nebula': [-2, 7], 'elephants-trunk-nebula': [0.5, -0.8], 'cats-paw-nebula': [-0.5, -2], 'lobster-nebula': [0, 0], 'ngc-3603-nebula': [-0.6, 1.5],
@@ -807,7 +808,7 @@ const remnantMaps: Record<string, readonly [WavelengthBandId, string]> = {
   'sn-1006': ['x-ray', 'the eROSITA X-ray map'], 'puppis-a': ['x-ray', 'the eROSITA X-ray map'],
   'vela-supernova-remnant': ['x-ray', 'the eROSITA X-ray map'],
   'rcw-86': ['x-ray', 'the eROSITA X-ray map'], 'rx-j1713-3946': ['x-ray', 'the eROSITA X-ray map'],
-  hoinga: ['x-ray', 'the eROSITA X-ray map'], 'monogem-ring': ['x-ray', 'the eROSITA X-ray map'], 'g1-9p0-3': ['x-ray', 'a Chandra image'],
+  hoinga: ['x-ray', 'the eROSITA X-ray map'], 'monogem-ring': ['x-ray', 'the eROSITA X-ray map'], 'g1-9p0-3': ['x-ray', 'a Chandra image'], 'msh-15-52': ['x-ray', 'a Chandra image'],
   w44: ['radio', 'the THOR radio map at 1.4 GHz'], w50: ['radio', 'the LOFAR radio map at 144 MHz'], '3c-58': ['radio', 'the LOFAR radio map at 144 MHz'],
 }
 
@@ -827,12 +828,15 @@ const redAndTeal = ['vela-supernova-remnant', 'monogem-ring']
 function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
   if (star.id === CRAB_ID) return crabNotes[band]
   const [mapped, map] = remnantMaps[star.id] ?? []
-  const pulsarWind = star.id === '3c-58'
+  const pulsarWind = star.id === '3c-58' || star.id === 'msh-15-52'
+  if (star.id === 'msh-15-52' && band === 'visible') return 'Simulated gas in the false colors of a Chandra X-ray image, as hardly any of it shines in visible light. Threads and depth are illustrative.'
+  if (star.id === 'msh-15-52' && band === mapped) return `Fast particles that the pulsar blows out, and hot debris at the fingertips. The broad pattern follows ${map}.`
   if (star.id === 'cassiopeia-a' && band === 'visible') return 'Simulated knots and sheets of the exploded star. Where they shine follows a Hubble image; their colors are illustrative.'
   if (star.id === SN_1987A_ID && band === 'visible') return 'Simulated rings that the star shed before it exploded. Their broad light and colors follow a Hubble image.'
   if (star.id === 'pa-30' && band === 'visible') return 'Simulated threads of glowing sulfur that point straight at the star. Their broad light follows a Gemini image.'
   if (star.id === 'pa-30' && band === 'near-infrared') return 'Glowing sulfur. Estimated from the visible threads.'
   if (star.id === 'pa-30' && band === 'radio') return 'No radio waves are known from this remnant.'
+  if (star.id === 'msh-15-52' && band === 'radio') return 'Radio telescopes see faint filaments here, but neither the fingers nor the jet. They are not modeled.'
   if (star.id === 'monogem-ring' && band === 'radio') return 'This old remnant gives off almost no radio waves.'
   if (star.id === 'pa-30' && band === 'x-ray') return 'Hot gas around the star. How it spreads is estimated.'
   if (band === 'far-infrared' && dustLikeLight.includes(star.id)) return 'Glowing dust. Estimated from the gas.'
@@ -840,7 +844,7 @@ function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
   if ((redAndTeal.includes(star.id) || star.id === 'hoinga') && band === mapped) return `Hot gas behind the blast wave. The broad pattern follows ${map}.`
   if (map && band === 'visible') return `Simulated ${pulsarWind ? 'filaments' : 'gas'} in false color, as hardly any of it shines in visible light. Its broad pattern follows ${map}.`
   if (band === mapped) return `${band === 'radio' ? 'Fast electrons spiraling in magnetic fields.' : 'Hot gas and fast electrons behind the blast wave.'} The broad pattern follows ${map}.`
-  if (pulsarWind && band !== 'far-infrared') return 'Fast electrons that the pulsar blows out. Estimated from the radio map.'
+  if (pulsarWind && band !== 'far-infrared') return `Fast electrons that the pulsar blows out. Estimated from the ${mapped === 'x-ray' ? 'X-ray' : 'radio'} map.`
   if (map && band === 'near-infrared') return 'Shocked gas, faint at these wavelengths. Estimated from the simulated shell.'
   const note = remnantNotes[band] ?? notes[band]
   return map ? note?.replace('visible shell', 'simulated shell') : note
@@ -851,7 +855,7 @@ const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID, 'cats-paw-nebula',
 /** Too small or too bright for either map, or lost before brighter clouds; their dust follows their light. */
 const dustLikeLight = ['gum-nebula', 'southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
   'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
-  'rcw-86', 'rx-j1713-3946', 'hoinga', 'monogem-ring', 'g1-9p0-3', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
+  'rcw-86', 'rx-j1713-3946', 'hoinga', 'monogem-ring', 'g1-9p0-3', 'msh-15-52', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
   'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'skull-nebula', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
   'vdb-4', 'vdb-7', 'vdb-25', 'vdb-151', 'vdbh-7']
 

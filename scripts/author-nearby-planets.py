@@ -48,7 +48,7 @@ def inventory():
     names.update({star["id"]: star["name"] for star in json.loads((ROOT / "src/data/stellar-companions.json").read_text())["stars"]})
     stats = json.loads((ROOT / "src/data/object-stats.json").read_text())["objects"]
     hosts, aliases, covered = {}, {}, {}
-    for catalog in ["nearest-100", "nearest-1000", "nearest-5000", "western-constellation-stars"]:
+    for catalog in ["nearest-100", "nearest-1000", "nearest-5000", "western-constellation-stars", "naked-eye-stars"]:
         with (ROOT / f"src/data/catalogs/{catalog}/stars.csv").open() as handle:
             for row in csv.DictReader(handle):
                 identifier = row["id"]

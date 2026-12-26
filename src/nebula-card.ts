@@ -3,7 +3,7 @@ import {
   Scene, ShaderMaterial, type Texture, Vector3, WebGLRenderer, ZeroFactor,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { LIGHT_YEARS_PER_PARSEC, type DistanceUnit, type StarColorMode } from './astronomy'
+import { galacticToWorld, LIGHT_YEARS_PER_PARSEC, type DistanceUnit, type StarColorMode } from './astronomy'
 import { cloudContrast, EOS_ID, type CloudExtent } from './cloud-extent'
 import type { Star } from './catalog-model'
 import { FLAME_ID, flameRoll } from './flame-nebula'
@@ -12,7 +12,7 @@ import { HOMUNCULUS_ID, homunculusRoll } from './homunculus-nebula'
 import { ORION_ID, orionNotes, orionRoll } from './orion-nebula'
 import { nebulaObjects, objectLabels } from './nebula-objects'
 import { createCardVolume, HD, hasHdVolume, hasInventedColors, hasNebulaVolume, inventedNote, loadGas, loadInventedColors, nebulaFrame, VIEW_DISTANCE, volumeNote, type Gas, type VolumeMesh } from './nebula-volume'
-import { acquireVolumeNoise, CLUSTER_BANDS, FILAMENT_EXTENT, nebulaVolumeShader, puffInstances, type PuffInstances } from './nebula-layer'
+import { acquireVolumeNoise, CLUSTER_BANDS, FILAMENT_EXTENT, nebulaBasis, nebulaVolumeShader, puffInstances, type PuffInstances } from './nebula-layer'
 import { nebulaPuffSource } from './nebula-map'
 import {
   isWavelengthBandId, MOLECULAR_CLOUD_BANDS, nebulaReferenceInBand, wavelengthBand,
@@ -143,6 +143,18 @@ function layer(puffs: PuffInstances, radius: number, noise: ReturnType<typeof ac
   return { mesh, hot, cool, visible, count: puffs.count }
 }
 
+/** Half width of the view on a dark cloud inside a nebula, and the cloud's place in the nebula's card axes, in pc. */
+function darkCloudFrame(cloud: Star, host: Star) {
+  const { distance_pc, angular_diameter_arcmin } = cloud.dark_nebula!
+  const center = galacticToWorld(host)
+  const { lineOfSight, major, minor } = nebulaBasis(center, new Vector3(), 0)
+  const offset = galacticToWorld(cloud).sub(center)
+  return {
+    radius: 1.2 * distance_pc * Math.tan(angular_diameter_arcmin / 60 * Math.PI / 180),
+    center: new Vector3(offset.dot(lineOfSight), offset.dot(major), -offset.dot(minor)),
+  }
+}
+
 export function createNebulaCard(card: HTMLElement, active: () => Star[], load: (catalog: string) => Promise<Star[]>) {
   const canvas = card.querySelector<HTMLCanvasElement>('#nebula-view')!
   const scale = card.querySelector<HTMLElement>('#nebula-scale')!
@@ -175,6 +187,8 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   /** Ends the load of colors that are no longer wanted. */
   let coloring = new AbortController()
   let current: Star
+  /** The dark cloud inside the nebula that the view opens on. */
+  let part: Star | undefined
   let unit: DistanceUnit
   let selected: View = 'composite'
   let saving = false
@@ -206,14 +220,13 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       return
     }
     try {
-      const objects = await resolveObjects()
+      const found = await resolveObjects()
       if (id !== request) return
+      // The labels turn and shift with the gas.
+      const objects = found.map((object) => ({ ...object, position: object.position.clone().applyMatrix4(scene.matrix) }))
       if (!objects.length) {
         resolveObjects = null
         return showObjects(false)
-      }
-      if (scene.rotation.x) {
-        for (const object of objects) object.position.applyMatrix4(scene.matrix)
       }
       const render = objectLabels(labels, objects)
       const placement = objects.find((o) => o.placement)?.placement
@@ -428,7 +441,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     const note = card.querySelector<HTMLElement>('#nebula-band-note')!
     note.hidden = !description
     note.textContent = description
-    canvas.setAttribute('aria-label', `${current.name}, ${label}. Drag or use arrow keys to rotate. Right-drag, Shift-drag or drag with two fingers to move. Scroll or pinch to zoom.`)
+    canvas.setAttribute('aria-label', `${(part ?? current).name}, ${label}. Drag or use arrow keys to rotate. Right-drag, Shift-drag or drag with two fingers to move. Scroll or pinch to zoom.`)
     draw()
   }
 
@@ -507,10 +520,13 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       if (!saving && gas && gas.cells < volume!.cells) void loadVolume()
       draw()
     },
-    show(star: Star, distanceUnit: DistanceUnit, cloud?: CloudExtent) {
-      if (current === star && unit === distanceUnit) return
+    /** `within` opens the view on a dark cloud that this nebula's gas draws, such as the Horsehead. */
+    show(star: Star, distanceUnit: DistanceUnit, cloud?: CloudExtent, within?: Star) {
+      const same = current === star && part === within
+      if (same && unit === distanceUnit) return
       unit = distanceUnit
-      if (current === star) return draw()
+      if (same) return draw()
+      part = within
       clear()
       loading.abort()
       dropInvented()
@@ -522,7 +538,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       hdButton.removeAttribute('aria-busy')
       hdButton.hidden = !hasHdVolume(star.id)
       // The larger view stays open from one nebula to the next.
-      renderMagnifyButton(frameElement, star.name)
+      renderMagnifyButton(frameElement, (within ?? star).name)
       enlarge(card.classList.contains('is-globe-enlarged'))
       cloudShown = !!cloud
       scene.background = null
@@ -536,10 +552,12 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       scene.rotation.x = star.id === FLAME_ID ? flameRoll : orion ? orionRoll : star.id === HOMUNCULUS_ID ? homunculusRoll : 0
       scene.position.set(0, 0, 0)
       const frameView = hasNebulaVolume(star.id) ? nebulaFrame(star) : null
-      if (frameView) scene.position.copy(frameView.center).applyQuaternion(scene.quaternion).negate()
+      const partView = within && darkCloudFrame(within, star)
+      const center = partView?.center ?? frameView?.center
+      if (center) scene.position.copy(center).applyQuaternion(scene.quaternion).negate()
       scene.updateMatrix()
       controls.zoomToCursor = hasNebulaVolume(star.id)
-      camera.right = camera.top = frameView ? 1.18 * frameView.radius : 1.32 * radius
+      camera.right = camera.top = partView?.radius ?? (frameView ? 1.18 * frameView.radius : 1.32 * radius)
       camera.left = camera.bottom = -camera.right
       // At the opening zoom the center stays in view, so the nebula cannot get lost.
       controls.maxTargetRadius = camera.right

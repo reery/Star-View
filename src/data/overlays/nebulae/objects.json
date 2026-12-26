@@ -5709,9 +5709,9 @@
       "name": "Kepler’s Supernova Remnant",
       "spectral_type": null,
       "constellation": "Ophiuchus",
-      "x_pc": 5048.117219,
-      "y_pc": 399.626106,
-      "z_pc": 605.649664,
+      "x_pc": 5048.134126,
+      "y_pc": 399.048567,
+      "z_pc": 605.889501,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -5727,12 +5727,12 @@
       "raw_astrometry": null,
       "nebula": {
         "designations": ["SN 1604", "3C 358", "SNR G004.5+06.8"],
-        "ra_deg": 262.675,
-        "dec_deg": -21.483333,
+        "ra_deg": 262.66878,
+        "dec_deg": -21.48732,
         "distance_pc": 5100,
         "distance_error_pc": 750,
         "distance_source": "Hubble proper motions of its hydrogen filaments combined with their shock speed, 5.1 +0.8/−0.7 kpc; Sankrit et al. 2016, ApJ 817, 36",
-        "position_source": "Green (2024), A catalogue of Galactic supernova remnants: G4.5+6.8",
+        "position_source": "SIMBAD SN 1604, 2017A&A...598A..78I",
         "angular_size_arcmin": [3, 3],
         "illuminating_stars": "The supernova’s blast wave",
         "shape": {
@@ -5752,7 +5752,7 @@
         "seed": 2761,
         "source_label": "Sankrit et al. (2016)",
         "source_url": "https://doi.org/10.3847/0004-637X/817/1/36",
-        "model_note": "A shell 3 arcminutes across (radius about 2.2 pc at 5.1 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves. The gas is simulated: clumps of the exploded star inside a thin blast wave, denser in the north, with an ear on either side. Its broad light and colors as seen from the Sun follow the Chandra Data Archive’s color map (NASA/CXC/SAO), and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative.",
+        "model_note": "A shell 3 arcminutes across (radius about 2.2 pc at 5.1 kpc) centered on the SIMBAD position, drawn in false color because the remnant is seen mainly in X-rays and radio waves. The gas is simulated: clumps of the exploded star inside a thin blast wave, denser in the north, with an ear on either side. Its broad light and colors as seen from the Sun follow the Chandra Data Archive’s color map (NASA/CXC/SAO), and its warm dust WISE 12 μm maps. Its depth and all threads are illustrative.",
         "remnant": {
           "age_yr": [422, 422],
           "age_source": "SN 1604, first seen on 9 October 1604",
@@ -5769,9 +5769,9 @@
       "name": "Cassiopeia A",
       "spectral_type": null,
       "constellation": "Cassiopeia",
-      "x_pc": -1332.127518,
-      "y_pc": 3341.747762,
-      "z_pc": -134.752263,
+      "x_pc": -1332.358718,
+      "y_pc": 3341.682464,
+      "z_pc": -134.08414,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -5787,12 +5787,12 @@
       "raw_astrometry": null,
       "nebula": {
         "designations": ["3C 461", "SNR G111.7-02.1"],
-        "ra_deg": 350.858333,
-        "dec_deg": 58.8,
+        "ra_deg": 350.8584,
+        "dec_deg": 58.8113,
         "distance_pc": 3600,
         "distance_error_pc": 100,
         "distance_source": "Light echoes placed in 3D dust maps, 3.6 ± 0.1 kpc; Neumann et al. 2024, arXiv:2407.14584",
-        "position_source": "Green (2024), A catalogue of Galactic supernova remnants: G111.7−2.1",
+        "position_source": "SIMBAD Cassiopeia A, 2022A&A...661A..38P",
         "angular_size_arcmin": [5, 5],
         "illuminating_stars": "The supernova’s blast wave",
         "shape": {
@@ -5812,7 +5812,7 @@
         "seed": 4163,
         "source_label": "Neumann et al. (2024)",
         "source_url": "https://arxiv.org/abs/2407.14584",
-        "model_note": "A shell 5 arcminutes across (radius about 2.6 pc at 3.6 kpc) centered on the Green (2024) position, drawn in false color because the remnant is seen mainly in X-rays and radio waves; in visible light only fast-moving knots of ejecta glow. Up close, the gas is simulated: crumpled sheets on a shell of ejecta 1.75 arcminutes in radius around the center of the explosion, where the reverse shock lights them (Milisavljevic & Fesen 2013). Where they are bright as seen from the Sun follows a photograph by NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration (CC BY 4.0), and its warm dust WISE 12 μm maps. The larger blast wave is not drawn; the folds, colors and all threads are illustrative.",
+        "model_note": "A shell 5 arcminutes across (radius about 2.6 pc at 3.6 kpc) centered on the SIMBAD position, drawn in false color because the remnant is seen mainly in X-rays and radio waves; in visible light only fast-moving knots of ejecta glow. Up close, the gas is simulated: crumpled sheets on a shell of ejecta 1.75 arcminutes in radius around the center of the explosion, where the reverse shock lights them (Milisavljevic & Fesen 2013). Where they are bright as seen from the Sun follows a photograph by NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration (CC BY 4.0), and its warm dust WISE 12 μm maps. The larger blast wave is not drawn; the folds, colors and all threads are illustrative.",
         "remnant": {
           "age_yr": [326, 364],
           "age_source": "Expansion of its ejecta knots, explosion in 1681 ± 19; Fesen et al. 2006, ApJ 645, 283. No certain historical sighting",
@@ -6303,9 +6303,9 @@
       "name": "Omega Nebula",
       "spectral_type": null,
       "constellation": "Sagittarius",
-      "x_pc": 1638.111303,
-      "y_pc": 438.864206,
-      "z_pc": -20.138701,
+      "x_pc": 1637.339696,
+      "y_pc": 441.642346,
+      "z_pc": -22.062612,
       "vx_kms": null,
       "vy_kms": null,
       "vz_kms": null,
@@ -6321,12 +6321,12 @@
       "raw_astrometry": null,
       "nebula": {
         "designations": ["M17", "NGC 6618", "Sh 2-45", "W 38"],
-        "ra_deg": 275.088333,
-        "dec_deg": -16.226944,
+        "ra_deg": 275.195833,
+        "dec_deg": -16.171667,
         "distance_pc": 1696,
         "distance_error_pc": 41,
         "distance_source": "Gaia EDR3 distance of the Villafranca O-009 group (NGC 6618), 1696 +41/−39 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
-        "position_source": "SIMBAD Sh 2-45",
+        "position_source": "SIMBAD M 17 (NGC 6618), 2009MNRAS.399.2146W",
         "angular_size_arcmin": [60, 60],
         "illuminating_stars": "The embedded O stars of the young cluster NGC 6618, led by the double star CEN 1a and CEN 1b",
         "illuminating_star_links": [
@@ -6348,17 +6348,17 @@
           "layer_offsets_pc": [],
           "mask": {
             "size": [11, 11],
-            "values": "AAAAAAADBAIAAAAAAAAABhElHgoAAAAAAAAMLmxOHgkAAAAAAhloqI0yGgIAAAAHJrf/pU8nDQAAAQcnneJzQS0RAAADBhBAUCIoGwoBAwUIFicqKhQPAQAEBggUHSMZDwUAAAAEBwgLDAYAAAAAAAABAgMDAAAAAA=="
+            "values": "AAAAAAADAQAAAAAAAAACChYTCgIAAAAAAAgeODgcCwMAAAAAFDWbazYUCwAAAAUnbOitYCUVBQAABiXR/7ReNCAHAAMHIUq2VEItGwYABQYXKjQsHxsRAQAFChsrLysdDgcAAAAHEhccFgkEAAAAAAABBQcCAAAAAA=="
           }
         },
         "palette": {
           "real": ["#f2d4da", "#d98898", "#9c3a52"],
           "exaggerated": ["#ff8fb8", "#ff4f7a", "#d1203c"]
         },
-        "surface_brightness_mag_arcsec2": 21.0,
-        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 2408.2 R above the diffuse background at 6 arcmin resolution",
+        "surface_brightness_mag_arcsec2": 21.11,
+        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 2195.1 R above the diffuse background at 6 arcmin resolution",
         "surface_brightness_estimated": false,
-        "puff_count": 78,
+        "puff_count": 80,
         "seed": 8400,
         "source_label": "Finkbeiner (2003), full-sky H-alpha map",
         "source_url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
@@ -10410,6 +10410,69 @@
         "source_label": "Purcell et al. (2015)",
         "source_url": "https://arxiv.org/abs/1502.06296",
         "model_note": "Sky shape and relative brightness traced from the Finkbeiner (2003) H-alpha map within a 2400-arcmin field, without the smaller H II regions along the Milky Way behind it; the listed extent is that of Chanot & Sivan (1983). The faint light of the Vela Supernova Remnant remains in the map. Up close, the gas is simulated in large, soft structures: a thin outer shell some 115 pc in radius and, inside its lower half, the smaller and brighter shell around Regor (IRAS Vela Shell, some 70 pc in radius; Gao et al. 2025), lit by Naos and Regor. Its broad light as seen from the Sun follows the same map in hydrogen's natural red, and its dust is estimated from the gas. Its depth is taken as equal to its width; the depth and all threads and clumps are illustrative."
+      }
+    },
+    {
+      "type": "supernova_remnant",
+      "id": "msh-15-52",
+      "name": "Cosmic Hand",
+      "spectral_type": null,
+      "constellation": "Circinus",
+      "x_pc": 3385.693366,
+      "y_pc": -2808.756852,
+      "z_pc": -89.248958,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A cloud of fast particles in the shape of a hand, blown by the young pulsar PSR B1509-58 in its palm. The fingertips reach into RCW 89, hot debris of the star that exploded here. It shines in X-rays, not in visible light.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["MSH 15-52", "Hand of God", "SNR G320.4-01.2"],
+        "ra_deg": 228.482546,
+        "dec_deg": -59.136,
+        "distance_pc": 4400,
+        "distance_error_pc": 1050,
+        "distance_source": "Distance of its pulsar, 4.4 +1.3/−0.8 kpc: H I absorption corrected for statistical bias; Verbiest et al. 2012, ApJ 755, 39. Without the correction the same measurement gives 5.2 ± 1.4 kpc (Gaensler et al. 1999)",
+        "position_source": "Its pulsar PSR B1509-58 (PSR J1513-5908), ATNF Pulsar Catalogue v2.9.0",
+        "angular_size_arcmin": [16, 9],
+        "illuminating_stars": "The wind of PSR B1509-58",
+        "shape": {
+          "kind": "ellipsoid",
+          "semi_axes_pc": [7.679457, 7.679457, 7.679457],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#d4d8ff", "#a4acf0", "#7880d0"],
+          "exaggerated": ["#c0c8ff", "#7c86ff", "#5a48ff"]
+        },
+        "surface_brightness_mag_arcsec2": 30.2,
+        "surface_brightness_source": "Hand-authored visual estimate, calibrated against the measurements",
+        "surface_brightness_estimated": true,
+        "puff_count": 64,
+        "seed": 1340,
+        "source_label": "Romani et al. (2023)",
+        "source_url": "https://doi.org/10.3847/1538-4357/acfa02",
+        "model_note": "The hand is 16 × 9 arcminutes as measured on the Chandra image, about 20 × 12 pc at 4.4 kpc, and centered on its pulsar; the whole remnant's shell, some 35 arcminutes wide in radio waves, is not drawn. Its gas is simulated: wisps along the jet, wrist, palm, thumb and fingers and the knots of RCW 89, placed by hand from the image. Their broad light and colors as seen from the Sun follow Chandra's X-rays in false color (NASA/CXC/SAO), with low energies in red and high ones in blue. That the jet leans toward us and the fingers away is assumed; all depths and threads are illustrative.",
+        "remnant": {
+          "age_yr": [1570, 1710],
+          "age_source": "Spin-down age of PSR B1509-58: 1,570 years (ATNF) and about 1,700 years (Borkowski et al. 2020, ApJ 895, L32)",
+          "neutron_star": {
+            "id": "psr-j1513m5908",
+            "name": "PSR B1509-58"
+          },
+          "hot_gas_kev": null,
+          "hot_gas_source": null,
+          "drawn_as": "Synchrotron glow and hot debris in X-ray false color"
+        }
       }
     }
   ]

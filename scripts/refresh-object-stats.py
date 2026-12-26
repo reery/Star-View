@@ -69,8 +69,14 @@ def refresh(retrieved, planets_only=False):
     # GCVS is frozen separately (--gcvs) and carried over unchanged.
     if (WORK / "gcvs.csv").exists():
         files["gcvs.csv"] = (WORK / "gcvs.csv").read_text()
-    manifest = {"retrieved": retrieved, "sources": {"simbad": SIMBAD, "planets": NASA},
-                "checksumsSha256": {name: hashlib.sha256(content.encode()).hexdigest() for name, content in files.items()}}
+    checksums = {name: hashlib.sha256(content.encode()).hexdigest() for name, content in files.items()}
+    if planets_only:
+        # The SIMBAD and GCVS provenance stays with its own dates.
+        manifest = json.loads((WORK / "source-manifest.json").read_text())
+        manifest["planetsRetrieved"] = retrieved
+        manifest["checksumsSha256"].update(checksums)
+    else:
+        manifest = {"retrieved": retrieved, "sources": {"simbad": SIMBAD, "planets": NASA}, "checksumsSha256": checksums}
     files["source-manifest.json"] = json.dumps(manifest, indent=2) + "\n"
     # Publish only after every request succeeded, so a failure never leaves a mixed snapshot.
     write_managed_files(WORK, files, force=True)

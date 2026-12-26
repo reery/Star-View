@@ -6480,6 +6480,17 @@
        }
       },
       {
+       "name": "HD 158259",
+       "value": 5,
+       "distance_pc": 27.01,
+       "constellation": "Draco",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-85268",
+        "designation": "HIP 85268"
+       }
+      },
+      {
        "name": "Barnard's Star",
        "value": 4,
        "distance_pc": 1.828,
@@ -6488,17 +6499,6 @@
         "catalog": "nearest-1000",
         "id": "barnards-star",
         "designation": "HIP 87937"
-       }
-      },
-      {
-       "name": "Lacaille 9352",
-       "value": 4,
-       "distance_pc": 3.287,
-       "constellation": "Piscis Austrinus",
-       "object": {
-        "catalog": "nearest-1000",
-        "id": "lacaille-9352",
-        "designation": "HIP 114046"
        }
       }
      ]
@@ -6624,6 +6624,18 @@
      "unit": "K",
      "entries": [
       {
+       "name": "HIP 77900 b",
+       "value": 2507.0,
+       "distance_pc": 150.3,
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-77900",
+        "designation": "HIP 77900",
+        "planet": "exo-hip-77900-b"
+       }
+      },
+      {
        "name": "55 Cnc e",
        "value": 1958.0,
        "distance_pc": 12.56,
@@ -6633,6 +6645,18 @@
         "id": "cns5-2182",
         "designation": "HIP 43587",
         "planet": "exo-55-cnc-e"
+       }
+      },
+      {
+       "name": "kap And b",
+       "value": 1791.0,
+       "distance_pc": 51.52,
+       "constellation": "Andromeda",
+       "object": {
+        "catalog": "naked-eye-stars",
+        "id": "hip-116805",
+        "designation": "HIP 116805",
+        "planet": "exo-kap-and-b"
        }
       },
       {
@@ -6657,30 +6681,6 @@
         "id": "hip-27321",
         "designation": "HIP 27321",
         "planet": "exo-bet-pic-b"
-       }
-      },
-      {
-       "name": "TOI-4527.01",
-       "value": 1362.93,
-       "distance_pc": 18.09,
-       "constellation": "Pisces",
-       "object": {
-        "catalog": "nearest-5000",
-        "id": "cns5-0357",
-        "designation": "HIP 6069",
-        "planet": "exo-toi-4527-01"
-       }
-      },
-      {
-       "name": "GJ 367 b",
-       "value": 1329.0,
-       "distance_pc": 9.417,
-       "constellation": "Vela",
-       "object": {
-        "catalog": "nearest-1000",
-        "id": "cns5-2413",
-        "designation": "HIP 47780",
-        "planet": "exo-gj-367-b"
        }
       }
      ]
@@ -8571,6 +8571,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "cassiopeia-a",
+        "designation": null
+       }
+      },
+      {
+       "name": "Cosmic Hand",
+       "value": 20.48,
+       "distance_pc": 4400.0,
+       "constellation": "Circinus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "msh-15-52",
         "designation": null
        }
       },

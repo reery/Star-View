@@ -353,6 +353,7 @@ const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = 
   w44: { 'x-ray': 24 },
   w50: { 'x-ray': 26 },
   '3c-58': { 'x-ray': 24 },
+  'msh-15-52': { 'x-ray': 22.5 },
   'tarantula-nebula': { 'x-ray': 21.5 },
   'omega-nebula': { 'x-ray': 22.5 },
   'carina-nebula': { 'x-ray': 23 },

@@ -75,7 +75,7 @@ FERMI_SOURCES = {
     'vela-supernova-remnant': ['4FGL J0834.3-4542e'], 'tychos-supernova-remnant': ['4FGL J0025.3+6408'],
     'keplers-supernova-remnant': ['4FGL J1730.4-2131'], 'rx-j1713-3946': ['4FGL J1713.5-3945e'], 'rcw-86': ['4FGL J1443.0-6227e'],
     'veil-nebula': ['4FGL J2051.0+3049e'], 'ic-443': ['4FGL J0617.2+2234e'], 'w44': ['4FGL J1855.9+0121e'], 'puppis-a': ['4FGL J0822.1-4253e'],
-    '3c-58': ['4FGL J0205.6+6449e'], 'cygnus-x-1': ['4FGL J1958.5+3512'], 'hip-39953': ['4FGL J0809.5-4714'],
+    '3c-58': ['4FGL J0205.6+6449e'], 'msh-15-52': ['4FGL J1514.2-5909e'], 'cygnus-x-1': ['4FGL J1958.5+3512'], 'hip-39953': ['4FGL J0809.5-4714'],
     'cygnus-x-3': ['4FGL J2032.4+4056'], 'ls-5039': ['4FGL J1826.2-1450'], 'ls-i-61-303': ['4FGL J0240.5+6113'],
     'psr-j1302m6350': ['4FGL J1302.9-6349'], '1fgl-j1018m5856': ['4FGL J1018.9-5856'],
 }
@@ -83,6 +83,7 @@ FERMI_SCOPES = {
     'vela-supernova-remnant': 'Vela X, the pulsar wind nebula inside the remnant',
     'crab-nebula': 'The nebula’s inverse-Compton and synchrotron components, without the pulsar',
     '3c-58': 'The pulsar wind nebula, without PSR J0205+6449',
+    'msh-15-52': 'The pulsar wind nebula, without PSR B1509-58',
     'cygnus-x-1': 'Unresolved Cygnus X-1 system', 'hip-39953': 'Unresolved Regor system',
     'cygnus-x-3': 'Unresolved Cygnus X-3 system', 'ls-5039': 'Unresolved LS 5039 system', 'ls-i-61-303': 'Unresolved LS I +61 303 system',
     'psr-j1302m6350': 'Unresolved PSR B1259-63 system', '1fgl-j1018m5856': 'Unresolved 1FGL J1018.6-5856 system',

@@ -159,6 +159,8 @@ export interface DarkNebulaDetails {
   // Host envelope. A resolved ridge can also have its own finer geometry.
   members?: string[]
   parent_cloud_id: string | null
+  /** The nebula whose simulated gas draws this dark cloud, which then has neither a parent cloud nor dust samples. */
+  host_nebula?: { id: string; name: string }
   geometry: DustGeometry | null
   position_source: string
   source_label: string
