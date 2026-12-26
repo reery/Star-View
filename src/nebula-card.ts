@@ -157,7 +157,6 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
   camera.position.set(-4, 0, 0)
   const controls = new OrbitControls(camera, canvas)
-  controls.enablePan = false
   controls.minZoom = 0.6
   controls.maxZoom = 6
   controls.rotateSpeed = 0.6
@@ -223,6 +222,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       // Include distant illuminators in the initial field without undoing a manual zoom.
       const distance = Math.max(...objects.map((o) => o.position.length()))
       if (distance > camera.right) {
+        controls.maxTargetRadius = distance
         controls.zoom0 = 0.84 * camera.right / distance
         controls.minZoom = Math.min(controls.minZoom, controls.zoom0)
         if (camera.zoom === 1) {
@@ -428,7 +428,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     const note = card.querySelector<HTMLElement>('#nebula-band-note')!
     note.hidden = !description
     note.textContent = description
-    canvas.setAttribute('aria-label', `${current.name}, ${label}. Drag or use arrow keys to rotate. Scroll or pinch to zoom.`)
+    canvas.setAttribute('aria-label', `${current.name}, ${label}. Drag or use arrow keys to rotate. Right-drag, Shift-drag or drag with two fingers to move. Scroll or pinch to zoom.`)
     draw()
   }
 
@@ -476,6 +476,8 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
   controls.addEventListener('change', () => {
     if (!layers.length && !volume) return // show() resets the controls before drawing the new layers.
     frame ||= requestAnimationFrame(() => {
+      // Zooming toward the pointer can pass the limit on moving the view, which only an update applies.
+      controls.update()
       frame = 0
       draw()
     })
@@ -539,6 +541,8 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
       controls.zoomToCursor = hasNebulaVolume(star.id)
       camera.right = camera.top = frameView ? 1.18 * frameView.radius : 1.32 * radius
       camera.left = camera.bottom = -camera.right
+      // At the opening zoom the center stays in view, so the nebula cannot get lost.
+      controls.maxTargetRadius = camera.right
       controls.position0.set(frameView ? -VIEW_DISTANCE * frameView.radius : -4 * radius, 0, 0)
       camera.near = 0.01 * radius
       camera.far = 10 * radius
