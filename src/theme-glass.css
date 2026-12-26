@@ -97,8 +97,8 @@
 @media (hover: hover) and (pointer: fine) {
   :root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle):hover:not(:disabled)::after { opacity: 0.5; }
 }
-/* Quiet buttons highlight like a list row instead of glowing. */
-:root[data-theme="glass"] .quiet-button::after { display: none; }
+/* Quiet buttons highlight like a list row instead of glowing, and the solid clear button in Graphs changes its fill. */
+:root[data-theme="glass"] :is(.quiet-button, .graphs-filter > .panel-lock)::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
   :root[data-theme="glass"] :is(.object-card-footer > .object-section-button, .planet-heading .planet-section-button, .panel-heading .distance-reference-button), :root[data-theme="glass"] :is(.object-section-button, .panel-lock, .visibility-lock, .save-view-button, .paint-setting-toggle)::after { transition: none; }
 }
@@ -174,50 +174,23 @@
 :root[data-theme="glass"] .stellar-orbit-heading .stellar-orbit-controls > :last-child { border-radius: 0 9px 9px 0; }
 :root[data-theme="glass"] .stellar-orbit-pair { min-height: 0; }
 
-/* Buttons: frosted glass tiles like the cards. A layer behind the icon blurs the sky and lets its color through, lightly darkened,
-   with a faint light just inside the edge; its rim takes the button's border color over the blurred sky, so the states' amber borders still show.
-   The blur sits on that layer, not the button, so fixed-position tooltips inside a button keep the viewport as their frame. */
-:root[data-theme="glass"] .icon-button {
-  --panel-selected: transparent;
-  --border-active: #e7a05bb3;
-  isolation: isolate;
-  border-radius: 10px;
-  background: transparent;
-  box-shadow: 0 6px 18px #00000066;
-}
-/* Isolating a button keeps its glass layer behind the icon but also confines its tooltip, so a button whose tooltip may show
-   rises above its neighbors. */
-:root[data-theme="glass"] :is(.icon-button:is(:hover, :focus-visible), [data-toolbar-flyout]:hover > .icon-button, [data-touch-open] > .icon-button) { z-index: 1; }
-/* Kept at the lowest specificity so the pressed, open and hovered borders override it. */
-:where(:root[data-theme="glass"]) .icon-button { border-color: #ffffff3d #ffffff29 #ffffff1f; }
-:root[data-theme="glass"] .icon-button::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -1px;
-  border: 1px solid;
-  border-color: inherit;
-  border-radius: inherit;
-  background: linear-gradient(var(--glass-button-tint, #0000), var(--glass-button-tint, #0000)), linear-gradient(180deg, #ffffff0a, #ffffff00 40%), #0a0b0e6b;
+/* Button rails, their flyouts and the active-change buttons are frosted glass panels like the cards. The blur sits on the layer behind
+   the buttons, so tooltips can frost what lies beneath them. Buttons are flat; a pressed, open or hovered one is an amber tile. */
+:root[data-theme="glass"] :is(.scene-toolbar, .dock-rail) { --panel-selected: #e7a05b29; --border-active: #e7a05b80; }
+:root[data-theme="glass"] :is(.scene-toolbar, .dock-rail, [data-toolbar-options], .dock-indicators)::before {
+  background: linear-gradient(180deg, #ffffff0a, #ffffff00 40px), #0a0b0e6b;
   background-clip: padding-box;
-  box-shadow: inset 0 0 4px #ffffff0d;
+  border-color: #ffffff3d #ffffff29 #ffffff1f;
+  box-shadow: 0 6px 18px #00000066;
   -webkit-backdrop-filter: blur(14px) saturate(2.2);
   backdrop-filter: blur(14px) saturate(2.2);
-  pointer-events: none;
 }
-:root[data-theme="glass"] :is(.icon-button[aria-pressed="true"], .panel-button[aria-expanded="true"], .discover-controls:not([data-dismissed]):is(:focus-within, [data-touch-open]) > .icon-button, .discover-controls[data-menu-open] > .icon-button):not(:disabled) { --glass-button-tint: #e7a05b29; box-shadow: 0 6px 18px #00000066, var(--glass-glow); }
-:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]):hover { background: transparent; }
-/* A fading ancestor cuts the buttons' blur off from the sky, which flashes them light. Flyouts and the hiding toolbar
-   therefore slide without fading; the hidden toolbar sits fully off-screen. */
-:root[data-theme="glass"] [data-toolbar-options] { transition-property: transform, visibility; }
-/* While the Tools menu is open, the other Explore buttons dim their icon and glass rather than their opacity, for the same reason. */
-:root[data-theme="glass"] .discover-options > button { transition: color 120ms ease, background 120ms ease, border-color 120ms ease; }
-:root[data-theme="glass"] .discover-options > button::before { transition: opacity 120ms ease; }
-:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not([data-menu-source]) { opacity: 1; color: color-mix(in srgb, var(--ink) 35%, transparent); }
-:root[data-theme="glass"] .discover-controls[data-menu-open] .discover-options > button:not([data-menu-source])::before { opacity: 0.35; }
-:root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { transition-property: translate, background, border-color; }
-:root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)) { opacity: 1; }
-:root[data-theme="glass"] .icon-button:disabled::before { opacity: 0.5; }
+/* The hiding rails slide without fading; hidden, they sit fully off-screen. */
+:root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)), :root[data-theme="glass"][data-ui-hidden] :is(.scene-toolbar, .dock-rail)::before { transition-property: translate; }
+:root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar > :not(.dock-rail), .dock-rail > :not(.dock-indicators)), :root[data-theme="glass"][data-ui-hidden]:not([data-ui-revealed]) :is(.scene-toolbar, .dock-rail)::before { opacity: 1; }
+/* Icon buttons inside a card sit on its glass and need no blur of their own. */
+:root[data-theme="glass"] .magnitude-visibility-button { --panel-selected: #e7a05b29; --border-active: #e7a05bb3; border-radius: 10px; }
+:where(:root[data-theme="glass"]) .magnitude-visibility-button { --button-fill: #ffffff08; --button-rim: #ffffff29; }
 /* The tutorial frames controls in the theme's amber, its ring rounded like the buttons. Its arrow, shared with the swipe hints,
    is lit glass that brightens towards its head. */
 :root[data-theme="glass"] .tutorial-ring { box-shadow: 0 0 0 4px #e7a05b2e, 0 0 18px #e7a05b66; }
@@ -268,9 +241,6 @@
 :root[data-theme="glass"] #earth-orbit-mode { --range-steps: 13; }
 :root[data-theme="glass"] #visibility-cone-mode { --range-steps: 8; }
 :root[data-theme="glass"] #observer-cone-time-slider { --range-steps: 22; }
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="glass"] .icon-button:hover:not(:disabled) { --glass-button-tint: #e7a05b29; box-shadow: 0 6px 18px #00000066, var(--glass-glow); }
-}
 
 /* Tables are rounded glass panes inset like the heading bars, with faint column tints in place of solid stripes. */
 :root[data-theme="glass"] .radius-stats {

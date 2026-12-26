@@ -2541,7 +2541,7 @@ function syncVisibilityObserverLayout(): void {
   // Active-state buttons beside Info push the caption further left.
   const indicators = document.querySelector<HTMLElement>('.dock-indicators')!
   const indicatorWidth = getComputedStyle(indicators).position === 'absolute' ? indicators.getBoundingClientRect().width : 0
-  caption.style.marginRight = indicatorWidth ? `${indicatorWidth + 4}px` : ''
+  caption.style.marginRight = indicatorWidth ? `${indicatorWidth + 6}px` : ''
   caption.classList.remove('is-avoiding-motion')
   const motionPanel = element('motion-panel')
   if (motionPanel.hidden) return
@@ -3973,6 +3973,11 @@ function refreshMapObjects(): void {
   graphs?.refresh()
 }
 
+/** From inside a nebula its own stars would dazzle, so with one selected, as with nothing, stars shine as from the camera. */
+function visibilityBaseId(id: string | null): string {
+  return id === null || starById(id)?.nebula ? NOWHERE.id : id
+}
+
 function selectStar(id: string | null, recordHistory = true): void {
   if (id !== null && !starIndex.has(id)) return
   if (starComparison.consumeSelection(id)) return
@@ -3987,7 +3992,7 @@ function selectStar(id: string | null, recordHistory = true): void {
   }
   // Nobody observes from a cluster's empty center, where its catalog members would dazzle: the visibility base stays.
   const selectedStar = id === null ? undefined : starById(id)
-  if (!observerView && visibilityLockId === null && !(selectedStar?.cluster && clusterHasCatalogMembers(selectedStar, stars))) observerId = id ?? NOWHERE.id
+  if (!observerView && visibilityLockId === null && !(selectedStar?.cluster && clusterHasCatalogMembers(selectedStar, stars))) observerId = visibilityBaseId(id)
   updateObjectListFilter()
   // Moving with selected compares with the selection, so it repaints while it paints or shows its legend.
   if (paintStars && (paintSettings.has('co-moving') || !element('paint-co-moving-body').hidden)) paintVisible()
@@ -4150,8 +4155,8 @@ function setObserverViewAnchor(anchorId: string | null, animate = true): void {
     observerView = viewer.setObserverView(false, undefined, undefined, animate)
     observerViewAnchorId = null
     viewer.setObserverFrame(null)
-    const restoredId = visibilityLockId ?? selectedId
-    if (restoredId !== null) observerId = restoredId
+    if (visibilityLockId !== null) observerId = visibilityLockId
+    else if (selectedId !== null) observerId = visibilityBaseId(selectedId)
     viewer.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
     setNakedEyeView(false)
   }
@@ -4165,7 +4170,7 @@ function toggleVisibilityLock(): void {
   if (visibilityLockId === null) visibilityLockId = observerId
   else {
     visibilityLockId = null
-    if (!observerView) observerId = selectedId ?? NOWHERE.id
+    if (!observerView) observerId = visibilityBaseId(selectedId)
     viewer?.setVisibility(observerId, magnitudeLimit, hideFainterObjects)
     updateObjectListFilter()
   }
@@ -4279,6 +4284,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
   selectedId = retained.selectedId
   observerId = retained.observerId
   if (visibilityLockId !== null && !starIndex.has(visibilityLockId)) visibilityLockId = null
+  if (!observerView && visibilityLockId === null && starById(selectedId)?.nebula) observerId = NOWHERE.id
   if (observerViewAnchorId && !starIndex.has(observerViewAnchorId)) {
     observerView = false
     observerViewAnchorId = null

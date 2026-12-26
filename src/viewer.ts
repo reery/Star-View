@@ -993,23 +993,11 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let lastSelectionDistanceUpdate = -Infinity
   let selectedId: string | null = null
   let selectedIndex = -1
-  /** Stars that glow like the selection: the selected one, or on the map also those in and lighting the selected nebula. */
+  /** Marks the selected star, which keeps a glow at any distance. The stars of a selected nebula shine like all others. */
   const selectionGlows = new Uint8Array(stars.length)
   function updateSelectionGlows(): void {
     selectionGlows.fill(0)
-    if (selectedIndex < 0) return
-    selectionGlows[selectedIndex] = 1
-    const selected = stars[selectedIndex]!
-    if (!selected.nebula || observerViewEnabled) return
-    const { kind, semi_axes_pc } = selected.nebula.shape
-    // Shells and remnants are hollow: of the stars they enclose, only those at the center belong to them.
-    const radius = Math.min(Math.max(...semi_axes_pc), kind === 'shell' || kind === 'filaments' ? EXTENDED_BASE_PLACE_PC : Infinity)
-    const linked = new Set(selected.nebula.illuminating_star_links?.map(({ id }) => id))
-    stars.forEach((star, index) => {
-      // Compact remnants are drawn as symbols, not as light.
-      if (isExtended[index] || starCoreShape(star) !== 0) return
-      if (linked.has(star.id) || Math.hypot(star.x_pc - selected.x_pc, star.y_pc - selected.y_pc, star.z_pc - selected.z_pc) <= radius) selectionGlows[index] = 1
-    })
+    if (selectedIndex >= 0) selectionGlows[selectedIndex] = 1
   }
   const selectedOffset = new Vector3()
   /** The visibility base without a selection: every star shines as from the same distance, and brighter with the camera closer than that. */
@@ -1496,8 +1484,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     return observerPoint() ?? pickable[visibilityBaseIndex]!.position
   }
 
-  /** The ship's brightness choice also applies to a free point, which views the map like a ship; a close camera always glares. */
-  const starGlareActive = () => observerPoint() !== null ? spaceshipBrightness === 'realistic' : closeGlare > 0
+  /** The ship's brightness choice also applies to a free point, which views the map like a ship; a close camera glares, unless it looks at a selected nebula. */
+  const starGlareActive = () => observerPoint() !== null ? spaceshipBrightness === 'realistic'
+    : closeGlare > 0 && !(visibilityBaseStar === nowhere && isNebula[selectedIndex])
 
   function syncStarGlare(): void {
     const glare = !starGlareActive() ? 0 : observerPoint() ? 1 : closeGlare
@@ -2044,7 +2033,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       if (mapVisible[index] && ratedDistances.getX(index) > 0) clusterLight += starClusterLight(starFluxes.getX(index), distances![index]!)
     }
     clusterCrowd.value = starClusterCrowd(clusterLight)
-    // The selected object, the stars glowing with it, the origin and ringed objects always stay drawn, even inside a
+    // The selected object, the origin and ringed objects always stay drawn, even inside a
     // collapsed blob or the faded catalog.
     const faintShown = faintBlobs.map(() => false)
     let faintHiddenCount = 0
@@ -2701,10 +2690,12 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     galacticCenter?.setSelected(id)
     obstacleBoundsDirty = true
     if ((!star?.cluster || glowOnlyClusters.has(star.id)) && !observerViewEnabled && !visibilityLocked) {
-      visibilityBaseStar = star ?? nowhere
+      // Nor is a nebula observed from its center, where its own stars would dazzle.
+      visibilityBaseStar = star && !star.nebula ? star : nowhere
       // The grid and the distance from the viewer still follow the last base.
       if (star) visibilityBaseIndex = selectedIndex
     }
+    syncStarGlare()
     updatePresentation()
     for (const line of selectionLines) line.visible = false
     selectionGuidesShown = false

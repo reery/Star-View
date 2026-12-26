@@ -2,8 +2,8 @@ const REVEAL_MS = 3000
 const MOUSE_EDGE_PX = 96
 const TOUCH_EDGE_PX = 24
 const SWIPE_PX = 24
-// Matches the rail CSS: the flyout collapses (160ms) before the slower slide (520ms) starts.
-const HIDING_MS = 680
+// Matches the rail CSS: the slower slide that hides the rails.
+const HIDING_MS = 520
 
 /**
  * Hide UI slides the right-hand button rails off screen. Moving the pointer near the right edge, or
