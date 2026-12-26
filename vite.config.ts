@@ -245,6 +245,8 @@ function brotliAssets(): Plugin {
       cacheRoot = resolve(config.cacheDir, 'star-view-brotli')
     },
     async writeBundle(_, bundle) {
+      // Workers Builds never uploads the sidecars (.assetsignore), so compressing them there is wasted time.
+      if (process.env.WORKERS_CI) return
       const files = Object.values(bundle)
         .filter((output) => COMPRESSIBLE.has(extname(output.fileName)))
         .map((output) => resolve(buildRoot, output.fileName))

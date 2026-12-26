@@ -5,13 +5,10 @@ import { parseStarCatalog } from './catalog'
 import { completeCatalogCompanions } from './stellar-companions'
 import { indexStarSystems, reviewedCompactSystems, reviewedStarSystems } from './star-systems'
 import { binaryForOrbit, eccentricAnomaly, loadStellarOrbits, orbitalPlanePoint, orbitBarycenterVisible, orbitHasGeometry, orbitHasPlaneGeometry, orbitMassFraction, projectedOrbitPoint, stellarOrbitsForSystem, type StellarOrbit } from './stellar-orbits'
-import orbitData from './data/stellar-orbits.json'
+import data from './data/stellar-orbits.json'
 import compactData from './data/compact-system-orbits.json'
 import audit from '../catalog-work/star-systems/stellar-orbits-audit.json'
 import { NOTABLE_ORBITS } from './orbit-tool'
-
-// TypeScript leaves a JSON module this large untyped.
-const data = orbitData as unknown as { systems: { systemId: string; name: string; orbits: StellarOrbit[] }[] }
 
 const stars = completeCatalogCompanions(parseStarCatalog(readFileSync(new URL('./data/stars.csv', import.meta.url), 'utf8')))
 const systems = indexStarSystems(stars)
