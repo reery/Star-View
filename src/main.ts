@@ -1,8 +1,7 @@
-import { Info, SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Shapes, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, SaveCheck, Info, Expand, Search, Copy, Settings2, Shapes, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
@@ -1066,7 +1065,7 @@ async function openStarBuilder(): Promise<void> {
   const module = await loadTool('builder', 'Star builder', () => import('./star-builder'), openStarBuilder)
   if (!module || starBuilder) return
   starBuilder = module.initializeStarBuilder(element(toolBodies.builder), events.signal, {
-    selected: () => selectedId === null ? undefined : starById(selectedId),
+    selected: () => starById(selectedId),
     catalog: () => stars,
     openGraph: () => openGlossaryTool('graph:hr-diagram'),
   })
@@ -1089,7 +1088,7 @@ async function loadTelescopeTool(): Promise<void> {
   const module = await loadTool('telescope', 'the telescope tool', () => import('./telescope-tool'), loadTelescopeTool)
   if (!module || telescopeTool) return
   telescopeTool = module.initializeTelescopeTool(element(toolBodies.telescope), events.signal, {
-    selectedObject: () => selectedId === null ? undefined : starById(selectedId),
+    selectedObject: () => starById(selectedId),
     // The landmark catalogs cover the whole sky; the map's own stars add the neighborhood it shows.
     skyStars: () => telescopeStars ??= Promise.all(catalogs.filter(({ manifest }) => ADDITIVE_CATALOG_IDS.includes(manifest.id)).map((catalog) => catalog.load()))
       .then((loaded) => [stars, ...loaded].reduce((merged, catalog) => mergeCatalogStars(merged, catalog)),
@@ -1258,7 +1257,7 @@ async function showConstellationFromEarth(name: string, beside: boolean): Promis
   if (beside) showConstellationBesideObserver(name)
   if (!observerConstellationsVisible) {
     observerConstellationsVisible = true
-    try { localStorage.setItem('star-view-observer-constellations', 'true') } catch {}
+    storeLayout('observer-constellations', 'true')
     applyObserverConstellations()
   }
   if (!observerView || observerViewAnchorId !== 'sun') setObserverViewAnchor('sun')
@@ -1799,7 +1798,7 @@ function toggleSpectralCard(): void {
     closeSpectralCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !hrCardAvailable(star)) return
   closeOtherDetailCards('spectral')
   element('spectral-card').hidden = false
@@ -2014,7 +2013,7 @@ async function toggleTemperatureCard(): Promise<void> {
     closeTemperatureCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !temperatureCardAvailable(star)) return
   closeOtherDetailCards('temperature')
   element('temperature-card').hidden = false
@@ -2024,7 +2023,7 @@ async function toggleTemperatureCard(): Promise<void> {
     if (!result) return
     temperatureCardModule = result.value
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('temperature-card').hidden) return
   renderTemperatureCard(current)
   element('temperature-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
@@ -2049,7 +2048,7 @@ async function renderMagnitudeCard(star: Star): Promise<void> {
   if (request !== magnitudeRenderRequest || element('magnitude-card').hidden || selectedId !== star.id) return
   if (!magnitudeVisibilityInitialized) {
     initializeMagnitudeControls(element('magnitude-card'), () => {
-      const current = stars.find((candidate) => candidate.id === selectedId)
+      const current = starById(selectedId)
       if (current && !element('magnitude-card').hidden) void renderMagnitudeCard(current)
     }, events.signal)
     magnitudeVisibilityInitialized = true
@@ -2069,7 +2068,7 @@ function toggleMagnitudeCard(toggle = specToggle('magnitude')): void {
     toggle.focus()
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star) return
   card.dataset.magnitudeBand = band
   if (!card.hidden) {
@@ -2090,7 +2089,7 @@ async function toggleLuminosityCard(): Promise<void> {
     closeLuminosityCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !luminosityCardAvailable(star) || element<HTMLButtonElement>('luminosity-toggle').disabled) return
   closeOtherDetailCards('luminosity')
   element('luminosity-card').hidden = false
@@ -2100,7 +2099,7 @@ async function toggleLuminosityCard(): Promise<void> {
     if (!result) return
     luminosityCardModule = result.value
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('luminosity-card').hidden) return
   renderLuminosityCard(current)
   element('luminosity-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
@@ -2122,7 +2121,7 @@ async function toggleMassCard(): Promise<void> {
     closeMassCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !massCardAvailable(star) || element<HTMLButtonElement>('mass-toggle').disabled) return
   closeOtherDetailCards('mass')
   element('mass-card').hidden = false
@@ -2132,7 +2131,7 @@ async function toggleMassCard(): Promise<void> {
     if (!result) return
     massCardModule = result.value
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('mass-card').hidden) return
   renderMassCard(current)
   element('mass-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
@@ -2201,7 +2200,7 @@ function renderDistanceCard(star: Star): void {
 
 function refreshDistanceCard(): void {
   if (element('distance-card').hidden) return
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (star) renderDistanceCard(star)
 }
 
@@ -2210,7 +2209,7 @@ async function toggleDistanceCard(): Promise<void> {
     closeDistanceCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star) return
   closeOtherDetailCards('distance')
   element('distance-card').hidden = false
@@ -2220,7 +2219,7 @@ async function toggleDistanceCard(): Promise<void> {
     if (!result) return
     distanceCardModule = result.value
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('distance-card').hidden) return
   renderDistanceCard(current)
   element('distance-close').focus({ preventScroll: true })
@@ -2291,7 +2290,7 @@ async function toggleRadiusCard(): Promise<void> {
     closeRadiusCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || element('radius-toggle').closest<HTMLElement>('.stellar-property')!.hidden) return
   closeOtherDetailCards('radius')
   element('radius-card').hidden = false
@@ -2303,7 +2302,7 @@ async function toggleRadiusCard(): Promise<void> {
     const [comparison, card] = result.value
     radiusModules = { comparison, card }
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('radius-card').hidden) return
   renderRadiusCard(current)
   element('radius-close').focus({ preventScroll: true })
@@ -2397,7 +2396,7 @@ function renderMetallicityCard(star: Star): void {
       ? '[Fe/H] measures iron relative to hydrogen; it does not measure the total abundance of all metals.'
       : '[M/H] measures overall metals relative to hydrogen; it is not an iron-specific [Fe/H] measurement.'
     description += source ? ` Unresolved system value; ${star.name}’s individual metallicity is unavailable. ${source.scope}` : `${extended ? ` The value is a mean over the ${star.cluster ? 'cluster' : 'galaxy'}’s stars.` : ''} ${metallicityContext(star, value)}`
-    if (outsideScale) description += ' Its value is beyond the displayed −2 to +2 dex range; the marker sits at the nearest edge.'
+    if (outsideScale) description += ` Its value is beyond the displayed −${limit} to +${limit} dex range; the marker sits at the nearest edge.`
   }
   text('metallicity-description', `${description}${comparisonNote}`)
   syncObjectTypeLayout()
@@ -2429,7 +2428,7 @@ function toggleMetallicityCard(): void {
     closeMetallicityCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star) return
   closeOtherDetailCards('metallicity')
   element('metallicity-card').hidden = false
@@ -2637,7 +2636,7 @@ function togglePanelLock(name: typeof lockablePanelNames[number]): void {
     button.setAttribute('aria-pressed', String(locked))
     syncViewCenterInset()
   })
-  if (name === 'observer') try { localStorage.setItem('star-view-observer-locked', String(locked)) } catch {}
+  if (name === 'observer') storeLayout('observer-locked', String(locked))
 }
 
 function sceneStatus(message: string | null, loading = false): void {
@@ -2794,7 +2793,7 @@ function visibilityBaseName(): string {
   if (demoShipView) return 'Demo ship'
   if (spaceship?.piloting && spaceshipVisibility) return 'Spaceship'
   if (observerId === NOWHERE.id) return '-'
-  return stars.find((candidate) => candidate.id === observerId)?.name ?? 'Sun'
+  return starById(observerId)?.name ?? 'Sun'
 }
 
 function stepDemo(time: number): void {
@@ -3949,7 +3948,6 @@ function applySpaceship(): void {
   viewer?.setSpaceship(spaceship, spaceship ? spaceshipLabels : 'all', spaceshipVisibility, spaceshipBrightness)
   applySpaceshipInput()
   renderSpaceship()
-  updateObserverControl()
   // Visibility is rated from the ship only while piloting.
   renderSelection()
 }
@@ -4255,7 +4253,6 @@ function setObserverViewAnchor(anchorId: string | null, animate = true): void {
   updateObjectListFilter()
   renderSelection()
   renderFollowState()
-  updateObserverControl()
 }
 
 function toggleVisibilityLock(): void {
@@ -5127,7 +5124,6 @@ async function loadSavedView(savedView: SavedView, linked = false): Promise<void
   selectedId = settings.selectedId === null ? null : legacyStarId(settings.selectedId)
   observerId = legacyStarId(settings.observerId)
   referenceId = legacyStarId(settings.referenceId)
-  objectList.setColorMode(starColorMode)
   syncSavedSettingsInputs()
   await switchCatalog(settings.catalogId, true)
   if (!viewer || activeCatalogId !== settings.catalogId) {
@@ -5166,8 +5162,6 @@ async function loadSavedView(savedView: SavedView, linked = false): Promise<void
   renderDistances()
   syncSavedSettingsInputs()
   updateSelectionHistoryControls()
-  updateReferenceControl()
-  updateObserverControl()
   if (!linked) try {
     localStorage.setItem('star-view-earth-orbit-mode', earthOrbitMode)
     localStorage.setItem('star-view-milky-way-visible', String(milkyWayVisible))
@@ -5320,9 +5314,7 @@ element('import-browser-data-file').addEventListener('change', async () => {
     browserDataTransferError('Could not import this file. Choose a Star View data export.')
   }
 }, { signal: events.signal })
-for (const type of ['input', 'change']) {
-  element('preferences-panel').addEventListener(type, updateBrowserDataSize, { signal: events.signal })
-}
+element('preferences-panel').addEventListener('change', updateBrowserDataSize, { signal: events.signal })
 window.addEventListener('storage', updateBrowserDataSize, { signal: events.signal })
 window.addEventListener('resize', positionBrowserDataDialog, { signal: events.signal })
 syncFilterInputs()
@@ -5337,7 +5329,7 @@ element('object-search').addEventListener('input', () => {
   objectList.setQuery(element<HTMLInputElement>('object-search').value)
   void prepareObjectSearch()
 }, { signal: events.signal })
-// Card size and sidebar choices persist across visits.
+// Preferences and card layouts persist across visits.
 function storeLayout(key: string, value: string): void {
   try { localStorage.setItem(`star-view-${key}`, value) } catch {}
 }
@@ -6183,7 +6175,7 @@ function showPaintLegends(refit = false): FittedPaint | null {
   if (!shown.length) paintStars = null
   else if (refit || !paintStars) paintStars = paintableStars()
   const context: PaintContext = {
-    origin: starById(referenceId) ?? { x_pc: 0, y_pc: 0, z_pc: 0 }, selected: selectedId === null ? undefined : starById(selectedId), unit: distanceUnit, colorBlindPalette,
+    origin: starById(referenceId) ?? { x_pc: 0, y_pc: 0, z_pc: 0 }, selected: starById(selectedId), unit: distanceUnit, colorBlindPalette,
   }
   const fitted = paintStars && starPainter(paintSettings, paintStars, linearPaintSettings, paintControls, paintChannels, context)
   settings.forEach((parts) => {
@@ -6241,7 +6233,7 @@ element('show-notable-distant-stars').addEventListener('change', () => {
 }, { signal: events.signal })
 element('distance-units').addEventListener('change', () => {
   distanceUnit = element<HTMLInputElement>('unit-ly').checked ? 'ly' : 'pc'
-  try { localStorage.setItem('star-view-distance-unit', distanceUnit) } catch {}
+  storeLayout('distance-unit', distanceUnit)
   viewer?.setDistanceUnit(distanceUnit)
   renderDistances()
   renderSpaceship()
@@ -6250,7 +6242,7 @@ element('distance-units').addEventListener('change', () => {
 }, { signal: events.signal })
 element('star-colors').addEventListener('change', () => {
   starColorMode = element<HTMLInputElement>('star-colors-exaggerated').checked ? 'exaggerated' : 'real'
-  try { localStorage.setItem('star-view-color-mode', starColorMode) } catch {}
+  storeLayout('color-mode', starColorMode)
   objectList.setColorMode(starColorMode)
   renderSelection()
   updateSelectionHistoryControls()
@@ -6261,7 +6253,7 @@ element('star-colors').addEventListener('change', () => {
 }, { signal: events.signal })
 element('star-style').addEventListener('change', () => {
   starStyle = element<HTMLInputElement>('star-style-realistic').checked ? 'realistic' : 'exaggerated'
-  try { localStorage.setItem('star-view-star-style', starStyle) } catch {}
+  storeLayout('star-style', starStyle)
   viewer?.setStarStyle(starStyle)
   syncFaintStarsAvailability()
   refreshConstellationCharts()
@@ -6269,25 +6261,25 @@ element('star-style').addEventListener('change', () => {
 }, { signal: events.signal })
 element('star-brightness').addEventListener('change', () => {
   starBrightness = element<HTMLInputElement>('star-brightness-high').checked ? 'high' : 'normal'
-  try { localStorage.setItem('star-view-star-brightness', starBrightness) } catch {}
+  storeLayout('star-brightness', starBrightness)
   viewer?.setStarBrightness(starBrightness)
   refreshConstellationCharts()
   refreshDistanceCard()
 }, { signal: events.signal })
 element('label-style').addEventListener('change', () => {
   labelStyle = element<HTMLInputElement>('label-style-futuristic').checked ? 'futuristic' : 'basic'
-  try { localStorage.setItem('star-view-label-style', labelStyle) } catch {}
+  storeLayout('label-style', labelStyle)
   viewer?.setLabelStyle(labelStyle)
 }, { signal: events.signal })
 element('faint-stars').addEventListener('change', () => {
   faintStars = element<HTMLInputElement>('faint-stars-lifted').checked ? 'lifted' : 'natural'
-  try { localStorage.setItem('star-view-faint-stars', faintStars) } catch {}
+  storeLayout('faint-stars', faintStars)
   viewer?.setFaintStars(faintStars)
 }, { signal: events.signal })
 function setHdNebulae(enabled: boolean): void {
   hdNebulae = enabled
   element<HTMLInputElement>('hd-nebulae').checked = enabled
-  try { localStorage.setItem('star-view-hd-nebulae', String(enabled)) } catch {}
+  storeLayout('hd-nebulae', String(enabled))
   viewer?.setHdNebulae(hdNebulae && hdNebulaeAwake)
 }
 element('hd-nebulae').addEventListener('change', () => {
@@ -6301,7 +6293,7 @@ for (const type of ['pointerdown', 'wheel', 'keydown']) element('scene').addEven
 }, { signal: events.signal, capture: true, passive: true })
 element('highlight-faint-objects').addEventListener('change', () => {
   highlightFaintObjects = element<HTMLInputElement>('highlight-faint-objects').checked
-  try { localStorage.setItem('star-view-highlight-faint-objects', String(highlightFaintObjects)) } catch {}
+  storeLayout('highlight-faint-objects', String(highlightFaintObjects))
   viewer?.setFaintHighlight(highlightFaintObjects)
 }, { signal: events.signal })
 element('theme').addEventListener('change', () => {
@@ -6309,13 +6301,13 @@ element('theme').addEventListener('change', () => {
   // The Glass rules apply only while the root names the theme.
   if (theme === 'glass') document.documentElement.dataset.theme = theme
   else delete document.documentElement.dataset.theme
-  try { localStorage.setItem('star-view-theme', theme) } catch {}
+  storeLayout('theme', theme)
 }, { signal: events.signal })
 element('shader').addEventListener('change', () => {
   const selected = element<HTMLSelectElement>('shader-select').value as Shader
   if (!SHADERS.includes(selected)) return
   shader = selected
-  try { localStorage.setItem('star-view-shader', shader) } catch {}
+  storeLayout('shader', shader)
   viewer?.setShader(shader)
 }, { signal: events.signal })
 // Exaggerated stars already keep faint stars visible, so the lift only applies to realistic stars.
@@ -6324,7 +6316,7 @@ function syncFaintStarsAvailability(): void {
 }
 element('color-blind-palette').addEventListener('change', () => {
   colorBlindPalette = element<HTMLInputElement>('color-blind-palette').checked
-  try { localStorage.setItem('star-view-color-blind-palette', String(colorBlindPalette)) } catch {}
+  storeLayout('color-blind-palette', String(colorBlindPalette))
   paintSettingParts.forEach((parts) => showPaintLevel(parts, parts.level.valueAsNumber))
   if (paintStars) paintVisible()
 }, { signal: events.signal })
@@ -6394,7 +6386,7 @@ function showRenderStats(stats: RenderStats & RenderSetup): void {
 }
 element('render-stats-visible').addEventListener('change', () => {
   renderStatsVisible = element<HTMLInputElement>('render-stats-visible').checked
-  try { localStorage.setItem('star-view-render-stats', String(renderStatsVisible)) } catch {}
+  storeLayout('render-stats', String(renderStatsVisible))
   element('render-stats').hidden = !renderStatsVisible
   viewer?.setRenderStatsListener(renderStatsVisible ? showRenderStats : null)
 }, { signal: events.signal })
@@ -6426,7 +6418,7 @@ element('label-limit').addEventListener('input', () => {
   labelLimit = input.valueAsNumber
   input.setAttribute('aria-valuetext', labelLimit === 0 ? 'Off' : `${labelLimit} labels`)
   text('label-limit-value', labelLimit === 0 ? 'Off' : String(labelLimit))
-  try { localStorage.setItem('star-view-label-limit', String(labelLimit)) } catch {}
+  storeLayout('label-limit', String(labelLimit))
   viewer?.setLabelLimit(labelLimit)
 }, { signal: events.signal })
 element('motion-arrows-visible').addEventListener('change', () => {
@@ -6441,7 +6433,7 @@ element('earth-orbit-mode').addEventListener('input', () => {
   const label = earthOrbitModeLabel(mode)
   input.setAttribute('aria-valuetext', label)
   text('earth-orbit-mode-value', label)
-  try { localStorage.setItem('star-view-earth-orbit-mode', mode) } catch {}
+  storeLayout('earth-orbit-mode', mode)
   viewer?.setEarthOrbitDate(earthOrbitDateForMode(mode))
 }, { signal: events.signal })
 element('visibility-cone-mode').addEventListener('input', () => {
@@ -6449,7 +6441,7 @@ element('visibility-cone-mode').addEventListener('input', () => {
   if (!mode) return
   visibilityConeMode = mode
   syncVisibilityConeControl()
-  try { localStorage.setItem('star-view-visibility-cone-mode', mode) } catch {}
+  storeLayout('visibility-cone-mode', mode)
   viewer?.setVisibilityCone(visibilityConeView())
 }, { signal: events.signal })
 // Constellation cards render on demand, so their latitude selects are heard here.
@@ -6465,18 +6457,18 @@ document.addEventListener('change', (event) => {
 }, { signal: events.signal })
 element('milky-way-visible').addEventListener('change', () => {
   milkyWayVisible = element<HTMLInputElement>('milky-way-visible').checked
-  try { localStorage.setItem('star-view-milky-way-visible', String(milkyWayVisible)) } catch {}
+  storeLayout('milky-way-visible', String(milkyWayVisible))
   viewer?.setMilkyWayVisible(milkyWayVisible)
   updateObjectListFilter()
 }, { signal: events.signal })
 element('orientation-globe-select').addEventListener('change', () => {
   orientationGlobeMode = element<HTMLSelectElement>('orientation-globe-select').value as SkyGridMode
-  try { localStorage.setItem('star-view-orientation-globe', orientationGlobeMode) } catch {}
+  storeLayout('orientation-globe', orientationGlobeMode)
   orientationGlobe.setMode(orientationGlobeMode)
 }, { signal: events.signal })
 element('oort-cloud-visible').addEventListener('change', () => {
   oortCloudVisible = element<HTMLInputElement>('oort-cloud-visible').checked
-  try { localStorage.setItem('star-view-oort-cloud-visible', String(oortCloudVisible)) } catch {}
+  storeLayout('oort-cloud-visible', String(oortCloudVisible))
   viewer?.setOortCloudVisible(oortCloudVisible)
 }, { signal: events.signal })
 element('motion-years').addEventListener('change', () => {
@@ -6522,7 +6514,7 @@ element('time-now').addEventListener('click', () => {
 }, { signal: events.signal })
 element('distance-3d').addEventListener('click', () => {
   distance3d = !distance3d
-  try { localStorage.setItem('star-view-distance-3d', String(distance3d)) } catch {}
+  storeLayout('distance-3d', String(distance3d))
   refreshDistanceCard()
 }, { signal: events.signal })
 element('distance-time-reset').addEventListener('click', () => setDistanceYears(0), { signal: events.signal })
@@ -6530,7 +6522,7 @@ element('distance-time-reset').addEventListener('click', () => setDistanceYears(
 element('distance-facts').addEventListener('click', (event) => {
   if (!(event.target instanceof Element && event.target.closest('#distance-lsr'))) return
   distanceLsr = !distanceLsr
-  try { localStorage.setItem('star-view-distance-lsr', String(distanceLsr)) } catch {}
+  storeLayout('distance-lsr', String(distanceLsr))
   const scroller = element('distance-facts').closest('.card-scroll-content')!
   const { scrollTop } = scroller
   refreshDistanceCard()
@@ -6568,7 +6560,7 @@ window.addEventListener('resize', () => {
   if (!element('spectral-card').hidden) positionCardHeaderTooltips(element('spectral-card'))
   syncVisibilityObserverLayout()
   syncViewCenterInset()
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (star && !element('radius-card').hidden) renderRadiusCard(star)
   if (star && !element('mass-card').hidden) renderMassCard(star)
   if (star && !element('luminosity-card').hidden) renderLuminosityCard(star)
@@ -6710,7 +6702,7 @@ async function startTutorial(): Promise<void> {
   result.value.runTutorial(tutorialHost, events.signal)
 }
 const tutorialHost: import('./tutorial').TutorialHost = {
-  ensureSelection: () => { if (selectedId === null) selectStar(lastSelectedId ?? 'sirius-a') },
+  ensureSelection: () => { if (selectedId === null) selectStar(lastSelectedId) },
   openObjectMenu: (id, x, y) => selectedId !== null && id !== selectedId && id !== referenceId
     && starComparison.canCompare(id, selectedId) && openSceneContextMenu(id, x, y, null),
   hundredLightYearsStep: OBJECT_DISTANCE_STEPS_LY.indexOf(100),
@@ -6940,58 +6932,13 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault()
     return
   }
-  if (!element('constellation-card').hidden) {
-    closeConstellationCard(true)
-    return
-  }
-  if (!element('planet-card').hidden) {
-    if (element('planet-card').classList.contains('is-globe-enlarged')) enlargePlanetGlobe(false)
-    else closePlanetCard(true)
-    return
-  }
-  if (!element('mass-card').hidden) {
-    closeMassCard(true)
-    return
-  }
-  if (!element('temperature-card').hidden) {
-    closeTemperatureCard(true)
-    return
-  }
-  if (!element('nebula-card').hidden) {
-    if (element('nebula-card').classList.contains('is-globe-enlarged')) element('nebula-card').querySelector<HTMLElement>('.globe-magnify > button')!.click()
-    else closeNebulaCard(true)
-    return
-  }
-  if (!element('luminosity-card').hidden) {
-    closeLuminosityCard(true)
-    return
-  }
-  if (!element('magnitude-card').hidden) {
-    closeMagnitudeCard(true)
-    return
-  }
-  if (!element('distance-card').hidden) {
-    closeDistanceCard(true)
-    return
-  }
-  if (!element('radius-card').hidden) {
-    closeRadiusCard(true)
-    return
-  }
-  if (!element('spectral-card').hidden) {
-    closeSpectralCard(true)
-    return
-  }
-  if (!element('pulsar-card').hidden) {
-    closePulsarCard(true)
-    return
-  }
-  if (!element('metallicity-card').hidden) {
-    closeMetallicityCard(true)
-    return
-  }
-  if (!element('object-type-card').hidden) {
-    closeObjectTypeCard(true)
+  // Opening a detail card closes the others, so at most one is open.
+  const openCard = detailCardNames.find((name) => !element(`${name}-card`).hidden)
+  if (openCard) {
+    const enlarged = element(`${openCard}-card`).classList.contains('is-globe-enlarged')
+    if (enlarged && openCard === 'planet') enlargePlanetGlobe(false)
+    else if (enlarged && openCard === 'nebula') element('nebula-card').querySelector<HTMLElement>('.globe-magnify > button')!.click()
+    else detailCardClosers[openCard](true)
     return
   }
   const open = (panelIsOpen('info') ? 'info' : panelNames.find((name) => name !== 'motion' && panelIsOpen(name)))
@@ -7059,7 +7006,7 @@ for (const diagram of ['hr', 'mk', 'wd', 'kiel'] as const) {
     // A second tap on the chosen tab only shows its touch tooltip.
     if (spectralDiagram === chosen) return
     spectralDiagram = chosen
-    const star = stars.find((candidate) => candidate.id === selectedId)
+    const star = starById(selectedId)
     if (star && !element('spectral-card').hidden) renderSpectralCard(star)
     element('spectral-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
   }, { signal: events.signal })
@@ -7067,21 +7014,21 @@ for (const diagram of ['hr', 'mk', 'wd', 'kiel'] as const) {
 for (const mode of ['visual', 'bolometric'] as const) {
   element(`spectral-${mode}`).addEventListener('click', () => {
     spectralMagnitudeMode = mode
-    const star = stars.find((candidate) => candidate.id === selectedId)
+    const star = starById(selectedId)
     if (star && !element('spectral-card').hidden) renderSpectralCard(star)
   }, { signal: events.signal })
 }
 for (const toggle of ['spectral-catalog', 'spectral-kiel-catalog']) {
   element(toggle).addEventListener('click', () => {
     spectralCatalogStars = !spectralCatalogStars
-    const star = stars.find((candidate) => candidate.id === selectedId)
+    const star = starById(selectedId)
     if (star && !element('spectral-card').hidden) renderSpectralCard(star)
   }, { signal: events.signal })
 }
 for (const mode of ['origin', 'sun', 'jupiter', 'earth'] as const) {
   element(`radius-reference-${mode}`).addEventListener('click', () => {
     radiusReference = mode
-    const star = stars.find((candidate) => candidate.id === selectedId)
+    const star = starById(selectedId)
     if (star && !element('radius-card').hidden) renderRadiusCard(star)
   }, { signal: events.signal })
 }
@@ -7098,7 +7045,7 @@ for (const view of cameraViews) {
 element('toggle-grid').addEventListener('click', () => {
   if (!viewer) return
   gridVisible = !gridVisible
-  try { localStorage.setItem('star-view-grid-visible', String(gridVisible)) } catch {}
+  storeLayout('grid-visible', String(gridVisible))
   viewer.setGridVisible(gridVisible)
   syncGridInputs()
 }, { signal: events.signal })
@@ -7106,7 +7053,7 @@ for (const frame of ['equatorial', 'galactic'] as const) {
   element(`toggle-${frame}-grid`).addEventListener('click', () => {
     if (!viewer) return
     skyGridMode = skyGridMode === frame ? 'off' : frame
-    try { localStorage.setItem('star-view-sky-grid-mode', skyGridMode) } catch {}
+    storeLayout('sky-grid-mode', skyGridMode)
     viewer.setSkyGrid(skyGridMode)
     syncGridInputs()
   }, { signal: events.signal })
@@ -7147,7 +7094,7 @@ element('go-to-origin').addEventListener('click', () => {
 }, { signal: events.signal })
 element('always-show-origin').addEventListener('click', () => {
   originAlwaysVisible = !originAlwaysVisible
-  try { localStorage.setItem('star-view-always-show-origin', String(originAlwaysVisible)) } catch {}
+  storeLayout('always-show-origin', String(originAlwaysVisible))
   viewer?.setOriginAlwaysVisible(originAlwaysVisible)
   updateReferenceControl()
 }, { signal: events.signal })
@@ -7162,14 +7109,14 @@ element('observer-naked-eye').addEventListener('click', () => setNakedEyeView(na
 element('observer-planets').addEventListener('click', () => {
   if (sceneBusy || !observerView) return
   observerPlanetsVisible = !observerPlanetsVisible
-  try { localStorage.setItem('star-view-observer-planets', String(observerPlanetsVisible)) } catch {}
+  storeLayout('observer-planets', String(observerPlanetsVisible))
   viewer?.setSolarSystemSkyVisible(observerPlanetsVisible)
   updateObserverControl()
 }, { signal: events.signal })
 element('observer-constellations').addEventListener('click', () => {
   if (sceneBusy || !observerView) return
   observerConstellationsVisible = !observerConstellationsVisible
-  try { localStorage.setItem('star-view-observer-constellations', String(observerConstellationsVisible)) } catch {}
+  storeLayout('observer-constellations', String(observerConstellationsVisible))
   applyObserverConstellations()
   updateObserverControl()
 }, { signal: events.signal })
@@ -7186,7 +7133,7 @@ function applyObserverConstellations(): void {
 element('observer-cone').addEventListener('click', () => {
   if (sceneBusy || !observerView) return
   observerConeVisible = !observerConeVisible
-  try { localStorage.setItem('star-view-observer-cone', String(observerConeVisible)) } catch {}
+  storeLayout('observer-cone', String(observerConeVisible))
   viewer?.setVisibilityCone(visibilityConeView())
   updateObserverControl()
 }, { signal: events.signal })
@@ -7224,7 +7171,7 @@ function showObserverLatitude(latitude: number): void {
 }
 function setObserverLatitude(latitude: number): void {
   showObserverLatitude(Math.round(Math.max(-80, Math.min(80, latitude)) / 10) * 10)
-  try { localStorage.setItem('star-view-observer-latitude', String(observerCardLatitude)) } catch {}
+  storeLayout('observer-latitude', String(observerCardLatitude))
   updateObserverControl()
 }
 attachObserverPopover('observer-latitude', observerLatitudePopup, () => showObserverLatitude(observerLatitudeDegrees()))
@@ -7368,6 +7315,7 @@ import.meta.hot?.dispose(() => {
   selectedObjectLayout.disconnect()
   dockCardLayout.disconnect()
   if (playbackFrameRequest !== null) cancelAnimationFrame(playbackFrameRequest)
+  if (demoFrameRequest !== null) cancelAnimationFrame(demoFrameRequest)
   viewer?.dispose()
   distanceCardModule?.disposeDistanceComparison()
   nebulaCard?.dispose()
