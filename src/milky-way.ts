@@ -10,7 +10,7 @@ import type { GalaxyComponent, MilkyWayModel } from './galaxy-layer'
 import { drawArmMap, MAP_KPC, MAP_SIZE } from './arm-map'
 import { seededRandom, smoothstep } from './math'
 import { ARMS, armRadius, R0_PC, SUN_HEIGHT_PC } from './milky-way-arms'
-import { acquireVolumeNoise, nebulaVolumeNoise } from './nebula-layer'
+import { nebulaVolumeNoise } from './nebula-layer'
 import { GALAXY_BANDS, wavelengthBandColor } from './wavelength-vision'
 import { startWorker } from './worker-scripts'
 
@@ -31,7 +31,7 @@ const PROFILES: DiskProfiles = {
 // Heliocentric Galactic pc, rounded from the nebula overlay. Surround the
 // actual nebulae with associations, so their light survives the catalog fade.
 const COMPLEXES = [
-  [8103, 7601, 0], [3528, 4101, -38], [255, 1376, 24], [711, -2240, -26], [1097, -4302, -26], // W49A, W51, Cygnus X, Carina, RCW 49
+  [8103, 7601, 0], [3528, 4101, -38], [302, 1632, 29], [711, -2240, -26], [1097, -4302, -26], // W49A, W51, Cygnus X, Carina, RCW 49
   [1227, 128, -25], [1623, 495, 24], [-1271, -634, -50], [-1460, 1474, 33], [-1510, 1398, 33], // Lagoon, Eagle, Rosette, Heart, Soul
 ] as const
 
@@ -160,8 +160,8 @@ function milkyWayLights(mode: StarColorMode, nucleus: Vector3): GalaxyComponent 
         float alpha = light.y / 255. * opacity * min(1., diameter * diameter * .16) * (light.z == 2. ? 1. - smoothstep(.005, .02, span) : 1. - smoothstep(.02, .07, span));
         // Dim each light by the dust layer between it and the camera.
         float eyeZ = -dot(modelViewMatrix[2].xyz, modelViewMatrix[3].xyz);
-        float rise = position.z - eyeZ;
-        float column = abs(rise) < 1. ? 1. - pow(tanh(eyeZ / 90.), 2.) : 90. * (tanh(position.z / 90.) - tanh(eyeZ / 90.)) / rise;
+        float rise = position.z - eyeZ, eyeShare = tanh(eyeZ / 90.);
+        float column = abs(rise) < 1. ? 1. - eyeShare * eyeShare : 90. * (tanh(position.z / 90.) - eyeShare) / rise;
         alpha *= 2.6 * exp(-.0009 * extinction * column * length(at.xyz));
         vec3 color = colors[int(light.z)];
         if (alpha < .002 || color.r + color.g + color.b == 0.) gl_Position = vec4(2., 2., 2., 1.);
@@ -231,10 +231,8 @@ function cloudObjects() {
   const total = DUST_COUNT + WISP_COUNT + LOCAL_CLOUDS.length * CLUMP_COUNT
   const width = 256
   const data = new Float32Array(width * Math.ceil(2 * total / width) * 4)
-  const positions = new Float32Array(3 * total)
   let index = 0
   function add(x: number, y: number, z: number, radius: number, flatness: number, strength: number) {
-    positions.set([x, y, z], 3 * index)
     // Along the arms, which trail the rotation by some 12 degrees.
     const turn = -Math.atan2(-x - 0.21 * y, y - 0.21 * x)
     data.set([x, y, z, radius, Math.floor(random() * PICTURES) + (random() < 0.5 ? 0.5 : 0), flatness, strength, turn + (random() - 0.5) * 0.9], 8 * index++)
@@ -268,14 +266,14 @@ function cloudObjects() {
   const texture = new DataTexture(data, width, data.length / width / 4)
   texture.type = FloatType
   texture.needsUpdate = true
-  return { total, positions, texture }
+  return { total, data, texture }
 }
 
-/** Farthest first, by a counting sort over the logarithm of distance. */
-function sortFarthestFirst(positions: Float32Array, eye: Vector3, order: Float32Array, keys: Uint16Array, counts: Uint32Array) {
+/** Farthest first, by a counting sort over the logarithm of distance. Each object's eight numbers start with its place. */
+function sortFarthestFirst(objects: Float32Array, eye: Vector3, order: Float32Array, keys: Uint16Array, counts: Uint32Array) {
   counts.fill(0)
   for (let i = 0; i < keys.length; i++) {
-    const x = positions[3 * i]! - eye.x, y = positions[3 * i + 1]! - eye.y, z = positions[3 * i + 2]! - eye.z
+    const x = objects[8 * i]! - eye.x, y = objects[8 * i + 1]! - eye.y, z = objects[8 * i + 2]! - eye.z
     const key = Math.max(0, Math.min(counts.length - 2, Math.floor((14 - Math.log2(x * x + y * y + z * z + 1e-4)) * 2340)))
     keys[i] = key
     counts[key + 1]!++
@@ -344,6 +342,7 @@ const smoothLight = `
       float apart = smoothstep(1., 6., length(eye - SUN));
       float growth = log((range.y + NEAR) / (range.x + NEAR)) / float(steps);
       float s0 = range.x, h0 = overDisk(eye + dir * s0);
+      vec3 below0 = below(h0);
       passed = smoothstep(along - 1.6, along + 1.6, s0);
       light = warm * (passed - unseen) * oldInner;
       for (int i = 0; i < steps; i++) {
@@ -352,9 +351,9 @@ const smoothLight = `
         // Heights at both ends of a step join it to its neighbors exactly, also where the disk is warped. Otherwise
         // light would be missing or doubled between them, as ripples that travel during a zoom.
         float h1 = overDisk(eye + dir * s1), climb = h1 - h0;
-        vec3 parts = below(.5 * (h0 + h1));
+        vec3 below1 = below(h1), parts = below(.5 * (h0 + h1));
         parts = abs(climb) < .008 ? size * (1. - parts * parts) * sqrt(1. - parts * parts)
-          : (below(h1) - below(h0)) * HEIGHTS * size / climb;
+          : (below1 - below0) * HEIGHTS * size / climb;
         // A step across a whole layer sees what lies where the ray crosses the plane.
         float crossed = s0 + size * clamp(abs(climb) < 1e-5 ? .5 : -h0 / climb, 0., 1.);
         vec2 stars = eye.xy + dir.xy * mix(s, crossed, smoothstep(.5, 2., abs(climb) / HEIGHTS.y));
@@ -378,7 +377,7 @@ const smoothLight = `
           // evenly, a cloud got back all or none of the light around it as the steps moved with the camera.
           float cut = min(stop, s1);
           vec3 shares = cut == s1 ? vec3(1.) : abs(climb) < .008 ? vec3((cut - s0) / size)
-            : clamp((below(overDisk(eye + dir * cut)) - below(h0)) / (below(h1) - below(h0) + sign(climb) * 1e-6), 0., 1.);
+            : clamp((below(overDisk(eye + dir * cut)) - below0) / (below1 - below0 + sign(climb) * 1e-6), 0., 1.);
           front += tint * (warm * (smoothstep(along - 1.6, along + 1.6, cut) - passed) * oldInner + oldLight * dot(oldLayers, parts.yz * shares.yz) + gasLight * parts.x * shares.x);
           clear *= exp(-reddening * depth * shares.x);
         }
@@ -386,6 +385,7 @@ const smoothLight = `
         passed = next;
         s0 = s1;
         h0 = h1;
+        below0 = below1;
       }
     }
     vec3 rest = transmission * warm * (1. - passed) * oldInner;
@@ -400,14 +400,13 @@ const uniformNames = 'uniform float vivid, absorption, immersed, within; uniform
 const THICKEST = '6.', THINNEST = '.004'
 
 function cloudLayer(shared: Record<string, { value: unknown }>) {
-  const noise = acquireVolumeNoise()
   const pictures = new WebGLRenderTarget(PICTURE_SIZE * 4, PICTURE_SIZE * 2, {
     depthBuffer: false, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, generateMipmaps: true,
   })
   pictures.texture.anisotropy = 4
   // Each picture holds a cloud's depth, its wisps of light, and how light from above falls on it.
   const painter = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
-    uniforms: { volumeMap: { value: noise.volumeMap }, packedMap: { value: noise.packedMap } }, depthTest: false, depthWrite: false, toneMapped: false,
+    uniforms: { volumeMap: shared.volumeMap!, packedMap: shared.packedMap! }, depthTest: false, depthWrite: false, toneMapped: false,
     vertexShader: 'varying vec2 at; void main() { at = uv; gl_Position = vec4(position.xy, 0., 1.); }',
     fragmentShader: `
       varying vec2 at;
@@ -438,12 +437,12 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
         float depth = exp(7. * folds.x - .35 - edge) * rim;
         float wisps = exp(3. * folds.y - 1.8 * folds.x - 2.6 * r2) * rim;
         float relief = exp(2.6 * (folds.x - turbulence(q + vec3(.012, .05, 0.), .24).x));
-        gl_FragColor = vec4(min(1., depth / 6.), min(1., wisps / 3.), clamp(relief, 0., 3.) / 3., 1.);
+        gl_FragColor = vec4(min(1., depth / ${THICKEST}), min(1., wisps / 3.), clamp(relief, 0., 3.) / 3., 1.);
       }
     `,
   }))
   painter.frustumCulled = false
-  const { total, positions, texture } = cloudObjects()
+  const { total, data, texture } = cloudObjects()
   const geometry = new InstancedBufferGeometry()
   geometry.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3))
   geometry.setIndex([0, 1, 2, 0, 2, 3])
@@ -586,7 +585,7 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
     prepare(renderer: WebGLRenderer, again: boolean, camera: Camera) {
       mesh.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld)).multiplyScalar(0.001)
       if (!(eye.distanceTo(sortedFrom) < 0.004)) {
-        sortFarthestFirst(positions, eye, order.array as Float32Array, keys, counts)
+        sortFarthestFirst(data, eye, order.array as Float32Array, keys, counts)
         order.needsUpdate = true
         sortedFrom.copy(eye)
       }
@@ -608,7 +607,6 @@ function cloudLayer(shared: Record<string, { value: unknown }>) {
     },
     dispose() {
       for (const item of [pictures, painter.geometry, painter.material, geometry, material, texture]) item.dispose()
-      noise.release()
     },
   }
 }
