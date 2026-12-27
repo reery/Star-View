@@ -33,11 +33,11 @@ interface GraphView { items: readonly GraphItem[]; objects: readonly Star[]; ste
 /**
  * `full` is the view before any graph selection, present when other graphs narrow this one; it shows behind the narrowed counts.
  * `chosen` is this graph's own selection. `bins` shifts the histogram bin width by that many steps; positive values give more, narrower bins.
- * `zoom` holds a zoomed scatter plot's range, low and high per axis. `turn` rotates the scene's frame into the direction globe's view, `coloring` picks its dot colors
+ * `zoom` holds a zoomed scatter plot's range, low and high per axis. `turn` rotates the scene's frame into the direction globe's view and is null for other graphs, `coloring` picks its dot colors
  * and `motionReference` what its motion is relative to.
  */
 interface GraphContext extends GraphOptions, GraphView {
-  full: GraphView | null; chosen: readonly Selection[]; logScale: boolean; bins: number; zoom: readonly number[] | null; turn: Quaternion; coloring: GlobeColoring; motionReference: MotionReference
+  full: GraphView | null; chosen: readonly Selection[]; logScale: boolean; bins: number; zoom: readonly number[] | null; turn: Quaternion | null; coloring: GlobeColoring; motionReference: MotionReference
 }
 /**
  * A collapsible graph inside a topic; topics can hold several. `scalable` graphs switch between log and linear axes, `binned` graphs change their bin count.
@@ -134,7 +134,8 @@ function groupBoth<K>(context: GraphContext, list: (view: GraphView) => readonly
   const total = size(groups)
   return {
     groups, full, total, fullTotal: context.full ? size(full) : undefined, missing: list(context).length - total,
-    tally: (group: K) => ({ count: groups.get(group)?.length ?? 0, full: full.get(group)!.length, color: typicalColor(full.get(group)!, context.colorMode) }),
+    tally: (group: K) => ({ count: groups.get(group)?.length ?? 0, full: full.get(group)!.length }),
+    color: (group: K) => typicalColor(full.get(group)!, context.colorMode),
   }
 }
 
@@ -209,14 +210,15 @@ const logTickLabels = (ticks: readonly number[]) => ticks.some((tick) => tick < 
     return `${factor > 1 ? `${factor}×` : ''}10${superscript(decade)}`
   })
   : ticks.map((tick) => number(10 ** tick))
+const LINEAR_AXIS = { ticks: linearTicks, tickLabels: linearTickLabels }
+const LOG_AXIS = { ticks: logTicks, tickLabels: logTickLabels }
+/** Centers an axis label on its tick, `at` a fraction of the axis; near an end it aligns with the end, to stay inside the card. */
+const tickShift = (at: number, edge = 0.05) => `translateX(${at <= edge ? 0 : at >= 1 - edge ? -100 : -50}%)`
 
-function missingNote(count: number, text: string): Node[] {
-  if (!count) return []
-  const note = document.createElement('p')
-  note.className = 'filter-hint'
-  note.textContent = `${count.toLocaleString('en-US')} ${count === 1 ? 'object' : 'objects'} without ${text}.`
-  return [note]
-}
+const countText = (count: number) => `${count.toLocaleString('en-US')} ${count === 1 ? 'object' : 'objects'}`
+const hint = (text: string) => Object.assign(document.createElement('p'), { className: 'filter-hint', textContent: text })
+const missingText = (count: number, text: string) => count ? [`${countText(count)} without ${text}.`] : []
+const missingNote = (count: number, text: string): Node[] => missingText(count, text).map(hint)
 
 /** A bar or column becomes a toggle button when it can narrow the view. */
 function selectable<K extends keyof HTMLElementTagNameMap>(tag: K, select: Selection | undefined): HTMLElementTagNameMap[K] | HTMLButtonElement {
@@ -260,7 +262,7 @@ function bars(rows: readonly BarRow[]): Node[] {
   })
 }
 
-const percent = (count: number, total: number) => `${(total ? count / total * 100 : 0).toLocaleString('en-US', { maximumSignificantDigits: 2 })}%`
+const percent = (count: number, total: number) => `${significant(total ? count / total * 100 : 0, 2)}%`
 const share = (count: number, total: number) => total ? count / total : 0
 const fullTitle = (text: string, count: number, total: number) => `Full view: ${text} · ${percent(count, total)}`
 
@@ -374,7 +376,7 @@ function histogram({ values, full, label, ticks, tickLabels, floor = -Infinity, 
       const label = document.createElement('span'), at = (value - low) / (high - low)
       label.textContent = labels[index]!
       label.style.left = `${at * 100}%`
-      label.style.transform = `translateX(${at <= edge ? 0 : at >= 1 - edge ? -100 : -50}%)`
+      label.style.transform = tickShift(at, edge)
       return label
     }))
   }
@@ -389,11 +391,10 @@ function histogram({ values, full, label, ticks, tickLabels, floor = -Infinity, 
   return chart
 }
 
-const countText = (count: number) => `${count.toLocaleString('en-US')} ${count === 1 ? 'object' : 'objects'}`
-const sunMarker = (value: number | null | undefined) => typeof value === 'number' && Number.isFinite(value) ? [{ value, icon: Sun, label: 'Sun' }] : []
+const landmark = (icon: IconNode, label: string) => (value: number | null | undefined) => typeof value === 'number' && Number.isFinite(value) ? [{ value, icon, label }] : []
+const sunMarker = landmark(Sun, 'Sun')
 const inRange = (value: number | null | undefined, low: number, high: number) => typeof value === 'number' && Number.isFinite(value) && value >= low && value < high
 const finite = (values: readonly (number | null | undefined)[]) => values.filter((value): value is number => typeof value === 'number' && Number.isFinite(value))
-const hint = (text: string) => Object.assign(document.createElement('p'), { className: 'filter-hint', textContent: text })
 
 function objectTypeBars({ objects, full, colorMode }: GraphContext): Node[] {
   const counts = full && groupBy(objects, objectType)
@@ -404,32 +405,33 @@ function objectTypeBars({ objects, full, colorMode }: GraphContext): Node[] {
 }
 
 function spectralClassBars(context: GraphContext): Node[] {
-  const { full, total, fullTotal, missing, tally } = groupBoth(context, ({ stellar }) => stellar, spectralGroup)
+  const { full, total, fullTotal, missing, tally, color } = groupBoth(context, ({ stellar }) => stellar, spectralGroup)
   return [
     ...countBars(spectralGroups.filter((group) => full.has(group)).map((group) => ({
-      label: spectralLabel(group), ...tally(group),
+      label: spectralLabel(group), ...tally(group), color: color(group),
       select: { key: group, label: group, test: (star) => spectralGroup(star) === group },
     })), total, fullTotal),
     ...missingNote(missing, 'a spectral class'),
   ]
 }
 
+const unitScale = (unit: DistanceUnit) => unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
 function distanceHistogram({ items, full, distanceUnit, referenceName, logScale, bins }: GraphContext, member: (star: Star) => boolean = () => true): Node[] {
-  const scale = distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
+  const scale = unitScale(distanceUnit)
   if (logScale) {
     // The reference object and anything within 1 unit join the first bin.
     const value = (distancePc: number) => distancePc > 0 ? Math.log10(distancePc * scale) : -Infinity
     return [histogram({
       values: items.map(({ distancePc }) => value(distancePc)), full: full?.items.map(({ distancePc }) => value(distancePc)), floor: 0, linearRanges: true, bins,
       label: (low, high) => `${low === -Infinity ? 'Within' : `${number(10 ** low)} to`} ${number(10 ** high)} ${distanceUnit} ${low === -Infinity ? 'of' : 'from'} ${referenceName}`,
-      ticks: logTicks, tickLabels: logTickLabels,
+      ...LOG_AXIS,
       select: (low, high) => (star, distancePc) => member(star) && value(distancePc) >= low && value(distancePc) < high,
     })]
   }
   return [histogram({
     values: items.map(({ distancePc }) => distancePc * scale), full: full?.items.map(({ distancePc }) => distancePc * scale), bins,
-    label: (low, high) => `${number(low)} to ${number(high)} ${distanceUnit} from ${referenceName}`,
-    ticks: linearTicks, tickLabels: linearTickLabels,
+    label: linearRange(`${distanceUnit} from ${referenceName}`),
+    ...LINEAR_AXIS,
     select: (low, high) => (star, distancePc) => member(star) && inRange(distancePc * scale, low, high),
   })]
 }
@@ -464,10 +466,10 @@ function motionBars(context: GraphContext): Node[] {
     const velocity = radialVelocity(star, reference)
     return velocity === null ? null : motionLabels[velocity < 0 ? 0 : 1]
   }
-  const { groups, full, total, fullTotal } = groupBoth(context, ({ stellar }) => stellar, motion)
+  const { full, total, fullTotal, tally } = groupBoth(context, ({ stellar }) => stellar, motion)
   return [
     ...countBars(motionLabels.filter((label) => full.has(label)).map((label) => ({
-      label, count: groups.get(label)?.length ?? 0, full: full.get(label)!.length,
+      label, ...tally(label),
       select: { key: `${label} ${reference.id}`, label: `${label} ${reference.name}`, test: (star: Star) => isStellar(star) && motion(star) === label },
     })), total, fullTotal),
     ...missingNote(stellar.filter((star) => !moving(star)).length, 'a full space motion'),
@@ -480,23 +482,20 @@ function radialVelocityHistogram(context: GraphContext): Node[] {
   if (!reference) return []
   if (!moving(reference)) return [hint(`${reference.name} has no full space motion.`)]
   const others = ({ stellar }: GraphView) => stellar.filter((star) => star.id !== reference.id)
-  const [chart, ...missing] = propertyHistogram({ ...context, stellar: others(context), full: full && { ...full, stellar: others(full) } },
+  return propertyHistogram({ ...context, stellar: others(context), full: full && { ...full, stellar: others(full) } },
     (star) => radialVelocity(star, reference), 'a full space motion', {
-      label: (low, high) => `${number(low)} to ${number(high)} km/s relative to ${referenceName}`, ticks: linearTicks, tickLabels: linearTickLabels,
+      label: linearRange(`km/s relative to ${referenceName}`), ...LINEAR_AXIS,
+      note: `Negative: moving toward ${referenceName}, positive: moving away`,
     })
-  if (!(chart instanceof Element && chart.classList.contains('graph-histogram'))) return [chart!, ...missing]
-  // The sign convention leads the line with the missing count.
-  return [chart, hint([`Negative: moving toward ${referenceName}, positive: moving away`, ...missing.map(({ textContent }) => textContent)].join(' · '))]
 }
 
-// Measured from the local standard of rest, so a star keeps its speed as it passes the Sun; the frame leads the line with the missing count.
+// Measured from the local standard of rest, so a star keeps its speed as it passes the Sun.
 function spaceSpeedHistogram(context: GraphContext): Node[] {
   // A log axis, as in the paint, keeps the few runaway pulsars from flattening the disk stars into one bar.
-  const [chart, ...missing] = propertyHistogram(context, (star) => logValue(spaceSpeed(star)), 'a full space motion', {
-    label: logRange('km/s'), ticks: logTicks, tickLabels: logTickLabels, markers: sunMarker(logValue(context.sun && spaceSpeed(context.sun))),
+  return propertyHistogram(context, (star) => logValue(spaceSpeed(star)), 'a full space motion', {
+    label: logRange('km/s'), ...LOG_AXIS, markers: sunMarker(logValue(context.sun && spaceSpeed(context.sun))),
+    note: 'Relative to the local standard of rest, the average motion of the stars around the Sun',
   })
-  if (!(chart instanceof Element && chart.classList.contains('graph-histogram'))) return [chart!, ...missing]
-  return [chart, hint(['Relative to the local standard of rest, the average motion of the stars around the Sun', ...missing.map(({ textContent }) => textContent)].join(' · '))]
 }
 
 const RADIANS = Math.PI / 180
@@ -589,8 +588,7 @@ function colorKey(title: string, color: (fraction: number) => string, ticks: rea
   axis.append(...ticks.map(({ at, label }) => {
     const tick = Object.assign(document.createElement('span'), { textContent: label })
     tick.style.left = `${at * 100}%`
-    // Keep the outermost labels under the bar.
-    tick.style.transform = `translateX(${at < 0.05 ? 0 : at > 0.95 ? -100 : -50}%)`
+    tick.style.transform = tickShift(at)
     return tick
   }))
   key.append(Object.assign(document.createElement('span'), { textContent: title }), bar, axis)
@@ -608,13 +606,21 @@ const velocityColor = (signed: number) => {
   return `rgb(${rest.map((channel, index) => Math.round((channel + (end[index]! - channel) * Math.abs(signed)) * 255)).join(' ')})`
 }
 
+/** The button that removes a drawn box or cone, and the handle that resizes it. */
+function selectionHandles(label: string): [HTMLButtonElement, HTMLElement] {
+  const remove = Object.assign(document.createElement('button'), { type: 'button' as const, className: 'graph-brush-remove', title: `Remove ${label}` })
+  remove.setAttribute('aria-label', `Remove ${label}`)
+  remove.append(svg(CircleX, 16))
+  return [remove, Object.assign(document.createElement('span'), { className: 'graph-brush-resize', title: 'Drag to resize' })]
+}
+
 /**
  * Each object's direction of motion relative to the reference as a dot on a globe: the near side moves toward the viewer and the far side,
  * seen through the globe, away. The globe can turn with the scene until dragged; a click adds a cone of directions, which moves and resizes like a box.
  */
 function directionGlobe(context: GraphContext): Node[] {
   const { reference, referenceName, objects, full, chosen, colorMode, turn, coloring, motionReference } = context
-  if (!reference) return []
+  if (!reference || !turn) return []
   const lsr = motionReference === 'lsr'
   if (!lsr && !moving(reference)) return [hint(`${reference.name} has no full space motion.`)]
   const plotted = (list: readonly Star[]) => list.flatMap((star) => {
@@ -624,8 +630,8 @@ function directionGlobe(context: GraphContext): Node[] {
   // Every object with a full space motion shows, whatever its type.
   const shown = plotted(objects), all = full ? plotted(full.objects) : shown
   // The reference has no motion relative to itself, so it counts as missing only relative to nearby stars.
-  const missing = missingNote(objects.filter((star) => lsr || star.id !== reference.id).length - shown.length, 'a full space motion')
-  if (!all.length) return missing
+  const missing = missingText(objects.filter((star) => lsr || star.id !== reference.id).length - shown.length, 'a full space motion')
+  if (!all.length) return missing.map(hint)
   // Dots share one color, follow temperature as in the HR diagram, with gray for objects without one, or follow radial velocity relative
   // to the reference, on a scale that ends at a round speed most objects stay below.
   const velocities = new Map(coloring === 'velocity' ? all.map(({ star }) => [star, radialVelocity(star, reference, motionReference) ?? 0]) : [])
@@ -703,10 +709,7 @@ function directionGlobe(context: GraphContext): Node[] {
       const near = outlines[index]!.filter((point) => point.z >= 0)
       if (!near.length) return []
       const corner = (sign: number) => near.reduce((best, point) => sign * (point.y - point.x) > sign * (best.y - best.x) ? point : best)
-      const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'graph-brush-remove', title: `Remove ${label}` })
-      remove.setAttribute('aria-label', `Remove ${label}`)
-      remove.append(svg(CircleX, 16))
-      const resize = Object.assign(document.createElement('span'), { className: 'graph-brush-resize', title: 'Drag to resize' })
+      const [remove, resize] = selectionHandles(label)
       for (const handle of [remove, resize]) handle.dataset.key = key
       place(remove, corner(1))
       place(resize, corner(-1))
@@ -740,7 +743,7 @@ function directionGlobe(context: GraphContext): Node[] {
   }
   // The Sun's key leads the line with the missing count, as in the HR diagram.
   const legend = Object.assign(document.createElement('p'), { className: 'filter-hint graph-legend' })
-  legend.append(svg(Sun, 12), ['Sun’s motion relative to nearby stars', `Dots relative to ${lsr ? 'nearby stars' : referenceName}, faded ones moving away from the viewer`, ...missing.map(({ textContent }) => textContent)].join(' · '))
+  legend.append(svg(Sun, 12), ['Sun’s motion relative to nearby stars', `Dots relative to ${lsr ? 'nearby stars' : referenceName}, faded ones moving away from the viewer`, ...missing].join(' · '))
   return [plot, ...key ? [key] : [], legend]
 }
 
@@ -766,9 +769,9 @@ function multiplicityBars({ stellar, full, systems }: GraphContext): Node[] {
 }
 
 function planetHostBars(context: GraphContext): Node[] {
-  const { stellar, full, colorMode } = context
+  const { stellar, full } = context
   const isHost = (star: Star) => (star.known_planets ?? 0) > 0
-  const { groups, full: fullGroups } = groupBoth(context, ({ stellar }) => stellar, spectralGroup)
+  const { groups, full: fullGroups, color: groupColor } = groupBoth(context, ({ stellar }) => stellar, spectralGroup)
   const hosts = (count: number, members: number) => `${count.toLocaleString('en-US')} / ${members.toLocaleString('en-US')}`
   const row = (key: string, label: string, members: readonly Star[] = [], fullMembers: readonly Star[], test: ObjectTest, color?: string): BarRow => {
     const count = members.filter(isHost).length
@@ -782,7 +785,7 @@ function planetHostBars(context: GraphContext): Node[] {
   return bars([
     row('all', 'All', stellar, full?.stellar ?? stellar, (star) => isStellar(star) && isHost(star)),
     ...spectralGroups.filter((group) => fullGroups.has(group)).map((group) => row(group, spectralLabel(group), groups.get(group), fullGroups.get(group)!,
-      (star) => isHost(star) && spectralGroup(star) === group, typicalColor(fullGroups.get(group)!, colorMode))),
+      (star) => isHost(star) && spectralGroup(star) === group, groupColor(group))),
   ])
 }
 
@@ -801,9 +804,9 @@ interface ScatterAxis {
 /** Values show multiplied by `scale`, in `unit`. */
 function scatterAxis(name: string, unit: string, value: ScatterAxis['value'], { log = false, scale = 1, flip = false } = {}): ScatterAxis {
   return {
-    title: `${name} (${unit})`, value, flip, label: (low, high) => `${number(low * scale)} to ${number(high * scale)} ${unit}`,
+    title: `${name} (${unit})`, value, flip, label: (low, high) => linearRange(unit)(low * scale, high * scale),
     at: (shown) => log ? Math.log10(shown * scale) : shown * scale, from: (position) => (log ? 10 ** position : position) / scale,
-    ticks: log ? logTicks : linearTicks, tickLabels: log ? logTickLabels : linearTickLabels,
+    ...log ? LOG_AXIS : LINEAR_AXIS,
   }
 }
 interface Scatter {
@@ -915,10 +918,7 @@ function scatterPlot({ items, stellar, full, chosen, zoom, colorMode }: GraphCon
     const box = Object.assign(document.createElement('span'), { className: 'graph-brush', title: selection.label })
     box.dataset.key = selection.key
     Object.assign(box.style, { left: position(x0), right: position(1 - x1), top: position(y0), bottom: position(1 - y1) })
-    const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'graph-brush-remove', title: `Remove ${selection.label}` })
-    remove.setAttribute('aria-label', `Remove ${selection.label}`)
-    remove.append(svg(CircleX, 16))
-    box.append(remove, Object.assign(document.createElement('span'), { className: 'graph-brush-resize', title: 'Drag to resize' }))
+    box.append(...selectionHandles(selection.label))
     return [box]
   }))
 
@@ -944,15 +944,14 @@ function scatterPlot({ items, stellar, full, chosen, zoom, colorMode }: GraphCon
     title(up.title),
     axis('graph-axis graph-axis-y', up, [top, bottom], (label, tick) => { label.style.top = position(y(tick)) }),
     plot,
-    // Keep the outermost labels inside the card.
     axis('graph-axis', across, [left, right], (label, tick) => {
       label.style.left = position(x(tick))
-      label.style.transform = `translateX(${x(tick) < 0.05 ? 0 : x(tick) > 0.95 ? -100 : -50}%)`
+      label.style.transform = tickShift(x(tick))
     }),
     title(across.title),
   )
   // The marker's key leads the line with the notes and the missing count.
-  const lines = [...markerShown ? [marker!.label] : [], ...notes, ...missingNote(stellar.length - shown.length, `a ${subject}`).map(({ textContent }) => textContent)]
+  const lines = [...markerShown ? [marker!.label] : [], ...notes, ...missingText(stellar.length - shown.length, `a ${subject}`)]
   if (!lines.length) return [scatter]
   const key = hint(lines.join(' · '))
   if (markerShown) {
@@ -962,13 +961,16 @@ function scatterPlot({ items, stellar, full, chosen, zoom, colorMode }: GraphCon
   return [scatter, key]
 }
 
-function propertyHistogram({ stellar, full, bins }: GraphContext, value: (star: Star) => number | null | undefined, missing: string, options: Omit<Histogram, 'values' | 'full' | 'select' | 'bins'>, member: (star: Star) => boolean = isStellar): Node[] {
+/** Objects by a property. A `note` leads the line with the missing count. */
+function propertyHistogram({ stellar, full, bins }: GraphContext, value: (star: Star) => number | null | undefined, missing: string, { note, ...options }: Omit<Histogram, 'values' | 'full' | 'select' | 'bins'> & { note?: string }, member: (star: Star) => boolean = isStellar): Node[] {
   const values = finite(stellar.map(value)), fullValues = full ? finite(full.stellar.map(value)) : undefined
   if (!(fullValues ?? values).length) return missingNote(stellar.length, missing)
   const select = (low: number, high: number): ObjectTest => (star) => member(star) && inRange(value(star), low, high)
-  return [histogram({ ...options, values, full: fullValues, select, bins }), ...missingNote(stellar.length - values.length, missing)]
+  const chart = histogram({ ...options, values, full: fullValues, select, bins }), without = missingText(stellar.length - values.length, missing)
+  return [chart, ...note ? [hint([note, ...without].join(' · '))] : without.map(hint)]
 }
 
+const linearRange = (unit: string) => (low: number, high: number) => `${number(low)} to ${number(high)} ${unit}`
 const logRange = (unit: string) => (low: number, high: number) => `${number(10 ** low)} to ${number(10 ** high)} ${unit}`
 const magnitudeRange = (low: number, high: number) => `${low === -Infinity ? 'Brighter than' : `${number(low)} to`} ${number(high)} mag`
 const logValue = (value: number | null | undefined) => value && value > 0 ? Math.log10(value) : null
@@ -976,13 +978,13 @@ const logValue = (value: number | null | undefined) => value && value > 0 ? Math
 /** A solar-unit property on a log axis, with the Sun marked. */
 const solarHistogram = (value: (star: Star) => number | null, unit: string, missing: string) => (context: GraphContext): Node[] =>
   propertyHistogram(context, (star) => logValue(value(star)), missing, {
-    label: logRange(unit), ticks: logTicks, tickLabels: logTickLabels, markers: sunMarker(logValue(context.sun && value(context.sun))),
+    label: logRange(unit), ...LOG_AXIS, markers: sunMarker(logValue(context.sun && value(context.sun))),
   })
 
 function temperatureHistogram(context: GraphContext): Node[] {
   const { sun, colorMode } = context
   return propertyHistogram(context, (star) => logValue(star.temperature_k), 'a temperature', {
-    label: logRange('K'), ticks: logTicks, tickLabels: logTickLabels,
+    label: logRange('K'), ...LOG_AXIS,
     color: (center) => temperatureColor(10 ** center, colorMode),
     markers: sunMarker(logValue(sun?.temperature_k)),
   })
@@ -991,30 +993,30 @@ function temperatureHistogram(context: GraphContext): Node[] {
 // Metallicity is relative to the Sun, which marks 0 dex.
 function metallicityHistogram(context: GraphContext): Node[] {
   return propertyHistogram(context, (star) => star.metallicity_dex, 'a metallicity', {
-    label: (low, high) => `${number(low)} to ${number(high)} dex`, ticks: linearTicks, tickLabels: linearTickLabels, markers: sunMarker(0),
+    label: linearRange('dex'), ...LINEAR_AXIS, markers: sunMarker(0),
   })
 }
 
 function apparentMagnitudeHistogram(context: GraphContext): Node[] {
   return propertyHistogram(context, (star) => star.apparent_mag, 'an apparent magnitude', {
-    label: magnitudeRange, ticks: linearTicks, tickLabels: linearTickLabels, floor: -2,
+    label: magnitudeRange, ...LINEAR_AXIS, floor: -2,
     markers: MAGNITUDE_VISIBILITY_GUIDES.filter(({ id }) => id !== 'city').map(({ limit, icon, name }) => ({ value: limit, icon, label: `${name} +${limit}` })),
   })
 }
 
 function absoluteMagnitudeHistogram(context: GraphContext): Node[] {
   return propertyHistogram(context, (star) => star.absolute_mag, 'an absolute magnitude', {
-    label: magnitudeRange, ticks: linearTicks, tickLabels: linearTickLabels, markers: sunMarker(context.sun?.absolute_mag),
+    label: magnitudeRange, ...LINEAR_AXIS, markers: sunMarker(context.sun?.absolute_mag),
   })
 }
 
 function whiteDwarfClassBars(context: GraphContext): Node[] {
   const whiteDwarfs = ({ stellar }: GraphView) => stellar.filter((star) => star.type === 'white_dwarf')
   const family = (star: Star) => whiteDwarfClassification(star)?.family ?? null
-  const { full, total, fullTotal, missing, tally } = groupBoth(context, whiteDwarfs, family)
+  const { full, total, fullTotal, missing, tally, color } = groupBoth(context, whiteDwarfs, family)
   return [
     ...countBars(whiteDwarfFamilies.filter(([type]) => full.has(type)).map(([type, description]) => ({
-      label: `${type} · ${description.toLowerCase()}`, ...tally(type),
+      label: `${type} · ${description.toLowerCase()}`, ...tally(type), color: color(type),
       select: { key: type, label: type, test: (star: Star) => family(star) === type },
     })), total, fullTotal),
     ...missingNote(missing, 'a white dwarf class'),
@@ -1022,17 +1024,16 @@ function whiteDwarfClassBars(context: GraphContext): Node[] {
 }
 
 function luminosityClassBars(context: GraphContext): Node[] {
-  const { full, total, fullTotal, missing, tally } = groupBoth(context, ({ stellar }) => stellar.filter((star) => star.type === 'star'), luminosityGroup)
+  const { full, total, fullTotal, missing, tally, color } = groupBoth(context, ({ stellar }) => stellar.filter((star) => star.type === 'star'), luminosityGroup)
   return [
     ...countBars(luminosityRows.filter(([luminosityClass]) => full.has(luminosityClass)).map(([luminosityClass, name]) => ({
-      label: `${luminosityClass} · ${name.toLowerCase()}`, ...tally(luminosityClass),
+      label: `${luminosityClass} · ${name.toLowerCase()}`, ...tally(luminosityClass), color: color(luminosityClass),
       select: { key: luminosityClass, label: luminosityClass, test: (star: Star) => luminosityGroup(star) === luminosityClass },
     })), total, fullTotal),
     ...missingNote(missing, 'a luminosity class'),
   ]
 }
 
-const unitScale = (unit: DistanceUnit) => unit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1
 /** A graph of only the objects `member` keeps, whatever their type. */
 const graphOf = (member: (star: Star) => boolean, render: (context: GraphContext) => Node[]) => (context: GraphContext): Node[] => {
   const only = ({ items }: GraphView): GraphView => {
@@ -1045,7 +1046,7 @@ const graphOf = (member: (star: Star) => boolean, render: (context: GraphContext
 
 /** A positive property of the objects `member` keeps, on a log axis. */
 const logHistogram = (member: (star: Star) => boolean, value: (star: Star) => number | null | undefined, unit: string, missing: string, markers?: Histogram['markers']) =>
-  graphOf(member, (context) => propertyHistogram(context, (star) => logValue(value(star)), missing, { label: logRange(unit), ticks: logTicks, tickLabels: logTickLabels, markers }, member))
+  graphOf(member, (context) => propertyHistogram(context, (star) => logValue(value(star)), missing, { label: logRange(unit), ...LOG_AXIS, markers }, member))
 
 const galaxyTypes = ['Elliptical', 'Dwarf elliptical', 'Dwarf spheroidal', 'Lenticular', 'Spiral', 'Intermediate spiral', 'Barred spiral', 'Irregular', 'Dwarf irregular', 'Transition dwarf'] as const
 // The first match counts, so the dwarfs and barred spirals come before the wider types their names contain.
@@ -1060,7 +1061,7 @@ export const galaxyType = (star: Pick<Star, 'galaxy'>) => galaxyTypePatterns.fin
 const isGalaxy = (star: Star) => !!star.galaxy
 const MILKY_WAY_ID = 'milky-way'
 const milkyWay = ({ full, objects }: GraphContext) => (full?.objects ?? objects).find(({ id }) => id === MILKY_WAY_ID)
-const milkyWayMarker = (value: number | null | undefined) => typeof value === 'number' ? [{ value, icon: Galaxy, label: 'Milky Way' }] : []
+const milkyWayMarker = landmark(Galaxy, 'Milky Way')
 // Velocities are measured from the Sun, inside the Milky Way, so our own galaxy has none.
 const isOtherGalaxy = (star: Star) => isGalaxy(star) && star.id !== MILKY_WAY_ID
 
@@ -1068,7 +1069,7 @@ function galaxyTypeBars(context: GraphContext): Node[] {
   const { full, total, fullTotal, missing, tally } = groupBoth(context, ({ stellar }) => stellar, galaxyType)
   return [
     ...countBars(galaxyTypes.filter((type) => full.has(type)).map((type) => ({
-      label: type, ...tally(type), color: undefined, select: { key: type, label: type, test: (star: Star) => galaxyType(star) === type },
+      label: type, ...tally(type), select: { key: type, label: type, test: (star: Star) => galaxyType(star) === type },
     })), total, fullTotal),
     ...missingNote(missing, 'a type'),
   ]
@@ -1084,19 +1085,19 @@ function galaxyDiameterHistogram(context: GraphContext): Node[] {
   const { distanceUnit } = context
   const diameter = (star: Star | undefined) => logValue(star?.galaxy && star.galaxy.diameter_pc * unitScale(distanceUnit))
   return [
-    ...propertyHistogram(context, diameter, 'a diameter', { label: logRange(distanceUnit), ticks: logTicks, tickLabels: logTickLabels, markers: milkyWayMarker(diameter(milkyWay(context))) }, isGalaxy),
+    ...propertyHistogram(context, diameter, 'a diameter', { label: logRange(distanceUnit), ...LOG_AXIS, markers: milkyWayMarker(diameter(milkyWay(context))) }, isGalaxy),
     ...halfLightNote(context).map((note) => hint(`${note}.`)),
   ]
 }
 
 const galaxyMagnitude = (star: Star | undefined) => star?.galaxy?.population?.absolute_v
 const galaxyMagnitudeHistogram = (context: GraphContext) => propertyHistogram(context, galaxyMagnitude, 'an absolute magnitude', {
-  label: magnitudeRange, ticks: linearTicks, tickLabels: linearTickLabels, markers: milkyWayMarker(galaxyMagnitude(milkyWay(context))),
+  label: magnitudeRange, ...LINEAR_AXIS, markers: milkyWayMarker(galaxyMagnitude(milkyWay(context))),
 }, isGalaxy)
 
 const galaxyVelocityHistogram = (context: GraphContext) => [
   ...propertyHistogram(context, (star) => star.galaxy?.radial_velocity_kms, 'a radial velocity', {
-    label: (low, high) => `${number(low)} to ${number(high)} km/s relative to the Sun`, ticks: linearTicks, tickLabels: linearTickLabels,
+    label: linearRange('km/s relative to the Sun'), ...LINEAR_AXIS,
   }, isGalaxy),
   hint('Negative: moving toward the Sun, positive: moving away.'),
 ]
@@ -1146,21 +1147,21 @@ export function nebulaWidth(star: Star): number | null {
 
 /** Counts the given object types, in their order. */
 const typeBars = (types: readonly FilterKey[]) => (context: GraphContext): Node[] => {
-  const { full, total, fullTotal, tally } = groupBoth(context, ({ objects }) => objects, objectType)
+  const { full, total, fullTotal, tally, color } = groupBoth(context, ({ objects }) => objects, objectType)
   return countBars(types.filter((type) => full.has(type)).map((type) => ({
-    label: typeLabels.get(type)!, ...tally(type), select: { key: type, label: typeLabels.get(type)!, test: (star: Star) => star.type === type },
+    label: typeLabels.get(type)!, ...tally(type), color: color(type), select: { key: type, label: typeLabels.get(type)!, test: (star: Star) => star.type === type },
   })), total, fullTotal)
 }
 
 const nebulaWidthHistogram = (context: GraphContext) => propertyHistogram(context, (star) => logValue((nebulaWidth(star) ?? 0) * unitScale(context.distanceUnit)), 'a width',
-  { label: logRange(context.distanceUnit), ticks: logTicks, tickLabels: logTickLabels }, isNebulous)
+  { label: logRange(context.distanceUnit), ...LOG_AXIS }, isNebulous)
 
 function opacityClassBars(context: GraphContext): Node[] {
   const opacity = (star: Star) => star.dark_nebula?.opacity_class ?? null
   const { full, total, fullTotal, missing, tally } = groupBoth(context, ({ objects }) => objects, opacity)
   return [
     ...countBars([1, 2, 3, 4, 5, 6].filter((group) => full.has(group)).map((group) => ({
-      label: `${group}${group === 1 ? ' · faintest' : group === 6 ? ' · darkest' : ''}`, ...tally(group), color: undefined,
+      label: `${group}${group === 1 ? ' · faintest' : group === 6 ? ' · darkest' : ''}`, ...tally(group),
       select: { key: String(group), label: `Class ${group}`, test: (star: Star) => opacity(star) === group },
     })), total, fullTotal),
     ...missingNote(missing, 'an opacity class'),
@@ -1209,7 +1210,7 @@ function companionBars(context: GraphContext): Node[] {
   const { full, total, fullTotal, missing, tally } = groupBoth(context, ({ objects }) => objects, companionType)
   return [
     ...countBars(companionTypes.filter((type) => full.has(type)).map((type) => ({
-      label: type, ...tally(type), color: undefined, select: { key: type, label: type, test: (star: Star) => companionType(star) === type },
+      label: type, ...tally(type), select: { key: type, label: type, test: (star: Star) => companionType(star) === type },
     })), total, fullTotal),
     ...missingNote(missing, 'a known companion'),
   ]
@@ -1230,11 +1231,17 @@ const compactMassGraph = (context: GraphContext): Node[] => {
   return [...compactMassHistogram(context), ...giant ? [hint(`Not shown: ${giant.name}, ${number(giant.mass_solar!)} M☉.`)] : []]
 }
 
+/** A distance graph of every object, or of only those `member` keeps. */
+const distanceSection = (id: string, short: string, member?: (star: Star) => boolean): GraphSection => ({
+  id, title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short, icon: ChartColumn, scalable: true, binned: true,
+  render: member ? graphOf(member, (context) => distanceHistogram(context, member)) : (context) => distanceHistogram(context),
+})
+
 export const topics: GraphTopic[] = [
   { id: 'star-distribution', title: 'Star distribution', icon: ChartPie, sections: [
     { id: 'object-types', title: 'Object types', icon: ChartBar, render: objectTypeBars },
     { id: 'spectral-classes', glossaryTerm: 'spectral-type', title: 'Spectral classes', icon: ChartBar, render: spectralClassBars },
-    { id: 'distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Distance', icon: ChartColumn, scalable: true, binned: true, render: (context) => distanceHistogram(context) },
+    distanceSection('distance', 'Distance'),
     { id: 'motion', title: ({ referenceName }) => `Motion relative to ${referenceName}`, short: 'Motion', icon: ChartBar, render: motionBars },
     { id: 'radial-velocity', glossaryTerm: 'radial-velocity', title: 'Radial velocity (km/s)', icon: ChartColumn, binned: true, render: radialVelocityHistogram },
     { id: 'space-speed', glossaryTerm: 'space-velocity', title: 'Speed through space (km/s)', icon: ChartColumn, binned: true, render: spaceSpeedHistogram },
@@ -1258,7 +1265,7 @@ export const topics: GraphTopic[] = [
   ] },
   { id: 'compact-objects', title: 'Compact objects', icon: CircleDot, sections: [
     { id: 'compact-types', title: 'Object types', short: 'Compact object types', icon: ChartBar, render: graphOf(isCompact, typeBars(COMPACT_OBJECT_TYPES)) },
-    { id: 'compact-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Compact object distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isCompact, (context) => distanceHistogram(context, isCompact)) },
+    distanceSection('compact-distance', 'Compact object distance', isCompact),
     { id: 'compact-mass', glossaryTerm: 'mass', title: 'Mass (M☉)', short: 'Compact object mass', icon: ChartColumn, binned: true, render: compactMassGraph },
     { id: 'compact-companions', glossaryTerm: 'binary', title: 'Companions', icon: ChartBar, render: graphOf(isCompact, companionBars) },
     { id: 'compact-orbit', glossaryTerm: 'orbital-period', title: 'Orbital period (days)', icon: ChartColumn, binned: true, render: logHistogram(isCompact, (star) => star.compact?.orbital_period_days, 'days', 'an orbital period') },
@@ -1270,11 +1277,11 @@ export const topics: GraphTopic[] = [
     { id: 'pulsar-age', glossaryTerm: 'characteristic-age', title: 'Characteristic age (years)', short: 'Pulsar characteristic age', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.characteristic_age_yr, 'years', 'a characteristic age') },
     { id: 'pulsar-field', glossaryTerm: 'magnetic-field', title: 'Pulsar magnetic field (G)', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.surface_magnetic_field_gauss, 'G', 'a magnetic field') },
     { id: 'pulsar-speed', glossaryTerm: 'transverse-velocity', title: 'Speed across the sky (km/s)', short: 'Pulsar speed across the sky', icon: ChartColumn, binned: true, render: logHistogram(isPulsar, (star) => star.compact?.transverse_velocity_kms, 'km/s', 'a measured speed') },
-    { id: 'pulsar-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Pulsar distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isPulsar, (context) => distanceHistogram(context, isPulsar)) },
+    distanceSection('pulsar-distance', 'Pulsar distance', isPulsar),
   ] },
   { id: 'nebulae', title: 'Nebulae and clouds', icon: Cloud, sections: [
     { id: 'nebula-types', title: 'Nebula and cloud types', icon: ChartBar, render: graphOf(isNebulous, typeBars(nebulaTypes)) },
-    { id: 'nebula-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Nebula distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isNebulous, (context) => distanceHistogram(context, isNebulous)) },
+    distanceSection('nebula-distance', 'Nebula distance', isNebulous),
     { id: 'nebula-width', title: ({ distanceUnit }) => `Width (${distanceUnit})`, short: 'Nebula width', icon: ChartColumn, binned: true, render: graphOf(isNebulous, nebulaWidthHistogram) },
     { id: 'nebula-apparent-size', glossaryTerm: 'apparent-size', title: 'Apparent size (arcminutes)', icon: ChartColumn, binned: true, render: logHistogram((star) => !!angularSize(star), angularSize, 'arcminutes', 'an apparent size', [{ value: Math.log10(31), icon: Moon, label: 'Full Moon' }]) },
     { id: 'dark-nebula-opacity', title: 'Dark nebula opacity', icon: ChartBar, render: graphOf((star) => !!star.dark_nebula, opacityClassBars) },
@@ -1284,7 +1291,7 @@ export const topics: GraphTopic[] = [
   ] },
   { id: 'galaxies', title: 'Galaxies', icon: Galaxy, sections: [
     { id: 'galaxy-types', glossaryTerm: 'galaxy', title: 'Galaxy types', icon: ChartBar, render: graphOf(isGalaxy, galaxyTypeBars) },
-    { id: 'galaxy-distance', title: ({ distanceUnit, referenceName }) => `Distance from ${referenceName} (${distanceUnit})`, short: 'Galaxy distance', icon: ChartColumn, scalable: true, binned: true, render: graphOf(isGalaxy, (context) => distanceHistogram(context, isGalaxy)) },
+    distanceSection('galaxy-distance', 'Galaxy distance', isGalaxy),
     { id: 'galaxy-diameter', title: ({ distanceUnit }) => `Diameter (${distanceUnit})`, short: 'Galaxy diameter', icon: ChartColumn, binned: true, render: graphOf(isGalaxy, galaxyDiameterHistogram) },
     { id: 'galaxy-magnitude', glossaryTerm: 'absolute-magnitude', title: 'Absolute magnitude', short: 'Galaxy absolute magnitude', icon: ChartColumn, binned: true, render: graphOf(isGalaxy, galaxyMagnitudeHistogram) },
     { id: 'galaxy-velocity', glossaryTerm: 'radial-velocity', title: 'Radial velocity (km/s)', short: 'Galaxy radial velocity', icon: ChartColumn, binned: true, render: graphOf(isOtherGalaxy, galaxyVelocityHistogram) },
@@ -1292,6 +1299,7 @@ export const topics: GraphTopic[] = [
     { id: 'galaxy-size-brightness', title: 'Diameter and brightness', icon: ChartScatter, boxed: true, render: graphOf(isGalaxy, galaxySizeScatter) },
   ] },
 ]
+const allSections = topics.flatMap((topic) => topic.sections)
 
 /** An icon button in a graph's heading, named by `label` where its title is too short. */
 function headingButton(icon: IconNode, title: string, { label, className = '', disabled = false, pressed }: { label?: string; className?: string; disabled?: boolean; pressed?: boolean }): HTMLButtonElement {
@@ -1344,6 +1352,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const filters = new Map<string, Map<string, Selection>>()
   let selected = topics[0]!
 
+  const sectionId = (element: Element) => element.closest<HTMLElement>('[data-section]')!.dataset.section!
   const saveCollapsed = () => {
     try { sessionStorage.setItem(COLLAPSED_STORAGE_KEY, JSON.stringify([...collapsed])) } catch {}
   }
@@ -1355,8 +1364,11 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     toggleAll.title = label
     toggleAll.replaceChildren(svg(allCollapsed ? ChevronsUpDown : ChevronsDownUp))
   }
-  const matches = ({ star, distancePc }: GraphItem, except?: string) => [...filters].every(([id, chosen]) =>
-    id === except || [...chosen.values()].some(({ test }) => test(star, distancePc)))
+  /** Tests objects against the current selections, except those of one graph; the lists are built once, as thousands of objects run through them. */
+  const matcher = (except?: string): ObjectTest => {
+    const groups = [...filters].filter(([id]) => id !== except).map(([, chosen]) => [...chosen.values()])
+    return (star, distancePc) => groups.every((chosen) => chosen.some(({ test }) => test(star, distancePc)))
+  }
   const setExpanded = (expanded: boolean) => {
     filterBar.toggleAttribute('data-expanded', expanded)
     expand.setAttribute('aria-expanded', String(expanded))
@@ -1383,7 +1395,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   }
   const applyFilters = () => {
     renderFilterBar()
-    options().onFilter(filters.size ? (star, distancePc) => matches({ star, distancePc }) : null)
+    options().onFilter(filters.size ? matcher() : null)
   }
   // A moved or resized box replaces the selection it `replaces`.
   const toggleSelection = (section: string, select: Selection, replaces?: string) => {
@@ -1420,15 +1432,22 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     return turns.get(id)!
   }
   // Each graph applies every other graph's selection but not its own, so its alternatives stay visible; the full view shows behind when they narrow it.
-  // A collapsed graph needs only its heading, so it skips the filtering.
-  const contextFor = (section: GraphSection, graphOptions: GraphOptions, full: GraphView): GraphContext => {
-    const items = filters.size && !collapsed.has(section.id) ? full.items.filter((item) => matches(item, section.id)) : full.items
-    const narrowed = items.length < full.items.length
-    return {
-      ...graphOptions, ...(narrowed ? view(items) : full), full: narrowed ? full : null, chosen: [...filters.get(section.id)?.values() ?? []],
-      logScale: !linearSections.has(section.id), bins: binShifts.get(section.id) ?? 0, zoom: zooms.get(section.id) ?? null,
-      turn: !section.globe || following.has(section.id) ? camera.clone().invert() : globeTurn(section.id), coloring: colorings.get(section.id) ?? 'plain',
-      motionReference: restFrames.has(section.id) ? 'lsr' : 'reference',
+  // Graphs without a selection share one narrowed view. A collapsed graph needs only its heading, so it skips the filtering.
+  const contextsFor = (graphOptions: GraphOptions) => {
+    const full = view(graphOptions.items)
+    const narrow = (except?: string) => {
+      const matches = matcher(except), items = full.items.filter(({ star, distancePc }) => matches(star, distancePc))
+      return items.length < full.items.length ? view(items) : full
+    }
+    let shared: GraphView | undefined
+    return ({ id, globe }: GraphSection): GraphContext => {
+      const shown = !filters.size || collapsed.has(id) ? full : filters.has(id) ? narrow(id) : (shared ??= narrow())
+      return {
+        ...graphOptions, ...shown, full: shown === full ? null : full, chosen: [...filters.get(id)?.values() ?? []],
+        logScale: !linearSections.has(id), bins: binShifts.get(id) ?? 0, zoom: zooms.get(id) ?? null,
+        turn: !globe ? null : following.has(id) ? camera.clone().invert() : globeTurn(id), coloring: colorings.get(id) ?? 'plain',
+        motionReference: restFrames.has(id) ? 'lsr' : 'reference',
+      }
     }
   }
   const renderBody = (body: HTMLElement, section: GraphSection, context: GraphContext) => {
@@ -1444,12 +1463,10 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   // Collapsed graphs stay empty until they open.
   const drawBody = (details: HTMLElement) => {
     const section = selected.sections.find(({ id }) => id === details.dataset.section)!
-    const graphOptions = options()
-    renderBody(details.querySelector<HTMLElement>('.graph-body')!, section, contextFor(section, graphOptions, view(graphOptions.items)))
+    renderBody(details.querySelector<HTMLElement>('.graph-body')!, section, contextsFor(options())(section))
   }
   const render = () => {
-    const graphOptions = options()
-    const full = view(graphOptions.items)
+    const contextFor = contextsFor(options())
     for (const button of terms.querySelectorAll<HTMLButtonElement>('button')) {
       button.setAttribute('aria-current', String(button.dataset.topic === selected.id))
     }
@@ -1457,7 +1474,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     // Redrawing after a selection keeps the graph in view.
     const scroll = sections.scrollTop
     sections.replaceChildren(...selected.sections.map((section) => {
-      const context = contextFor(section, graphOptions, full)
+      const context = contextFor(section)
       const chosen = filters.get(section.id)
       const details = document.createElement('details')
       details.className = 'planet-atmosphere graph-section'
@@ -1555,11 +1572,10 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       applyFilters()
       holdRedraw = false
     }
-    const graphOptions = options()
-    const full = view(graphOptions.items)
+    const contextFor = contextsFor(options())
     for (const section of selected.sections) {
       if (collapsed.has(section.id) || (!cleared && section.id !== id)) continue
-      renderBody(sections.querySelector<HTMLElement>(`[data-section="${section.id}"] > .graph-body`)!, section, contextFor(section, graphOptions, full))
+      renderBody(sections.querySelector<HTMLElement>(`[data-section="${section.id}"] > .graph-body`)!, section, contextFor(section))
     }
   }
 
@@ -1575,10 +1591,12 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   filterList.addEventListener('click', selectTopic, { signal })
   // Selecting a bar narrows the 3D view; the resulting refresh re-renders every graph.
   sections.addEventListener('click', (event) => {
+    const target = event.target
+    if (!(target instanceof Element)) return
     // Dot colors leave the selection alone.
-    const coloring = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-coloring]') : null
+    const coloring = target.closest<HTMLElement>('[data-coloring]')
     if (coloring) {
-      const id = coloring.closest<HTMLElement>('[data-section]')!.dataset.section!
+      const id = sectionId(coloring)
       const value = coloring.dataset.coloring as GlobeColoring
       if (value !== (colorings.get(id) ?? 'plain')) {
         colorings.set(id, value)
@@ -1588,9 +1606,9 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       return
     }
     // A cone means another set of objects relative to another frame, so switching it clears the cones.
-    const frame = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-motion-reference]') : null
+    const frame = target.closest<HTMLElement>('[data-motion-reference]')
     if (frame) {
-      const id = frame.closest<HTMLElement>('[data-section]')!.dataset.section!
+      const id = sectionId(frame)
       const lsr = frame.dataset.motionReference === 'lsr'
       if (lsr !== restFrames.has(id)) {
         if (lsr) restFrames.add(id)
@@ -1601,9 +1619,9 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       sections.querySelector<HTMLElement>(`[data-section="${id}"] [data-motion-reference="${frame.dataset.motionReference}"]`)?.focus()
       return
     }
-    const scale = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-scale]') : null
+    const scale = target.closest<HTMLElement>('[data-scale]')
     if (scale) {
-      const id = scale.closest<HTMLElement>('[data-section]')!.dataset.section!
+      const id = sectionId(scale)
       const linear = scale.dataset.scale === 'Linear'
       if (linear !== linearSections.has(id)) {
         if (linear) linearSections.add(id)
@@ -1617,15 +1635,15 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       return
     }
     // Bar controls sit in the section heading but do not toggle it.
-    const bins = event.target instanceof Element ? event.target.closest('.graph-bins') : null
+    const bins = target.closest('.graph-bins')
     if (bins) {
       event.preventDefault()
       const slider = bins.querySelector('input')!
-      const button = event.target instanceof Element ? event.target.closest('button') : null
+      const button = target.closest('button')
       if (button?.classList.contains('graph-unzoom')) {
         const columns = bins.closest('[data-section]')!.querySelector('.graph-columns-view')
         if (columns) setColumnZoom(columns, 1, 0)
-        else histogramZooms.delete(bins.closest<HTMLElement>('[data-section]')!.dataset.section!)
+        else histogramZooms.delete(sectionId(bins))
         button.disabled = true
         slider.focus()
       } else if (button) {
@@ -1634,11 +1652,11 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       }
       return
     }
-    const clearBoxes = event.target instanceof Element ? event.target.closest('.graph-reset') : null
+    const clearBoxes = target.closest('.graph-reset')
     if (clearBoxes) {
       event.preventDefault()
-      const button = event.target instanceof Element ? event.target.closest('button') : null
-      const id = clearBoxes.closest<HTMLElement>('[data-section]')!.dataset.section!
+      const button = target.closest('button')
+      const id = sectionId(clearBoxes)
       const plotSelector = `[data-section="${id}"] .graph-plot`
       let plot = sections.querySelector<HTMLElement>(plotSelector)
       if (button?.classList.contains('graph-zoom')) {
@@ -1664,16 +1682,15 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       }
       return
     }
-    const remove = event.target instanceof Element ? event.target.closest<HTMLElement>('.graph-brush-remove') : null
+    const remove = target.closest<HTMLElement>('.graph-brush-remove')
     if (remove) {
-      const section = remove.closest<HTMLElement>('[data-section]')!.dataset.section!
+      const section = sectionId(remove)
       toggleSelection(section, filters.get(section)!.get(remove.closest<HTMLElement>('[data-key]')!.dataset.key!)!)
       return
     }
-    const button = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-select]') : null
+    const button = target.closest<HTMLElement>('[data-select]')
     const select = button && selections.get(button)
-    const section = button?.closest<HTMLElement>('[data-section]')?.dataset.section
-    if (select && section) toggleSelection(section, select)
+    if (select) toggleSelection(sectionId(button), select)
   }, { signal })
   // Zooms a histogram's columns so the point `anchor` of the range shows `at` across the width, keeping the shown part within the range;
   // the closest zoom still shows four bins.
@@ -1686,7 +1703,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     columnZooms.get(columns)!(scale, start)
     details.querySelector<HTMLButtonElement>('.graph-unzoom')!.disabled = scale <= 1
   }
-  const columnZoom = (columns: Element) => histogramZooms.get(columns.closest<HTMLElement>('[data-section]')!.dataset.section!) ?? { scale: 1, start: 0 }
+  const columnZoom = (columns: Element) => histogramZooms.get(sectionId(columns)) ?? { scale: 1, start: 0 }
   // Two fingers zoom a histogram's columns around their middle and slide them; one finger or a mouse slides them alone, while vertical swipes still scroll.
   // Capture starts only once a pointer moves, and a slide keeps its click from selecting a column.
   const columnPointers = new Map<number, number>()
@@ -1802,7 +1819,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       plot.removeEventListener('pointerup', finish)
       plot.removeEventListener('pointercancel', finish)
       if (!existing) box.remove()
-      if (ends && finishEvent.type === 'pointerup') toggleSelection(plot.closest<HTMLElement>('[data-section]')!.dataset.section!, brush(...ends), existing?.dataset.key)
+      if (ends && finishEvent.type === 'pointerup') toggleSelection(sectionId(plot), brush(...ends), existing?.dataset.key)
       // A cancelled move or resize puts the box back.
       else if (ends && existing) render()
     }
@@ -1815,7 +1832,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const dragGlobe = (event: PointerEvent, plot: HTMLElement, globe: Globe) => {
     const target = event.target as Element
     if (!event.isPrimary || event.button || target.closest('.graph-brush-remove')) return
-    const id = plot.closest<HTMLElement>('[data-section]')!.dataset.section!
+    const id = sectionId(plot)
     const bounds = plot.getBoundingClientRect()
     // The pointer's point on the near side of the globe in its view, or on its rim from outside.
     const at = ({ clientX, clientY }: { clientX: number; clientY: number }) => {
@@ -1882,10 +1899,10 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const turn = (orientation: Quaternion) => {
     if (camera.equals(orientation)) return
     camera.copy(orientation)
-    if (panel.hidden) return
+    if (panel.hidden || !following.size) return
     for (const plot of sections.querySelectorAll<HTMLElement>('details[open] .graph-globe')) {
       const globe = globes.get(plot)!
-      if (following.has(plot.closest<HTMLElement>('[data-section]')!.dataset.section!)) globe.draw(camera.clone().invert(), globe.cones)
+      if (following.has(sectionId(plot))) globe.draw(camera.clone().invert(), globe.cones)
     }
   }
   sections.addEventListener('input', (event) => {
@@ -1906,7 +1923,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const { objects } = context
     const rendered = new Map<string, HTMLElement>()
     for (const { section: id, key, label, range } of saved) {
-      const section = topics.flatMap((topic) => topic.sections).find((candidate) => candidate.id === id)
+      const section = allSections.find((candidate) => candidate.id === id)
       if (!section || !objects.length) continue
       let body = rendered.get(id)
       if (!body) {
@@ -1947,7 +1964,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   toggleAll.addEventListener('click', () => {
     const collapse = !selected.sections.every(({ id }) => collapsed.has(id))
     collapsed.clear()
-    if (collapse) for (const { id } of topics.flatMap((topic) => topic.sections)) collapsed.add(id)
+    if (collapse) for (const { id } of allSections) collapsed.add(id)
     saveCollapsed()
     render()
   }, { signal })

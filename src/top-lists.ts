@@ -1,4 +1,4 @@
-import { Activity, Aperture, Asterisk, Atom, ChevronUp, CircleDot, Cloud, Equal, EqualApproximately, Flame, Galaxy, Gauge, LayoutGrid, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, Zap, createElement, type IconNode } from 'lucide'
+import { Activity, Aperture, Asterisk, Atom, ChevronUp, CircleDot, Cloud, Equal, EqualApproximately, Flame, Galaxy, Gauge, LayoutGrid, ListFilter, Maximize, Merge, MoveUpRight, Orbit, Radio, Rocket, Sparkles, Star as StarIcon, Sun, Trophy, Zap, createElement, type IconNode } from 'lucide'
 import { LIGHT_YEARS_PER_PARSEC, starDisplayColor, temperatureSpectrumColor, type DistanceUnit } from './astronomy'
 import type { Star } from './catalog-model'
 import { formatNumber } from './format'
@@ -27,8 +27,8 @@ interface TopListOptions {
   distanceUnit: DistanceUnit
   onSelect(object: TopListObject): void
   isSelected(object: TopListObject): boolean
-  // Hides every object but the shown list's, circles them, or both; null when neither is on.
-  onFilter(filter: { objects: TopListObject[]; hide: boolean; ring: boolean } | null): void
+  // Hides every object but those in `hide` and circles those in `ring`; an empty list leaves that effect off.
+  onFilter(hide: TopListObject[], ring: TopListObject[]): void
   // Reports the shown list, whose page the URL names.
   onShow(id: string, title: string): void
 }
@@ -107,8 +107,11 @@ function cell(content: string | Node, className?: string): HTMLTableCellElement 
   return td
 }
 
+/** A grouped list's groups, or the list itself as its only part. */
+const listParts = (list: TopList): readonly (TopList | TopListGroup)[] => list.groups ?? [list]
+
 function listEntries(list: TopList): readonly TopListEntry[] {
-  return list.groups?.flatMap((group) => group.entries) ?? list.entries!
+  return listParts(list).flatMap((part) => part.entries!)
 }
 
 export function initializeTopLists(signal: AbortSignal, options: () => TopListOptions) {
@@ -125,17 +128,33 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
   const filter = document.getElementById('top-lists-filter')!
   const highlight = document.getElementById('top-lists-highlight')!
   let selected = lists[0]!
-  // The list the map follows, hiding the other objects, circling its own or both; it follows the shown list.
-  let filtered: TopList | null = null
-  let hide = false, ring = false
-  const setFilter = (nextHide: boolean, nextRing: boolean) => {
-    hide = nextHide
-    ring = nextRing
-    filtered = hide || ring ? selected : null
-    filter.setAttribute('aria-pressed', String(hide))
-    highlight.setAttribute('aria-pressed', String(ring))
-    options().onFilter(filtered && { hide, ring,
-      objects: listEntries(filtered).flatMap((entry) => entry.object ? [entry.object] : []) })
+  // The parts of the shown list the map is limited to and those it circles.
+  const mapParts = { hide: new Set<TopList | TopListGroup>(), ring: new Set<TopList | TopListGroup>() }
+  type MapEffect = keyof typeof mapParts
+  // Groups stay collapsed until the page reloads.
+  const collapsed = new Set<TopListGroup>()
+  /** The list's buttons are on while all its groups are. */
+  const syncMapButtons = () => {
+    const size = listParts(selected).length
+    filter.setAttribute('aria-pressed', String(mapParts.hide.size === size))
+    highlight.setAttribute('aria-pressed', String(mapParts.ring.size === size))
+    for (const button of tables.querySelectorAll<HTMLElement>('[data-map-effect]')) {
+      button.setAttribute('aria-pressed', String(mapParts[button.dataset.mapEffect as MapEffect].has(selected.groups![Number(button.dataset.group)]!)))
+    }
+  }
+  const applyMapParts = () => {
+    syncMapButtons()
+    const objects = (effect: MapEffect) => [...mapParts[effect]].flatMap((part) => part.entries!.flatMap(({ object }) => object ?? []))
+    options().onFilter(objects('hide'), objects('ring'))
+  }
+  const toggleList = (effect: MapEffect) => {
+    const parts = listParts(selected)
+    mapParts[effect] = new Set(mapParts[effect].size === parts.length ? [] : parts)
+    applyMapParts()
+  }
+  const toggleGroup = (effect: MapEffect, group: TopListGroup) => {
+    if (!mapParts[effect].delete(group)) mapParts[effect].add(group)
+    applyMapParts()
   }
 
   const rowObject = (row: HTMLElement): TopListObject | null => {
@@ -279,25 +298,45 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     return table
   }
 
+  const groupButton = (effect: MapEffect, group: TopListGroup, index: number, title: string, icon: IconNode) => {
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'panel-lock quiet-button', title })
+    button.setAttribute('aria-label', `${title}: ${group.title}`)
+    button.dataset.mapEffect = effect
+    button.dataset.group = String(index)
+    button.append(createElement(icon, { width: 16, height: 16, 'stroke-width': 1.7, 'aria-hidden': 'true' }))
+    return button
+  }
+  const buildGroup = (group: TopListGroup, index: number) => {
+    const details = Object.assign(document.createElement('details'), { className: 'top-list-group', open: !collapsed.has(group) })
+    details.addEventListener('toggle', () => {
+      if (details.open) collapsed.delete(group)
+      else collapsed.add(group)
+    })
+    const summary = Object.assign(document.createElement('summary'), { className: 'card-subgroup-heading top-list-group-heading' })
+    const controls = Object.assign(document.createElement('span'), { className: 'top-list-group-controls' })
+    controls.append(
+      groupButton('ring', group, index, 'Circle this group’s objects on the map', CircleDot),
+      groupButton('hide', group, index, 'Show only this group’s objects on the map', ListFilter),
+    )
+    const triangle = Object.assign(document.createElement('span'), { className: 'top-list-group-triangle', textContent: '▶' })
+    triangle.setAttribute('aria-hidden', 'true')
+    summary.append(triangle, ...group.kind ? [kindMark(group.kind)] : [], Object.assign(document.createElement('h4'), { textContent: group.title }), controls)
+    details.append(summary, buildTable(group, group.entries, index))
+    return details
+  }
+
   const render = () => {
     options().onShow(selected.id, selected.title)
     for (const button of terms.querySelectorAll<HTMLButtonElement>('button')) {
       button.setAttribute('aria-current', String(button.dataset.list === selected.id))
     }
     groupOf.get(selected.id)!.open = true
-    if (filtered && filtered !== selected) setFilter(hide, ring)
     heading.textContent = selected.title
     tables.classList.toggle('top-list-groups', !!selected.groups)
     // Tables with a value column need the full card width and wrap below each other.
     tables.classList.toggle('has-metrics', !!selected.groups?.some((group) => group.metric))
-    tables.replaceChildren(...selected.groups?.map((group, index) => {
-      const section = document.createElement('section')
-      section.className = 'top-list-group'
-      const title = Object.assign(document.createElement('h4'), { className: 'card-subgroup-heading top-list-group-heading' })
-      title.append(...group.kind ? [kindMark(group.kind)] : [], group.title)
-      section.append(title, buildTable(group, group.entries, index))
-      return section
-    }) ?? [buildTable(selected, selected.entries!)])
+    tables.replaceChildren(...selected.groups?.map(buildGroup) ?? [buildTable(selected, selected.entries!)])
+    syncMapButtons()
     syncSelection()
     const term = listTerms[selected.id]
     glossary.hidden = !term
@@ -323,9 +362,14 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     const id = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button')?.dataset.list : undefined
     if (id && id !== selected.id) open(id)
   }, { signal })
-  filter.addEventListener('click', () => setFilter(!hide, ring), { signal })
-  highlight.addEventListener('click', () => setFilter(hide, !ring), { signal })
+  filter.addEventListener('click', () => toggleList('hide'), { signal })
+  highlight.addEventListener('click', () => toggleList('ring'), { signal })
   scroll.addEventListener('click', (event) => {
+    const mapButton = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-map-effect]') : null
+    if (mapButton) {
+      toggleGroup(mapButton.dataset.mapEffect as MapEffect, selected.groups![Number(mapButton.dataset.group)]!)
+      return
+    }
     const row = event.target instanceof Element ? event.target.closest<HTMLElement>('tr[data-entry]') : null
     if (!row) return
     const object = rowObject(row)
@@ -340,7 +384,12 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
     const changed = !!list && list !== selected
     if (changed) selected = list
     render()
-    if (changed) scroll.scrollTop = 0
+    if (!changed) return
+    scroll.scrollTop = 0
+    // An active filter or circles follow the shown list, covering all its groups.
+    if (!mapParts.hide.size && !mapParts.ring.size) return
+    for (const effect of ['hide', 'ring'] as const) if (mapParts[effect].size) mapParts[effect] = new Set(listParts(selected))
+    applyMapParts()
   }
   return { open, syncSelection }
 }

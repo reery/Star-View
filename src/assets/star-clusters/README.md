@@ -44,9 +44,18 @@ As for the galaxy images (`src/assets/galaxies/README.md`): the 1280-pixel Commo
 | `ngc-4833.avif` | ESA/Hubble and NASA | 1280 × 1261 Commons rendition → 480 × 473 | 40,314 | [Wikimedia Commons: A sky full of stars NGC 4833](https://commons.wikimedia.org/wiki/File:A_sky_full_of_stars_NGC_4833.jpg) | CC BY 4.0 |
 | `ngc-6397.avif` | NASA/ESA and the Hubble Heritage Team (AURA/STScI) | 1280 × 1314 Commons rendition → 480 × 492 | 39,920 | [Wikimedia Commons: P0321a](https://commons.wikimedia.org/wiki/File:P0321a.jpg) | public domain (Commons) |
 | `ngc-6752.avif` | NASA, STScI, WikiSky | 1280 × 1280 Commons rendition → 480 × 480 | 39,017 | [Wikimedia Commons: NGC 6752 Hubble WikiSky](https://commons.wikimedia.org/wiki/File:NGC_6752_Hubble_WikiSky.jpg) | public domain (Commons) |
+| `messier-10.avif` | ESA/Hubble & NASA | 1280 × 1280 Commons rendition → 480 × 480 | 44,621 | [Wikimedia Commons: Globular Cluster M10](https://commons.wikimedia.org/wiki/File:Globular_Cluster_M10.jpg) | CC BY 3.0 |
+| `messier-30.avif` | NASA/ESA | 1280 × 1312 Commons rendition → 480 × 492 | 39,444 | [Wikimedia Commons: Messier 30 (captured by the Hubble Space Telescope)](https://commons.wikimedia.org/wiki/File:Messier_30_(captured_by_the_Hubble_Space_Telescope).jpg) | CC BY 4.0 |
+| `messier-54.avif` | ESA/Hubble & NASA | 1280 × 1255 Commons rendition → 480 × 470 | 40,323 | [Wikimedia Commons: Messier 54 HST](https://commons.wikimedia.org/wiki/File:Messier_54_HST.jpg) | CC BY 3.0 |
+| `messier-71.avif` | ESA/Hubble and NASA | 1280 × 1293 Commons rendition → 480 × 485 | 42,095 | [Wikimedia Commons: Messier 71, an Unusual Globular Cluster](https://commons.wikimedia.org/wiki/File:Messier_71,_an_Unusual_Globular_Cluster.jpg) | CC BY 3.0 |
+| `messier-80.avif` | NASA, The Hubble Heritage Team, STScI, AURA | 1280 × 1343 Commons rendition → 480 × 503 | 39,638 | [Wikimedia Commons: A Swarm of Ancient Stars - GPN-2000-000930](https://commons.wikimedia.org/wiki/File:A_Swarm_of_Ancient_Stars_-_GPN-2000-000930.jpg) | public domain (Commons) |
+| `ngc-2419.avif` | NASA Hubble | 1280 × 1272 Commons rendition → 480 × 477 | 37,036 | [Wikimedia Commons: Caldwell 25](https://commons.wikimedia.org/wiki/File:Caldwell_25.jpg) | CC BY 2.0 |
+| `palomar-5.avif` | Sloan Digital Sky Survey | 1280 × 1280 Commons rendition → 600 × 600 | 27,035 | [Wikimedia Commons: Pal5 - SDSS DR14 (panorama)](https://commons.wikimedia.org/wiki/File:Pal5_-_SDSS_DR14_(panorama).jpg) | CC BY 4.0 |
 
 The seven globular-cluster images were added on 2026-11-18, 292 KB in total, with the same delivery. The dense star fields of Omega Centauri, Messier 22 and Messier 15 are 480 px wide, as for NGC 3532.
 
 The nine super star cluster images and the Trumpler 14 image were added on 2026-11-19, 335 KB in total, with the same delivery (Quintuplet and Stephenson 2 dense fields at 480 px). No Commons image of RSGC3 exists; its image is a 2MASS color cutout from the IRSA Finder Chart service, cropped to avoid a survey tile edge.
 
 The Jewel Box image and twelve more globular-cluster images were added on 2026-12-26, 520 KB in total, with the same delivery; all but the Jewel Box, Messier 12 and Messier 14 are dense Hubble star fields at 480 px.
+
+Seven more globular-cluster images were added on 2026-12-27, 270 KB in total, with the same delivery; all but the sparse Palomar 5 are dense Hubble star fields at 480 px, with the quality stepped down to 34 for Messier 10.

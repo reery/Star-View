@@ -7,6 +7,8 @@ export const luminosityRows = [
   ['V', 'Main sequence'], ['VI', 'Subdwarfs'],
 ] as const
 const classPositions: Record<string, number> = { 'IA+': 0, IA: 1, IAB: 1.5, IB: 2, I: 1.5, II: 3, III: 4, IV: 5, V: 6, VI: 7 }
+const LUMINOSITY = '(Iab|Ia\\+?|Ib|III|II|IV|VI|V|I)'
+const MK_TYPE = new RegExp(`^([OBAFGKM])(\\d(?:\\.\\d+)?)[?:\\s-]*\\(?\\s*${LUMINOSITY}(?:[-/]${LUMINOSITY})?(?=$|[^IV])`, 'i')
 export interface MkPoint { spectralClass: string; subtype: number; luminosityClass: string; x: number; y: number }
 
 // MK is a classification from spectra, not a conversion from H–R coordinates.
@@ -15,12 +17,11 @@ export interface MkPoint { spectralClass: string; subtype: number; luminosityCla
 export function mkPoint(star: Pick<Star, 'type' | 'spectral_type'>): MkPoint | null {
   if (star.type !== 'star') return null
   if (/[+/-]\s*[OBAFGKM]\d/i.test(star.spectral_type ?? '')) return null
-  const luminosity = '(Iab|Ia\\+?|Ib|III|II|IV|VI|V|I)'
   // Am notation (e.g. A0mA1Va): place the star by its metallic-line type, as for Sirius A's usual A1V.
   const spectralType = star.spectral_type?.trim()
     .replace(/^k[OBAFGKM]\d(?:\.\d+)?h([OBAFGKM]\d(?:\.\d+)?)(?:m[OBAFGKM]\d(?:\.\d+)?)?/i, '$1')
     .replace(/^[OBAFGKM]\d(?:\.\d+)?m([OBAFGKM]\d(?:\.\d+)?)/i, '$1')
-  const spectral = spectralType?.replace(/^([OBAFGKM]\d(?:\.\d+)?)m(?=[IV])/i, '$1').match(new RegExp(`^([OBAFGKM])(\\d(?:\\.\\d+)?)[?:\\s-]*\\(?\\s*${luminosity}(?:[-/]${luminosity})?(?=$|[^IV])`, 'i'))
+  const spectral = spectralType?.replace(/^([OBAFGKM]\d(?:\.\d+)?)m(?=[IV])/i, '$1').match(MK_TYPE)
   if (!spectral) return null
   const spectralClass = spectral[1]!.toUpperCase()
   const subtype = Number(spectral[2])

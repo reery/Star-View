@@ -9,6 +9,7 @@ import gammaPanoramaUrl from './assets/wavelength/gamma.avif'
 import xRayPanoramaUrl from './assets/wavelength/x-ray.avif'
 import farInfraredPanoramaUrl from './assets/wavelength/far-infrared.avif'
 import radioPanoramaUrl from './assets/wavelength/radio.avif'
+import { smoothstep } from './math'
 import type { CutPanorama, PanoramaToCut } from './panorama.worker'
 import { wavelengthBandColor, type WavelengthBandId } from './wavelength-vision'
 import { startWorker } from './worker-scripts'
@@ -55,8 +56,7 @@ export const GALAXY_LABEL_PRIORITY_PC = Math.sqrt(GALAXY_FADE_PC[0] * GALAXY_FAD
 
 /** Smoothstep over the logarithm of distance, so each zoom step changes the fade alike. */
 export function distanceFade(distancePc: number, [start, end]: readonly [number, number]): number {
-  const t = Math.min(1, Math.max(0, Math.log(distancePc / start) / Math.log(end / start)))
-  return t * t * (3 - 2 * t)
+  return smoothstep(0, 1, Math.log(distancePc / start) / Math.log(end / start))
 }
 
 /** The panorama's brightness under magnification: past the telescope's 4× its stars swell faster than 1/zoom dims them. */
@@ -480,9 +480,9 @@ export function createMilkyWayLayer(
     updateFade(time) {
       if (!fading || !mesh.visible) return false
       fadeStarted ??= time
-      const progress = Math.min(1, (time - fadeStarted) / FADE_MS)
-      uniforms.opacity.value = progress * progress * (3 - 2 * progress)
-      fading = progress < 1
+      const elapsed = time - fadeStarted
+      uniforms.opacity.value = smoothstep(0, FADE_MS, elapsed)
+      fading = elapsed < FADE_MS
       return fading
     },
     dispose() {

@@ -9,8 +9,8 @@
     "components.adql": "060f2470f9a4f0aedbca9c9393a7e33e1b4e154328ab4af6bb8e4ade02d4e07b",
     "components.csv": "4e0c1bec3a3089dc6acc19a250b460c7a2876fcc0cfdf0b2595afe44f4166291",
     "extended.adql": "2239a8df4566339d49589c3a8ca6af06e08023ed30a941324a6dee148f0d438c",
-    "extended.csv": "c4057ed5c60357a6245e293189cf4b1a8e736f06b1964bdde841d7644b7b732c",
-    "preferred-names.json": "4602f067af7feb108d49e533124819e8163fcca8075e874d1ec2f0faca8108ed",
+    "extended.csv": "2c0f18126157e4d7db15bb60504252f1b9b2c9e11fe602dd1078f7a81abae9d7",
+    "preferred-names.json": "42a5d1f18893061993bfb267078d4972df1f6a397236f73d030330921b455642",
     "iau-names.csv": "ad39e5c1a6ec5d47f1da6f4595647ed2f5f663408d3d6500124ddf04cac188c9"
   },
   "iauSource": "https://iauarchive.eso.org/public/themes/naming_stars/",
@@ -185,6 +185,14 @@
         "extended.csv"
       ],
       "note": "Thirteen star clusters, from the exact SIMBAD identifiers (P3083) and catalog codes (P528) of their Wikidata items, because every SIMBAD host was unreachable. The main identifier is the P3083 value. Earlier rows are unchanged."
+    },
+    {
+      "retrieved": "2026-12-27",
+      "source": "https://www.wikidata.org/w/api.php",
+      "files": [
+        "extended.csv"
+      ],
+      "note": "Seven globular clusters, from the exact SIMBAD identifiers (P3083) and catalog codes (P528) of their Wikidata items, because every SIMBAD host was unreachable. The main identifier is the P3083 value. Earlier rows are unchanged."
     }
   ],
   "compactExpansion": {

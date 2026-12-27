@@ -32,7 +32,7 @@
       "reference": "Baumgardt & Vasiliev (2021), MNRAS 505, 5957; Vasiliev & Baumgardt (2021), MNRAS 505, 5978",
       "doi": "https://doi.org/10.1093/mnras/stab1474",
       "query": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/parameter.html and https://people.smp.uq.edu.au/HolgerBaumgardt/globular/orbits.html",
-      "selection": "Rows NGC 104, NGC 5139, NGC 6121, NGC 6205, NGC 6656, NGC 7078 and Ter 5, retrieved 2026-11-18. Center (Goldsbury et al. 2010; Lanzoni et al. 2010 for Ter 5), distance (Baumgardt & Vasiliev 2021), mass, core radius (Spitzer 1987 definition), projected half-light radius, 3D half-mass radius and tidal radius from parameter.html; radial velocity and Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) from orbits.html. Masses are written out from the page's ‘a ± b · 10^n’ notation. Vmag and e_Vmag, the integrated apparent V magnitude of Baumgardt, Sollima & Hilker (2020, https://doi.org/10.1017/pasa.2020.38), were added from parameter.html on 2026-12-26. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same two pages; the center of NGC 6402 is that of Shawl & White (1986)."
+      "selection": "Rows NGC 104, NGC 5139, NGC 6121, NGC 6205, NGC 6656, NGC 7078 and Ter 5, retrieved 2026-11-18. Center (Goldsbury et al. 2010; Lanzoni et al. 2010 for Ter 5), distance (Baumgardt & Vasiliev 2021), mass, core radius (Spitzer 1987 definition), projected half-light radius, 3D half-mass radius and tidal radius from parameter.html; radial velocity and Gaia EDR3 proper motion (Vasiliev & Baumgardt 2021) from orbits.html. Masses are written out from the page's ‘a ± b · 10^n’ notation. Vmag and e_Vmag, the integrated apparent V magnitude of Baumgardt, Sollima & Hilker (2020, https://doi.org/10.1017/pasa.2020.38), were added from parameter.html on 2026-12-26. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same two pages; the center of NGC 6402 is that of Shawl & White (1986). Rows NGC 6254, NGC 7099, NGC 6715, NGC 6838, NGC 6093, NGC 2419 and Pal 5 were added on 2026-12-27 from the same two pages, with the centers of NGC 2419 from Dalessandro et al. (2008) and of Pal 5 from Odenkirchen et al. (2002). Rperi_kpc, e_Rperi_kpc, Rapo_kpc and e_Rapo_kpc, the average perigalactic and apogalactic distances in the Irrgang et al. (2013, https://doi.org/10.1051/0004-6361/201220540) model of the Milky Way, were added from orbits.html for every row on the same day; all earlier values still matched the pages."
     },
     {
       "file": "harris-2010.tsv",
@@ -40,7 +40,7 @@
       "reference": "Harris (1996), AJ 112, 1487 (2010 edition)",
       "doi": "https://doi.org/10.1086/118116",
       "query": "https://physics.mcmaster.ca/~harris/mwgc.dat and mwgc.ref, retrieved 2026-12-26",
-      "selection": "Foreground reddening E(B-V), integrated V magnitude and absolute magnitude of the seven globular clusters. Only E(B-V) is adopted, for five clusters, with the error the bibliography states: 10 percent, at least 0.01 mag. V_t and M_V,t are kept for comparison; V_t agrees with Baumgardt et al. (2020) within 0.18 mag except for Terzan 5 (13.85 against 12.36), whose older value is superseded by star-by-star photometry. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26."
+      "selection": "Foreground reddening E(B-V), integrated V magnitude and absolute magnitude of the seven globular clusters. Only E(B-V) is adopted, for five clusters, with the error the bibliography states: 10 percent, at least 0.01 mag. V_t and M_V,t are kept for comparison; V_t agrees with Baumgardt et al. (2020) within 0.18 mag except for Terzan 5 (13.85 against 12.36), whose older value is superseded by star-by-star photometry. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26. Rows NGC 6254, NGC 7099, NGC 6715, NGC 6838, NGC 6093, NGC 2419 and Pal 5 were added on 2026-12-27."
     },
     {
       "file": null,
@@ -56,7 +56,7 @@
       "reference": "Carretta et al. (2009), A&A 508, 695",
       "doi": "https://doi.org/10.1051/0004-6361/200913003",
       "query": "arXiv:0910.0675v1 source, table ‘Compilation of cluster metallicities on the present scale’ (VizieR mirrors lacked J/A+A/508/695 on 2026-11-18)",
-      "selection": "Rows NGC104, NGC5139, NGC6121, NGC6205, NGC6656, NGC7078 and Ter5. Note 1: weighted average of UVES, GC97, KI03, Q39 and W′ metallicities; note 2: Harris (1996) value plus 0.025 dex. The Ter5 row (+0.16, note 2) blends the two main populations of Terzan 5 and is not adopted; Origlia et al. (2011) gives −0.25 (rms 0.07) for the dominant metal-poor population. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same table; the NGC6402 value (note 2, −1.39) is not adopted, as Johnson et al. (2019) measured 41 of its stars."
+      "selection": "Rows NGC104, NGC5139, NGC6121, NGC6205, NGC6656, NGC7078 and Ter5. Note 1: weighted average of UVES, GC97, KI03, Q39 and W′ metallicities; note 2: Harris (1996) value plus 0.025 dex. The Ter5 row (+0.16, note 2) blends the two main populations of Terzan 5 and is not adopted; Origlia et al. (2011) gives −0.25 (rms 0.07) for the dominant metal-poor population. Rows NGC 5272, NGC 5904, NGC 6218, NGC 6402, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same table; the NGC6402 value (note 2, −1.39) is not adopted, as Johnson et al. (2019) measured 41 of its stars. Rows NGC 6254, NGC 7099, NGC 6715, NGC 6838, NGC 6093, NGC 2419 and Pal 5 were added on 2026-12-27 from the same table; the NGC 2419 and Pal 5 values (note 2) are not adopted, as Mucciarelli et al. (2012) and Koch & Côté (2017) measured their stars directly."
     },
     {
       "file": "vandenberg-2013.tsv",
@@ -64,7 +64,7 @@
       "reference": "VandenBerg et al. (2013), ApJ 775, 134",
       "doi": "https://doi.org/10.1088/0004-637X/775/2/134",
       "query": "arXiv:1308.2257 source, table ‘Ages and Other Properties of the Globular Cluster Sample’",
-      "selection": "Rows 104 (47 Tuc), 6121 (M 4), 6205 (M 13), 6656 (M 22) and 7078 (M 15): [Fe/H], age, its error and method (V vertical, H horizontal, A average). NGC 5139 and Terzan 5 are not in the sample. Rows NGC 5272, NGC 5904, NGC 6218, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same table; NGC 6402 is not in the sample."
+      "selection": "Rows 104 (47 Tuc), 6121 (M 4), 6205 (M 13), 6656 (M 22) and 7078 (M 15): [Fe/H], age, its error and method (V vertical, H horizontal, A average). NGC 5139 and Terzan 5 are not in the sample. Rows NGC 5272, NGC 5904, NGC 6218, NGC 4590, NGC 6341, NGC 6171, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 were added on 2026-12-26 from the same table; NGC 6402 is not in the sample. Rows NGC 6254, NGC 7099, NGC 6715 and NGC 6838 were added on 2026-12-27 from the same table; NGC 6093, NGC 2419 and Pal 5 are not in the sample."
     },
     {
       "file": null,
@@ -97,6 +97,14 @@
       "doi": "https://doi.org/10.1093/mnras/stz587",
       "query": "arXiv:astro-ph/0503655 (table of mean velocities), arXiv:astro-ph/0603394, arXiv:1903.01951 and arXiv:2201.02160",
       "selection": "Jewel Box: mean radial velocity −20 km/s, dispersion 5 km/s, of 56 stars (Evans et al. 2005); age 14 ± 2 Myr (Bonatto et al. 2006). Messier 14: mean [Fe/H] −1.13, dispersion 0.05 dex, of 41 red giants (Johnson et al. 2019); age about 12.5 Gyr from the 12.0, 12.5 and 13.0 Gyr isochrones compared with its color–magnitude diagram, whose half-range is given as the error (Arellano Ferro et al. 2022)."
+    },
+    {
+      "file": null,
+      "catalog": "Literature values in scripts/author-star-clusters.py",
+      "reference": "Dotter et al. (2010), ApJ 708, 698; Dotter, Sarajedini & Anderson (2011), ApJ 738, 74; Mucciarelli et al. (2012), MNRAS 426, 2889; Koch & Côté (2017), A&A 601, A41",
+      "doi": "https://doi.org/10.1088/0004-637X/708/1/698",
+      "query": "arXiv:0911.2469 (table ‘Results from Isochrone Fitting’), arXiv:1106.4307 (isochrone-fit table), arXiv:1208.0195 (Sect. 4) and arXiv:1703.02972 (abstract)",
+      "selection": "Messier 80: age 13.50 ± 1.00 Gyr; NGC 2419: age 13.00 ± 1.00 Gyr (Dotter et al. 2010). Palomar 5: age 12.0 ± 1.0 Gyr (Dotter et al. 2011). Xu et al. (2020, https://doi.org/10.3847/1538-3881/abc829) give 11.508 ± 0.027 Gyr with a statistical error only and [Fe/H] = −1.80, far below the spectroscopic values, so it is not adopted. NGC 2419: mean [Fe/H] −2.09 ± 0.02 of 49 giants (Mucciarelli et al. 2012). Palomar 5: [Fe/H] −1.56 ± 0.02 ± 0.06 (Koch & Côté 2017)."
     }
   ]
 }

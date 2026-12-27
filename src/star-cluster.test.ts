@@ -21,7 +21,7 @@ describe('star-cluster overlay', () => {
     expect(clusters.map(({ id, type }) => [id, type])).toEqual([
       ...['hyades', 'pleiades', 'beehive-cluster', 'ngc-869', 'ngc-884', 'messier-67', 'ngc-3532', 'jewel-box', 'trumpler-14'].map((id) => [id, 'open_cluster']),
       ...['omega-centauri', '47-tucanae', 'messier-4', 'messier-13', 'messier-22', 'messier-15', 'terzan-5', 'messier-3', 'messier-5', 'messier-12',
-        'messier-14', 'messier-68', 'messier-92', 'messier-107', 'ngc-2808', 'ngc-3201', 'ngc-4833', 'ngc-6397', 'ngc-6752'].map((id) => [id, 'globular_cluster']),
+        'messier-14', 'messier-68', 'messier-92', 'messier-107', 'ngc-2808', 'ngc-3201', 'ngc-4833', 'ngc-6397', 'ngc-6752', 'messier-10', 'messier-30', 'messier-54', 'messier-71', 'messier-80', 'ngc-2419', 'palomar-5'].map((id) => [id, 'globular_cluster']),
       ...['westerlund-1', 'westerlund-2', 'ngc-3603', 'arches-cluster', 'quintuplet-cluster', 'r136', 'rsgc-1', 'stephenson-2', 'rsgc-3']
         .map((id) => [id, 'super_star_cluster']),
     ])
@@ -71,7 +71,8 @@ describe('star-cluster overlay', () => {
       ['messier-22', 5.06, -8.59], ['messier-15', 6.28, -9.18], ['terzan-5', 12.36, -9.12],
       ['messier-3', 6.39, -8.68], ['messier-5', 5.95, -8.51], ['messier-12', 7.09, -7.04], ['messier-14', 7.87, -8.79], ['messier-68', 7.99, -7.25],
       ['messier-92', 6.51, -8.2], ['messier-107', 8.28, -6.5], ['ngc-2808', 6.13, -9.56], ['ngc-3201', 6.77, -7.35], ['ngc-4833', 7.19, -7.86],
-      ['ngc-6397', 5.45, -7.08], ['ngc-6752', 5.35, -7.85],
+      ['ngc-6397', 5.45, -7.08], ['ngc-6752', 5.35, -7.85], ['messier-10', 6.61, -7.78], ['messier-30', 7.37, -7.36], ['messier-54', 7.57, -9.99],
+      ['messier-71', 7.16, -6.63], ['messier-80', 7.43, -8.2], ['ngc-2419', 10.56, -9.42], ['palomar-5', 11.86, -4.94],
     ])
   })
 
@@ -107,7 +108,7 @@ describe('star-cluster overlay', () => {
     expect(clusters.filter(({ cluster: details }) => !details!.notable_members.length).map(({ id }) => id))
       .toEqual(['ngc-869', 'messier-67', 'trumpler-14', 'omega-centauri', '47-tucanae', 'messier-13', 'messier-22',
         'messier-3', 'messier-5', 'messier-12', 'messier-14', 'messier-68', 'messier-92', 'messier-107', 'ngc-2808', 'ngc-3201', 'ngc-4833',
-        'ngc-6397', 'ngc-6752', 'westerlund-2', 'ngc-3603', 'arches-cluster', 'rsgc-1', 'rsgc-3'])
+        'ngc-6397', 'ngc-6752', 'messier-10', 'messier-30', 'messier-54', 'messier-71', 'messier-80', 'ngc-2419', 'palomar-5', 'westerlund-2', 'ngc-3603', 'arches-cluster', 'rsgc-1', 'rsgc-3'])
     for (const { cluster: details } of clusters) {
       for (const member of details!.notable_members) expect(catalogs[member.catalog]?.has(member.id), member.id).toBe(true)
     }

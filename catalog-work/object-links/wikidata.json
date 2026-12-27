@@ -15684,6 +15684,22 @@
  {
   "parent": "Q321",
   "parentArticle": "Milky Way",
+  "item": "Q11267",
+  "parentClass": "Q1519541",
+  "article": "Messier 10",
+  "sim": "M 10"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q11267",
+  "parentClass": "Q2490",
+  "article": "Messier 10",
+  "sim": "M 10"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
   "item": "Q4755",
   "parentClass": "Q1519541",
   "article": "Messier 107",
@@ -15796,6 +15812,22 @@
  {
   "parent": "Q321",
   "parentArticle": "Milky Way",
+  "item": "Q13653",
+  "parentClass": "Q1519541",
+  "article": "Messier 30",
+  "sim": "M 30"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q13653",
+  "parentClass": "Q2490",
+  "article": "Messier 30",
+  "sim": "M 30"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
   "item": "Q11212",
   "parentClass": "Q1519541",
   "article": "Messier 4",
@@ -15828,6 +15860,30 @@
  {
   "parent": "Q321",
   "parentArticle": "Milky Way",
+  "item": "Q13962",
+  "parentClass": "Q1519541",
+  "article": "Messier 54",
+  "sim": "M 54"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q13962",
+  "parentClass": "Q2490",
+  "article": "Messier 54",
+  "sim": "M 54"
+ },
+ {
+  "parent": "Q32885",
+  "parentArticle": "Sagittarius Dwarf Spheroidal Galaxy",
+  "item": "Q13962",
+  "parentClass": "Q190438",
+  "article": "Messier 54",
+  "sim": "M 54"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
   "item": "Q13997",
   "parentClass": "Q1519541",
   "article": "Messier 67",
@@ -15856,6 +15912,22 @@
   "parentClass": "Q2490",
   "article": "Messier 68",
   "sim": "M 68"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q14006",
+  "parentClass": "Q1519541",
+  "article": "Messier 71",
+  "sim": "M 71"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q14006",
+  "parentClass": "Q2490",
+  "article": "Messier 71",
+  "sim": "M 71"
  },
  {
   "parent": "Q16742",
@@ -15880,6 +15952,22 @@
   "parentClass": "Q2490",
   "article": "Messier 78",
   "sim": "M 78"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q14021",
+  "parentClass": "Q1519541",
+  "article": "Messier 80",
+  "sim": "M 80"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q14021",
+  "parentClass": "Q2490",
+  "article": "Messier 80",
+  "sim": "M 80"
  },
  {
   "parent": "Q321",
@@ -16276,6 +16364,22 @@
   "item": "Q226134",
   "article": "NGC 2264",
   "sim": "NGC 2264"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q744991",
+  "parentClass": "Q1519541",
+  "article": "NGC 2419",
+  "sim": "NGC 2419"
+ },
+ {
+  "parent": "Q321",
+  "parentArticle": "Milky Way",
+  "item": "Q744991",
+  "parentClass": "Q2490",
+  "article": "NGC 2419",
+  "sim": "NGC 2419"
  },
  {
   "item": "Q536591",
@@ -17478,6 +17582,11 @@
   "item": "Q6786563",
   "article": "PW Telescopii",
   "sim": "V* PW Tel"
+ },
+ {
+  "item": "Q934933",
+  "article": "Palomar 5",
+  "sim": "Cl Pal 5"
  },
  {
   "parent": "Q10460",

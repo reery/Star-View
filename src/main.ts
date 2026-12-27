@@ -1,8 +1,7 @@
-import { SaveCheck } from 'lucide'
 import type { Quaternion } from 'three'
 import { clearLoadRecovery, createLoadError, loadWithRecovery } from './load-recovery'
 import { STREAM_EASING, STREAM_MS, streamWhenLoaded } from './content-stream'
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, Expand, Search, Copy, Settings2, Shapes, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Atom, BookOpen, Box, Cake, ChartColumn, Clapperboard, ChartScatter, ChevronUp, FunnelX, ChevronsDownUp, ChevronsLeftRight, ChevronsRight, ChevronsRightLeft, ChevronsUpDown, CircleDashed, CircleDot, CircleHelp, Clock, Compass, Cone, Crosshair, Diameter, Earth, Ellipsis, Eye, Filter, Focus, Galaxy, Gauge, Globe, GraduationCap, Grid2X2, Lightbulb, List, ListChecks, ListFilter, Lock, Minus, Moon, MoveUpRight, Pin, Radio, Orbit, Paintbrush, Palette, PencilRuler, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Pause, Play, Plus, Radius, Rotate3d, RotateCcw, Ruler, RotateCw, Save, SaveCheck, Info, Expand, Search, Copy, Settings2, Shapes, Sparkle, Sparkles, Sun, Telescope, Thermometer, Trophy, Weight, X, ArrowDown, ArrowUp, ChevronDown, LogIn, LogOut, Rocket, Trash2, createElement, type IconNode } from 'lucide'
 import { ObserverOriginIcon, OriginIcon } from './origin-icon'
 import { ConstellationIcon } from './constellation-icon'
 import { createSpaceship, createSpaceshipGizmo, SPACESHIP_KEYS, SPACESHIP_LABELS, SPACESHIP_SPEEDS_LY_PER_S, type Spaceship, type SpaceshipBrightness, type SpaceshipKey, type SpaceshipLabels, type SpaceshipTelemetry } from './spaceship'
@@ -31,6 +30,7 @@ import { targetRenderFps } from './render-scheduling'
 import { renderSelectedStarPreview } from './selected-star-preview'
 import { COMPARISON_DETAIL_TOGGLES, initializeStarComparison } from './star-comparison'
 import { radialVelocitySource, specValues, type SpecValue } from './spec-values'
+import { clusterOrbit } from './galactic-orbit'
 import { GALACTIC_CENTER_ID, GALACTIC_CENTER_SYSTEM_ID } from './galactic-center-layer'
 import { starInfoAvailable } from './star-info-availability'
 import { hdTrialFailed } from './hd-guard'
@@ -309,6 +309,7 @@ type DetailCardName = keyof typeof detailCardClosers
 const detailCardNames = Object.keys(detailCardClosers) as DetailCardName[]
 const lockedDetailCards = new Set<DetailCardName>()
 icon('magnitude-absolute-icon', Sun)
+for (const id of ['magnitude-extended-note-icon', 'magnitude-system-note-icon']) icon(id, Info)
 icon('magnitude-apparent-icon', Eye)
 icon('constellation-magnify-icon', Search)
 icon('constellation-grid-icon', Globe)
@@ -1064,7 +1065,7 @@ async function openStarBuilder(): Promise<void> {
   const module = await loadTool('builder', 'Star builder', () => import('./star-builder'), openStarBuilder)
   if (!module || starBuilder) return
   starBuilder = module.initializeStarBuilder(element(toolBodies.builder), events.signal, {
-    selected: () => selectedId === null ? undefined : starById(selectedId),
+    selected: () => starById(selectedId),
     catalog: () => stars,
     openGraph: () => openGlossaryTool('graph:hr-diagram'),
   })
@@ -1087,7 +1088,7 @@ async function loadTelescopeTool(): Promise<void> {
   const module = await loadTool('telescope', 'the telescope tool', () => import('./telescope-tool'), loadTelescopeTool)
   if (!module || telescopeTool) return
   telescopeTool = module.initializeTelescopeTool(element(toolBodies.telescope), events.signal, {
-    selectedObject: () => selectedId === null ? undefined : starById(selectedId),
+    selectedObject: () => starById(selectedId),
     // The landmark catalogs cover the whole sky; the map's own stars add the neighborhood it shows.
     skyStars: () => telescopeStars ??= Promise.all(catalogs.filter(({ manifest }) => ADDITIVE_CATALOG_IDS.includes(manifest.id)).map((catalog) => catalog.load()))
       .then((loaded) => [stars, ...loaded].reduce((merged, catalog) => mergeCatalogStars(merged, catalog)),
@@ -1256,7 +1257,7 @@ async function showConstellationFromEarth(name: string, beside: boolean): Promis
   if (beside) showConstellationBesideObserver(name)
   if (!observerConstellationsVisible) {
     observerConstellationsVisible = true
-    try { localStorage.setItem('star-view-observer-constellations', 'true') } catch {}
+    storeLayout('observer-constellations', 'true')
     applyObserverConstellations()
   }
   if (!observerView || observerViewAnchorId !== 'sun') setObserverViewAnchor('sun')
@@ -1331,7 +1332,7 @@ async function loadTopListsPanel(): Promise<void> {
       const hip = object.designation === null ? null : hipNumber(object.designation)
       return !!star && hip !== null && objectHipNumbers(star).includes(hip)
     },
-    onFilter: (objects) => { void setTopListFilter(objects) },
+    onFilter: (hide, ring) => { void setTopListFilter(hide, ring) },
     onShow: (id, title) => showExplorePage('top-lists', explorePath('lists', id), title) }))
   topLists.open(pendingTopList ?? (routedExplorePage?.kind === 'lists' ? routedExplorePage.id : undefined))
   pendingTopList = undefined
@@ -1398,13 +1399,13 @@ function loadedTopListStar(object: Pick<import('./top-lists').TopListObject, 'id
   return starById(object.id) ?? (hip === null ? undefined : stars.find((star) => objectHipNumbers(star).includes(hip)))
 }
 
-/** Limits the map and the Objects list to a top list's objects, circles them or both, adding those the loaded catalogs leave out. */
-async function setTopListFilter(filter: { objects: readonly import('./top-lists').TopListObject[]; hide: boolean; ring: boolean } | null): Promise<void> {
+/** Limits the map and the Objects list to the `hide` objects of a top list and circles the `ring` ones, unless empty, adding those the loaded catalogs leave out. */
+async function setTopListFilter(hide: readonly import('./top-lists').TopListObject[], ring: typeof hide): Promise<void> {
   const request = ++topListFilterRequest
-  const ids = new Set<string>(), added = new Map<string, Star[]>()
-  const missing = (filter?.objects ?? []).filter((object) => {
+  const ids = new Map<typeof hide[number], string>(), added = new Map<string, Star[]>()
+  const missing = [...new Set([...hide, ...ring])].filter((object) => {
     const loaded = loadedTopListStar(object)
-    if (loaded) ids.add(loaded.id)
+    if (loaded) ids.set(object, loaded.id)
     // An object this filter added earlier stays added.
     const kept = loaded && topListSystems.get(loaded.id)
     if (kept) added.set(loaded.id, kept)
@@ -1415,7 +1416,7 @@ async function setTopListFilter(filter: { objects: readonly import('./top-lists'
     for (const object of missing.filter((candidate) => candidate.catalog === catalog)) {
       const record = records.get(object.id)
       if (!record) continue
-      ids.add(record.id)
+      ids.set(object, record.id)
       added.set(record.id, completeCompanionRecords([record], records))
     }
   }))
@@ -1425,9 +1426,13 @@ async function setTopListFilter(filter: { objects: readonly import('./top-lists'
   for (const [id, system] of topListSystems) if (!added.has(id) && systemInUse(system)) constellationSelectedSystems.set(id, system)
   topListSystems.clear()
   for (const [id, system] of added) topListSystems.set(id, system)
-  const listed = (star: Star) => ids.has(star.id)
-  topListFilter = filter?.hide ? listed : null
-  topListRings = filter?.ring ? listed : null
+  const listed = (objects: typeof hide) => {
+    if (!objects.length) return null
+    const listedIds = new Set(objects.map((object) => ids.get(object)))
+    return (star: Star) => listedIds.has(star.id)
+  }
+  topListFilter = listed(hide)
+  topListRings = listed(ring)
   if (reload) await switchCatalog(activeCatalogId, true)
   if (request !== topListFilterRequest) return
   viewer?.setObjectPredicate(mapObjectPredicate())
@@ -1579,7 +1584,7 @@ function closeMetallicityCard(restoreFocus = false): void {
   if (card.hidden) return
   card.hidden = true
   element('metallicity-toggle').setAttribute('aria-expanded', 'false')
-  if (restoreFocus) element('metallicity-toggle').focus()
+  if (restoreFocus) specToggle('metallicity').focus()
 }
 
 function closeRadiusCard(restoreFocus = false): void {
@@ -1615,13 +1620,19 @@ function closeLuminosityCard(restoreFocus = false): void {
   if (restoreFocus) element('luminosity-toggle').focus()
 }
 
+/** The Specs button that opens a card: star clusters and galaxies have rows of their own. */
+function specToggle(metric: 'magnitude' | 'metallicity'): HTMLButtonElement {
+  const star = starById(selectedId)
+  return element(`${star?.cluster ? 'cluster-' : star?.galaxy ? 'galaxy-' : ''}${metric}-toggle`)
+}
+
 function closeMagnitudeCard(restoreFocus = false): void {
   magnitudeRenderRequest++
   const card = element('magnitude-card')
   if (card.hidden) return
   card.hidden = true
   element('magnitude-toggle').setAttribute('aria-expanded', 'false')
-  if (restoreFocus) element('magnitude-toggle').focus()
+  if (restoreFocus) specToggle('magnitude').focus()
 }
 
 let constellationMagnified = false
@@ -1787,7 +1798,7 @@ function toggleSpectralCard(): void {
     closeSpectralCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !hrCardAvailable(star)) return
   closeOtherDetailCards('spectral')
   element('spectral-card').hidden = false
@@ -2002,7 +2013,7 @@ async function toggleTemperatureCard(): Promise<void> {
     closeTemperatureCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !temperatureCardAvailable(star)) return
   closeOtherDetailCards('temperature')
   element('temperature-card').hidden = false
@@ -2012,7 +2023,7 @@ async function toggleTemperatureCard(): Promise<void> {
     if (!result) return
     temperatureCardModule = result.value
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('temperature-card').hidden) return
   renderTemperatureCard(current)
   element('temperature-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
@@ -2037,7 +2048,7 @@ async function renderMagnitudeCard(star: Star): Promise<void> {
   if (request !== magnitudeRenderRequest || element('magnitude-card').hidden || selectedId !== star.id) return
   if (!magnitudeVisibilityInitialized) {
     initializeMagnitudeControls(element('magnitude-card'), () => {
-      const current = stars.find((candidate) => candidate.id === selectedId)
+      const current = starById(selectedId)
       if (current && !element('magnitude-card').hidden) void renderMagnitudeCard(current)
     }, events.signal)
     magnitudeVisibilityInitialized = true
@@ -2048,7 +2059,7 @@ async function renderMagnitudeCard(star: Star): Promise<void> {
 }
 
 /** Opens the card on the toggle's band; a band row switches an open card to its band, and closes it when already shown. */
-function toggleMagnitudeCard(toggle = element<HTMLButtonElement>('magnitude-toggle')): void {
+function toggleMagnitudeCard(toggle = specToggle('magnitude')): void {
   if (toggle.disabled) return
   const card = element('magnitude-card')
   const band = toggle.dataset.magnitudeBand ?? 'V'
@@ -2057,7 +2068,7 @@ function toggleMagnitudeCard(toggle = element<HTMLButtonElement>('magnitude-togg
     toggle.focus()
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star) return
   card.dataset.magnitudeBand = band
   if (!card.hidden) {
@@ -2078,7 +2089,7 @@ async function toggleLuminosityCard(): Promise<void> {
     closeLuminosityCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !luminosityCardAvailable(star) || element<HTMLButtonElement>('luminosity-toggle').disabled) return
   closeOtherDetailCards('luminosity')
   element('luminosity-card').hidden = false
@@ -2088,7 +2099,7 @@ async function toggleLuminosityCard(): Promise<void> {
     if (!result) return
     luminosityCardModule = result.value
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('luminosity-card').hidden) return
   renderLuminosityCard(current)
   element('luminosity-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
@@ -2110,7 +2121,7 @@ async function toggleMassCard(): Promise<void> {
     closeMassCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || !massCardAvailable(star) || element<HTMLButtonElement>('mass-toggle').disabled) return
   closeOtherDetailCards('mass')
   element('mass-card').hidden = false
@@ -2120,7 +2131,7 @@ async function toggleMassCard(): Promise<void> {
     if (!result) return
     massCardModule = result.value
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('mass-card').hidden) return
   renderMassCard(current)
   element('mass-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
@@ -2189,7 +2200,7 @@ function renderDistanceCard(star: Star): void {
 
 function refreshDistanceCard(): void {
   if (element('distance-card').hidden) return
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (star) renderDistanceCard(star)
 }
 
@@ -2198,7 +2209,7 @@ async function toggleDistanceCard(): Promise<void> {
     closeDistanceCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star) return
   closeOtherDetailCards('distance')
   element('distance-card').hidden = false
@@ -2208,7 +2219,7 @@ async function toggleDistanceCard(): Promise<void> {
     if (!result) return
     distanceCardModule = result.value
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('distance-card').hidden) return
   renderDistanceCard(current)
   element('distance-close').focus({ preventScroll: true })
@@ -2279,7 +2290,7 @@ async function toggleRadiusCard(): Promise<void> {
     closeRadiusCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (!star || element('radius-toggle').closest<HTMLElement>('.stellar-property')!.hidden) return
   closeOtherDetailCards('radius')
   element('radius-card').hidden = false
@@ -2291,24 +2302,30 @@ async function toggleRadiusCard(): Promise<void> {
     const [comparison, card] = result.value
     radiusModules = { comparison, card }
   }
-  const current = stars.find((candidate) => candidate.id === selectedId)
+  const current = starById(selectedId)
   if (!current || element('radius-card').hidden) return
   renderRadiusCard(current)
   element('radius-close').focus({ preventScroll: true })
 }
 
+/** A star's metallicity, or the mean [Fe/H] of a cluster's or galaxy's stars. */
+const cardMetallicity = (star: Star): number | null => star.cluster ? star.cluster.metallicity_fe_h
+  : star.galaxy ? star.galaxy.population?.feh ?? null : catalogMeasurement(star, 'metallicity_dex')
+
 function renderMetallicityCard(star: Star): void {
   const other = starComparison.other
   const source = catalogSourceFor(star, 'metallicity_dex')
-  const value = catalogMeasurement(star, 'metallicity_dex')
-  const kind = source?.record.metallicity_kind ?? star.metallicity_kind
+  const value = cardMetallicity(star)
+  const extended = Boolean(star.cluster || star.galaxy)
+  const kind = extended ? '[Fe/H]' : source?.record.metallicity_kind ?? star.metallicity_kind
   const iron = kind === '[Fe/H]'
   const ratioName = iron ? 'iron-to-hydrogen' : 'metal-to-hydrogen'
   const otherSource = other ? catalogSourceFor(other, 'metallicity_dex') : undefined
   const otherValue = other ? catalogMeasurement(other, 'metallicity_dex') : null
   const otherKind = other ? otherSource?.record.metallicity_kind ?? other.metallicity_kind : undefined
   text('metallicity-heading-term', `Metallicity ${other && kind !== otherKind ? '' : kind ?? ''}${source ? ' · system' : ''}`.trim())
-  const limit = 2
+  // The oldest clusters and faintest galaxies lie beyond a hundredth of the Sun's iron.
+  const limit = extended && value !== null && Math.abs(value) > 2 ? 3 : 2
   const outsideScale = value !== null && Math.abs(value) > limit
   const scalePosition = (dex: number | null) => dex === null ? 50 : Math.max(0, Math.min(100, (dex + limit) / (2 * limit) * 100))
   const labelOffset = (percent: number) => percent < 35 ? '0%' : percent > 65 ? '-100%' : '-50%'
@@ -2325,11 +2342,11 @@ function renderMetallicityCard(star: Star): void {
   }).replace('K', 'k')}%`
   const solarPercent = value === null ? null : 10 ** value * 100
   const percentageLabel = solarPercent === null ? '' : `${formatPercent(solarPercent)} of Sun`
-  scale.setAttribute('aria-label', `${star.name}${source ? ', unresolved system measurement' : ''}: ${quantity(value, 'dex')}${value === null ? '' : `, ${percentageLabel}`}. Scale −2 to +2 dex: 1%, 10%, 100%, 10 times and 100 times the Sun’s ${ratioName} ratio.${outsideScale ? ' Value is outside the scale; marker shown at the nearest edge.' : ''}`)
+  scale.setAttribute('aria-label', `${star.name}${source ? ', unresolved system measurement' : ''}: ${quantity(value, 'dex')}${value === null ? '' : `, ${percentageLabel}`}. Scale −${limit} to +${limit} dex: ${limit === 3 ? '0.1%, ' : ''}1%, 10%, 100%, 10 times${limit === 3 ? ', 100 times and 1000 times' : ' and 100 times'} the Sun’s ${ratioName} ratio.${outsideScale ? ' Value is outside the scale; marker shown at the nearest edge.' : ''}`)
   const ticks = [
-    { dex: -2, ratio: '1%' }, { dex: -1, ratio: '10%' }, { dex: 0, ratio: '100%' },
+    { dex: -3, ratio: '0.1%' }, { dex: 3, ratio: '1000x' }, { dex: -2, ratio: '1%' }, { dex: -1, ratio: '10%' }, { dex: 0, ratio: '100%' },
     { dex: 1, ratio: '10x' }, { dex: 2, ratio: '100x' },
-  ].map(({ dex, ratio }) => {
+  ].filter(({ dex }) => Math.abs(dex) <= limit).map(({ dex, ratio }) => {
     const tick = document.createElement('span')
     tick.className = 'metallicity-tick'
     if (dex === 0) tick.classList.add('metallicity-tick-sun')
@@ -2378,8 +2395,8 @@ function renderMetallicityCard(star: Star): void {
     description = iron
       ? '[Fe/H] measures iron relative to hydrogen; it does not measure the total abundance of all metals.'
       : '[M/H] measures overall metals relative to hydrogen; it is not an iron-specific [Fe/H] measurement.'
-    description += source ? ` Unresolved system value; ${star.name}’s individual metallicity is unavailable. ${source.scope}` : ` ${metallicityContext(star)}`
-    if (outsideScale) description += ' Its value is beyond the displayed −2 to +2 dex range; the marker sits at the nearest edge.'
+    description += source ? ` Unresolved system value; ${star.name}’s individual metallicity is unavailable. ${source.scope}` : `${extended ? ` The value is a mean over the ${star.cluster ? 'cluster' : 'galaxy'}’s stars.` : ''} ${metallicityContext(star, value)}`
+    if (outsideScale) description += ` Its value is beyond the displayed −${limit} to +${limit} dex range; the marker sits at the nearest edge.`
   }
   text('metallicity-description', `${description}${comparisonNote}`)
   syncObjectTypeLayout()
@@ -2391,9 +2408,7 @@ function companionMass(solar: number): string {
   return solar >= 0.1 * JUPITER_MASS_SOLAR ? quantity(solar / JUPITER_MASS_SOLAR, 'M♃', 2) : quantity(solar / EARTH_MASS_SOLAR, 'M⊕', 3)
 }
 
-function metallicityContext(star: Star): string {
-  const value = star.metallicity_dex
-  if (value === null) return ''
+function metallicityContext(star: Star, value: number): string {
   // Population trends, not individual age estimates: https://arxiv.org/abs/1401.4437
   if (value <= -1) return 'This metal-poor composition is often found in older stellar populations formed from less enriched gas.'
   if (value < -0.3) return 'This subsolar composition can reflect formation from less enriched gas.'
@@ -2403,18 +2418,18 @@ function metallicityContext(star: Star): string {
     }
     return 'This slightly subsolar composition lies within the range found among Milky Way disk stars.'
   }
-  if (value === 0) return `Each increase of 1 dex represents ten times the ${star.metallicity_kind === '[Fe/H]' ? 'iron' : 'metal'}-to-hydrogen ratio.`
+  if (value === 0) return `Each increase of 1 dex represents ten times the ${star.metallicity_kind === '[Fe/H]' || star.cluster || star.galaxy ? 'iron' : 'metal'}-to-hydrogen ratio.`
   return 'This metal-rich composition can reflect formation from gas enriched by earlier generations of stars.'
 }
 
 function toggleMetallicityCard(): void {
-  if (element<HTMLButtonElement>('metallicity-toggle').disabled) return
+  if (specToggle('metallicity').disabled) return
   if (!element('metallicity-card').hidden) {
     closeMetallicityCard(true)
     return
   }
-  const star = stars.find((candidate) => candidate.id === selectedId)
-  if (!star || element('metallicity-toggle').closest<HTMLElement>('.stellar-property')!.hidden) return
+  const star = starById(selectedId)
+  if (!star) return
   closeOtherDetailCards('metallicity')
   element('metallicity-card').hidden = false
   element('metallicity-toggle').setAttribute('aria-expanded', 'true')
@@ -2621,7 +2636,7 @@ function togglePanelLock(name: typeof lockablePanelNames[number]): void {
     button.setAttribute('aria-pressed', String(locked))
     syncViewCenterInset()
   })
-  if (name === 'observer') try { localStorage.setItem('star-view-observer-locked', String(locked)) } catch {}
+  if (name === 'observer') storeLayout('observer-locked', String(locked))
 }
 
 function sceneStatus(message: string | null, loading = false): void {
@@ -2778,7 +2793,7 @@ function visibilityBaseName(): string {
   if (demoShipView) return 'Demo ship'
   if (spaceship?.piloting && spaceshipVisibility) return 'Spaceship'
   if (observerId === NOWHERE.id) return '-'
-  return stars.find((candidate) => candidate.id === observerId)?.name ?? 'Sun'
+  return starById(observerId)?.name ?? 'Sun'
 }
 
 function stepDemo(time: number): void {
@@ -3154,6 +3169,7 @@ function renderSelection(): void {
   const sun = starById('sun')!
   const reference = starById(referenceId) ?? sun
   const star = starById(selectedId)
+  if (orbitClusterId !== null && orbitClusterId !== star?.id) showClusterOrbit(null)
   if (star) orientationGlobe.setObject(starDisplayColor(star, starColorMode).getStyle(), star.type === 'black_hole')
   const magnitudeCard = element('magnitude-card')
   if (magnitudeCard.dataset.objectId !== (star?.id ?? '')) {
@@ -3337,7 +3353,11 @@ function renderSelection(): void {
   element<HTMLButtonElement>('metallicity-toggle').disabled = catalogMeasurement(star, 'metallicity_dex') === null || stellarPropertiesHidden
   specTooltip('metallicity', specs.metallicity!, stellarPropertiesHidden)
   element('metallicity-toggle').setAttribute('aria-label', `Explain metallicity of ${star.name}`)
-  if (element<HTMLButtonElement>('metallicity-toggle').disabled) closeMetallicityCard()
+  for (const kind of ['cluster', 'galaxy']) {
+    element<HTMLButtonElement>(`${kind}-metallicity-toggle`).disabled = cardMetallicity(star) === null
+    element(`${kind}-metallicity-toggle`).setAttribute('aria-label', `Explain metallicity of ${star.name}`)
+  }
+  if (specToggle('metallicity').disabled) closeMetallicityCard()
   else if (!element('metallicity-card').hidden) renderMetallicityCard(star)
   if (!compact || !pulsarDiagramAvailable(star)) closePulsarCard()
   else if (!element('pulsar-card').hidden) void renderPulsarCard(star)
@@ -3501,7 +3521,7 @@ function renderSelection(): void {
     source.href = bubble.source_url
   }
   if (galaxy) renderGalaxyProperties(galaxy)
-  if (cluster) renderStarClusterProperties(cluster)
+  if (cluster) renderStarClusterProperties(star, cluster)
   // Sagittarius A* sits at the Milky Way's center; selecting it loads the compact objects when they are filtered out.
   const centralBlackHole = star.id === 'milky-way' ? reviewedCompactSystems.find((system) => system.id === GALACTIC_CENTER_SYSTEM_ID)?.name : undefined
   element('galaxy-black-hole-row').hidden = !centralBlackHole
@@ -3529,7 +3549,11 @@ function renderSelection(): void {
   bandValueToggle.setAttribute('aria-label', mapMagnitudeBand ? `Explore ${mapMagnitudeBand} magnitude of ${star.name}` : '')
   element<HTMLButtonElement>('magnitude-toggle').disabled = !magnitudeCardAvailable(star) || stellarPropertiesHidden
   element('magnitude-toggle').setAttribute('aria-label', `Explore absolute and apparent magnitude of ${star.name}`)
-  if (element<HTMLButtonElement>('magnitude-toggle').disabled && bandValueToggle.disabled) closeMagnitudeCard()
+  for (const kind of ['cluster', 'galaxy']) {
+    element<HTMLButtonElement>(`${kind}-magnitude-toggle`).disabled = !magnitudeCardAvailable(star)
+    element(`${kind}-magnitude-toggle`).setAttribute('aria-label', `Explore absolute and apparent magnitude of ${star.name}`)
+  }
+  if (specToggle('magnitude').disabled && bandValueToggle.disabled) closeMagnitudeCard()
   else if (!element('magnitude-card').hidden) renderMagnitudeCard(star)
   const designations = objectDesignations(star).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
   element('designations-row').hidden = designations.length === 0
@@ -3575,8 +3599,13 @@ function renderGalaxyProperties(galaxy: GalaxyDetails): void {
     element(`galaxy-${id}`).title = source ?? ''
   }
   const apparent = galaxy.apparent_v
-  property('apparent', apparent && measurement(apparent.value, apparent.error, 'mag', 2), apparent?.source.label)
-  property('absolute', population && measurement(population.absolute_v, population.error_v, 'mag', 2), population?.source.label)
+  element('galaxy-magnitude-row').hidden = !apparent && !population
+  for (const [id, value, source] of [['apparent', apparent && measurement(apparent.value, apparent.error, 'mag', 2), apparent?.source],
+    ['absolute', population && measurement(population.absolute_v, population.error_v, 'mag', 2), population?.source]] as const) {
+    element(`galaxy-${id}-label`).hidden = element(`galaxy-${id}`).hidden = !value
+    text(`galaxy-${id}`, value ?? '')
+    element(`galaxy-${id}`).title = source?.label ?? ''
+  }
   property('hi', population?.hi_mass_solar ? `${scientificPlanetValue(population.hi_mass_solar, 3)} M☉` : undefined, population?.source.label)
   property('iron', population?.feh !== undefined ? measurement(population.feh, population.feh_error ?? null, 'dex', 2) : undefined, population?.source.label)
   const half = shape?.half_light_radius_pc ?? population?.half_light_radius_pc
@@ -3658,7 +3687,7 @@ function infoLinks(selfId: string | null): InfoInline {
   })
 }
 
-function renderStarClusterProperties(cluster: StarClusterDetails): void {
+function renderStarClusterProperties(star: Star, cluster: StarClusterDetails): void {
   const extent = (pc: number) => `${formatNumber(pc * (distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1), 1)} ${distanceUnit}`
   const billions = cluster.age_myr >= 1000
   const age = (myr: number) => billions ? String(myr / 1000) : myr.toLocaleString('en-US')
@@ -3688,9 +3717,9 @@ function renderStarClusterProperties(cluster: StarClusterDetails): void {
   element('cluster-tidal-radius-row').hidden = tidal === null
   text('cluster-tidal-radius', tidal === null ? '' : `${extent(tidal)} · ${formatNumber(2 * Math.atan(tidal / cluster.distance_pc) * 180 / Math.PI, 1)}° across the sky`)
   element('cluster-tidal-radius').title = cluster.structure_source.label
+  element('cluster-magnitude-row').hidden = cluster.apparent_v === null
   for (const kind of ['apparent', 'absolute'] as const) {
     const value = cluster[`${kind}_v`]
-    element(`cluster-${kind}-row`).hidden = value === null
     text(`cluster-${kind}`, measurement(value, cluster[`${kind}_v_error`], 'mag', 2))
     element(`cluster-${kind}`).title = cluster[`${kind}_v_source`]?.label ?? ''
   }
@@ -3700,6 +3729,7 @@ function renderStarClusterProperties(cluster: StarClusterDetails): void {
   element('cluster-velocity-row').hidden = cluster.radial_velocity_kms === null
   text('cluster-velocity', measurement(cluster.radial_velocity_kms, cluster.radial_velocity_error_kms, 'km/s', 2))
   element('cluster-velocity').title = cluster.radial_velocity_source?.label ?? ''
+  renderClusterOrbit(star, cluster.orbit)
   const members = cluster.notable_members.flatMap((member, index) => index ? [', ', catalogStarButton(member)] : [catalogStarButton(member)])
   element('cluster-notable-members-row').hidden = members.length === 0
   element('cluster-notable-members').replaceChildren(...members)
@@ -3708,6 +3738,48 @@ function renderStarClusterProperties(cluster: StarClusterDetails): void {
   source.textContent = cluster.distance_source.label
   source.href = cluster.distance_source.url
 }
+
+function renderClusterOrbit(star: Star, range: StarClusterDetails['orbit']): void {
+  element('cluster-orbit-row').hidden = !range
+  if (!range) return
+  const { periodYears, tiltDeg, retrograde } = clusterOrbit(star)
+  const period = periodYears >= 1e9 ? `${(periodYears / 1e9).toFixed(1)} billion` : `${Number((periodYears / 1e6).toPrecision(2))} million`
+  const value = element('cluster-orbit-value')
+  value.textContent = `${period} years · tilted ${Math.round(tiltDeg)}°${retrograde ? ' · retrograde' : ''}`
+  value.className = 'unresolved-measurement'
+  value.title = `Modelled, not measured: followed from today’s position and motion.${retrograde ? ' Retrograde: against the turn of the Milky Way’s disk.' : ''}`
+  const shown = orbitClusterId === star.id
+  element('cluster-orbit').setAttribute('aria-pressed', String(shown))
+  const distance = (pc: number) => Number((pc * (distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1)).toPrecision(3)).toLocaleString('en-US')
+  const rangeValue = element('cluster-orbit-range')
+  rangeValue.textContent = `${distance(range.nearest_pc)}–${distance(range.farthest_pc)} ${distanceUnit}`
+  rangeValue.className = 'unresolved-measurement'
+  element('cluster-orbit').setAttribute('aria-label', `${shown ? 'Hide' : 'Show'} the orbit of ${star.name}: ${value.textContent}, ${rangeValue.textContent}`)
+  rangeValue.title = `Modelled, not measured. ${range.source.label}`
+}
+
+/** Activates a Specs row anywhere but on its labels, which explain themselves or open the Glossary. */
+function onSpecRowClick(id: string, activate: () => void): void {
+  element(id).addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('.mass-metric-help')) activate()
+  }, { signal: events.signal })
+}
+
+/** The globular cluster whose orbit is on the map; another selection removes it. */
+let orbitClusterId: string | null = null
+function showClusterOrbit(id: string | null, frame = false): void {
+  orbitClusterId = id
+  const star = starById(id)
+  viewer?.setGalacticOrbit(star ? clusterOrbit(star) : null, frame)
+}
+onSpecRowClick('cluster-orbit-row', () => {
+  if (selectedId === null) return
+  const show = orbitClusterId !== selectedId
+  // The whole orbit is only in view from outside.
+  if (show && observerView) setObserverViewAnchor(null)
+  showClusterOrbit(show ? selectedId : null, show)
+  renderSelection()
+})
 
 /** The Filter card's types, distance and neighborhood. Its brightness limit leaves the Objects list alone. */
 function baseObjectListFilter(selected = selectedId): ObjectListFilter {
@@ -3876,7 +3948,6 @@ function applySpaceship(): void {
   viewer?.setSpaceship(spaceship, spaceship ? spaceshipLabels : 'all', spaceshipVisibility, spaceshipBrightness)
   applySpaceshipInput()
   renderSpaceship()
-  updateObserverControl()
   // Visibility is rated from the ship only while piloting.
   renderSelection()
 }
@@ -4182,7 +4253,6 @@ function setObserverViewAnchor(anchorId: string | null, animate = true): void {
   updateObjectListFilter()
   renderSelection()
   renderFollowState()
-  updateObserverControl()
 }
 
 function toggleVisibilityLock(): void {
@@ -4395,6 +4465,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     created.setLabelLimit(labelLimit)
     created.setLabelStyle(labelStyle)
     created.setMotionArrowsVisible(motionArrowsVisible)
+    if (orbitClusterId !== null) showClusterOrbit(orbitClusterId)
     applyMotionFrame()
     created.setMotionYears(motionYears)
     created.setFollowSelection(followSelection)
@@ -5053,7 +5124,6 @@ async function loadSavedView(savedView: SavedView, linked = false): Promise<void
   selectedId = settings.selectedId === null ? null : legacyStarId(settings.selectedId)
   observerId = legacyStarId(settings.observerId)
   referenceId = legacyStarId(settings.referenceId)
-  objectList.setColorMode(starColorMode)
   syncSavedSettingsInputs()
   await switchCatalog(settings.catalogId, true)
   if (!viewer || activeCatalogId !== settings.catalogId) {
@@ -5092,8 +5162,6 @@ async function loadSavedView(savedView: SavedView, linked = false): Promise<void
   renderDistances()
   syncSavedSettingsInputs()
   updateSelectionHistoryControls()
-  updateReferenceControl()
-  updateObserverControl()
   if (!linked) try {
     localStorage.setItem('star-view-earth-orbit-mode', earthOrbitMode)
     localStorage.setItem('star-view-milky-way-visible', String(milkyWayVisible))
@@ -5246,9 +5314,7 @@ element('import-browser-data-file').addEventListener('change', async () => {
     browserDataTransferError('Could not import this file. Choose a Star View data export.')
   }
 }, { signal: events.signal })
-for (const type of ['input', 'change']) {
-  element('preferences-panel').addEventListener(type, updateBrowserDataSize, { signal: events.signal })
-}
+element('preferences-panel').addEventListener('change', updateBrowserDataSize, { signal: events.signal })
 window.addEventListener('storage', updateBrowserDataSize, { signal: events.signal })
 window.addEventListener('resize', positionBrowserDataDialog, { signal: events.signal })
 syncFilterInputs()
@@ -5263,7 +5329,7 @@ element('object-search').addEventListener('input', () => {
   objectList.setQuery(element<HTMLInputElement>('object-search').value)
   void prepareObjectSearch()
 }, { signal: events.signal })
-// Card size and sidebar choices persist across visits.
+// Preferences and card layouts persist across visits.
 function storeLayout(key: string, value: string): void {
   try { localStorage.setItem(`star-view-${key}`, value) } catch {}
 }
@@ -6109,7 +6175,7 @@ function showPaintLegends(refit = false): FittedPaint | null {
   if (!shown.length) paintStars = null
   else if (refit || !paintStars) paintStars = paintableStars()
   const context: PaintContext = {
-    origin: starById(referenceId) ?? { x_pc: 0, y_pc: 0, z_pc: 0 }, selected: selectedId === null ? undefined : starById(selectedId), unit: distanceUnit, colorBlindPalette,
+    origin: starById(referenceId) ?? { x_pc: 0, y_pc: 0, z_pc: 0 }, selected: starById(selectedId), unit: distanceUnit, colorBlindPalette,
   }
   const fitted = paintStars && starPainter(paintSettings, paintStars, linearPaintSettings, paintControls, paintChannels, context)
   settings.forEach((parts) => {
@@ -6167,7 +6233,7 @@ element('show-notable-distant-stars').addEventListener('change', () => {
 }, { signal: events.signal })
 element('distance-units').addEventListener('change', () => {
   distanceUnit = element<HTMLInputElement>('unit-ly').checked ? 'ly' : 'pc'
-  try { localStorage.setItem('star-view-distance-unit', distanceUnit) } catch {}
+  storeLayout('distance-unit', distanceUnit)
   viewer?.setDistanceUnit(distanceUnit)
   renderDistances()
   renderSpaceship()
@@ -6176,7 +6242,7 @@ element('distance-units').addEventListener('change', () => {
 }, { signal: events.signal })
 element('star-colors').addEventListener('change', () => {
   starColorMode = element<HTMLInputElement>('star-colors-exaggerated').checked ? 'exaggerated' : 'real'
-  try { localStorage.setItem('star-view-color-mode', starColorMode) } catch {}
+  storeLayout('color-mode', starColorMode)
   objectList.setColorMode(starColorMode)
   renderSelection()
   updateSelectionHistoryControls()
@@ -6187,7 +6253,7 @@ element('star-colors').addEventListener('change', () => {
 }, { signal: events.signal })
 element('star-style').addEventListener('change', () => {
   starStyle = element<HTMLInputElement>('star-style-realistic').checked ? 'realistic' : 'exaggerated'
-  try { localStorage.setItem('star-view-star-style', starStyle) } catch {}
+  storeLayout('star-style', starStyle)
   viewer?.setStarStyle(starStyle)
   syncFaintStarsAvailability()
   refreshConstellationCharts()
@@ -6195,25 +6261,25 @@ element('star-style').addEventListener('change', () => {
 }, { signal: events.signal })
 element('star-brightness').addEventListener('change', () => {
   starBrightness = element<HTMLInputElement>('star-brightness-high').checked ? 'high' : 'normal'
-  try { localStorage.setItem('star-view-star-brightness', starBrightness) } catch {}
+  storeLayout('star-brightness', starBrightness)
   viewer?.setStarBrightness(starBrightness)
   refreshConstellationCharts()
   refreshDistanceCard()
 }, { signal: events.signal })
 element('label-style').addEventListener('change', () => {
   labelStyle = element<HTMLInputElement>('label-style-futuristic').checked ? 'futuristic' : 'basic'
-  try { localStorage.setItem('star-view-label-style', labelStyle) } catch {}
+  storeLayout('label-style', labelStyle)
   viewer?.setLabelStyle(labelStyle)
 }, { signal: events.signal })
 element('faint-stars').addEventListener('change', () => {
   faintStars = element<HTMLInputElement>('faint-stars-lifted').checked ? 'lifted' : 'natural'
-  try { localStorage.setItem('star-view-faint-stars', faintStars) } catch {}
+  storeLayout('faint-stars', faintStars)
   viewer?.setFaintStars(faintStars)
 }, { signal: events.signal })
 function setHdNebulae(enabled: boolean): void {
   hdNebulae = enabled
   element<HTMLInputElement>('hd-nebulae').checked = enabled
-  try { localStorage.setItem('star-view-hd-nebulae', String(enabled)) } catch {}
+  storeLayout('hd-nebulae', String(enabled))
   viewer?.setHdNebulae(hdNebulae && hdNebulaeAwake)
 }
 element('hd-nebulae').addEventListener('change', () => {
@@ -6227,7 +6293,7 @@ for (const type of ['pointerdown', 'wheel', 'keydown']) element('scene').addEven
 }, { signal: events.signal, capture: true, passive: true })
 element('highlight-faint-objects').addEventListener('change', () => {
   highlightFaintObjects = element<HTMLInputElement>('highlight-faint-objects').checked
-  try { localStorage.setItem('star-view-highlight-faint-objects', String(highlightFaintObjects)) } catch {}
+  storeLayout('highlight-faint-objects', String(highlightFaintObjects))
   viewer?.setFaintHighlight(highlightFaintObjects)
 }, { signal: events.signal })
 element('theme').addEventListener('change', () => {
@@ -6235,13 +6301,13 @@ element('theme').addEventListener('change', () => {
   // The Glass rules apply only while the root names the theme.
   if (theme === 'glass') document.documentElement.dataset.theme = theme
   else delete document.documentElement.dataset.theme
-  try { localStorage.setItem('star-view-theme', theme) } catch {}
+  storeLayout('theme', theme)
 }, { signal: events.signal })
 element('shader').addEventListener('change', () => {
   const selected = element<HTMLSelectElement>('shader-select').value as Shader
   if (!SHADERS.includes(selected)) return
   shader = selected
-  try { localStorage.setItem('star-view-shader', shader) } catch {}
+  storeLayout('shader', shader)
   viewer?.setShader(shader)
 }, { signal: events.signal })
 // Exaggerated stars already keep faint stars visible, so the lift only applies to realistic stars.
@@ -6250,7 +6316,7 @@ function syncFaintStarsAvailability(): void {
 }
 element('color-blind-palette').addEventListener('change', () => {
   colorBlindPalette = element<HTMLInputElement>('color-blind-palette').checked
-  try { localStorage.setItem('star-view-color-blind-palette', String(colorBlindPalette)) } catch {}
+  storeLayout('color-blind-palette', String(colorBlindPalette))
   paintSettingParts.forEach((parts) => showPaintLevel(parts, parts.level.valueAsNumber))
   if (paintStars) paintVisible()
 }, { signal: events.signal })
@@ -6320,7 +6386,7 @@ function showRenderStats(stats: RenderStats & RenderSetup): void {
 }
 element('render-stats-visible').addEventListener('change', () => {
   renderStatsVisible = element<HTMLInputElement>('render-stats-visible').checked
-  try { localStorage.setItem('star-view-render-stats', String(renderStatsVisible)) } catch {}
+  storeLayout('render-stats', String(renderStatsVisible))
   element('render-stats').hidden = !renderStatsVisible
   viewer?.setRenderStatsListener(renderStatsVisible ? showRenderStats : null)
 }, { signal: events.signal })
@@ -6352,7 +6418,7 @@ element('label-limit').addEventListener('input', () => {
   labelLimit = input.valueAsNumber
   input.setAttribute('aria-valuetext', labelLimit === 0 ? 'Off' : `${labelLimit} labels`)
   text('label-limit-value', labelLimit === 0 ? 'Off' : String(labelLimit))
-  try { localStorage.setItem('star-view-label-limit', String(labelLimit)) } catch {}
+  storeLayout('label-limit', String(labelLimit))
   viewer?.setLabelLimit(labelLimit)
 }, { signal: events.signal })
 element('motion-arrows-visible').addEventListener('change', () => {
@@ -6367,7 +6433,7 @@ element('earth-orbit-mode').addEventListener('input', () => {
   const label = earthOrbitModeLabel(mode)
   input.setAttribute('aria-valuetext', label)
   text('earth-orbit-mode-value', label)
-  try { localStorage.setItem('star-view-earth-orbit-mode', mode) } catch {}
+  storeLayout('earth-orbit-mode', mode)
   viewer?.setEarthOrbitDate(earthOrbitDateForMode(mode))
 }, { signal: events.signal })
 element('visibility-cone-mode').addEventListener('input', () => {
@@ -6375,7 +6441,7 @@ element('visibility-cone-mode').addEventListener('input', () => {
   if (!mode) return
   visibilityConeMode = mode
   syncVisibilityConeControl()
-  try { localStorage.setItem('star-view-visibility-cone-mode', mode) } catch {}
+  storeLayout('visibility-cone-mode', mode)
   viewer?.setVisibilityCone(visibilityConeView())
 }, { signal: events.signal })
 // Constellation cards render on demand, so their latitude selects are heard here.
@@ -6391,18 +6457,18 @@ document.addEventListener('change', (event) => {
 }, { signal: events.signal })
 element('milky-way-visible').addEventListener('change', () => {
   milkyWayVisible = element<HTMLInputElement>('milky-way-visible').checked
-  try { localStorage.setItem('star-view-milky-way-visible', String(milkyWayVisible)) } catch {}
+  storeLayout('milky-way-visible', String(milkyWayVisible))
   viewer?.setMilkyWayVisible(milkyWayVisible)
   updateObjectListFilter()
 }, { signal: events.signal })
 element('orientation-globe-select').addEventListener('change', () => {
   orientationGlobeMode = element<HTMLSelectElement>('orientation-globe-select').value as SkyGridMode
-  try { localStorage.setItem('star-view-orientation-globe', orientationGlobeMode) } catch {}
+  storeLayout('orientation-globe', orientationGlobeMode)
   orientationGlobe.setMode(orientationGlobeMode)
 }, { signal: events.signal })
 element('oort-cloud-visible').addEventListener('change', () => {
   oortCloudVisible = element<HTMLInputElement>('oort-cloud-visible').checked
-  try { localStorage.setItem('star-view-oort-cloud-visible', String(oortCloudVisible)) } catch {}
+  storeLayout('oort-cloud-visible', String(oortCloudVisible))
   viewer?.setOortCloudVisible(oortCloudVisible)
 }, { signal: events.signal })
 element('motion-years').addEventListener('change', () => {
@@ -6448,7 +6514,7 @@ element('time-now').addEventListener('click', () => {
 }, { signal: events.signal })
 element('distance-3d').addEventListener('click', () => {
   distance3d = !distance3d
-  try { localStorage.setItem('star-view-distance-3d', String(distance3d)) } catch {}
+  storeLayout('distance-3d', String(distance3d))
   refreshDistanceCard()
 }, { signal: events.signal })
 element('distance-time-reset').addEventListener('click', () => setDistanceYears(0), { signal: events.signal })
@@ -6456,7 +6522,7 @@ element('distance-time-reset').addEventListener('click', () => setDistanceYears(
 element('distance-facts').addEventListener('click', (event) => {
   if (!(event.target instanceof Element && event.target.closest('#distance-lsr'))) return
   distanceLsr = !distanceLsr
-  try { localStorage.setItem('star-view-distance-lsr', String(distanceLsr)) } catch {}
+  storeLayout('distance-lsr', String(distanceLsr))
   const scroller = element('distance-facts').closest('.card-scroll-content')!
   const { scrollTop } = scroller
   refreshDistanceCard()
@@ -6494,7 +6560,7 @@ window.addEventListener('resize', () => {
   if (!element('spectral-card').hidden) positionCardHeaderTooltips(element('spectral-card'))
   syncVisibilityObserverLayout()
   syncViewCenterInset()
-  const star = stars.find((candidate) => candidate.id === selectedId)
+  const star = starById(selectedId)
   if (star && !element('radius-card').hidden) renderRadiusCard(star)
   if (star && !element('mass-card').hidden) renderMassCard(star)
   if (star && !element('luminosity-card').hidden) renderLuminosityCard(star)
@@ -6636,7 +6702,7 @@ async function startTutorial(): Promise<void> {
   result.value.runTutorial(tutorialHost, events.signal)
 }
 const tutorialHost: import('./tutorial').TutorialHost = {
-  ensureSelection: () => { if (selectedId === null) selectStar(lastSelectedId ?? 'sirius-a') },
+  ensureSelection: () => { if (selectedId === null) selectStar(lastSelectedId) },
   openObjectMenu: (id, x, y) => selectedId !== null && id !== selectedId && id !== referenceId
     && starComparison.canCompare(id, selectedId) && openSceneContextMenu(id, x, y, null),
   hundredLightYearsStep: OBJECT_DISTANCE_STEPS_LY.indexOf(100),
@@ -6866,58 +6932,13 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault()
     return
   }
-  if (!element('constellation-card').hidden) {
-    closeConstellationCard(true)
-    return
-  }
-  if (!element('planet-card').hidden) {
-    if (element('planet-card').classList.contains('is-globe-enlarged')) enlargePlanetGlobe(false)
-    else closePlanetCard(true)
-    return
-  }
-  if (!element('mass-card').hidden) {
-    closeMassCard(true)
-    return
-  }
-  if (!element('temperature-card').hidden) {
-    closeTemperatureCard(true)
-    return
-  }
-  if (!element('nebula-card').hidden) {
-    if (element('nebula-card').classList.contains('is-globe-enlarged')) element('nebula-card').querySelector<HTMLElement>('.globe-magnify > button')!.click()
-    else closeNebulaCard(true)
-    return
-  }
-  if (!element('luminosity-card').hidden) {
-    closeLuminosityCard(true)
-    return
-  }
-  if (!element('magnitude-card').hidden) {
-    closeMagnitudeCard(true)
-    return
-  }
-  if (!element('distance-card').hidden) {
-    closeDistanceCard(true)
-    return
-  }
-  if (!element('radius-card').hidden) {
-    closeRadiusCard(true)
-    return
-  }
-  if (!element('spectral-card').hidden) {
-    closeSpectralCard(true)
-    return
-  }
-  if (!element('pulsar-card').hidden) {
-    closePulsarCard(true)
-    return
-  }
-  if (!element('metallicity-card').hidden) {
-    closeMetallicityCard(true)
-    return
-  }
-  if (!element('object-type-card').hidden) {
-    closeObjectTypeCard(true)
+  // Opening a detail card closes the others, so at most one is open.
+  const openCard = detailCardNames.find((name) => !element(`${name}-card`).hidden)
+  if (openCard) {
+    const enlarged = element(`${openCard}-card`).classList.contains('is-globe-enlarged')
+    if (enlarged && openCard === 'planet') enlargePlanetGlobe(false)
+    else if (enlarged && openCard === 'nebula') element('nebula-card').querySelector<HTMLElement>('.globe-magnify > button')!.click()
+    else detailCardClosers[openCard](true)
     return
   }
   const open = (panelIsOpen('info') ? 'info' : panelNames.find((name) => name !== 'motion' && panelIsOpen(name)))
@@ -6938,6 +6959,7 @@ for (const name of detailCardNames) {
 initializeCardSwipes(element('inspector'), element<HTMLDetailsElement>('object-card-details'), touchFirstInput, () => viewer?.refreshObstacles(), events.signal)
 document.querySelector('.object-type-row')!.addEventListener('click', () => toggleObjectTypeCard(), { signal: events.signal })
 element('metallicity-row').addEventListener('click', toggleMetallicityCard, { signal: events.signal })
+for (const id of ['cluster-metallicity-row', 'galaxy-iron-row']) onSpecRowClick(id, toggleMetallicityCard)
 document.querySelector('.distance-row')!.addEventListener('click', toggleDistanceCard, { signal: events.signal })
 element('constellation-row').addEventListener('click', () => {
   if (!element<HTMLButtonElement>('constellation-toggle').disabled) void toggleConstellationCard()
@@ -6971,6 +6993,7 @@ element('temperature-row').addEventListener('click', toggleTemperatureCard, { si
 element('nebula-row').addEventListener('click', toggleNebulaCard, { signal: events.signal })
 element('luminosity-row').addEventListener('click', toggleLuminosityCard, { signal: events.signal })
 element('magnitude-row').addEventListener('click', () => toggleMagnitudeCard(), { signal: events.signal })
+for (const id of ['cluster-magnitude-row', 'galaxy-magnitude-row']) onSpecRowClick(id, () => toggleMagnitudeCard())
 for (const toggle of document.querySelectorAll<HTMLButtonElement>('.magnitude-band-toggle')) {
   toggle.closest('.properties > div')!.addEventListener('click', () => toggleMagnitudeCard(toggle), { signal: events.signal })
 }
@@ -6983,7 +7006,7 @@ for (const diagram of ['hr', 'mk', 'wd', 'kiel'] as const) {
     // A second tap on the chosen tab only shows its touch tooltip.
     if (spectralDiagram === chosen) return
     spectralDiagram = chosen
-    const star = stars.find((candidate) => candidate.id === selectedId)
+    const star = starById(selectedId)
     if (star && !element('spectral-card').hidden) renderSpectralCard(star)
     element('spectral-card').querySelector<HTMLElement>('.card-scroll-content')!.scrollTop = 0
   }, { signal: events.signal })
@@ -6991,21 +7014,21 @@ for (const diagram of ['hr', 'mk', 'wd', 'kiel'] as const) {
 for (const mode of ['visual', 'bolometric'] as const) {
   element(`spectral-${mode}`).addEventListener('click', () => {
     spectralMagnitudeMode = mode
-    const star = stars.find((candidate) => candidate.id === selectedId)
+    const star = starById(selectedId)
     if (star && !element('spectral-card').hidden) renderSpectralCard(star)
   }, { signal: events.signal })
 }
 for (const toggle of ['spectral-catalog', 'spectral-kiel-catalog']) {
   element(toggle).addEventListener('click', () => {
     spectralCatalogStars = !spectralCatalogStars
-    const star = stars.find((candidate) => candidate.id === selectedId)
+    const star = starById(selectedId)
     if (star && !element('spectral-card').hidden) renderSpectralCard(star)
   }, { signal: events.signal })
 }
 for (const mode of ['origin', 'sun', 'jupiter', 'earth'] as const) {
   element(`radius-reference-${mode}`).addEventListener('click', () => {
     radiusReference = mode
-    const star = stars.find((candidate) => candidate.id === selectedId)
+    const star = starById(selectedId)
     if (star && !element('radius-card').hidden) renderRadiusCard(star)
   }, { signal: events.signal })
 }
@@ -7022,7 +7045,7 @@ for (const view of cameraViews) {
 element('toggle-grid').addEventListener('click', () => {
   if (!viewer) return
   gridVisible = !gridVisible
-  try { localStorage.setItem('star-view-grid-visible', String(gridVisible)) } catch {}
+  storeLayout('grid-visible', String(gridVisible))
   viewer.setGridVisible(gridVisible)
   syncGridInputs()
 }, { signal: events.signal })
@@ -7030,7 +7053,7 @@ for (const frame of ['equatorial', 'galactic'] as const) {
   element(`toggle-${frame}-grid`).addEventListener('click', () => {
     if (!viewer) return
     skyGridMode = skyGridMode === frame ? 'off' : frame
-    try { localStorage.setItem('star-view-sky-grid-mode', skyGridMode) } catch {}
+    storeLayout('sky-grid-mode', skyGridMode)
     viewer.setSkyGrid(skyGridMode)
     syncGridInputs()
   }, { signal: events.signal })
@@ -7071,7 +7094,7 @@ element('go-to-origin').addEventListener('click', () => {
 }, { signal: events.signal })
 element('always-show-origin').addEventListener('click', () => {
   originAlwaysVisible = !originAlwaysVisible
-  try { localStorage.setItem('star-view-always-show-origin', String(originAlwaysVisible)) } catch {}
+  storeLayout('always-show-origin', String(originAlwaysVisible))
   viewer?.setOriginAlwaysVisible(originAlwaysVisible)
   updateReferenceControl()
 }, { signal: events.signal })
@@ -7086,14 +7109,14 @@ element('observer-naked-eye').addEventListener('click', () => setNakedEyeView(na
 element('observer-planets').addEventListener('click', () => {
   if (sceneBusy || !observerView) return
   observerPlanetsVisible = !observerPlanetsVisible
-  try { localStorage.setItem('star-view-observer-planets', String(observerPlanetsVisible)) } catch {}
+  storeLayout('observer-planets', String(observerPlanetsVisible))
   viewer?.setSolarSystemSkyVisible(observerPlanetsVisible)
   updateObserverControl()
 }, { signal: events.signal })
 element('observer-constellations').addEventListener('click', () => {
   if (sceneBusy || !observerView) return
   observerConstellationsVisible = !observerConstellationsVisible
-  try { localStorage.setItem('star-view-observer-constellations', String(observerConstellationsVisible)) } catch {}
+  storeLayout('observer-constellations', String(observerConstellationsVisible))
   applyObserverConstellations()
   updateObserverControl()
 }, { signal: events.signal })
@@ -7110,7 +7133,7 @@ function applyObserverConstellations(): void {
 element('observer-cone').addEventListener('click', () => {
   if (sceneBusy || !observerView) return
   observerConeVisible = !observerConeVisible
-  try { localStorage.setItem('star-view-observer-cone', String(observerConeVisible)) } catch {}
+  storeLayout('observer-cone', String(observerConeVisible))
   viewer?.setVisibilityCone(visibilityConeView())
   updateObserverControl()
 }, { signal: events.signal })
@@ -7148,7 +7171,7 @@ function showObserverLatitude(latitude: number): void {
 }
 function setObserverLatitude(latitude: number): void {
   showObserverLatitude(Math.round(Math.max(-80, Math.min(80, latitude)) / 10) * 10)
-  try { localStorage.setItem('star-view-observer-latitude', String(observerCardLatitude)) } catch {}
+  storeLayout('observer-latitude', String(observerCardLatitude))
   updateObserverControl()
 }
 attachObserverPopover('observer-latitude', observerLatitudePopup, () => showObserverLatitude(observerLatitudeDegrees()))
@@ -7292,6 +7315,7 @@ import.meta.hot?.dispose(() => {
   selectedObjectLayout.disconnect()
   dockCardLayout.disconnect()
   if (playbackFrameRequest !== null) cancelAnimationFrame(playbackFrameRequest)
+  if (demoFrameRequest !== null) cancelAnimationFrame(demoFrameRequest)
   viewer?.dispose()
   distanceCardModule?.disposeDistanceComparison()
   nebulaCard?.dispose()

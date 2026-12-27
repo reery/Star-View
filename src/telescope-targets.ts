@@ -233,6 +233,8 @@ const HORIZONTAL_BRANCH: Record<string, number> = {
   'messier-22': 14.15, 'messier-15': 15.83, 'messier-3': 15.64, 'messier-5': 15.07, 'messier-12': 14.6,
   'messier-14': 17.3, 'messier-68': 15.68, 'messier-92': 15.1, 'messier-107': 15.7, 'ngc-2808': 16.22,
   'ngc-3201': 14.76, 'ngc-4833': 15.6, 'ngc-6397': 12.87, 'ngc-6752': 13.7,
+  'messier-10': 14.65, 'messier-30': 15.1, 'messier-54': 18.16, 'messier-71': 14.48, 'messier-80': 16.1,
+  'ngc-2419': 20.31, 'palomar-5': 17.51,
 }
 /** Integrated V magnitudes the catalog lacks: SIMBAD, rounded. */
 const CLUSTER_LIGHT: Record<string, number> = { 'ngc-3603': 9.1, r136: 9.5 }
