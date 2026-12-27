@@ -70,6 +70,29 @@ describe('individual visual magnitude comparisons', () => {
     expect(magnitudePoints('apparent', sirius, otherOrigin, sun).find(({ origin }) => origin)?.value).toBe(7)
   })
 
+  it('compares the integrated magnitudes of a star cluster', () => {
+    const source = { label: 'Source', url: 'https://example.org' }
+    const cluster = { ...sun, id: 'cluster', name: 'Cluster', type: 'globular_cluster', absolute_mag: null, apparent_mag: null,
+      cluster: { apparent_v: 3.5, apparent_v_source: source, absolute_v: -10.55, absolute_v_source: source } } as unknown as Star
+    expect(magnitudeCardAvailable(cluster)).toBe(true)
+    expect(bandAbsoluteMagnitude(cluster, 'V')).toEqual({ value: -10.55, title: 'Source' })
+    const points = magnitudePoints('absolute', cluster, sun, sun)
+    expect(points.find(({ selected }) => selected)?.value).toBe(-10.55)
+    expect(magnitudeAxis('absolute', points.map(({ value }) => value)).bright).toBe(-15)
+    expect(magnitudeCardAvailable({ ...cluster, cluster: { ...cluster.cluster!, apparent_v: null, absolute_v: null } })).toBe(false)
+  })
+
+  it('reads the integrated magnitudes of a galaxy, each on its own', () => {
+    const source = { label: 'Source', url: 'https://example.org' }
+    const galaxy = (details: object) => ({ ...sun, id: 'galaxy', type: 'galaxy', absolute_mag: null, apparent_mag: null, galaxy: details }) as unknown as Star
+    const apparentOnly = galaxy({ apparent_v: { value: 6.94, error: null, source } })
+    expect(magnitudeCardAvailable(apparentOnly)).toBe(true)
+    expect(bandMagnitude(apparentOnly, 'V')).toEqual({ value: 6.94, title: 'Source' })
+    expect(bandAbsoluteMagnitude(apparentOnly, 'V')).toBeNull()
+    expect(bandAbsoluteMagnitude(galaxy({ population: { absolute_v: -18.1, error_v: 0.1, source } }), 'V')?.value).toBe(-18.1)
+    expect(magnitudeCardAvailable(galaxy({}))).toBe(false)
+  })
+
   it('plots unresolved system magnitudes with their scope when a component has none of its own', () => {
     const component: Star = { ...sun, id: 'component-b', name: 'Component B', absolute_mag: null, apparent_mag: null,
       unresolved_photometry: { magnitude_v: 2, error_mag: 0.1, scope: 'Combined A+B', source: 'Source', source_url: null },

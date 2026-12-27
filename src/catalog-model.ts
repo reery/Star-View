@@ -351,6 +351,8 @@ export interface StarClusterDetails {
   radial_velocity_kms: number | null
   radial_velocity_error_kms: number | null
   radial_velocity_source: GalaxySource | null
+  /** Mean closest and farthest distances from the Galactic center, from a published orbit model; globular clusters only. */
+  orbit?: { nearest_pc: number; nearest_error_pc: number; farthest_pc: number; farthest_error_pc: number; source: GalaxySource }
   /** Integrated V magnitude as seen from Earth, dimmed by dust; all null where none is adopted. */
   apparent_v: number | null
   apparent_v_error: number | null

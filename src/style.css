@@ -1172,9 +1172,9 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .properties > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 3px 0; font-size: var(--property-text-size); line-height: 1.2; }
 .properties dt { color: var(--muted); }
 /* An inline-block label takes the baseline of its last line; top-aligned, a wrapped label keeps its first line on the row's baseline instead of rising into the row above. */
-.properties dt > .mass-metric-help { vertical-align: top; }
+.properties dt .mass-metric-help { vertical-align: top; }
 /* A label's explanation reads at tooltip width, not squeezed to the label's own width. */
-.properties dt > .mass-metric-tooltip { max-width: min(220px, calc(var(--ui-width) - 64px)); }
+.properties dt .mass-metric-tooltip { max-width: min(220px, calc(var(--ui-width) - 64px)); }
 /* Long remnant descriptions wrap beside their label instead of squeezing it. */
 .properties > :is(.remnant-property, .galaxy-property, .cluster-property, .dark-nebula-property, #cloud-regions-row) { grid-template-columns: auto minmax(0, 1fr); }
 .properties dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -1183,8 +1183,12 @@ label[for="hd-nebulae"]:has(input:disabled) { color: var(--muted); cursor: defau
 .magnitude-row dt, .magnitude-row .object-type-toggle { display: grid; gap: 6px; }
 .properties > div:has(.object-type-toggle:not(:disabled)) { cursor: pointer; }
 .object-type-toggle { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: right; }
+/* Two values in one button; a value that wraps keeps its first line beside its label. */
+.properties > .paired-row { grid-template-rows: auto auto; row-gap: 6px; }
+.properties > .paired-row:has(dt > [hidden]) { row-gap: 0; }
+.paired-row > :is(dt, dd), .paired-row .object-type-toggle { display: grid; grid-row: 1 / span 2; grid-template-rows: subgrid; align-items: baseline; }
 .object-type-toggle::before { content: ''; position: absolute; z-index: -1; inset: -1px -8px; border-radius: 5px; }
-.properties > div:hover .object-type-toggle:not(:disabled)::before, .object-type-toggle:not(:disabled)[aria-expanded="true"]::before { background: var(--panel-selected); }
+.properties > div:hover .object-type-toggle:not(:disabled)::before, .object-type-toggle:not(:disabled):is([aria-expanded="true"], [aria-pressed="true"])::before { background: var(--panel-selected); }
 .object-type-toggle:focus-visible { outline: none; }
 .object-type-toggle:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 1px; }
 .selected-object.is-comparing { width: min(380px, calc(var(--ui-width) - 78px)); --comparison-columns: minmax(0, 140px) minmax(0, 90px) minmax(0, 1fr); --comparison-inset: calc(100% - 238px); }
@@ -1608,7 +1612,8 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .luminosity-body .mass-metric:has(> #luminosity-class-bar) { margin-top: 8px; padding-top: 10px; }
 .magnitude-card { --magnitude-visible-color: var(--accent-strong); }
 .magnitude-body { container-type: inline-size; padding-bottom: 14px; }
-#magnitude-system-note { margin-bottom: 10px; }
+.info-note { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; margin-bottom: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.info-note svg { display: block; width: 16px; height: 16px; }
 .magnitude-section + .magnitude-section { margin-top: 12px; padding-top: 12px; border-top: var(--mass-metric-divider); }
 .magnitude-value-heading { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; gap: 10px; font-variant-numeric: tabular-nums; }
 .magnitude-value-heading h3 { font-size: 18px; font-weight: 700; color: var(--ink); }
@@ -2510,7 +2515,14 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .top-list-thumbnail { display: inline-block; width: 40px; height: 40px; margin: 0 12px 0 -52px; vertical-align: middle; background: #000 var(--thumbnails) 0 0 / 520px auto border-box; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 7px; }
 .top-list-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
 .top-list-group .card-subgroup-heading { position: sticky; z-index: 2; top: -1px; height: 36px; margin: 0; padding: 7px 12px; }
-.top-list-group-heading { display: flex; align-items: center; gap: 8px; }
+.top-list-group-heading { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; }
+.top-list-group-heading::-webkit-details-marker { display: none; }
+.top-list-group-heading > h4 { overflow: hidden; margin: 0; font: inherit; text-overflow: ellipsis; white-space: nowrap; }
+/* A separate element, as the glass theme blurs behind the heading with its ::before. */
+.top-list-group-triangle { color: var(--accent); font-size: 10px; }
+.top-list-group[open] > summary > .top-list-group-triangle { transform: rotate(90deg); }
+/* The buttons stay in view while a wide table scrolls sideways. */
+.top-list-group-controls { position: sticky; right: 8px; margin-left: auto; }
 /* Marks of every size share one 14px slot, so the titles line up. */
 .top-list-kind-mark { width: var(--kind-size); height: var(--kind-size); margin-inline: calc((14px - var(--kind-size)) / 2); }
 .top-list-kind-mark.is-orbited { outline: 1px solid var(--muted); outline-offset: 2px; }
@@ -2636,10 +2648,10 @@ button.graph-bar-row:hover, .graph-bar-row[aria-pressed="true"] { background: va
 .graph-section-title { flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .graph-section-chevron { flex-shrink: 0; }
 /* Histograms add a bar count slider and its reset. */
-.graph-bins, .graph-reset { display: flex; flex-shrink: 0; align-items: center; gap: 4px; }
+.graph-bins, .graph-reset, .top-list-group-controls { display: flex; flex-shrink: 0; align-items: center; gap: 4px; }
 /* The slider keeps a usable width; the title gives way first. */
 .graph-bins > input { width: max(80px, 25cqi); min-width: max(80px, 25cqi); height: 20px; margin: 0; cursor: pointer; }
-:is(.graph-bins, .graph-reset) > .panel-lock { width: 24px; height: 24px; flex-basis: 24px; }
+:is(.graph-bins, .graph-reset, .top-list-group-controls) > .panel-lock { width: 24px; height: 24px; flex-basis: 24px; }
 :is(.graph-bins, .graph-reset) > .panel-lock:disabled { pointer-events: none; }
 /* Narrow sections move a scale switch and the slider to their own line below the title, where the slider widens; a slider alone stays beside the title until the section gets very narrow. */
 @container (max-width: 399px) {

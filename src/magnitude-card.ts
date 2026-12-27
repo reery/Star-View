@@ -383,6 +383,7 @@ export function renderMagnitudeCard(card: HTMLElement, star: Star, mapOrigin: St
     card.querySelector<HTMLElement>('#magnitude-visible-ratio')!.textContent = ratio! >= 1 ? `${value}×` : `1/${value}`
     card.querySelector<HTMLElement>('#magnitude-visible-reference')!.textContent = `${ratio! >= 1 ? ' ' : ' of '}${comparing ? `${origin.name}’s` : 'the Sun’s'} ${band.id === 'V' ? 'visible' : band.label} brightness`
   }
+  card.querySelector<HTMLElement>('#magnitude-extended-note')!.hidden = !star.cluster && !star.galaxy
   // One card-wide note covers every system value; each value's scope stays in its tooltip.
   const measure = (kind: MagnitudeKind, object: Star) => bandValue(kind, object, band.id)
   card.querySelector<HTMLElement>('#magnitude-system-note')!.hidden = !(['absolute', 'apparent'] as const)

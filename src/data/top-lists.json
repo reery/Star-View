@@ -18277,6 +18277,21 @@
        }
       },
       {
+       "name": "Messier 71",
+       "value": 37800,
+       "distance_pc": 4000.0,
+       "fields": [
+        "11 billion yr",
+        "7.16"
+       ],
+       "constellation": "Sagitta",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-71",
+        "designation": null
+       }
+      },
+      {
        "name": "NGC 6752",
        "value": 261000,
        "distance_pc": 4120.0,
@@ -18318,6 +18333,21 @@
        "object": {
         "catalog": "star-clusters",
         "id": "ngc-3201",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 10",
+       "value": 189000,
+       "distance_pc": 5070.0,
+       "fields": [
+        "11.8 billion yr",
+        "6.61"
+       ],
+       "constellation": "Ophiuchus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-10",
         "designation": null
        }
       },
@@ -18427,6 +18457,21 @@
        }
       },
       {
+       "name": "Messier 30",
+       "value": 121000,
+       "distance_pc": 8460.0,
+       "fields": [
+        "13 billion yr",
+        "7.37"
+       ],
+       "constellation": "Capricornus",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-30",
+        "designation": null
+       }
+      },
+      {
        "name": "Messier 92",
        "value": 273000,
        "distance_pc": 8500.0,
@@ -18487,6 +18532,21 @@
        }
       },
       {
+       "name": "Messier 80",
+       "value": 321000,
+       "distance_pc": 10340.0,
+       "fields": [
+        "13.5 billion yr",
+        "7.43"
+       ],
+       "constellation": "Scorpius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-80",
+        "designation": null
+       }
+      },
+      {
        "name": "Messier 68",
        "value": 128000,
        "distance_pc": 10400.0,
@@ -18513,6 +18573,51 @@
        "object": {
         "catalog": "star-clusters",
         "id": "messier-15",
+        "designation": null
+       }
+      },
+      {
+       "name": "Palomar 5",
+       "value": 13400,
+       "distance_pc": 21940.0,
+       "fields": [
+        "12 billion yr",
+        "11.86"
+       ],
+       "constellation": "Serpens",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "palomar-5",
+        "designation": null
+       }
+      },
+      {
+       "name": "Messier 54",
+       "value": 1590000,
+       "distance_pc": 26280.0,
+       "fields": [
+        "11.8 billion yr",
+        "7.57"
+       ],
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "messier-54",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 2419",
+       "value": 783000,
+       "distance_pc": 88470.0,
+       "fields": [
+        "13 billion yr",
+        "10.56"
+       ],
+       "constellation": "Lynx",
+       "object": {
+        "catalog": "star-clusters",
+        "id": "ngc-2419",
         "designation": null
        }
       }

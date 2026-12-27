@@ -55,8 +55,18 @@ export function solarBandMagnitude(id: MagnitudeBandId, absolute = false): { val
 
 export const finiteMagnitude = (value: number | null | undefined): value is number => typeof value === 'number' && Number.isFinite(value)
 
-/** The component's own magnitude, otherwise the unresolved system value, with the scope that marks it as combined light. */
-export function magnitudeValue(star: Star, field: 'absolute_mag' | 'apparent_mag'): { value: number; scope?: string } | null {
+/** The integrated magnitude of a star cluster or galaxy; the component's own magnitude, otherwise the unresolved system value, with the scope that marks it as combined light. */
+export function magnitudeValue(star: Star, field: 'absolute_mag' | 'apparent_mag'): { value: number; scope?: string; title?: string } | null {
+  if (star.cluster) {
+    const kind = field === 'absolute_mag' ? 'absolute' : 'apparent'
+    const value = star.cluster[`${kind}_v`]
+    return finiteMagnitude(value) ? { value, title: star.cluster[`${kind}_v_source`]?.label } : null
+  }
+  if (star.galaxy) {
+    const { apparent_v: apparent, population } = star.galaxy
+    if (field === 'apparent_mag') return apparent ? { value: apparent.value, title: apparent.source.label } : null
+    return population ? { value: population.absolute_v, title: population.source.label } : null
+  }
   const own = star[field]
   if (finiteMagnitude(own)) return { value: own }
   const unresolved = field === 'apparent_mag' ? star.unresolved_photometry : undefined

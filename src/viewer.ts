@@ -16,6 +16,8 @@ import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GAL
 import { createRenderStats, trackGpuMemory, type RenderSetup, type RenderStats } from './render-stats'
 import { createEarthOrbitLayer } from './earth-orbit-layer'
 import { createOortCloudLayer, OORT_CLOUD_RADIUS_PC } from './oort-cloud-layer'
+import type { GalacticOrbit } from './galactic-orbit'
+import { createGalacticOrbitLine } from './galactic-orbit-layer'
 import { createVisibilityConeLayer } from './visibility-cone-layer'
 import { createSolarSystemSkyLayer } from './solar-system-sky-layer'
 import { createMotionArrowMesh } from './motion-arrow-layer'
@@ -128,6 +130,8 @@ export interface StarViewer {
   setLabelStyle(style: LabelStyle): void
   setMotionArrowsVisible(visible: boolean): void
   setEarthOrbitDate(date: Date | null): void
+  /** Draws an orbit around the Milky Way, null removes it; `frame` flies the orbiting camera out until all of it is in view. */
+  setGalacticOrbit(orbit: GalacticOrbit | null, frame?: boolean): void
   setMilkyWayVisible(visible: boolean): void
   setOortCloudVisible(visible: boolean): void
   setVisibilityCone(view: VisibilityConeView | null): void
@@ -561,6 +565,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   const earthOrbitGroup = earthOrbit.group
   let earthOrbitEnabled = initialEarthOrbitDate !== null
   mapGuides.add(earthOrbitGroup)
+
+  let galacticOrbitLine: ReturnType<typeof createGalacticOrbitLine> | null = null
 
   const oortCloud = createOortCloudLayer(earthOrbitGroup.position)
   let oortCloudEnabled = options.oortCloudVisible ?? true
@@ -2832,6 +2838,21 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     captureFollowTarget('distance')
   }
 
+  /** Flies out to the whole orbit, seen from the start view's direction. Observer view and the ship keep their camera. */
+  function frameGalacticOrbit(orbit: GalacticOrbit): void {
+    if (observerViewEnabled || cameraIsShip()) return
+    stopCameraMotion()
+    const position = (observerFlight ? observerFlightPosition : camera.position).clone()
+    const quaternion = (observerFlight ? observerFlightQuaternion : camera.quaternion).clone()
+    const distance = fitDistance(orbit.farthestPc)
+    extendReach(distance)
+    homeSphere.center.copy(galacticOrbitLine!.position)
+    placeHomeCamera(distance)
+    home = false
+    captureFollowTarget('distance')
+    observerFlight = reducedMotion.matches ? null : { position, quaternion, focus: null, aim: new Quaternion(), turnShare: 1, started: performance.now() }
+  }
+
   function setObserverView(enabled: boolean, anchorId = selectedId ?? undefined, rollRadians = 0, animate = false): boolean {
     const anchor = enabled && anchorId ? starsById.get(anchorId) : undefined
     if (enabled && !anchor) return observerViewEnabled
@@ -2849,6 +2870,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         quaternion: (observerFlight ? observerFlightQuaternion : camera.quaternion).clone(),
         focus, aim: new Quaternion(), turnShare: 1, started: performance.now(),
       }
+      observerFlightPosition.copy(observerFlight.position)
+      observerFlightQuaternion.copy(observerFlight.quaternion)
     } else observerFlight = null
     observerUp.copy(observerFrameUp)
     observerViewEnabled = enabled
@@ -3964,6 +3987,20 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       else updateSolarSystemSky()
       requestRender()
     },
+    setGalacticOrbit(orbit, frame = false) {
+      if (galacticOrbitLine) {
+        mapGuides.remove(galacticOrbitLine)
+        galacticOrbitLine.geometry.dispose()
+        galacticOrbitLine.material.dispose()
+        galacticOrbitLine = null
+      }
+      if (orbit) {
+        mapGuides.add(galacticOrbitLine = createGalacticOrbitLine(orbit.path))
+        if (frame) frameGalacticOrbit(orbit)
+      }
+      setData(container, 'galacticOrbitVisible', String(orbit !== null))
+      requestRender()
+    },
     setMilkyWayVisible(visible) {
       if (visible === milkyWayVisible) return
       milkyWayVisible = visible
@@ -4335,6 +4372,8 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       spaceshipModel?.dispose()
       dotTexture.dispose()
       earthOrbit.dispose()
+      galacticOrbitLine?.geometry.dispose()
+      galacticOrbitLine?.material.dispose()
       oortCloud.dispose()
       visibilityCone.dispose()
       solarSystemSky.dispose()
@@ -4349,6 +4388,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       delete container.dataset.gridSpacingPc
       delete container.dataset.gridHalfSizePc
       delete container.dataset.earthOrbitVisible
+      delete container.dataset.galacticOrbitVisible
       delete container.dataset.oortCloudVisible
       delete container.dataset.visibilityConeVisible
       delete container.dataset.earthOrbitDate
