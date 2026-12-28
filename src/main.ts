@@ -67,7 +67,7 @@ import { loadDataShardEntry } from './data-shards'
 import { appendConstellationContent } from './constellation-card-content'
 import { initializeToolbarTouch } from './toolbar-touch'
 import { initializeHideUi } from './hide-ui'
-import type { createDemoTour } from './demo-mode'
+import type { createDemoTour, DemoMode } from './demo-mode'
 import { initializeTips, noteTipFeature } from './tips'
 import { FOLD_CLOSE, FOLD_OPEN, initializeCardSwipes } from './card-swipe'
 import { initializeTouchTooltips } from './touch-tooltips'
@@ -567,6 +567,7 @@ let demoLabels = false
 let demoSelection = false
 let demoUi = false
 let demoSpeedLevel = 2
+let demoMode: DemoMode = 'normal'
 /** Whether the demo rates brightness from the camera, as an imaginary ship. */
 let demoShipView = false
 const DEMO_HOLD_MS = 4000
@@ -2762,6 +2763,7 @@ async function startDemo(): Promise<void> {
   if (spaceship?.piloting) setSpaceshipPiloting(false)
   setAutoRotation(null)
   demoTour = result.value.createDemoTour({
+    mode: () => demoMode,
     objects: paintableStars,
     position: (id) => viewer?.objectPosition(id) ?? null,
     view: () => viewer!.getViewState(),
@@ -2771,7 +2773,15 @@ async function startDemo(): Promise<void> {
   demoPreviousTime = 0
   demoResumeTime = 0
   demoFrameRequest = requestAnimationFrame(stepDemo)
+  showDemoStops()
   renderDemo()
+}
+
+/** Turns on the nebulae or galaxies the demo flies to, which stay on afterwards. */
+function showDemoStops(): void {
+  if (demoMode === 'galaxy') {
+    if (!milkyWayVisible) element<HTMLInputElement>('milky-way-visible').click()
+  } else if (!NEBULA_OBJECT_TYPES.some((type) => visibleKeys.has(type))) enableFilterCategory('interstellar_medium')
 }
 
 function stopDemo(): void {
@@ -5488,6 +5498,12 @@ for (const [id, set] of [['demo-labels', (on: boolean) => { demoLabels = on }], 
     renderDemo()
   }, { signal: events.signal })
 }
+element('demo-mode').addEventListener('change', () => {
+  demoMode = element<HTMLSelectElement>('demo-mode').value as DemoMode
+  if (!demoTour) return
+  showDemoStops()
+  demoTour.skip()
+}, { signal: events.signal })
 element('demo-speed').addEventListener('input', () => {
   const input = element<HTMLInputElement>('demo-speed')
   demoSpeedLevel = input.valueAsNumber
