@@ -1,15 +1,19 @@
-import { Activity, ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleDot, CircleX, ChevronsDownUp, ChevronsUpDown, Cloud, Galaxy, Gauge, Globe, Layers, Moon, Rotate3d, RotateCcw, Sun, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
+import { Activity, ChartBar, ChartColumn, ChartPie, ChartScatter, ChevronUp, CircleDot, CircleX, ChevronsDownUp, ChevronsUpDown, Cloud, Galaxy, Gauge, Globe, Layers, Moon, Orbit, Rotate3d, RotateCcw, Sun, ZoomIn, ZoomOut, createElement, type IconNode } from 'lucide'
 import { Quaternion, Vector3 } from 'three'
 import { LIGHT_YEARS_PER_PARSEC, SOLAR_PECULIAR_VELOCITY_KMS, galacticVelocityToWorld, starDisplayColor, type DistanceUnit, type StarColorMode } from './astronomy'
-import { COMPACT_OBJECT_TYPES, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
+import { COMPACT_OBJECT_TYPES, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STAR_CLUSTER_OBJECT_TYPES, STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
 import { choiceButtons } from './choice-buttons'
 import { significant } from './format'
+import { isRetrograde, tripAhead } from './galactic-orbit'
+import { player, slider } from './glossary-widget'
 import { MAGNITUDE_VISIBILITY_GUIDES } from './magnitude-properties'
 import { clamp } from './math'
+import { ARMS, armRadius } from './milky-way-arms'
 import { luminosityRows, mkPoint, whiteDwarfClassification, whiteDwarfFamilies } from './mk-properties'
 import { FILTER_CATEGORIES, filterKeyForObject, type FilterKey } from './object-filter'
 import { scientificPlanetValue, superscript } from './planet-value'
 import { svgNode } from './spectral-chart'
+import { StarCluster } from './star-cluster-icon'
 import { spaceSpeed } from './star-paint'
 import type { StarSystem } from './star-systems'
 import { knownMass } from './stellar-mass'
@@ -17,16 +21,20 @@ import { knownMass } from './stellar-mass'
 /** Distances are from the current reference, as in the object list. */
 type ObjectTest = (star: Star, distancePc: number) => boolean
 interface GraphItem { star: Star; distancePc: number }
+/** Clusters with their next `trips`, `years` from now. The others recede behind `highlighted` ones, by ID. */
+export interface GraphOrbits { clusters: readonly Star[]; highlighted: ReadonlySet<string>; years: number; trips: number }
 interface GraphOptions {
   items: readonly GraphItem[]
   onFilter(test: ObjectTest | null): void
+  /** Draws these orbits in the 3D view, without filtering it, or removes them; `frame` flies out to them. */
+  onShowOrbits(orbits: GraphOrbits | null, frame?: boolean): void
   sun: Star | undefined
   reference: Star | undefined
   referenceName: string
   systems: ReadonlyMap<string, StarSystem>
   distanceUnit: DistanceUnit
   colorMode: StarColorMode
-  /** Keeps the card open while the scene is used, as a globe turning with the scene needs. */
+  /** Keeps the card open while the scene is used, as a globe turning with the scene or orbits shown in it need. */
   lock(): void
 }
 interface GraphView { items: readonly GraphItem[]; objects: readonly Star[]; stellar: readonly Star[] }
@@ -34,10 +42,12 @@ interface GraphView { items: readonly GraphItem[]; objects: readonly Star[]; ste
  * `full` is the view before any graph selection, present when other graphs narrow this one; it shows behind the narrowed counts.
  * `chosen` is this graph's own selection. `bins` shifts the histogram bin width by that many steps; positive values give more, narrower bins.
  * `zoom` holds a zoomed scatter plot's range, low and high per axis. `turn` rotates the scene's frame into the direction globe's view and is null for other graphs, `coloring` picks its dot colors
- * and `motionReference` what its motion is relative to.
+ * and `motionReference` what its motion is relative to. The orbit map turns too; `orbitKind` picks its cluster type and each step of `orbitZoom` halves its width, or doubles it below 0.
+ * `orbitClock` moves it ahead in time and sets how far its lines run, and `sceneOrbits` tells whether the 3D view shows its orbits too.
  */
 interface GraphContext extends GraphOptions, GraphView {
   full: GraphView | null; chosen: readonly Selection[]; logScale: boolean; bins: number; zoom: readonly number[] | null; turn: Quaternion | null; coloring: GlobeColoring; motionReference: MotionReference
+  orbitKind: OrbitKind | null; orbitZoom: number; orbitClock: OrbitClock; sceneOrbits: boolean
 }
 /**
  * A collapsible graph inside a topic; topics can hold several. `scalable` graphs switch between log and linear axes, `binned` graphs change their bin count.
@@ -90,8 +100,8 @@ type GlobeColoring = 'plain' | 'temperature' | 'velocity'
 type MotionReference = 'reference' | 'lsr'
 /** A cone of motion directions, `radius` degrees around a unit `axis` in the scene's frame. */
 interface Cone { key: string; label: string; axis: Vector3; radius: number }
-/** A direction globe redraws in place while it turns or a cone changes, and turns a drawn cone into a selection. */
-interface Globe { turn: Quaternion; cones: readonly Cone[]; draw(turn: Quaternion, cones: readonly Cone[]): void; select(axis: Vector3, radius: number): Selection }
+/** A direction globe redraws in place while it turns or a cone changes, and turns a drawn cone into a selection. The orbit map turns alike but has no cones. */
+interface Globe { turn: Quaternion; cones: readonly Cone[]; draw(turn: Quaternion, cones: readonly Cone[]): void; select?(axis: Vector3, radius: number): Selection }
 const globes = new WeakMap<Element, Globe>()
 
 function groupBy<K>(objects: readonly Star[], key: (star: Star) => K | null): Map<K, Star[]> {
@@ -1179,6 +1189,239 @@ const widthScatter = (name: string, unit: string, value: ScatterAxis['value'], n
 /** The middle of the published range on a log scale. */
 const remnantAge = ({ nebula }: Star) => nebula?.remnant && Math.sqrt(nebula.remnant.age_yr[0] * nebula.remnant.age_yr[1])
 
+const isCluster = (star: Star) => !!star.cluster
+const clusterRadius = (star: Star) => star.cluster?.half_member_radius_pc
+const clusterMetallicity = (star: Star) => star.cluster?.metallicity_fe_h
+const clusterAge = (star: Star) => star.cluster && star.cluster.age_myr * 1e6
+
+const clusterRadiusHistogram = (context: GraphContext) => [
+  ...propertyHistogram(context, (star) => logValue((clusterRadius(star) ?? 0) * unitScale(context.distanceUnit)), 'a radius', { label: logRange(context.distanceUnit), ...LOG_AXIS }, isCluster),
+  hint('Open clusters: the radius that holds half the members.'),
+]
+const clusterMetallicityHistogram = (context: GraphContext) => propertyHistogram(context, clusterMetallicity, 'a metallicity', {
+  label: linearRange('dex'), ...LINEAR_AXIS, markers: sunMarker(0),
+}, isCluster)
+const clusterMagnitudeHistogram = (context: GraphContext) => propertyHistogram(context, (star) => star.cluster?.absolute_v, 'an absolute magnitude', {
+  label: magnitudeRange, ...LINEAR_AXIS, markers: sunMarker(context.sun?.absolute_mag),
+}, isCluster)
+const clusterAgeMetallicityScatter = (context: GraphContext) => scatterPlot(context, {
+  x: scatterAxis('Age', 'years', clusterAge, { log: true }), y: scatterAxis('Metallicity', 'dex', clusterMetallicity), subject: 'metallicity and age',
+})
+const clusterMassRadiusScatter = (context: GraphContext) => scatterPlot(context, {
+  x: scatterAxis('Mass', 'M☉', (star) => star.cluster?.mass_solar, { log: true }),
+  y: scatterAxis('Half-light radius', context.distanceUnit, clusterRadius, { log: true, scale: unitScale(context.distanceUnit) }),
+  subject: 'mass and half-light radius',
+})
+
+const CLUSTER_ORBITS_ID = 'cluster-orbits'
+/** The cluster types with measured space motions, one of which the orbit map shows at a time. */
+type OrbitKind = 'globular_cluster' | 'open_cluster'
+/** The orbit map's time from now and the trips its lines run ahead, kept while the map redraws; `stop` ends the controls of the map before. */
+interface OrbitClock { years: number; trips: number; playing: boolean; stop: AbortController | null; onChange(): void }
+const newOrbitClock = (onChange = () => {}): OrbitClock => ({ years: 0, trips: 1, playing: false, stop: null, onChange })
+const ORBIT_SPAN_YEARS = 1e9, ORBIT_YEARS_PER_MS = 25e3
+/** The clusters of a type with a full space motion. */
+const orbitingClusters = (objects: readonly Star[], kind: OrbitKind | null) => objects.filter((star) => (kind ? star.type === kind : star.type === 'globular_cluster' || star.type === 'open_cluster') && moving(star))
+/** The Sun, at rest at the origin of the catalog's frame. */
+const sunMover = { x_pc: 0, y_pc: 0, z_pc: 0, vx_kms: 0, vy_kms: 0, vz_kms: 0 }
+const NORTH = new Vector3(0, 1, 0), ACROSS = new Vector3(1, 0, 0)
+/**
+ * Turns the orbit map without ever rolling it: sideways drags spin the galaxy about its axis, up and down drags tilt it between straight above
+ * and straight below. `size` pixels make half a turn.
+ */
+export function turntable(from: Quaternion, dx: number, dy: number, size: number): Quaternion {
+  const north = NORTH.clone().applyQuaternion(from), tilt = Math.atan2(north.z, north.y)
+  const change = clamp(tilt + dy / size * Math.PI, -Math.PI / 2, Math.PI / 2) - tilt
+  return new Quaternion().setFromAxisAngle(ACROSS, change).multiply(from).multiply(new Quaternion().setFromAxisAngle(NORTH, dx / size * Math.PI))
+}
+/** The orbit map's first view, from 50° above the disk: the Sun on the left, the disk turning clockwise. */
+const ORBIT_TURN = new Quaternion().setFromAxisAngle(ACROSS, 50 * RADIANS)
+// The simplified Milky Way: its disk and bulge as circles and the spiral arms the 3D map uses, in parsecs from the center along the scene's axes.
+const DISK_RADIUS_PC = 15000, BULGE_RADIUS_PC = 1800, ARM_WIDTH_PC = 600
+/** Half the map's width before zooming, which fits the galaxy. Three steps out hold the widest orbit. */
+const ORBIT_VIEW_PC = 19000, ORBIT_ZOOM_STEPS = 3
+const aroundCenter = (radiusPc: number, beta: number) => new Vector3(-radiusPc * Math.cos(beta * RADIANS), 0, -radiusPc * Math.sin(beta * RADIANS))
+const diskRim = Array.from({ length: 91 }, (_, index) => aroundCenter(DISK_RADIUS_PC, index * 4))
+const diskArms = ARMS.map((arm) => ({
+  strength: arm.strength,
+  // A band in the disk's plane: out along one edge and back along the other.
+  points: [-0.5, 0.5].flatMap((side) => {
+    const edge = Array.from({ length: Math.ceil((arm.drawn[1] - arm.drawn[0]) / 4) + 1 }, (_, index) => Math.min(arm.drawn[0] + index * 4, arm.drawn[1]))
+      .filter((beta) => armRadius(arm, beta) * 1000 < DISK_RADIUS_PC - ARM_WIDTH_PC / 2).map((beta) => aroundCenter(armRadius(arm, beta) * 1000 + side * ARM_WIDTH_PC, beta))
+    return side < 0 ? edge : edge.reverse()
+  }),
+}))
+
+/**
+ * The trips ahead of every globular or open cluster around a simplified Milky Way, turned by dragging. The parts behind the disk show dimmed through it,
+ * and each orbit is a toggle like a bar. Without an `orbitKind` it holds both types, for restoring a saved selection.
+ */
+function clusterOrbitMap(context: GraphContext): Node[] {
+  const { objects, full, chosen, turn, orbitKind, orbitZoom, orbitClock: clock, sceneOrbits, distanceUnit } = context
+  const kept = new Set(objects)
+  const orbits = orbitingClusters(full?.objects ?? objects, orbitKind).map((star) => {
+    const trip = tripAhead(star)
+    let farthest = star.cluster!.orbit?.farthest_pc ?? 0
+    for (let index = 0; index < trip.length; index += 3) farthest = Math.max(farthest, Math.hypot(trip[index]!, trip[index + 1]!, trip[index + 2]!))
+    return { star, retrograde: isRetrograde(trip), farthest }
+  })
+  if (!orbits.length || !turn) return []
+  const widest = Math.max(...orbits.map(({ farthest }) => farthest))
+  // Zooming out ends where every orbit fits.
+  const whole = Math.max(ORBIT_VIEW_PC, widest * 1.06), extent = Math.min(ORBIT_VIEW_PC / 2 ** orbitZoom, whole)
+
+  const plot = document.createElement('div')
+  plot.className = 'graph-plot graph-globe graph-orbits'
+  plot.toggleAttribute('data-whole', extent === whole)
+  plot.title = 'Drag to turn, click an orbit to select it'
+  const shown = orbits.filter(({ star }) => kept.has(star))
+  const chart = svgNode('svg', { viewBox: '0 0 1000 1000', role: 'group', 'aria-label': `Orbits of ${countText(shown.length)} around the Milky Way` })
+  const disk = svgNode('path', { class: 'graph-orbit-disk' }), bulge = svgNode('circle', { cx: 500, cy: 500, r: BULGE_RADIUS_PC / extent * 500, class: 'graph-orbit-bulge' })
+  const arms = diskArms.map(({ points, strength }) => ({ points, line: svgNode('path', { class: 'graph-orbit-arm', 'fill-opacity': 0.1 + 0.2 * strength }) }))
+  const lines = orbits.map(({ star, retrograde }) => {
+    const active = kept.has(star), state = !active ? ' is-full' : !chosen.length ? '' : chosen.some(({ key }) => key === star.id) ? ' is-chosen' : ' is-muted'
+    const stroke = velocityColor(retrograde ? 1 : -1)
+    const far = svgNode('path', { class: `graph-orbit is-far${state}`, stroke }), near = svgNode('path', { class: `graph-orbit${state}`, stroke })
+    const target = svgNode('path', { class: 'graph-orbit-target' }), dot = svgNode('path', { class: `graph-orbit-dot${state}`, stroke })
+    const group = svgNode('g')
+    group.append(near, dot)
+    if (active) {
+      group.append(target)
+      for (const [name, value] of [['data-select', star.id], ['role', 'button'], ['tabindex', '0'], ['aria-pressed', 'false'], ['aria-label', star.name]] as const) group.setAttribute(name, value)
+      selections.set(group, { key: star.id, label: star.name, test: ({ id }) => id === star.id })
+    }
+    return { star, far, near, target, dot, group, at: [0, 0] as readonly [number, number] }
+  })
+  chart.append(...lines.map(({ far }) => far), disk, ...arms.map(({ line }) => line), bulge, ...lines.map(({ group }) => group))
+  const sunMark = Object.assign(document.createElement('span'), { className: 'graph-plot-marker is-muted', title: 'Sun' })
+  sunMark.append(svg(Sun, 12))
+  const nameLabel = (star: Star | null) => ({ star, label: Object.assign(document.createElement('span'), { className: 'graph-globe-label', textContent: star?.name ?? '' }) })
+  // Selected orbits keep their names, and the hovered or focused one shows its own.
+  const named = shown.filter(({ star }) => chosen.some(({ key }) => key === star.id)).map(({ star }) => nameLabel(star))
+  const hovered = nameLabel(null)
+  const view = new Vector3()
+  const place = (point: Vector3) => {
+    view.copy(point).applyQuaternion(map.turn).multiplyScalar(500 / extent)
+    return [500 + view.x, 500 - view.y] as const
+  }
+  const outline = (points: readonly Vector3[]) => `M${points.map((point) => place(point).map((value) => value.toFixed(1)).join(' ')).join('L')}Z`
+  const placeLabel = ({ star, label }: { star: Star | null; label: HTMLElement }) => {
+    const line = lines.find((candidate) => candidate.star === star)
+    label.hidden = !line
+    // A cluster outside the view keeps its name at the edge.
+    if (line) [label.style.left, label.style.top] = line.at.map((value, axis) => `${clamp(value / 10, axis ? 2 : 10, 90)}%`) as [string, string]
+  }
+  const map: Globe = {
+    turn, cones: [],
+    draw: (next) => {
+      map.turn = next
+      const above = new Vector3(0, 1, 0).applyQuaternion(next).z >= 0
+      disk.setAttribute('d', outline(diskRim))
+      for (const { points, line } of arms) line.setAttribute('d', outline(points))
+      const point = new Vector3()
+      for (const line of lines) {
+        const trip = tripAhead(line.star, clock.years, clock.trips)
+        let whole = '', near = '', far = '', side: boolean | undefined
+        for (let index = 0; index < trip.length; index += 3) {
+          // Galactic +y is the scene's −z and galactic north its y.
+          const at = place(point.set(trip[index]!, trip[index + 2]!, -trip[index + 1]!)), text = `${at[0].toFixed(1)} ${at[1].toFixed(1)}`
+          if (!index) line.at = at
+          const front = trip[index + 2]! >= 0 === above
+          whole += `${index ? 'L' : 'M'}${text}`
+          // Crossing the disk ends the run on one side where the other begins.
+          const step = side === undefined ? 'M' : 'L'
+          if (side === true || front) near += `${front && side === false ? 'M' : step}${text}`
+          if (side === false || !front) far += `${!front && side === true ? 'M' : step}${text}`
+          side = front
+        }
+        line.far.setAttribute('d', far)
+        line.near.setAttribute('d', near)
+        line.target.setAttribute('d', whole)
+        line.dot.setAttribute('d', `M${line.at.join(' ')}h0`)
+      }
+      const sun = tripAhead(sunMover, clock.years, 0), [sunX, sunY] = place(point.set(sun[0]!, sun[2]!, -sun[1]!))
+      Object.assign(sunMark.style, { left: `${sunX / 10}%`, top: `${sunY / 10}%` })
+      for (const label of [...named, hovered]) placeLabel(label)
+    },
+  }
+  globes.set(plot, map)
+  const highlight = (event: Event) => {
+    const group = event.type === 'pointerleave' || event.type === 'focusout' ? null : (event.target as Element).closest('[data-select]')
+    const line = lines.find((candidate) => candidate.group === group)
+    for (const { star, far, near } of lines) for (const path of [far, near]) path.classList.toggle('is-active', star === line?.star)
+    hovered.star = line && !named.some(({ star }) => star === line.star) ? line.star : null
+    hovered.label.textContent = hovered.star?.name ?? ''
+    placeLabel(hovered)
+  }
+  for (const type of ['pointerover', 'pointerleave', 'focusin', 'focusout']) plot.addEventListener(type, highlight)
+  // SVG groups take no clicks from the keyboard on their own.
+  plot.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    event.target!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+  })
+  // Names and the Sun keep to the square in the middle that the drawing is scaled to; the orbits run on to the card's edges.
+  const stage = Object.assign(document.createElement('div'), { className: 'graph-orbit-stage' })
+  stage.append(sunMark, ...named.map(({ label }) => label), hovered.label)
+  plot.append(chart, stage)
+  map.draw(turn, [])
+
+  // Playback goes on in the new map when a selection or zoom redraws it, and pauses with a hidden one.
+  const resume = clock.playing
+  clock.stop?.abort()
+  const { signal } = clock.stop = new AbortController()
+  const timeline = Object.assign(document.createElement('div'), { className: 'orbit-tool-timeline' })
+  const redraw = () => {
+    frame = 0
+    map.draw(map.turn, [])
+    clock.onChange()
+  }
+  // Pointers can report faster than the screen refreshes, so the sliders redraw once per frame.
+  let frame = 0
+  const redrawSoon = () => { frame ||= requestAnimationFrame(redraw) }
+  const pause = player(timeline, signal, (elapsedMs) => {
+    // Playing on from the end starts over.
+    const years = clock.years >= ORBIT_SPAN_YEARS ? 0 : Math.min(ORBIT_SPAN_YEARS, clock.years + elapsedMs * ORBIT_YEARS_PER_MS)
+    time.set(years)
+    clock.years = years
+    redraw()
+    if (years >= ORBIT_SPAN_YEARS) pause()
+  }, 'orbits', (playing) => { clock.playing = playing })
+  const time = slider(timeline, {
+    label: 'Time from now', min: 0, max: ORBIT_SPAN_YEARS, value: clock.years, signal, onInput: (years) => { clock.years = years; redrawSoon() },
+    format: (years) => years ? `${Math.round(years / 1e6).toLocaleString('en-US')} million years` : 'Today',
+  })
+  if (resume) timeline.querySelector('button')?.click()
+  const trail = slider(timeline, {
+    label: 'Trail length', min: 0, max: 3, step: 0.1, value: clock.trips, signal, format: (trips) => `${trips.toFixed(1)} ${trips.toFixed(1) === '1.0' ? 'trip' : 'trips'}`,
+    onInput: (trips) => {
+      clock.trips = trips
+      redrawSoon()
+    },
+  })
+  trail.row.classList.add('graph-orbit-trail')
+
+  const key = document.createElement('p')
+  key.className = 'filter-hint graph-orbit-key'
+  const directions = [[-1, 'With the disk’s turn', shown.some(({ retrograde }) => !retrograde)], [1, 'Against it', shown.some(({ retrograde }) => retrograde)]] as const
+  key.append(...directions.flatMap(([sign, text, present]) => {
+    if (!present) return []
+    const entry = Object.assign(document.createElement('span'), { textContent: text })
+    entry.style.setProperty('--orbit-color', velocityColor(sign))
+    return [entry]
+  }))
+  const sceneButton = Object.assign(document.createElement('button'), { type: 'button', className: 'tool-word-button', title: 'Draw all these orbits in the 3D view, without filtering it' })
+  sceneButton.dataset.sceneOrbits = ''
+  sceneButton.setAttribute('aria-pressed', String(sceneOrbits))
+  sceneButton.append(svg(Rotate3d, 16), 'Show in 3D view')
+  key.prepend(sceneButton)
+  const beyond = shown.filter(({ farthest }) => farthest > extent).length
+  return [plot, timeline, key, hint([
+    'Modelled: each line shows the way ahead of its cluster, the dot', 'The arms stay as they are today', `Disk: about ${significant(2 * DISK_RADIUS_PC * unitScale(distanceUnit), 2)} ${distanceUnit} wide`,
+    ...beyond ? [`${beyond} ${beyond === 1 ? 'orbit reaches' : 'orbits reach'} beyond the view`] : [],
+  ].join(' · '))]
+}
+
 const isCompact = (star: Star) => !!star.compact
 const isPulsar = (star: Star) => star.type === 'pulsar'
 const pulsarClasses = ['Radio', 'Millisecond', 'High-energy pulses', 'Radio-quiet', 'Rotating radio transient', 'Magnetar', 'X-ray isolated neutron star'] as const
@@ -1289,6 +1532,18 @@ export const topics: GraphTopic[] = [
     { id: 'cloud-mass-width', title: 'Molecular cloud mass and width', icon: ChartScatter, boxed: true, render: graphOf(isCloud, widthScatter('Mass', 'M☉', (star) => star.mass_solar)) },
     { id: 'remnant-age-width', title: 'Supernova remnant age and width', icon: ChartScatter, boxed: true, render: graphOf((star) => !!star.nebula?.remnant, widthScatter('Age', 'years', remnantAge, ['Uncertain ages show at the middle of their range'])) },
   ] },
+  { id: 'star-clusters', title: 'Star clusters', icon: StarCluster, sections: [
+    { id: 'cluster-types', glossaryTerm: 'star-cluster', title: 'Cluster types', icon: ChartBar, render: graphOf(isCluster, typeBars(STAR_CLUSTER_OBJECT_TYPES)) },
+    { id: CLUSTER_ORBITS_ID, title: 'Orbits around the Milky Way', short: 'Cluster orbits', icon: Orbit, render: graphOf(isCluster, clusterOrbitMap) },
+    distanceSection('cluster-distance', 'Cluster distance', isCluster),
+    { id: 'cluster-age', glossaryTerm: 'age', title: 'Age (years)', short: 'Cluster age', icon: ChartColumn, binned: true, render: logHistogram(isCluster, clusterAge, 'years', 'an age') },
+    { id: 'cluster-mass', glossaryTerm: 'mass', title: 'Mass (M☉)', short: 'Cluster mass', icon: ChartColumn, binned: true, render: logHistogram(isCluster, (star) => star.cluster?.mass_solar, 'M☉', 'a mass') },
+    { id: 'cluster-radius', title: ({ distanceUnit }) => `Half-light radius (${distanceUnit})`, short: 'Cluster half-light radius', icon: ChartColumn, binned: true, render: graphOf(isCluster, clusterRadiusHistogram) },
+    { id: 'cluster-metallicity', glossaryTerm: 'metallicity', title: 'Metallicity (dex)', short: 'Cluster metallicity', icon: ChartColumn, binned: true, render: graphOf(isCluster, clusterMetallicityHistogram) },
+    { id: 'cluster-magnitude', glossaryTerm: 'absolute-magnitude', title: 'Absolute magnitude', short: 'Cluster absolute magnitude', icon: ChartColumn, binned: true, render: graphOf(isCluster, clusterMagnitudeHistogram) },
+    { id: 'cluster-age-metallicity', title: 'Age and metallicity', short: 'Cluster age and metallicity', icon: ChartScatter, boxed: true, render: graphOf(isCluster, clusterAgeMetallicityScatter) },
+    { id: 'cluster-mass-radius', title: 'Mass and size', short: 'Cluster mass and size', icon: ChartScatter, boxed: true, render: graphOf(isCluster, clusterMassRadiusScatter) },
+  ] },
   { id: 'galaxies', title: 'Galaxies', icon: Galaxy, sections: [
     { id: 'galaxy-types', glossaryTerm: 'galaxy', title: 'Galaxy types', icon: ChartBar, render: graphOf(isGalaxy, galaxyTypeBars) },
     distanceSection('galaxy-distance', 'Galaxy distance', isGalaxy),
@@ -1348,6 +1603,20 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const camera = new Quaternion()
   const following = new Set<string>()
   const turns = new Map<string, Quaternion>()
+  let orbitKind: OrbitKind = 'globular_cluster', orbitZoom = 0, sceneOrbits = false
+  let shownOrbits: GraphOrbits | null = null
+  // Time runs every frame, so it only moves the orbits already shown.
+  const orbitClock = newOrbitClock(() => {
+    if (shownOrbits) showOrbits(shownOrbits = { ...shownOrbits, years: orbitClock.years, trips: orbitClock.trips })
+  })
+  const showOrbits = options().onShowOrbits
+  const showSceneOrbits = (frame: boolean) => {
+    shownOrbits = sceneOrbits ? {
+      clusters: orbitingClusters(options().items.map(({ star }) => star), orbitKind), highlighted: new Set(filters.get(CLUSTER_ORBITS_ID)?.keys()), years: orbitClock.years, trips: orbitClock.trips,
+    } : null
+    showOrbits(shownOrbits, frame && sceneOrbits)
+    renderFilterBar()
+  }
   // Selected bars per graph: the same graph combines with "or", different graphs with "and".
   const filters = new Map<string, Map<string, Selection>>()
   let selected = topics[0]!
@@ -1373,13 +1642,17 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     filterBar.toggleAttribute('data-expanded', expanded)
     expand.setAttribute('aria-expanded', String(expanded))
   }
-  // Lists each topic's selections, so filters set elsewhere stay visible; a click opens that topic. The list folds up again once cleared.
+  // Lists each topic's selections and the orbits in the 3D view, so those set elsewhere stay visible; a click opens that topic. The list folds up again once cleared.
   const renderFilterBar = () => {
-    filterBar.hidden = !filters.size
-    if (!filters.size) setExpanded(false)
+    filterBar.hidden = !filters.size && !sceneOrbits
+    if (filterBar.hidden) setExpanded(false)
+    const clears = !sceneOrbits ? 'Clear graph filter' : filters.size ? 'Clear graph filter and hide orbits' : 'Hide orbits'
+    clear.setAttribute('aria-label', clears)
+    clear.title = clears
     filterList.replaceChildren(...topics.flatMap((topic) => {
       const active = topic.sections.filter(({ id }) => filters.has(id))
-      if (!active.length) return []
+      const orbits = sceneOrbits && topic.sections.some(({ id }) => id === CLUSTER_ORBITS_ID)
+      if (!active.length && !orbits) return []
       const button = document.createElement('button')
       button.type = 'button'
       button.dataset.topic = topic.id
@@ -1388,6 +1661,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       button.append(name, ...active.map(({ id, title, short }, index) => Object.assign(document.createElement('b'), {
         textContent: `${index ? ' · ' : ''}${short ?? (typeof title === 'string' ? title.replace(/ \(.*\)$/, '') : '')} ${[...filters.get(id)!.values()].map(({ label }) => label).join(', ')}`,
       })))
+      if (orbits) button.append(Object.assign(document.createElement('b'), { textContent: `${active.length ? ' · ' : ''}${orbitKind === 'open_cluster' ? 'Open' : 'Globular'} orbits in 3D view` }))
       // Long selections end in an ellipsis; the title holds them in full.
       button.title = `Show ${button.textContent}`
       return [button]
@@ -1396,6 +1670,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const applyFilters = () => {
     renderFilterBar()
     options().onFilter(filters.size ? matcher() : null)
+    if (sceneOrbits) showSceneOrbits(false)
   }
   // A moved or resized box replaces the selection it `replaces`.
   const toggleSelection = (section: string, select: Selection, replaces?: string) => {
@@ -1445,8 +1720,8 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       return {
         ...graphOptions, ...shown, full: shown === full ? null : full, chosen: [...filters.get(id)?.values() ?? []],
         logScale: !linearSections.has(id), bins: binShifts.get(id) ?? 0, zoom: zooms.get(id) ?? null,
-        turn: !globe ? null : following.has(id) ? camera.clone().invert() : globeTurn(id), coloring: colorings.get(id) ?? 'plain',
-        motionReference: restFrames.has(id) ? 'lsr' : 'reference',
+        turn: id === CLUSTER_ORBITS_ID ? turns.get(id) ?? ORBIT_TURN : !globe ? null : following.has(id) ? camera.clone().invert() : globeTurn(id), coloring: colorings.get(id) ?? 'plain',
+        motionReference: restFrames.has(id) ? 'lsr' : 'reference', orbitKind, orbitZoom, orbitClock, sceneOrbits,
       }
     }
   }
@@ -1455,6 +1730,8 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const content = context.objects.length ? section.render(context) : []
     body.replaceChildren(...(content.length ? content : [hint('No matching objects.')]))
     for (const button of body.querySelectorAll<HTMLElement>('[data-select]')) button.setAttribute('aria-pressed', String(!!chosen?.has(button.dataset.select!)))
+    const zoomOut = body.parentElement?.querySelector<HTMLButtonElement>('.graph-orbits-out')
+    if (zoomOut && body.querySelector('.graph-orbits[data-whole]')) zoomOut.disabled = true
     const zoom = histogramZooms.get(section.id), columns = body.querySelector('.graph-columns-view')
     if (zoom && columns) setColumnZoom(columns, zoom.scale, zoom.start)
     const slider = body.parentElement?.querySelector<HTMLInputElement>('.graph-bins > input')
@@ -1543,6 +1820,15 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
           ['lsr', 'Nearby stars', 'Motion relative to the average of the stars around the Sun, the local standard of rest'],
         ]), controls)
       }
+      if (section.id === CLUSTER_ORBITS_ID) {
+        const controls = Object.assign(document.createElement('span'), { className: 'graph-reset' })
+        controls.append(
+          headingButton(ZoomOut, 'Zoom out', { className: 'graph-orbits-out', disabled: orbitZoom <= -ORBIT_ZOOM_STEPS }),
+          headingButton(ZoomIn, 'Zoom in', { className: 'graph-orbits-in', disabled: orbitZoom >= ORBIT_ZOOM_STEPS }),
+          headingButton(RotateCcw, 'Reset view and selection', { disabled: !chosen && !orbitZoom && !turns.has(section.id) }),
+        )
+        summary.append(choiceButtons('orbitKind', 'Cluster type', orbitKind, [['globular_cluster', 'Globular', 'Globular clusters'], ['open_cluster', 'Open', 'Open clusters']]), controls)
+      }
       summary.append(chevron)
       const body = document.createElement('div')
       body.className = 'graph-body'
@@ -1619,6 +1905,31 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       sections.querySelector<HTMLElement>(`[data-section="${id}"] [data-motion-reference="${frame.dataset.motionReference}"]`)?.focus()
       return
     }
+    if (target.closest('[data-scene-orbits]')) {
+      sceneOrbits = !sceneOrbits
+      // A locked card stays open and moves the view's center beside it, where the orbits are in full view.
+      if (sceneOrbits) options().lock()
+      showSceneOrbits(true)
+      render()
+      sections.querySelector<HTMLElement>('[data-scene-orbits]')?.focus()
+      return
+    }
+    // The other type's orbits leave the map, so switching clears the selection.
+    const kind = target.closest<HTMLElement>('[data-orbit-kind]')
+    if (kind) {
+      if (kind.dataset.orbitKind !== orbitKind) {
+        orbitKind = kind.dataset.orbitKind as OrbitKind
+        // The types reach differently far out.
+        orbitZoom = Math.max(orbitZoom, 0)
+        if (filters.delete(CLUSTER_ORBITS_ID)) applyFilters()
+        else {
+          if (sceneOrbits) showSceneOrbits(false)
+          render()
+        }
+      }
+      sections.querySelector<HTMLElement>(`[data-orbit-kind="${orbitKind}"]`)?.focus()
+      return
+    }
     const scale = target.closest<HTMLElement>('[data-scale]')
     if (scale) {
       const id = sectionId(scale)
@@ -1657,6 +1968,17 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       event.preventDefault()
       const button = target.closest('button')
       const id = sectionId(clearBoxes)
+      if (id === CLUSTER_ORBITS_ID) {
+        if (!button) return
+        const step = button.classList.contains('graph-orbits-in') ? 1 : button.classList.contains('graph-orbits-out') ? -1 : 0
+        orbitZoom = step && orbitZoom + step
+        if (!step) turns.delete(id)
+        if (!step && filters.delete(id)) applyFilters()
+        else render()
+        // The redraw replaces the button; zooming often takes several presses.
+        if (step) sections.querySelector<HTMLElement>(`.graph-orbits-${step > 0 ? 'in' : 'out'}`)?.focus()
+        return
+      }
       const plotSelector = `[data-section="${id}"] .graph-plot`
       let plot = sections.querySelector<HTMLElement>(plotSelector)
       if (button?.classList.contains('graph-zoom')) {
@@ -1836,7 +2158,9 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
     const bounds = plot.getBoundingClientRect()
     // The pointer's point on the near side of the globe in its view, or on its rim from outside.
     const at = ({ clientX, clientY }: { clientX: number; clientY: number }) => {
-      const x = ((clientX - bounds.left) / bounds.width * 1000 - 500) / GLOBE_RADIUS, y = (500 - (clientY - bounds.top) / bounds.height * 1000) / GLOBE_RADIUS
+      // The drawing fills the smaller side; the orbit map can be wider than tall.
+      const scale = 1000 / Math.min(bounds.width, bounds.height) / GLOBE_RADIUS
+      const x = (clientX - bounds.left - bounds.width / 2) * scale, y = (bounds.top + bounds.height / 2 - clientY) * scale
       const rim = Math.hypot(x, y)
       return rim > 1 ? new Vector3(x / rim, y / rim, 0) : new Vector3(x, y, Math.sqrt(1 - rim * rim))
     }
@@ -1851,7 +2175,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       frame = 0
       const point = at(latest)
       if (!cone) {
-        const turn = new Quaternion().setFromUnitVectors(start, point).multiply(startTurn)
+        const turn = globe.select ? new Quaternion().setFromUnitVectors(start, point).multiply(startTurn) : turntable(startTurn, latest.clientX - event.clientX, latest.clientY - event.clientY, Math.min(bounds.width, bounds.height))
         following.delete(id)
         turns.set(id, turn)
         globe.draw(turn, globe.cones)
@@ -1881,11 +2205,11 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       if (finishEvent.type !== 'pointerup') {
         if (moved) render()
       } else if (edited) {
-        toggleSelection(id, globe.select(edited.axis, edited.radius), cone!.key)
+        toggleSelection(id, globe.select!(edited.axis, edited.radius), cone!.key)
       } else if (moved) {
         // The heading shows the globe no longer follows the scene.
         render()
-      } else if (!cone && point.z > 0) {
+      } else if (!cone && point.z > 0 && globe.select) {
         // A cone matching one already drawn keeps it.
         const select = globe.select(scene(point), 15)
         toggleSelection(id, select, select.key)
@@ -1911,6 +2235,10 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   expand.addEventListener('click', () => setExpanded(!filterBar.hasAttribute('data-expanded')), { signal })
   clear.addEventListener('click', () => {
     filters.clear()
+    if (sceneOrbits) {
+      sceneOrbits = false
+      showSceneOrbits(false)
+    }
     applyFilters()
   }, { signal })
   const save = (): SavedGraphSelection[] => [...filters].flatMap(([section, chosen]) => [...chosen.values()].map(({ key, label, range }) =>
@@ -1919,7 +2247,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
   const restore = (saved: readonly SavedGraphSelection[]) => {
     filters.clear()
     const graphOptions = options()
-    const context: GraphContext = { ...graphOptions, ...view(graphOptions.items), full: null, chosen: [], logScale: true, bins: 0, zoom: null, turn: camera.clone().invert(), coloring: 'plain', motionReference: 'reference' }
+    const context: GraphContext = { ...graphOptions, ...view(graphOptions.items), full: null, chosen: [], logScale: true, bins: 0, zoom: null, turn: camera.clone().invert(), coloring: 'plain', motionReference: 'reference', orbitKind: null, orbitZoom: 0, orbitClock: newOrbitClock(), sceneOrbits: false }
     const { objects } = context
     const rendered = new Map<string, HTMLElement>()
     for (const { section: id, key, label, range } of saved) {
@@ -1940,6 +2268,7 @@ export function initializeGraphs(signal: AbortSignal, options: () => GraphOption
       if (!select) continue
       if (!filters.has(id)) filters.set(id, new Map())
       filters.get(id)!.set(select.key, select)
+      if (id === CLUSTER_ORBITS_ID) orbitKind = objects.find((star) => star.id === select.key)!.type as OrbitKind
       // A globe shows the frame its restored cones were drawn in.
       if (section.globe && select.range?.length === 4) restFrames.add(id)
       else if (section.globe) restFrames.delete(id)

@@ -153,7 +153,7 @@ export function runTutorial(host: TutorialHost, signal: AbortSignal, tip?: Step,
     },
     {
       title: 'Where you stand',
-      body: 'This line keeps you oriented. Origin is where distances start. Visibility from is the object whose position decides which stars look bright. Distance from viewer is how far your camera is from that object.',
+      body: 'This line keeps you oriented. Origin is where distances start. Visibility from is the object whose position decides which stars look bright. Distance from viewer is how far your camera is from that object, or from a selected star cluster.',
       target: '.visibility-observer > span',
       side: 'above',
     },

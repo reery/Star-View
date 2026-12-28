@@ -19,6 +19,14 @@
       "selection": "Rows Melotte 22 and Melotte 25; the high-quality-sample [Fe/H] is adopted. Rows NGC 2632, NGC 2682 and NGC 3532 were added on 2026-11-18 from the table “Metallicities of the open clusters” in the arXiv source (arXiv:1511.08884v1), as the VizieR mirrors were unreachable; its Melotte 22 and Melotte 25 rows match VizieR. recno, _RA and _DE stay empty. NGC 869 and NGC 884 are not in the table."
     },
     {
+      "file": "lynga-1987.tsv",
+      "catalog": "VII/92A/catalog",
+      "reference": "Lyngå (1987), Catalogue of Open Cluster Data, 5th edition; total magnitudes of Skiff (1983)",
+      "doi": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/92A",
+      "query": "https://vizier.idia.ac.za/viz-bin/asu-tsv?-source=VII/92A&-out.max=unlimited&-out.all, retrieved 2026-12-28",
+      "selection": "Columns totMag.422, i(B-V).422 and N.422 (total magnitude, integrated color and number of stars summed; source 422, B. Skiff 1983) of NGC 869, 884, 2632, 2682, 3532 and 4755. The table does not name the band; the values match V. Each was compared with the summed V light of the Hunt & Reffert (2023) members (J/A+A/673/A114/members, Gaia G and BP-RP converted to V with Riello et al. 2021): 5.28, 6.14, 3.13, 5.67, 3.09 and 4.26. Five agree within 0.1 mag and are adopted. NGC 2682 (6.9 against 5.7, or 6.1 within the tidal radius) is not. The Hyades, the Pleiades and Trumpler 14 have no Skiff value. Kharchenko et al. (2009, J/A+A/504/681) is not adopted: it makes NGC 869 and 884 2-3 mag too bright (3.22 and 3.28)."
+    },
+    {
       "file": null,
       "catalog": "Literature values in scripts/author-star-clusters.py",
       "reference": "Dalessandro et al. (2021), ApJ 909, 90; Fanelli et al. (2022), A&A 660, A7",

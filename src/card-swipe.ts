@@ -315,7 +315,7 @@ export function initializeCardSwipes(inspector: HTMLElement, objectDetails: HTML
   /** Claims the gesture from its first movement, the only one a browser still lets a page cancel. */
   function kindOf(active: Swipe, dx: number, dy: number): SwipeKind | undefined {
     const { target, card } = active
-    if (target.closest('input, select, textarea') || getComputedStyle(target).touchAction === 'none') return undefined
+    if (keepsTouch(card, target)) return undefined
     const sideways = Math.abs(dx) > Math.abs(dy) * AXIS_BIAS
     if (card === selectedCard && !sideways) {
       if (dy >= 0 || !objectDetails.open) return undefined

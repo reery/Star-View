@@ -53,22 +53,31 @@ function advance(phase: Phase, time: number): Phase {
   return phase.map((value, axis) => value + time / 6 * (a[axis]! + 2 * b[axis]! + 2 * c[axis]! + d[axis]!)) as Phase
 }
 
+type Vector = readonly [number, number, number]
+const startPhase = (positionPc: Vector, velocityKms: Vector) => [...positionPc.map((value) => value / 1000), ...velocityKms.map((value) => value / 10)] as Phase
+
+/** Near a far turning point the pull, not the slow motion, sets the pace. */
+function stepTime(phase: Phase, radius: number): number {
+  const [, , , ax, ay, az] = derivative(phase)
+  return STEP * radius / Math.sqrt(phase[3] ** 2 + phase[4] ** 2 + phase[5] ** 2 + radius * Math.hypot(ax, ay, az))
+}
+
+/** The angle around the disk's axis between two points; negative with the disk. */
+const turn = (from: Phase, to: Phase) => Math.atan2(from[0] * to[1] - from[1] * to[0], from[0] * to[0] + from[1] * to[1])
+
 /**
  * Follows an object from its position (pc) and velocity (km/s) relative to the Galactic center, with x pointing from the
  * Sun to the center, y along the disk's rotation at the Sun and z to Galactic north; `drawnTrips` sets the path's length.
  */
-export function galacticOrbit(positionPc: readonly [number, number, number], velocityKms: readonly [number, number, number], drawnTrips = 3): GalacticOrbit {
-  let phase = [...positionPc.map((value) => value / 1000), ...velocityKms.map((value) => value / 10)] as Phase
+export function galacticOrbit(positionPc: Vector, velocityKms: Vector, drawnTrips = 3): GalacticOrbit {
+  let phase = startPhase(positionPc, velocityKms)
   const path = [...positionPc]
   const nearest: number[] = [], farthest: number[] = []
   let time = 0, turned = 0, tilt = 0
   let radius = Math.hypot(phase[0], phase[1], phase[2]), change = 0
   while (Math.abs(turned) < AVERAGED_TRIPS * 2 * Math.PI) {
-    // Near a far turning point the pull, not the slow motion, sets the pace.
-    const [, , , ax, ay, az] = derivative(phase)
-    const step = STEP * radius / Math.sqrt(phase[3] ** 2 + phase[4] ** 2 + phase[5] ** 2 + radius * Math.hypot(ax, ay, az))
-    const next = advance(phase, step)
-    turned += Math.atan2(phase[0] * next[1] - phase[1] * next[0], phase[0] * next[0] + phase[1] * next[1])
+    const step = stepTime(phase, radius), next = advance(phase, step)
+    turned += turn(phase, next)
     const [x, y, z, vx, vy, vz] = next
     const spin = [y * vz - z * vy, z * vx - x * vz, x * vy - y * vx] as const
     tilt += Math.acos(Math.abs(spin[2]) / Math.hypot(...spin)) * step
@@ -90,14 +99,64 @@ export function galacticOrbit(positionPc: readonly [number, number, number], vel
   }
 }
 
+type Mover = Pick<Star, 'x_pc' | 'y_pc' | 'z_pc' | 'vx_kms' | 'vy_kms' | 'vz_kms'>
+function clusterStart(star: Mover): [Vector, Vector] {
+  const sun = SOLAR_PECULIAR_VELOCITY_KMS
+  return [[star.x_pc - R0_PC, star.y_pc, star.z_pc + SUN_HEIGHT_PC], [star.vx_kms! + sun.vx_kms, star.vy_kms! + sun.vy_kms + DISK_ROTATION_KMS, star.vz_kms! + sun.vz_kms]]
+}
+
+/** An orbit followed only as far ahead as it has been asked for. */
+interface OrbitTrack { phase: Phase; years: number[]; turned: number[]; path: number[] }
+const orbitTracks = new WeakMap<Mover, OrbitTrack>()
+
+/**
+ * The next `trips` of a star or cluster around the center, `years` from now: x, y, z in parsecs from the center along the galactic axes,
+ * starting where it is then. The Sun's own orbit follows from a mover at rest at the origin.
+ */
+export function tripAhead(star: Mover, years = 0, trips = 1): Float32Array {
+  let track = orbitTracks.get(star)
+  if (!track) {
+    const start = clusterStart(star)
+    orbitTracks.set(star, track = { phase: startPhase(...start), years: [0], turned: [0], path: [...start[0]] })
+  }
+  const { years: times, turned, path } = track
+  const follow = () => {
+    const { phase } = track, step = stepTime(phase, Math.hypot(phase[0], phase[1], phase[2])), next = advance(phase, step)
+    times.push(times.at(-1)! + step * YEARS_PER_UNIT)
+    turned.push(turned.at(-1)! + Math.abs(turn(phase, next)))
+    path.push(next[0] * 1000, next[1] * 1000, next[2] * 1000)
+    track.phase = next
+  }
+  while (times.at(-1)! <= years) follow()
+  // The last point no later than the asked time.
+  let first = 0, after = times.length - 1
+  while (after - first > 1) {
+    const middle = (first + after) >> 1
+    if (times[middle]! <= years) first = middle
+    else after = middle
+  }
+  const share = (years - times[first]!) / (times[after]! - times[first]!)
+  const between = (from: number, to: number) => from + (to - from) * share
+  const end = between(turned[first]!, turned[after]!) + trips * 2 * Math.PI
+  while (turned.at(-1)! < end) follow()
+  let last = after
+  while (turned[last]! < end) last++
+  const trip = new Float32Array(3 * (last - first + 1))
+  for (let axis = 0; axis < 3; axis++) trip[axis] = between(path[3 * first + axis]!, path[3 * after + axis]!)
+  for (let index = 3 * after; index < 3 * (last + 1); index++) trip[index - 3 * first] = path[index]!
+  return trip
+}
+
+/** Whether a trip runs against the rotation of the disk, which turns clockwise seen from Galactic north. */
+export const isRetrograde = ([x0, y0, , x1, y1]: Float32Array) => x0! * y1! - y0! * x1! > 0
+
 const clusterOrbits = new WeakMap<Star, GalacticOrbit>()
 
 /** A star cluster's orbit from its catalog position and space velocity, around the center of the drawn Milky Way. */
 export function clusterOrbit(star: Star): GalacticOrbit {
   const known = clusterOrbits.get(star)
   if (known) return known
-  const sun = SOLAR_PECULIAR_VELOCITY_KMS
-  const orbit = galacticOrbit([star.x_pc - R0_PC, star.y_pc, star.z_pc + SUN_HEIGHT_PC], [star.vx_kms! + sun.vx_kms, star.vy_kms! + sun.vy_kms + DISK_ROTATION_KMS, star.vz_kms! + sun.vz_kms])
+  const orbit = galacticOrbit(...clusterStart(star))
   clusterOrbits.set(star, orbit)
   return orbit
 }

@@ -1,7 +1,8 @@
+import { Quaternion, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import type { Star } from './catalog-model'
 import galaxies from './data/generated/overlays/galaxies.json'
-import { companionType, coneSelection, galaxyType, inPulsarClass, motionDirection, nebulaWidth, objectTypeCensus, radialVelocity, spectralGroup } from './graphs'
+import { companionType, coneSelection, galaxyType, inPulsarClass, motionDirection, nebulaWidth, objectTypeCensus, radialVelocity, spectralGroup, turntable } from './graphs'
 
 const object = (id: string, type: Star['type'], temperature_k: number | null) => ({ id, type, temperature_k }) as Star
 
@@ -115,5 +116,20 @@ describe('pulsar classes', () => {
     expect(inPulsarClass(pulsar('Millisecond', 'Radio'), 'Radio')).toBe(true)
     expect(inPulsarClass(pulsar('Radio-quiet'), 'Radio')).toBe(false)
     expect(inPulsarClass(pulsar('Rotating radio transient (probable)'), 'Rotating radio transient')).toBe(true)
+  })
+})
+
+describe('orbit map turntable', () => {
+  it('keeps the galaxy upright through any drag and stops straight above and below', () => {
+    const north = (turn: Quaternion) => new Vector3(0, 1, 0).applyQuaternion(turn)
+    let turn = new Quaternion()
+    for (const [dx, dy] of [[120, 40], [-300, 90], [35, -260], [500, 500], [-80, -900]] as const) {
+      turn = turntable(turn, dx, dy, 400)
+      expect(north(turn).x).toBeCloseTo(0)
+      expect(north(turn).y).toBeGreaterThan(-1e-9)
+    }
+    expect(north(turn).z).toBeCloseTo(-1)
+    // A purely vertical drag only tilts.
+    expect(new Vector3(1, 0, 0).applyQuaternion(turntable(new Quaternion(), 0, 70, 400)).x).toBeCloseTo(1)
   })
 })

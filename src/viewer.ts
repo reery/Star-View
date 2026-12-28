@@ -16,8 +16,7 @@ import { CATALOG_FADE_PC, createMilkyWayLayer, distanceFade, GALAXY_FADE_PC, GAL
 import { createRenderStats, trackGpuMemory, type RenderSetup, type RenderStats } from './render-stats'
 import { createEarthOrbitLayer } from './earth-orbit-layer'
 import { createOortCloudLayer, OORT_CLOUD_RADIUS_PC } from './oort-cloud-layer'
-import type { GalacticOrbit } from './galactic-orbit'
-import { createGalacticOrbitLine } from './galactic-orbit-layer'
+import { createGalacticOrbitLine, type DrawnOrbit, type GalacticOrbitLine } from './galactic-orbit-layer'
 import { createVisibilityConeLayer } from './visibility-cone-layer'
 import { createSolarSystemSkyLayer } from './solar-system-sky-layer'
 import { createMotionArrowMesh } from './motion-arrow-layer'
@@ -131,7 +130,8 @@ export interface StarViewer {
   setMotionArrowsVisible(visible: boolean): void
   setEarthOrbitDate(date: Date | null): void
   /** Draws an orbit around the Milky Way, null removes it; `frame` flies the orbiting camera out until all of it is in view. */
-  setGalacticOrbit(orbit: GalacticOrbit | null, frame?: boolean): void
+  /** Draws paths around the Milky Way and, with a radius in parsecs, flies out until that much around its center is in view. */
+  setGalacticOrbits(orbits: readonly DrawnOrbit[], frameRadiusPc?: number): void
   setMilkyWayVisible(visible: boolean): void
   setOortCloudVisible(visible: boolean): void
   setVisibilityCone(view: VisibilityConeView | null): void
@@ -565,7 +565,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
   let earthOrbitEnabled = initialEarthOrbitDate !== null
   mapGuides.add(earthOrbitGroup)
 
-  let galacticOrbitLine: ReturnType<typeof createGalacticOrbitLine> | null = null
+  const galacticOrbitLines: GalacticOrbitLine[] = []
 
   const oortCloud = createOortCloudLayer(earthOrbitGroup.position)
   let oortCloudEnabled = options.oortCloudVisible ?? true
@@ -1477,8 +1477,10 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     spaceshipModel.group.quaternion.copy(spaceship.quaternion)
   }
 
-  function visibilityBasePosition(): Vector3 {
-    return observerPoint() ?? pickable[visibilityBaseIndex]!.position
+  /** The grid and the distance from the viewer follow the visibility base, or a selected cluster that left the base on another object. */
+  function viewerDistancePosition(): Vector3 {
+    const clusterSelected = !observerViewEnabled && !visibilityLocked && stars[selectedIndex]?.cluster
+    return observerPoint() ?? pickable[clusterSelected ? selectedIndex : visibilityBaseIndex]!.position
   }
 
   /** The ship's brightness choice also applies to a free point, which views the map like a ship; a close camera glares, unless it looks at a selected nebula. */
@@ -2690,8 +2692,9 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     if ((!star?.cluster || glowOnlyClusters.has(star.id)) && !observerViewEnabled && !visibilityLocked) {
       // Nor is a nebula observed from its center, where its own stars would dazzle.
       visibilityBaseStar = star && !star.nebula ? star : nowhere
-      // The grid and the distance from the viewer still follow the last base.
+      // The grid and the distance from the viewer still follow the last selection.
       if (star) visibilityBaseIndex = selectedIndex
+      else if (previousSelectedIndex >= 0) visibilityBaseIndex = previousSelectedIndex
     }
     syncStarGlare()
     updatePresentation()
@@ -2830,15 +2833,15 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     captureFollowTarget('distance')
   }
 
-  /** Flies out to the whole orbit, seen from the start view's direction. Observer view and the ship keep their camera. */
-  function frameGalacticOrbit(orbit: GalacticOrbit): void {
+  /** Flies out to this radius around the Galactic center, seen from the start view's direction. Observer view and the ship keep their camera. */
+  function frameGalacticOrbits(radiusPc: number): void {
     if (observerViewEnabled || cameraIsShip()) return
     stopCameraMotion()
     const position = (observerFlight ? observerFlightPosition : camera.position).clone()
     const quaternion = (observerFlight ? observerFlightQuaternion : camera.quaternion).clone()
-    const distance = fitDistance(orbit.farthestPc)
+    const distance = fitDistance(radiusPc)
     extendReach(distance)
-    homeSphere.center.copy(galacticOrbitLine!.position)
+    homeSphere.center.copy(galacticOrbitLines[0]!.mesh.position)
     placeHomeCamera(distance)
     home = false
     captureFollowTarget('distance')
@@ -3650,7 +3653,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
         camera.position.distanceTo(controls.target),
         camera.position.distanceTo(pickable[referenceIndex]!.position),
       )
-      const viewerDistance = camera.position.distanceTo(visibilityBasePosition())
+      const viewerDistance = camera.position.distanceTo(viewerDistancePosition())
       updateGridScale(viewerDistance)
       if ((!continueRendering && !simulationPlaying) || time - lastViewerDistanceReport >= 250) {
         options.onViewerDistance?.(viewerDistance)
@@ -3979,17 +3982,16 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       else updateSolarSystemSky()
       requestRender()
     },
-    setGalacticOrbit(orbit, frame = false) {
-      if (galacticOrbitLine) {
-        mapGuides.remove(galacticOrbitLine)
-        galacticOrbitLine.geometry.dispose()
-        galacticOrbitLine.material.dispose()
-        galacticOrbitLine = null
+    setGalacticOrbits(orbits, frameRadiusPc) {
+      for (const line of galacticOrbitLines.splice(orbits.length)) {
+        mapGuides.remove(line.mesh)
+        line.dispose()
       }
-      if (orbit) {
-        mapGuides.add(galacticOrbitLine = createGalacticOrbitLine(orbit.path))
-        if (frame) frameGalacticOrbit(orbit)
+      for (const [index, orbit] of orbits.entries()) {
+        if (!galacticOrbitLines[index]) mapGuides.add((galacticOrbitLines[index] = createGalacticOrbitLine()).mesh)
+        galacticOrbitLines[index].update(orbit)
       }
+      if (frameRadiusPc && galacticOrbitLines.length) frameGalacticOrbits(frameRadiusPc)
       requestRender()
     },
     setMilkyWayVisible(visible) {
@@ -4214,7 +4216,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     setDistanceUnit(unit) {
       if (unit === distanceUnit) return
       distanceUnit = unit
-      updateGridScale(camera.position.distanceTo(visibilityBasePosition()))
+      updateGridScale(camera.position.distanceTo(viewerDistancePosition()))
       obstacleBoundsDirty = true
       if (selectionDistanceLabel) {
         selectionDistanceLabel.text.textContent = formatDistance(selectionDistanceLabel.measurement!.distancePc, unit)
@@ -4356,8 +4358,7 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
       spaceshipModel?.dispose()
       dotTexture.dispose()
       earthOrbit.dispose()
-      galacticOrbitLine?.geometry.dispose()
-      galacticOrbitLine?.material.dispose()
+      for (const line of galacticOrbitLines) line.dispose()
       oortCloud.dispose()
       visibilityCone.dispose()
       solarSystemSky.dispose()
