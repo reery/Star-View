@@ -10665,6 +10665,65 @@
         "source_url": "https://arxiv.org/abs/0707.2004",
         "model_note": "Sky extent from Cappa et al. (2008): 15 arcmin, about 10 pc at 2.35 kpc. Up close, the gas is simulated: a cavity around the O stars HD 92206 A, B and C, open toward us, with the bright, steep wall of the Cosmic Cliffs in the west and thinner gas streaming away to the east. Its broad light and colors as seen from the Sun follow a photograph by ESO (eso1207a, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its invented colors follow a near-infrared picture by the Roman Space Telescope (NASA, STScI, Caltech/IPAC). Its warm dust follows WISE 12 μm maps. Depth, dust lanes, the young stars and all threads and clumps are illustrative."
       }
+    },
+    {
+      "type": "hii_region",
+      "id": "dolphin-head-nebula",
+      "name": "Dolphin Head Nebula",
+      "spectral_type": null,
+      "constellation": "Canis Major",
+      "x_pc": -862.248971,
+      "y_pc": -1220.358816,
+      "z_pc": -265.713484,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A bubble that the fast wind of EZ Canis Majoris blows into gas the star shed earlier. It grows by 63 ± 3 km/s in every direction and drifts away from us at about 40 km/s.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["Sh 2-308", "RCW 11", "LBN 1052", "Dolphin Nebula"],
+        "ra_deg": 103.554327,
+        "dec_deg": -23.928325,
+        "distance_pc": 1517.68,
+        "distance_error_pc": 22.8,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of EZ Canis Majoris, the star that blew the bubble (0.6589 ± 0.0099 mas); Gaia Collaboration 2026, arXiv:2612.06191",
+        "position_source": "Gaia DR4 position of EZ Canis Majoris (WR 6), the star that blew the bubble",
+        "angular_size_arcmin": [44, 40],
+        "illuminating_stars": "EZ Canis Majoris (WR 6, WN4), alone",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "ez-canis-majoris",
+            "name": "EZ Canis Majoris"
+          }
+        ],
+        "shape": {
+          "kind": "wind-shell",
+          "semi_axes_pc": [8.829604, 9.712587, 8.829604],
+          "position_angle_deg": 70.327,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#d2e6df", "#dc9aa7", "#a8475c"],
+          "exaggerated": ["#5ef0d0", "#ff5fa0", "#ff2a40"]
+        },
+        "surface_brightness_mag_arcsec2": 26.01,
+        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 24.0 R above the diffuse background at 6 arcmin resolution",
+        "surface_brightness_estimated": false,
+        "puff_count": 1024,
+        "seed": 7312,
+        "source_label": "Chu et al. (2003), Hot gas in the circumstellar bubble S 308",
+        "source_url": "https://arxiv.org/abs/astro-ph/0309192",
+        "model_note": "Sky extent of 44 × 40 arcmin from Toalá et al. (2012), about 19 × 18 pc at 1.52 kpc. Up close, the gas is simulated: thin, crumpled sheets of oxygen and hydrogen on a bubble around EZ Canis Majoris, with the blowout in the northwest that looks like a dolphin's snout. Its outline and its broad light as seen from the Sun follow a photograph through hydrogen and oxygen filters by Jim DeLillo (Wikimedia Commons, CC BY-SA 4.0). Depth and all threads and clumps are illustrative."
+      }
     }
   ]
 }

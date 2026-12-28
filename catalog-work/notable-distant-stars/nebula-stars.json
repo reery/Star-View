@@ -3974,6 +3974,58 @@
    "magnitude_v": 10.872,
    "magnitude_v_note": "Johnson V 10.872 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
    "note": "Hot star of the cluster inside NGC 3324. Gaia DR4's radial velocity, −74 ± 59 km/s, is too uncertain to use. Spectral type from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk."
+  },
+  {
+   "id": "ez-canis-majoris",
+   "type": "star",
+   "name": "EZ Canis Majoris",
+   "designations": [
+    "WR 6",
+    "EZ CMa",
+    "HD 50896",
+    "HR 2583",
+    "HIP 33165",
+    "CD-23 4553",
+    "SAO 172546",
+    "Gaia DR4 2922367976673391232",
+    "Gaia DR3 2922367976673391232",
+    "2MASS J06541303-2355422",
+    "1RXS J065413.8-235543"
+   ],
+   "spectral_type": "WN4-s",
+   "constellation": "Canis Major",
+   "distance_pc": 1517.67,
+   "distance_note": "1517.67 pc, from the star's own Gaia DR4 parallax of 0.6030 ± 0.0099 mas (single-star solution) after the release's bias correction. Gaia DR3 gave 0.6505 ± 0.0366 mas",
+   "astrometry": {
+    "ra_deg": 103.5543268793208,
+    "dec_deg": -23.928324784539477,
+    "epoch": 2017.5,
+    "parallax_mas": 0.603,
+    "parallax_error_mas": 0.0099,
+    "pm_ra_cosdec_masyr": -4.2297,
+    "pm_ra_error_masyr": 0.0033,
+    "pm_dec_masyr": 3.1403,
+    "pm_dec_error_masyr": 0.0051,
+    "radial_velocity_kms": 39.5,
+    "radial_velocity_error_kms": 2,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Chu et al. 2003, https://arxiv.org/abs/astro-ph/0309192; mean velocity of its bubble Sh 2-308 near the center (20 ± 2 km/s LSR), as an approximation, because the star's own lines form in its wind"
+   },
+   "atmosphere_source": {
+    "label": "Hamann et al. 2019",
+    "url": "https://arxiv.org/abs/1904.04687"
+   },
+   "temperature_k": 89100,
+   "temperature_note": "89,100 K at the base of the wind, from its spectrum",
+   "luminosity_solar": 271000.0,
+   "luminosity_note": "271,000 L_sun, scaled from log L = 5.79 at 2.29 kpc to the adopted distance, Hamann et al. 2019, https://arxiv.org/abs/1904.04687",
+   "radius_solar": 2.15,
+   "radius_note": "Radius 2.15 R_sun at the base of the wind, scaled from 3.25 R_sun at 2.29 kpc to the adopted distance:",
+   "mass_solar": 14.3,
+   "mass_note": "14.3 M_sun from the mass-luminosity relation of helium-burning stars (Gräfener et al. 2011) at the adopted distance; the paper gives 23 M_sun at 2.29 kpc",
+   "magnitude_v": 6.861,
+   "magnitude_v_note": "Johnson V 6.861 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+   "note": "Wolf–Rayet star that blew and lights the Dolphin Head Nebula. Its wind leaves at 1,700 km/s. Its light varies with a period of 3.77 days; a close companion, perhaps a neutron star, has been proposed, but dense streams in its rotating wind explain the changes better (Barclay et al. 2024, https://arxiv.org/abs/2310.15986). Spectral type from Hamann et al. 2019, https://arxiv.org/abs/1904.04687."
   }
  ],
  "systems": [

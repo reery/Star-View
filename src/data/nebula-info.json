@@ -6104,6 +6104,70 @@
           }
         }
       ]
+    },
+    "dolphin-head-nebula": {
+      "name": "Dolphin Head Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sh_2-308",
+      "introduction": "is a bubble of glowing gas in Canis Major, about 4,950 light-years away and some 60 light-years across. A single star blew it and makes it shine: EZ Canis Majoris, one of the brightest Wolf–Rayet stars in the sky. Its round head and pointed snout give the nebula its name. It is also known as Sh 2-308.",
+      "source": {
+        "title": "Chu et al. (2003) · Hot gas in the circumstellar bubble S 308",
+        "url": "https://arxiv.org/abs/astro-ph/0309192"
+      },
+      "image": {
+        "file": "dolphin-head-nebula.avif",
+        "width": 600,
+        "height": 562,
+        "alt": "A round, electric-blue bubble of fine threads with a pointed snout at the upper left, like the head of a dolphin, among many stars.",
+        "caption": "Jim DeLillo / Wikimedia Commons · visible light through hydrogen and oxygen filters · 2022",
+        "credit": "Jim DeLillo. Taken with a remote telescope through narrow filters, with ionized oxygen in blue and hydrogen in red. North is to the left. The bright orange star at the right is Omicron1 Canis Majoris. Cropped, resized to 600 × 562 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: SH2-308",
+          "url": "https://commons.wikimedia.org/wiki/File:SH2-308.jpg"
+        },
+        "license": {
+          "title": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A gale that caught up with a breeze",
+          "text": "The star was once a red supergiant. For some 150,000 years it lost gas in a slow, dense wind. Then its hot core lay bare, and about 140,000 years ago a new wind began to blow at 1,700 kilometers per second. It ran into the older gas and swept it up into this shell. The bubble still grows by about 63 kilometers per second in every direction."
+        },
+        {
+          "id": "2",
+          "title": "How the dolphin got its snout",
+          "text": "The bubble is almost round, except in the northwest. There the shell has already broken through the gas that the star shed as a supergiant, and what was inside bulges out into thinner space. From Earth, the breakout looks like a snout."
+        },
+        {
+          "id": "3",
+          "title": "A cool heart in a hot shell",
+          "text": "The space telescope XMM-Newton found gas at about a million degrees inside the bubble. One might expect the hottest glow around the star, but the middle is almost dark in X-rays. The hot gas shines in a thick layer just behind the visible shell, and brightest of all in the snout.",
+          "source": {
+            "title": "Toalá et al. (2012) · X-ray emission from the Wolf–Rayet bubble S 308",
+            "url": "https://arxiv.org/abs/1201.2879"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A riddle every 3.77 days",
+          "text": "EZ Canis Majoris changes its light and its spectrum every 3.77 days. For decades astronomers have wondered whether a hidden companion circles it, perhaps a neutron star. Spectra taken to test the idea speak against it. More likely the star is alone, and dense streams in its wind sweep past us as it turns.",
+          "source": {
+            "title": "Barclay et al. (2024) · Is EZ CMa a fast-precessing binary?",
+            "url": "https://arxiv.org/abs/2310.15986"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A bubble with an end date",
+          "text": "Such bubbles do not last. The star has already thrown off its outer layers, and one day it will explode as a supernova. The blast will run through the bubble and swallow it.",
+          "source": {
+            "title": "ESA/Hubble: Blowing cosmic bubbles",
+            "url": "https://esahubble.org/images/potw1716a/"
+          }
+        }
+      ]
     }
   }
 }

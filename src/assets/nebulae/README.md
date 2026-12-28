@@ -12,7 +12,7 @@ Credits, captions and licenses are stored with each article in `nebula-info.json
 
 Visible light comes first. Six images use other wavelengths because the nebula is hidden or far more striking there: W40 (Spitzer infrared), IC 348 (Webb near-infrared), NGC 2071 (Euclid near-infrared), and W49A (UKIDSS near-infrared), W51 and Cygnus X (Spitzer infrared), which dust hides in visible light. The Heart Nebula is shown through narrowband filters. The Tarantula Nebula’s Hubble mosaic adds the near-infrared I band to ground-based [O III] and hydrogen-alpha images. Supernova remnants that are faint or invisible in visible light are shown in X-rays or radio waves, alone or in false-color composites: SN 1006, RX J1713.7-3946, Tycho’s and Kepler’s remnants, G1.9+0.3 and 3C 58 in X-rays, W44 in gamma rays, X-rays, infrared and radio, and the Manatee Nebula (W50) in radio waves over infrared. Narrowband filter images are labeled in their captions. Where no published image exists, the image is a cutout from the Digitized Sky Survey.
 
-## Published images (129)
+## Published images (130)
 
 | File | Credit | Pixels (source → delivered) | Bytes | Source | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -204,6 +204,7 @@ Acknowledgement: The Digitized Sky Surveys were produced at the Space Telescope 
 | `skull-nebula.avif` | ESO | 1665 × 1686 → 600 × 528 (cropped) | 15,332 | [ESO: New ESO’s VLT image of the Skull Nebula](https://www.eso.org/public/images/eso2019a/) | CC BY 4.0 |
 | `ngc-1491.avif` | T.A. Rector (University of Alaska Anchorage), H. Schweiker & S. Pakzad (NOIRLab/NSF/AURA) | 6159 × 6126 → 600 × 578 (cropped) | 44,482 | [NOIRLab: Emission Nebula NGC 1491](https://noirlab.edu/public/images/noao-ngc1491/) | CC BY 4.0 |
 | `ngc-3324.avif` | ESO | 6663 × 6663 → crop 3997 × 3997 → 600 × 600 | 42,085 | [ESO: The star formation region NGC 3324 (eso1207a)](https://www.eso.org/public/images/eso1207a/) | CC BY 4.0 |
+| `dolphin-head-nebula.avif` | Jim DeLillo | 4096 × 4096 → crop 3200 × 3000 → 600 × 562 | 44,671 | [Wikimedia Commons: SH2-308](https://commons.wikimedia.org/wiki/File:SH2-308.jpg) | CC BY-SA 4.0 |
 | `gum-nebula.avif` | D. Finkbeiner (2003), via NASA LAMBDA | 44-degree projection, 600 × 600, false colour | 16,697 | [NASA LAMBDA: Finkbeiner H-alpha map](https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_get.html) | none stated |
 
 ## No image (10)

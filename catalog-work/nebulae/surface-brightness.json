@@ -1747,6 +1747,15 @@
       "basis": {
         "halpha_peak_excess_rayleigh": 1969.61
       }
+    },
+    "dolphin-head-nebula": {
+      "mag_arcsec2": 26.01,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 24.0 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 24.03
+      }
     }
   }
 }

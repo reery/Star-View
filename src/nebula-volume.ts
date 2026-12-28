@@ -65,6 +65,7 @@ export const hasNebulaVolume = (id: string) => `${path(id)}.json` in files
 
 const SN_1987A_ID = 'sn-1987a'
 const CRAB_ID = 'crab-nebula'
+const DOLPHIN_ID = 'dolphin-head-nebula'
 
 // The opening view, as seen from the Sun, fits the nebula: its radius, and its center's offsets toward north and increasing longitude (arcmin).
 const frames: Record<string, readonly [number, number, number]> = {
@@ -205,6 +206,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   'skull-nebula': [2.4, 0, 0.25],
   'ngc-1491': [13.5, 1.5, 1.5],
   'ngc-3324': [12.5, 0.5, 3],
+  [DOLPHIN_ID]: [25, 2.5, -1],
   'g292-0p1-8': [5.3, -0.2, -0.3],
   'ic-432': [7, -0.8, 1.6],
   'ic-435': [5, -0.3, 0],
@@ -296,6 +298,7 @@ const clusterless: Record<string, string> = {
   'pistol-nebula': 'The Pistol Star shed this gas and the hot stars of the Quintuplet cluster light it. They are drawn on their own.',
   'sh-2-174': 'A single hot white dwarf lights this gas. It has no young cluster to shine in X-rays.',
   'abell-35': 'A single hot white dwarf lights this gas. It has no young cluster to shine in X-rays.',
+  [DOLPHIN_ID]: 'Gas at a million degrees just inside the shell, with little near the star, as XMM-Newton saw it. Its pattern is estimated from the visible gas.',
   'crescent-nebula': 'The fast wind of WR 136 fills this bubble with hot gas. How it spreads is estimated.',
   'thors-helmet': 'The fast wind of WR 7 fills this bubble with hot gas. How it spreads is estimated.',
 }
@@ -511,6 +514,7 @@ const inventedColors: Record<string, string> = {
   'pistol-nebula': 'near-infrared light, with glowing hydrogen in magenta',
   'msh-15-52': 'X-rays, from low energies in red to high ones in blue',
   'g292-0p1-8': 'X-rays, from low energies in red to high ones in blue',
+  [DOLPHIN_ID]: 'ionized oxygen in blue and hydrogen in red',
   'ngc-3324': 'light from orange to near-infrared, with short waves in blue and long ones in red (Roman Space Telescope)',
 }
 export const hasInventedColors = (id: string) => id in inventedColors
@@ -908,6 +912,8 @@ export function volumeNote(star: Star, band: WavelengthBandId): string | undefin
   if (dustLikeLight.includes(star.id) && (band === 'near-infrared' || band === 'far-infrared')) return `${band === 'far-infrared' ? 'Glowing dust.' : 'Dust turns nearly transparent and the hidden gas shows through.'} Estimated from the ${star.type === 'reflection_nebula' ? 'visible light' : 'gas'}.`
   if (herschelDust.includes(star.id) && band === 'far-infrared') return 'Glowing dust. Its pattern comes from Herschel images at 70 μm.'
   if (herschelDust.includes(star.id) && band === 'near-infrared') return notes[band]!.replace('12 μm', '70 μm')
+  if (star.id === DOLPHIN_ID && band === 'near-infrared') return 'Very faint here. The 2MASS survey shows only its star. Estimated from the gas and 60 μm images.'
+  if (star.id === DOLPHIN_ID && band === 'far-infrared') return 'Glowing dust. Its pattern comes from the IRAS map at 60 μm.'
   if (star.id === 'spica-nebula' && band === 'far-infrared') return 'Glowing dust. Its pattern comes from the Planck map at 857 GHz.'
   return notes[band]
 }
@@ -918,6 +924,8 @@ const BANDS: Partial<Record<WavelengthBandId, readonly [number, number, number]>
 }
 /** A blast wave heats its own shell. */
 const REMNANT_BANDS: typeof BANDS = { ...BANDS, 'x-ray': [0.8, 0, 1] }
+/** The hot gas of this bubble shines just inside its shell and leaves the middle dark (Toalá et al. 2012). */
+const DOLPHIN_BANDS: typeof BANDS = { ...BANDS, 'x-ray': [0.8, 0, 0] }
 /** Only the core of the Crab shines at the highest energies. */
 const CRAB_BANDS: typeof BANDS = { ...BANDS, gamma: [0, 0, 3], 'x-ray': [0, 0, 3] }
 /** The Homunculus reflects X-rays; its radio light comes from ionized gas near the stars (Duncan & White 2003). */
@@ -1178,7 +1186,7 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
   const core = star.type === 'planetary_nebula' && !(star.id in xrayDark) ? new Vector4(0, 0, 0, 0)
     : star.id === HOMUNCULUS_ID ? new Vector4(0, 0, 0, 0.2)
     : star.id === CRAB_ID ? new Vector4(0, 0, 0, 0.22 * radius / axis)
-    : kind === 'wind-shell' && star.id !== M1_67_ID ? new Vector4(0, 0, 0, 0.45 * Math.min(...axes) / axis)
+    : kind === 'wind-shell' && star.id !== M1_67_ID && star.id !== DOLPHIN_ID ? new Vector4(0, 0, 0, 0.45 * Math.min(...axes) / axis)
       : hasCluster(star) || (star.type === 'supernova_remnant' && !hotShell) ? new Vector4(0, north / axis, -east / axis, (hasCluster(star) ? 0.4 : 0.6) * radius / axis) : new Vector4(0, 1e3, 0, 1)
   const packed = gas.focus && packing(gas, gas.focus)
   const exposure = { value: gain }
@@ -1310,7 +1318,7 @@ function volumeMesh(star: Star, extra: Record<string, IUniform> & { alphaScale: 
     },
     /** `telescope` colors a band as its telescope's images do; the default follows the app's setting. */
     setBand(view: WavelengthBandId | 'composite', telescope?: boolean) {
-      setVolumeBand(colors, star.id === CRAB_ID ? CRAB_BANDS : star.type === 'supernova_remnant' ? REMNANT_BANDS : star.id === HOMUNCULUS_ID ? HOMUNCULUS_BANDS : BANDS, view, telescope)
+      setVolumeBand(colors, star.id === CRAB_ID ? CRAB_BANDS : star.type === 'supernova_remnant' ? REMNANT_BANDS : star.id === HOMUNCULUS_ID ? HOMUNCULUS_BANDS : star.id === DOLPHIN_ID ? DOLPHIN_BANDS : BANDS, view, telescope)
       opaqueness = MOLECULAR_CLOUD_BANDS[view === 'composite' ? 'visible' : view].absorption
       absorption.value = opaqueness * fade
     },

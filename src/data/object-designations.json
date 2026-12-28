@@ -27,7 +27,7 @@
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/provenance.json": "8332a86f6a9f691256d12ae512e2c11cdf2482583e19ac4138f93f9cc472bedb",
     "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "3ba3cd12e6d3b51e6e66a741f0f9d63d9a1cb80df220cf9c95a0e3910ee0feea",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "bf8574ddeec5990b39b2e78b6523ae45516ee051eee979ddb9082b138834346f",
     "src/data/catalogs/western-constellation-stars/provenance.json": "c9663b198860e2d9be3299ec4fdf4529cd4955eba2d525ba676be2228c35972b",
     "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
@@ -35,7 +35,7 @@
     "src/data/overlays/compact-remnants/objects.json": "e9d899f8bb7bc7528c46dcb83aab630af2c7813ac36c983066c13b052cf04f53",
     "src/data/overlays/galaxies/objects.json": "e5ed7bf4a519d7141e2cf2aea5c0288d22f5d0a51f235f4705ef700ac56b0396",
     "src/data/overlays/molecular-clouds/objects.json": "f69f6ceaf929d414792a42518a29d427cf6dbd91ba7c4d03157e3ad5638f44e9",
-    "src/data/overlays/nebulae/objects.json": "bd0b4e6278dab656875407dadcb498e4fe5d23796399b66ba3f6006b16dd5f63",
+    "src/data/overlays/nebulae/objects.json": "7f3dd144867ea3279ce30560eda5ae9b0b00b23ee788d70e4422aefb1cbbfce5",
     "src/data/overlays/star-clusters/objects.json": "244abd04734d27e722d74ec07e2eef978cc143028399faad67eb9ff87907ccc2",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "src/data/stellar-companions.json": "3c33a1969a2dfd4b60c54dca98b05c319c396b3a3dbdab9de7d4e1b9fd806375"
@@ -147802,6 +147802,18 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "dolphin-head-nebula": {
+      "name": "Dolphin Head Nebula",
+      "designations": [
+        "Dolphin Nebula",
+        "LBN 1052",
+        "RCW 11",
+        "Sh 2-308"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "draco-dwarf-galaxy": {
       "name": "Draco Dwarf Galaxy",
       "designations": [
@@ -148668,6 +148680,25 @@
         "src/data/stars.csv"
       ],
       "simbadId": "V* EZ Aqr"
+    },
+    "ez-canis-majoris": {
+      "name": "EZ Canis Majoris",
+      "designations": [
+        "HD 50896",
+        "HIP 33165",
+        "1RXS J065413.8-235543",
+        "2MASS J06541303-2355422",
+        "CD-23 4553",
+        "EZ CMa",
+        "Gaia DR3 2922367976673391232",
+        "Gaia DR4 2922367976673391232",
+        "HR 2583",
+        "SAO 172546",
+        "WR 6"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "fest-1-123": {
       "name": "FeSt 1-123",

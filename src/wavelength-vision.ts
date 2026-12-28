@@ -331,6 +331,8 @@ const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = 
   'pistol-nebula': { 'near-infrared': 21.5, 'far-infrared': 20.5, radio: 21 },
   'crescent-nebula': { 'x-ray': 22 },
   'thors-helmet': { 'x-ray': 23 },
+  // Its soft X-rays are spread over eight times the Crescent's area (Toalá et al. 2012), and 2MASS shows no trace of it.
+  'dolphin-head-nebula': { 'x-ray': 25, 'near-infrared': 28.5 },
   'cassiopeia-a': { 'x-ray': 21.5 },
   'crab-nebula': { 'x-ray': 20.5, 'near-infrared': 22, 'far-infrared': 23 },
   'vela-supernova-remnant': { 'x-ray': 23.5 },
@@ -413,6 +415,7 @@ const SHOCK_SHELL = 'Shock shell in false color'
 const NEBULA_BANDS_DRAWN_AS: Record<string, Partial<Record<WavelengthBandId, string>>> = {
   'crescent-nebula': { 'x-ray': HOT_GAS },
   'thors-helmet': { 'x-ray': HOT_GAS },
+  'dolphin-head-nebula': { 'x-ray': 'Shell of hot gas in false color' },
   'crab-nebula': { gamma: CRAB_CORE, 'x-ray': CRAB_CORE, 'far-infrared': 'Synchrotron nebula and warm dust in false color', radio: 'Synchrotron nebula in false color' },
   'vela-supernova-remnant': { 'x-ray': SHOCK_SHELL },
   'monogem-ring': { 'x-ray': HOT_GAS },

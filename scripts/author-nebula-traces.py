@@ -380,11 +380,17 @@ ESO["chandra-g292"] = {"ra": 171.1, "dec": -59.265, "width": 11.444, "credit": "
                        "fit": [[-300.399134, 0.097868, 0.62343], [-0.097868, -300.399134, 0.493511]],
                        "url": "https://chandra.harvard.edu/photo/2007/g292/g292_xray.tif", "page": "https://chandra.harvard.edu/photo/2007/g292/more.html",
                        "sha256": "40338917860868380bed9324e2cfa9d5516ed3ed9d5f72a0c89b7f43abab79cc"}
+# Fitted to 184 stars of Gaia DR3, to 1.5 arcsec.
+ESO["sh2-308-delillo"] = {"ra": 103.5543, "dec": -23.9283, "width": 62.46, "credit": "Jim DeLillo", "license": "CC BY-SA 4.0",
+                          "fit": [[0.306253, -55.018666, 0.4856], [55.019346, 0.298066, 0.499181]],
+                          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/SH2-308.jpg", "page": "https://commons.wikimedia.org/wiki/File:SH2-308.jpg",
+                          "sha256": "d5c755ad1e0ea7058d469ff411d56c2d90efa626be05efa9098ee031131a8ab3"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
 # Moonlight spoils WISE's map near the ecliptic; this one shows colder dust.
 DUST = {"id": "CDS/P/PLANCK/R3/HFI857", "label": "Planck 857 GHz map, 2018 release (ESA)"}
+IRAS = {"id": "ov-gso/P/IRIS/3", "label": "IRAS 60 µm, IRIS maps, Miville-Deschênes & Lagache (2005)"}
 HERSCHEL = {"id": "ESAVO/P/HERSCHEL/PACS100", "label": "Herschel PACS 100 µm (ESA)"}
 SPITZER = {"id": "CDS/P/SPITZER/IRAC4", "label": "Spitzer IRAC 8 µm (NASA/JPL-Caltech)"}
 HERSCHEL_70 = {"id": "ESAVO/P/HERSCHEL/PACS70", "label": "Herschel PACS 70 µm (ESA)"}
@@ -600,6 +606,9 @@ NEBULAE = {
     "ngc-3324": {"field": 40, "image": "eso1207a", "invented": "roman-ngc3324", "photo_black": 30, "filaments": True, "surroundings": True, "glare": [0.86, 0.72], "around_only": [[0, 2], 6.5, 14.5],
                  "stars": [[159.3627, -58.7333, 1.5], [159.3428, -58.623, 0.3], [159.3276, -58.6283, 0.25], [159.3089, -58.612, 0.15]]},
     "g292-0p1-8": {"field": 13, "lines": [[0.75, 0.04, 0], [0.08, 0.52, 0.36], [0.08, 0.42, 0.5]], "image": "chandra-g292", "pixels": 512, "photo_black": 45, "feather": 0.02, "warm": "light", "around_only": [[-0.3, 0], 5.5, 6.3], "stars": None},
+    # Hydrogen and oxygen filters, with oxygen in blue. Its dust shines at 60 µm; at 12 µm, clouds in front hide it. Without the glare of Omicron1 Canis Majoris.
+    "dolphin-head-nebula": {"field": 62, "image": "sh2-308-delillo", "lines": [[0.9, 0, -0.25], [0.06, 0.2, 0.5], [0.08, 0.15, 0.62]], "photo_black": 45, "filaments": True, "warm": "iras",
+                            "warm_holes": [[103.5331, -24.1842, 6]], "around_only": [[0, 0], 24, 29], "stars": [[103.5543, -23.9283, 1.8], [103.5331, -24.1842, 5.2]]},
     "skull-nebula": {"field": 7, "image": "eso2019a", "pixels": 512, "photo_black": 15, "feather": 0.02, "filaments": True, "warm": "light", "around_only": [[0, 0], 2.5, 3.2], "stars": [[11.7416, -11.8433, 0.17], [11.7504, -11.8798, 0.14], [11.7639, -11.8719, 0.12]]},
     "sh-2-68": {"field": 22, "image": "noao-sh2-68", "pixels": 512, "photo_black": 45, "filaments": True, "warm": "light", "around_only": [[0, 1], 5.5, 9], "stars": []},
     "ic-432": {"field": 30, "black": 60, "scattered": True, "stretch": 1.8, "around_only": [[0, 0], 4, 7], "stars": [[85.2375, -1.50833, 0.7]]},
@@ -904,13 +913,15 @@ def seamless(data, start, end):
 
 def warm_dust(directory, name, nebula, field, instrument):
     """Relative brightness of warm dust, 0-1, on the FINE grid."""
-    if instrument is DUST:
+    if instrument in (DUST, IRAS):
         path = directory / f"{name}.dust.{field}.fits"
         download(path, HIPS + "?" + urllib.parse.urlencode({
-            "hips": DUST["id"], "width": FINE, "height": FINE, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
+            "hips": instrument["id"], "width": FINE, "height": FINE, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
             "ra": nebula["ra_deg"], "dec": nebula["dec_deg"], "format": "fits"}))
         data = np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1]
-        low, high = np.percentile(data, 25), np.percentile(data, 99.7)
+        for star in NEBULAE[name].get("warm_holes", []):
+            data = without_star(data[..., None], nebula, field, *star)[..., 0]
+        low, high = np.percentile(data, NEBULAE[name].get("warm_black", 25)), np.percentile(data, 99.7)
         return np.clip((data - low) / (high - low), 0, 1)
     if instrument in (HERSCHEL, HERSCHEL_70):
         # WISE is saturated here. Herschel spans a factor of a thousand, so its logarithm is drawn.
@@ -1031,7 +1042,7 @@ def prepare(directory, name, nebula):
         image, coverage = continued(directory, name, nebula, field, image, coverage[..., 0]), 1
     steps = (np.arange(size) + 0.5) / size * 2 - 1
     image = np.clip(image * smoothstep(0.98, 0.72, np.hypot(*np.meshgrid(steps, steps)))[..., None] * coverage, 0, 0.97)
-    instrument = {"herschel": HERSCHEL, "herschel-70": HERSCHEL_70, "planck": DUST, "light": None}.get(settings.get("warm"), WISE)
+    instrument = {"herschel": HERSCHEL, "herschel-70": HERSCHEL_70, "planck": DUST, "iras": IRAS, "light": None}.get(settings.get("warm"), WISE)
     steps = (np.arange(FINE) + 0.5) / FINE * 2 - 1
     # Too small for any dust map: the dust follows the light.
     warm = (warm_dust(directory, name, nebula, field, instrument) if instrument else resized(image[..., -3:].max(axis=2, keepdims=True), FINE)[..., 0]) * smoothstep(1, 0.8, np.hypot(*np.meshgrid(steps, steps)))
