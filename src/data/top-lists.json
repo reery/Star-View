@@ -7176,6 +7176,17 @@
        }
       },
       {
+       "name": "NGC 3324",
+       "value": 10.25,
+       "distance_pc": 2350.0,
+       "constellation": "Carina",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-3324",
+        "designation": null
+       }
+      },
+      {
        "name": "Carina Nebula",
        "value": 143.6,
        "distance_pc": 2350.0,
@@ -7216,6 +7227,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "pacman-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 1491",
+       "value": 19.86,
+       "distance_pc": 2731.0,
+       "constellation": "Perseus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-1491",
         "designation": null
        }
       },
@@ -8604,6 +8626,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "w50",
+        "designation": null
+       }
+      },
+      {
+       "name": "G292.0+1.8",
+       "value": 15.87,
+       "distance_pc": 6200.0,
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "g292-0p1-8",
         "designation": null
        }
       },

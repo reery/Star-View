@@ -1720,6 +1720,33 @@
       "basis": {
         "retired_brightness": 0.1
       }
+    },
+    "ngc-1491": {
+      "mag_arcsec2": 24.8,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 73.0 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 73.04
+      }
+    },
+    "g292-0p1-8": {
+      "mag_arcsec2": 30.2,
+      "estimated": true,
+      "source": "Hand-authored visual estimate, calibrated against the measurements",
+      "url": null,
+      "basis": {
+        "retired_brightness": 0.1
+      }
+    },
+    "ngc-3324": {
+      "mag_arcsec2": 21.2,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 1969.6 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 1969.61
+      }
     }
   }
 }

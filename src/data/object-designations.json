@@ -27,16 +27,16 @@
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/provenance.json": "8332a86f6a9f691256d12ae512e2c11cdf2482583e19ac4138f93f9cc472bedb",
     "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "1252a3a2cc9ac3d52e5e9ccb39e7ef10df3a29b98d183ca7aee63b171e6defff",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "3ba3cd12e6d3b51e6e66a741f0f9d63d9a1cb80df220cf9c95a0e3910ee0feea",
     "src/data/catalogs/western-constellation-stars/provenance.json": "c9663b198860e2d9be3299ec4fdf4529cd4955eba2d525ba676be2228c35972b",
     "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
-    "src/data/overlays/compact-remnants/objects.json": "0600d9283606907c21689e21cc4095839a7539ca5557d1602fb320bc258e157f",
+    "src/data/overlays/compact-remnants/objects.json": "e9d899f8bb7bc7528c46dcb83aab630af2c7813ac36c983066c13b052cf04f53",
     "src/data/overlays/galaxies/objects.json": "e5ed7bf4a519d7141e2cf2aea5c0288d22f5d0a51f235f4705ef700ac56b0396",
     "src/data/overlays/molecular-clouds/objects.json": "f69f6ceaf929d414792a42518a29d427cf6dbd91ba7c4d03157e3ad5638f44e9",
-    "src/data/overlays/nebulae/objects.json": "26973fd52363321789b410ecab7a89e37546bd837444df19dd95a06cf433ee3c",
-    "src/data/overlays/star-clusters/objects.json": "5078751f0f8eed747d87464a47cfafa4580ae5478ab032d64f0edb130964595b",
+    "src/data/overlays/nebulae/objects.json": "bd0b4e6278dab656875407dadcb498e4fe5d23796399b66ba3f6006b16dd5f63",
+    "src/data/overlays/star-clusters/objects.json": "244abd04734d27e722d74ec07e2eef978cc143028399faad67eb9ff87907ccc2",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "src/data/stellar-companions.json": "3c33a1969a2dfd4b60c54dca98b05c319c396b3a3dbdab9de7d4e1b9fd806375"
   },
@@ -5080,6 +5080,18 @@
         "2MASS J21532885+4715595",
         "Gaia DR3 1974546106933956608",
         "Gaia DR4 1974546106933956608"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p50-886": {
+      "name": "BD+50 886",
+      "designations": [
+        "2MASS J04032073+5118524",
+        "ALS 7868",
+        "Gaia DR3 250748269580520320",
+        "Gaia DR4 250748269580520320"
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
@@ -151237,6 +151249,16 @@
       ],
       "simbadId": "SNR G001.9+00.3"
     },
+    "g292-0p1-8": {
+      "name": "G292.0+1.8",
+      "designations": [
+        "MSH 11-54",
+        "SNR G292.0+01.8"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "gaia-bh1": {
       "name": "Gaia BH1",
       "designations": [
@@ -156233,6 +156255,16 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "hd-303079": {
+      "name": "HD 303079",
+      "designations": [
+        "Gaia DR3 5350671567348350848",
+        "Gaia DR4 5350671567348350848"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-303308": {
       "name": "HD 303308",
       "designations": [
@@ -158104,6 +158136,53 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD  91106A"
+    },
+    "hd-92206-a": {
+      "name": "HD 92206 A",
+      "designations": [
+        "HD 92206",
+        "2MASS J10372226-5837229",
+        "CD-57 3380",
+        "CPD-57 3584",
+        "Gaia DR3 5350671494307479808",
+        "Gaia DR4 5350671494307479808"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-92206-b": {
+      "name": "HD 92206 B",
+      "designations": [
+        "2MASS J10372295-5837230",
+        "CD-57 3380B",
+        "Gaia DR3 5350671498620168448",
+        "Gaia DR4 5350671498620168448"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-92206-ca": {
+      "name": "HD 92206 Ca",
+      "designations": [
+        "HD 92206 C",
+        "2MASS J10371860-5837419",
+        "CD-57 3378",
+        "CPD-57 3580",
+        "Gaia DR3 5350671459947742336",
+        "LS 1695"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-92206-cb": {
+      "name": "HD 92206 Cb",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-92463": {
       "name": "HD 92463",
@@ -491811,6 +491890,17 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "ngc-1491": {
+      "name": "NGC 1491",
+      "designations": [
+        "Fossil Footprint Nebula",
+        "LBN 704",
+        "Sh 2-206"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "ngc-1569": {
       "name": "NGC 1569",
       "designations": [
@@ -492016,6 +492106,18 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NGC 3201"
+    },
+    "ngc-3324": {
+      "name": "NGC 3324",
+      "designations": [
+        "Cosmic Cliffs",
+        "Gabriela Mistral Nebula",
+        "Gum 31",
+        "IC 2599"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
     },
     "ngc-3532": {
       "name": "NGC 3532",

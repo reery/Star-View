@@ -10474,6 +10474,197 @@
           "drawn_as": "Synchrotron glow and hot debris in X-ray false color"
         }
       }
+    },
+    {
+      "type": "hii_region",
+      "id": "ngc-1491",
+      "name": "NGC 1491",
+      "spectral_type": null,
+      "constellation": "Perseus",
+      "x_pc": -2379.45653,
+      "y_pc": 1340.598366,
+      "z_pc": -44.947313,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Glowing gas at the edge of a dark cloud in Perseus. One very hot star, BD+50 886, lights all of it and has hollowed out its bright heart.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["Fossil Footprint Nebula", "Sh 2-206", "LBN 704"],
+        "ra_deg": 60.83644,
+        "dec_deg": 51.314578,
+        "distance_pc": 2731.49,
+        "distance_error_pc": 67.9,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of BD+50 886, the star that lights the nebula (0.3661 ± 0.0091 mas); Gaia Collaboration 2026, arXiv:2612.06191",
+        "position_source": "Gaia DR4 position of BD+50 886, the star that lights the nebula",
+        "angular_size_arcmin": [25, 25],
+        "illuminating_stars": "BD+50 886 (O4 V), alone",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "bd-p50-886",
+            "name": "BD+50 886"
+          }
+        ],
+        "shape": {
+          "kind": "ellipsoid",
+          "semi_axes_pc": [9.932022, 9.932022, 9.932022],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#f2d4da", "#d98898", "#9c3a52"],
+          "exaggerated": ["#ff8fb8", "#ff4f7a", "#d1203c"]
+        },
+        "surface_brightness_mag_arcsec2": 24.8,
+        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 73.0 R above the diffuse background at 6 arcmin resolution",
+        "surface_brightness_estimated": false,
+        "puff_count": 64,
+        "seed": 3866,
+        "source_label": "Lynds (1965), Catalogue of Bright Nebulae",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
+        "model_note": "Sky extent from Lynds (1965): 25 arcmin for the whole glow, LBN 705, around the bright core of 9 × 6 arcmin, LBN 704. Up close, the gas is simulated: a hollow around BD+50 886 in the face of a cloud, with the bright front of ionized gas south and west of the star, and thinner gas streaming away to the east. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage), H. Schweiker and S. Pakzad (NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+      }
+    },
+    {
+      "type": "supernova_remnant",
+      "id": "g292-0p1-8",
+      "name": "G292.0+1.8",
+      "spectral_type": null,
+      "constellation": "Centaurus",
+      "x_pc": 2324.100109,
+      "y_pc": -5744.777549,
+      "z_pc": 189.972616,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The remnant of a massive star that exploded about 3,000 years ago. It is one of only three known in the Milky Way where nearly pure oxygen from inside the star still glows, and it holds a pulsar, PSR J1124-5916.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["MSH 11-54", "SNR G292.0+01.8"],
+        "ra_deg": 171.143333,
+        "dec_deg": -59.264167,
+        "distance_pc": 6200,
+        "distance_error_pc": 900,
+        "distance_source": "H I absorption, 6.2 ± 0.9 kpc; Gaensler & Wallace 2003, ApJ 594, 326. Its pulsar PSR J1124-5916 takes the same distance",
+        "position_source": "Center of the explosion, from the motions of its oxygen knots; Winkler et al. 2009, ApJ 692, 1489",
+        "angular_size_arcmin": [8.8, 8.8],
+        "illuminating_stars": "The supernova’s blast wave",
+        "shape": {
+          "kind": "shell",
+          "semi_axes_pc": [7.935435, 7.935435, 7.935435],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#d4d8ff", "#a4acf0", "#7880d0"],
+          "exaggerated": ["#c0c8ff", "#7c86ff", "#5a48ff"]
+        },
+        "surface_brightness_mag_arcsec2": 30.2,
+        "surface_brightness_source": "Hand-authored visual estimate, calibrated against the measurements",
+        "surface_brightness_estimated": true,
+        "puff_count": 64,
+        "seed": 1330,
+        "source_label": "Lee et al. (2010)",
+        "source_url": "https://arxiv.org/abs/1001.4045",
+        "model_note": "A blast wave 8.8 arcminutes across (Lee et al. 2010; about 16 pc at 6.2 kpc) around the center of the explosion. Its gas is simulated: a thin outer shell, clumps of the exploded star, the belt of gas that the star shed around its equator, and the cloud of fast particles around the pulsar. How far the clumps lie before or behind the center follows the measured velocities of 68 oxygen knots (Plunkett et al. 2026) and of X-ray knots (Bhalerao et al. 2015). The broad light and colors as seen from the Sun follow Chandra’s X-rays in false color (NASA/CXC/Penn State/S. Park et al.), with low energies in red and high ones in blue. The tilt of the belt, the depth of the rest and all threads are illustrative.",
+        "remnant": {
+          "age_yr": [2500, 4100],
+          "age_source": "Expansion of its blast wave between Chandra images of 2006 and 2016: about 2,500 years in even gas, 4,100 in the wind of its star (arXiv:2606.30643). Its oxygen knots give 2,990 ± 60 years if nothing slowed them; Winkler et al. 2009",
+          "neutron_star": {
+            "id": "psr-j1124m5916",
+            "name": "PSR J1124-5916"
+          },
+          "hot_gas_kev": null,
+          "hot_gas_source": null,
+          "drawn_as": "Shocked gas and debris in X-ray false color"
+        }
+      }
+    },
+    {
+      "type": "hii_region",
+      "id": "ngc-3324",
+      "name": "NGC 3324",
+      "spectral_type": null,
+      "constellation": "Carina",
+      "x_pc": 656.547142,
+      "y_pc": -2256.412498,
+      "z_pc": -6.963315,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A hollow that young, hot stars have blown into a cloud at the edge of the Carina Nebula. Its western wall is the Cosmic Cliffs, one of the first pictures of the James Webb Space Telescope.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["Gabriela Mistral Nebula", "Cosmic Cliffs", "Gum 31", "IC 2599"],
+        "ra_deg": 159.342768,
+        "dec_deg": -58.623001,
+        "distance_pc": 2350,
+        "distance_error_pc": 60,
+        "distance_source": "Gaia EDR3 parallaxes of 455 young X-ray stars of NGC 3324, 2.35 ± 0.06 kpc; Göppl & Preibisch 2022, A&A 660, A11",
+        "position_source": "Gaia DR4 position of HD 92206 A, the brightest of the stars that light the nebula",
+        "angular_size_arcmin": [15, 15],
+        "illuminating_stars": "HD 92206 A, HD 92206 B and HD 92206 C, the O stars of its young cluster",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-92206-a",
+            "name": "HD 92206 A"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-92206-b",
+            "name": "HD 92206 B"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-92206-ca",
+            "name": "HD 92206 C"
+          }
+        ],
+        "shape": {
+          "kind": "ellipsoid",
+          "semi_axes_pc": [5.126913, 5.126913, 5.126913],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#f2d4da", "#d98898", "#9c3a52"],
+          "exaggerated": ["#ff8fb8", "#ff4f7a", "#d1203c"]
+        },
+        "surface_brightness_mag_arcsec2": 21.2,
+        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 1969.6 R above the diffuse background at 6 arcmin resolution",
+        "surface_brightness_estimated": false,
+        "puff_count": 64,
+        "seed": 6824,
+        "source_label": "Cappa et al. (2008), The environs of the H II region Gum 31",
+        "source_url": "https://arxiv.org/abs/0707.2004",
+        "model_note": "Sky extent from Cappa et al. (2008): 15 arcmin, about 10 pc at 2.35 kpc. Up close, the gas is simulated: a cavity around the O stars HD 92206 A, B and C, open toward us, with the bright, steep wall of the Cosmic Cliffs in the west and thinner gas streaming away to the east. Its broad light and colors as seen from the Sun follow a photograph by ESO (eso1207a, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its invented colors follow a near-infrared picture by the Roman Space Telescope (NASA, STScI, Caltech/IPAC). Its warm dust follows WISE 12 μm maps. Depth, dust lanes, the young stars and all threads and clumps are illustrative."
+      }
     }
   ]
 }

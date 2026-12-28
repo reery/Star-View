@@ -6006,6 +6006,154 @@
       "magnitude_v": 12.8,
       "magnitude_v_note": "Johnson V about 12.8, taken as its Gaia DR4 G, https://arxiv.org/abs/2612.06191, because its nebula spoils the measured color"
     },
+    "bd-p50-886": {
+      "id": "bd-p50-886",
+      "type": "star",
+      "name": "BD+50 886",
+      "designations": [
+        "ALS 7868",
+        "Gaia DR4 250748269580520320",
+        "Gaia DR3 250748269580520320",
+        "2MASS J04032073+5118524"
+      ],
+      "spectral_type": "O4V((fc))",
+      "constellation": "Perseus",
+      "distance_pc": 2731.49,
+      "distance_note": "2731.49 pc, the distance of NGC 1491. The star's own Gaia DR4 parallax is 0.3077 ± 0.0091 mas (single-star solution), 2731 pc after the release's bias correction",
+      "astrometry": {
+        "ra_deg": 60.83644010732902,
+        "dec_deg": 51.31457832856338,
+        "epoch": 2017.5,
+        "parallax_mas": 0.3077,
+        "parallax_error_mas": 0.0091,
+        "pm_ra_cosdec_masyr": -1.6501,
+        "pm_ra_error_masyr": 0.005,
+        "pm_dec_masyr": -2.1378,
+        "pm_dec_error_masyr": 0.004,
+        "radial_velocity_kms": -24.2,
+        "radial_velocity_error_kms": 1.3,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K"
+      },
+      "atmosphere_source": {
+        "label": "Galactic O-Star Spectroscopic Survey, Maíz Apellániz et al. 2016",
+        "url": "https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M"
+      },
+      "magnitude_v": 11.185,
+      "magnitude_v_note": "Johnson V 11.185 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Hot star that lights all of NGC 1491. Its radial velocity is the mean of three observations; LAMOST spectra suggest a close companion that has not been measured (Li 2021, https://ui.adsabs.harvard.edu/abs/2021ApJS..253...54L). Spectral type from Galactic O-Star Spectroscopic Survey, Maíz Apellániz et al. 2016, https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M."
+    },
+    "hd-92206-a": {
+      "id": "hd-92206-a",
+      "type": "star",
+      "name": "HD 92206 A",
+      "designations": [
+        "HD 92206",
+        "CD-57 3380",
+        "CPD-57 3584",
+        "Gaia DR4 5350671494307479808",
+        "Gaia DR3 5350671494307479808",
+        "2MASS J10372226-5837229"
+      ],
+      "spectral_type": "O6V((f))z",
+      "constellation": "Carina",
+      "distance_pc": 2350,
+      "distance_note": "2350 pc, the distance of NGC 3324. The star's own Gaia DR4 parallax is 0.3456 ± 0.0093 mas (single-star solution), 2496 pc after the release's bias correction",
+      "astrometry": {
+        "ra_deg": 159.34276799190658,
+        "dec_deg": -58.62300100307482,
+        "epoch": 2017.5,
+        "parallax_mas": 0.3456,
+        "parallax_error_mas": 0.0093,
+        "pm_ra_cosdec_masyr": -7.2674,
+        "pm_ra_error_masyr": 0.0052,
+        "pm_dec_masyr": 2.7614,
+        "pm_dec_error_masyr": 0.0054,
+        "radial_velocity_kms": -10.2,
+        "radial_velocity_error_kms": 2.2,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Mayer et al. 2017, https://arxiv.org/abs/1701.06826; systemic velocity of its neighbor HD 92206 C, as an approximation"
+      },
+      "atmosphere_source": {
+        "label": "Galactic O-Star Spectroscopic Survey, Sota et al. 2014",
+        "url": "https://ui.adsabs.harvard.edu/abs/2014ApJS..211...10S"
+      },
+      "magnitude_v": 8.222,
+      "magnitude_v_note": "Johnson V 8.222 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Brightest of the hot stars that light NGC 3324. It outshines its equally hot neighbor B by almost a magnitude, so it may be two such stars (Cappa et al. 2008, https://arxiv.org/abs/0707.2004). A faint companion stands 0.8 arcsec away (Preibisch et al. 2014, https://arxiv.org/abs/1403.7047). Spectral type from Sota et al. 2014, https://ui.adsabs.harvard.edu/abs/2014ApJS..211...10S."
+    },
+    "hd-92206-b": {
+      "id": "hd-92206-b",
+      "type": "star",
+      "name": "HD 92206 B",
+      "designations": [
+        "CD-57 3380B",
+        "Gaia DR4 5350671498620168448",
+        "Gaia DR3 5350671498620168448",
+        "2MASS J10372295-5837230"
+      ],
+      "spectral_type": "O6V((f))",
+      "constellation": "Carina",
+      "distance_pc": 2350,
+      "distance_note": "2350 pc, the distance of NGC 3324. The star's own Gaia DR4 parallax is 0.3621 ± 0.0069 mas (single-star solution), 2396 pc after the release's bias correction",
+      "astrometry": {
+        "ra_deg": 159.34562089029416,
+        "dec_deg": -58.623030581338035,
+        "epoch": 2017.5,
+        "parallax_mas": 0.3621,
+        "parallax_error_mas": 0.0069,
+        "pm_ra_cosdec_masyr": -7.1617,
+        "pm_ra_error_masyr": 0.0037,
+        "pm_dec_masyr": 2.7754,
+        "pm_dec_error_masyr": 0.0041,
+        "radial_velocity_kms": -10.2,
+        "radial_velocity_error_kms": 2.2,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Mayer et al. 2017, https://arxiv.org/abs/1701.06826; systemic velocity of its neighbor HD 92206 C, as an approximation"
+      },
+      "atmosphere_source": {
+        "label": "Galactic O-Star Spectroscopic Survey, Maíz Apellániz et al. 2016",
+        "url": "https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M"
+      },
+      "magnitude_v": 9.136,
+      "magnitude_v_note": "Johnson V 9.136 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Hot star of NGC 3324, 5 arcsec from HD 92206 A. Spectral type from Maíz Apellániz et al. 2016, https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M."
+    },
+    "hd-303079": {
+      "id": "hd-303079",
+      "type": "star",
+      "name": "HD 303079",
+      "designations": [
+        "Gaia DR4 5350671567348350848",
+        "Gaia DR3 5350671567348350848"
+      ],
+      "spectral_type": "O9/B0",
+      "constellation": "Carina",
+      "distance_pc": 2350,
+      "distance_note": "2350 pc, the distance of NGC 3324. The star's own Gaia DR4 parallax is 0.3465 ± 0.0059 mas (single-star solution), 2487 pc after the release's bias correction",
+      "astrometry": {
+        "ra_deg": 159.30885203008958,
+        "dec_deg": -58.61202854238131,
+        "epoch": 2017.5,
+        "parallax_mas": 0.3465,
+        "parallax_error_mas": 0.0059,
+        "pm_ra_cosdec_masyr": -7.1918,
+        "pm_ra_error_masyr": 0.0034,
+        "pm_dec_masyr": 2.7514,
+        "pm_dec_error_masyr": 0.0035,
+        "radial_velocity_kms": null,
+        "radial_velocity_error_kms": null,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": null
+      },
+      "atmosphere_source": {
+        "label": "Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk)",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk"
+      },
+      "magnitude_v": 10.872,
+      "magnitude_v_note": "Johnson V 10.872 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Hot star of the cluster inside NGC 3324. Gaia DR4's radial velocity, −74 ± 59 km/s, is too uncertain to use. Spectral type from Skiff, Catalogue of Stellar Spectral Classifications (VizieR B/mk), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B/mk."
+    },
     "wr-140-a": {
       "constellation": "Cygnus",
       "distance_pc": 1518,
@@ -10797,6 +10945,75 @@
       "note": "One of the two hot stars that light Messier 78, 50 arcsec south-west of HD 38563 A.",
       "magnitude_v": 10.489,
       "magnitude_v_note": "Johnson V 10.489 from ASCC-2.5 (VizieR I/280B), https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=I/280B"
+    },
+    "hd-92206-ca": {
+      "constellation": "Carina",
+      "distance_pc": 2350,
+      "distance_note": "2350 pc, the distance of NGC 3324. Gaia DR3 parallax 0.648 ± 0.087 mas has a RUWE of 5.3 and is not used, and Gaia DR4 lists no solution under that identifier",
+      "astrometry": {
+        "ra_deg": 159.32756074514072,
+        "dec_deg": -58.62826206362804,
+        "epoch": 2016.0,
+        "parallax_mas": null,
+        "parallax_error_mas": null,
+        "pm_ra_cosdec_masyr": null,
+        "pm_ra_error_masyr": null,
+        "pm_dec_masyr": null,
+        "pm_dec_error_masyr": null,
+        "radial_velocity_kms": -10.2,
+        "radial_velocity_error_kms": 2.2,
+        "astrometry_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211",
+        "radial_velocity_ref": "Mayer et al. 2017, https://arxiv.org/abs/1701.06826; shared systemic velocity approximation from the primary's lines"
+      },
+      "id": "hd-92206-ca",
+      "component": "A",
+      "type": "star",
+      "name": "HD 92206 Ca",
+      "designations": [
+        "HD 92206 C",
+        "CD-57 3378",
+        "CPD-57 3580",
+        "LS 1695",
+        "Gaia DR3 5350671459947742336",
+        "2MASS J10371860-5837419"
+      ],
+      "spectral_type": "O8V",
+      "atmosphere_source": {
+        "label": "Mayer et al. 2017",
+        "url": "https://arxiv.org/abs/1701.06826"
+      },
+      "note": "One of the hot stars that light NGC 3324, in a pair that turns once in two days. It has at least 15.0 solar masses. A third, fainter star, probably of type B2, shows in the spectrum but is not measured on its own. Spectral type from Sota et al. 2014 as adopted by Mayer et al. 2017, https://arxiv.org/abs/1701.06826."
+    },
+    "hd-92206-cb": {
+      "constellation": "Carina",
+      "distance_pc": 2350,
+      "distance_note": "2350 pc, the distance of NGC 3324. Gaia DR3 parallax 0.648 ± 0.087 mas has a RUWE of 5.3 and is not used, and Gaia DR4 lists no solution under that identifier",
+      "astrometry": {
+        "ra_deg": 159.32756074514072,
+        "dec_deg": -58.62826206362804,
+        "epoch": 2016.0,
+        "parallax_mas": null,
+        "parallax_error_mas": null,
+        "pm_ra_cosdec_masyr": null,
+        "pm_ra_error_masyr": null,
+        "pm_dec_masyr": null,
+        "pm_dec_error_masyr": null,
+        "radial_velocity_kms": -10.2,
+        "radial_velocity_error_kms": 2.2,
+        "astrometry_ref": "Gaia DR3, https://arxiv.org/abs/2208.00211",
+        "radial_velocity_ref": "Mayer et al. 2017, https://arxiv.org/abs/1701.06826; shared systemic velocity approximation from the primary's lines"
+      },
+      "id": "hd-92206-cb",
+      "component": "B",
+      "type": "star",
+      "name": "HD 92206 Cb",
+      "designations": [],
+      "spectral_type": "O9.7V",
+      "atmosphere_source": {
+        "label": "Mayer et al. 2017",
+        "url": "https://arxiv.org/abs/1701.06826"
+      },
+      "note": "Close companion of HD 92206 Ca, with at least 10.9 solar masses. Spectral type from Sota et al. 2014 as adopted by Mayer et al. 2017, https://arxiv.org/abs/1701.06826."
     },
     "s5-hvs1": {
       "id": "s5-hvs1",

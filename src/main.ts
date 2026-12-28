@@ -5882,7 +5882,7 @@ for (const band of WAVELENGTH_BANDS) {
   element('wavelength-bands').append(button)
 }
 element('nebula-bands').append(wavelengthButton('composite', 'All wavelengths', 'All wavelengths · False-color composite', Sparkles),
-  wavelengthButton('invented', 'Invented colors', 'Invented colors · As in the photograph', Palette))
+  wavelengthButton('invented', 'Invented colors', 'Invented colors · As in the source image', Palette))
 icon('nebula-objects', [
   ['path', { d: 'M8 3Q9 10 15 11Q9 12 8 19Q7 12 1 11Q7 10 8 3Z' }],
   ['path', { d: 'M18 1L19.2 4.8L23 6L19.2 7.2L18 11L16.8 7.2L13 6L16.8 4.8Z M18 14L19 17L22 18L19 19L18 22L17 19L14 18L17 17Z', fill: 'currentColor', stroke: 'none' }],

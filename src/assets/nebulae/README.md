@@ -12,7 +12,7 @@ Credits, captions and licenses are stored with each article in `nebula-info.json
 
 Visible light comes first. Six images use other wavelengths because the nebula is hidden or far more striking there: W40 (Spitzer infrared), IC 348 (Webb near-infrared), NGC 2071 (Euclid near-infrared), and W49A (UKIDSS near-infrared), W51 and Cygnus X (Spitzer infrared), which dust hides in visible light. The Heart Nebula is shown through narrowband filters. The Tarantula Nebula’s Hubble mosaic adds the near-infrared I band to ground-based [O III] and hydrogen-alpha images. Supernova remnants that are faint or invisible in visible light are shown in X-rays or radio waves, alone or in false-color composites: SN 1006, RX J1713.7-3946, Tycho’s and Kepler’s remnants, G1.9+0.3 and 3C 58 in X-rays, W44 in gamma rays, X-rays, infrared and radio, and the Manatee Nebula (W50) in radio waves over infrared. Narrowband filter images are labeled in their captions. Where no published image exists, the image is a cutout from the Digitized Sky Survey.
 
-## Published images (127)
+## Published images (129)
 
 | File | Credit | Pixels (source → delivered) | Bytes | Source | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -108,6 +108,7 @@ Visible light comes first. Six images use other wavelengths because the nebula i
 | `g1-9p0-3.avif` | NASA/CXC/NCSU/K. Borkowski et al. | 1280 × 1280 → crop 600 × 600 | 14,605 | [Wikimedia Commons: The Remarkable Remains of a Recent Supernova](https://commons.wikimedia.org/wiki/File:The_Remarkable_Remains_of_a_Recent_Supernova_(9933992404).jpg) | public domain (NASA) |
 | `msh-15-52.avif` | NASA/CXC/SAO/P. Slane et al. | 3601 × 3601 → 600 × 600 | 12,020 | [Chandra X-ray Observatory: PSR B1509-58 (2009)](https://chandra.harvard.edu/photo/2009/b1509/) | public domain (NASA) |
 | `w50.avif` | NRAO/AUI/NSF, K. Golap, M. Goss; NASA WISE | 1280 × 763 → 600 × 357 | 43,445 | [Wikimedia Commons: W50 medium](https://commons.wikimedia.org/wiki/File:W50_medium.jpg) | CC BY 4.0 |
+| `g292-0p1-8.avif` | NASA/CXC/Penn State/S. Park et al. | 3000 × 3000 → crop 2740 × 2740 → 600 × 600 | 25,613 | [Chandra X-ray Observatory: G292.0+1.8 (2007)](https://chandra.harvard.edu/photo/2007/g292/) | public domain (NASA) |
 | `3c-58.avif` | X-ray: NASA/CXC/ICE-CSIC/A. Marino et al.; Optical: SDSS; Image processing: NASA/CXC/SAO/J. Major | 4403 × 1479 → crop 3300 × 1479 → 600 × 269 | 22,132 | [Chandra X-ray Observatory: 3C 58 (2024)](https://chandra.harvard.edu/photo/2024/3c58/) | public domain (NASA) |
 | `w49a.avif` | OtterAM (UKIDSS) | 574 × 815 original → crop 574 × 718 → 500 × 625 | 39,967 | [Wikimedia Commons: W49 UKIDSS JHK](https://commons.wikimedia.org/wiki/File:W49_UKIDSS_JHK.tiff) | CC BY-SA 4.0 |
 | `w51.avif` | NASA/JPL-Caltech | 1280 × 720 Commons rendition → 600 × 337 | 37,693 | [Wikimedia Commons: PIA23865-W51Nebula-StarFactory-20200825](https://commons.wikimedia.org/wiki/File:PIA23865-W51Nebula-StarFactory-20200825.jpg) | public domain (NASA) |
@@ -201,6 +202,8 @@ Acknowledgement: The Digitized Sky Surveys were produced at the Space Telescope 
 | `cocoon-nebula.avif` | KPNO/NOIRLab/NSF/AURA/Adam Block | 2184 × 1472 → 600 × 597 (cropped) | 43,931 | [NOIRLab: IC 5146: The Cocoon Nebula](https://noirlab.edu/public/images/noao-ic5146wideblock/) | CC BY 4.0 |
 | `cave-nebula.avif` | T.A | 8408 × 8190 → 600 × 526 (cropped) | 44,620 | [NOIRLab: Sh2-155, Cave Nebula](https://noirlab.edu/public/images/noao-sh2-155/) | CC BY 4.0 |
 | `skull-nebula.avif` | ESO | 1665 × 1686 → 600 × 528 (cropped) | 15,332 | [ESO: New ESO’s VLT image of the Skull Nebula](https://www.eso.org/public/images/eso2019a/) | CC BY 4.0 |
+| `ngc-1491.avif` | T.A. Rector (University of Alaska Anchorage), H. Schweiker & S. Pakzad (NOIRLab/NSF/AURA) | 6159 × 6126 → 600 × 578 (cropped) | 44,482 | [NOIRLab: Emission Nebula NGC 1491](https://noirlab.edu/public/images/noao-ngc1491/) | CC BY 4.0 |
+| `ngc-3324.avif` | ESO | 6663 × 6663 → crop 3997 × 3997 → 600 × 600 | 42,085 | [ESO: The star formation region NGC 3324 (eso1207a)](https://www.eso.org/public/images/eso1207a/) | CC BY 4.0 |
 | `gum-nebula.avif` | D. Finkbeiner (2003), via NASA LAMBDA | 44-degree projection, 600 × 600, false colour | 16,697 | [NASA LAMBDA: Finkbeiner H-alpha map](https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_get.html) | none stated |
 
 ## No image (10)

@@ -4546,6 +4546,39 @@
       "systemId": "hd-38563-system",
       "name": "HD 38563",
       "orbits": []
+    },
+    {
+      "systemId": "hd-92206-c-system",
+      "name": "HD 92206 C",
+      "orbits": [
+        {
+          "id": "hd-92206-c-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-92206-ca"
+          ],
+          "secondaryIds": [
+            "hd-92206-cb"
+          ],
+          "periodYears": 0.00553731,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Mayer et al. 2017",
+          "sourceUrl": "https://arxiv.org/abs/1701.06826",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit, assumed circular. The stars have at least 15.0 \u00b1 0.6 and 10.9 \u00b1 0.3 solar masses. The inclination is not measured, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
     }
   ]
 }

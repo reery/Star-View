@@ -437,7 +437,7 @@ export function createNebulaCard(card: HTMLElement, active: () => Star[], load: 
     const band = view === 'composite' || view === 'invented' ? null : wavelengthBand(view)
     const label = band?.label ?? (composite ? 'All wavelengths' : 'Invented colors')
     card.querySelector('#nebula-band-name')!.textContent = label
-    card.querySelector('#nebula-band-range')!.textContent = band?.range ?? (composite ? 'False-color composite' : 'Visible light')
+    card.querySelector('#nebula-band-range')!.textContent = band?.range ?? (composite ? 'False-color composite' : 'False color')
     const note = card.querySelector<HTMLElement>('#nebula-band-note')!
     note.hidden = !description
     note.textContent = description

@@ -360,6 +360,26 @@ ESO["noao-ic5146wideblock"] = {"ra": 328.285349, "dec": 47.231135, "width": 96.4
 ESO["eso2019a"] = {"ra": 11.766237, "dec": -11.871898, "width": 7.0, "credit": "ESO",
                    "fit": [[492.454199, -0.391171, 0.501109], [0.065638, 491.764338, 0.504585]],
                    "sha256": "70c48858fcbc06ec2fa340306e0ae0c3541a945765fec92740902b104914ae70"}
+# The publisher's astrometry, moved by 0.3 arcsec onto 34 stars of Gaia DR4.
+ESO["noao-ngc1491"] = {"ra": 60.891885, "dec": 51.423469, "width": 26.85, "credit": "T.A. Rector (University of Alaska Anchorage), H. Schweiker & S. Pakzad (NOIRLab/NSF/AURA)",
+                       "fit": [[-0.232397, 127.959376, 0.737674], [-128.017625, -0.232503, 0.402829]],
+                       "url": "https://storage.noirlab.edu/media/archives/images/large/noao-ngc1491.jpg", "page": "https://noirlab.edu/public/images/noao-ngc1491/",
+                       "sha256": "af3e90c67e4a452ac0e233176c15db2fb0dac125527e6797f264a0a23f052fc7"}
+# Fitted to 308 stars of Gaia DR3, to 0.35 arcsec.
+ESO["eso1207a"] = {"ra": 159.3, "dec": -58.63, "width": 26.43, "credit": "ESO",
+                   "fit": [[-130.061627, 0.207809, 0.725574], [-0.224325, -130.059903, 0.423347]],
+                   "sha256": "4771f06e286a16bf619ae3a5809a3fdf9729db2fc852fbf2341fedf7782ec922"}
+# Fitted to 380 stars of Gaia DR3, to 0.35 arcsec. Only its colors are used, for the card's invented ones.
+ESO["roman-ngc3324"] = {"ra": 159.3, "dec": -58.63, "width": 30.04, "credit": "NASA, STScI, Caltech/IPAC; J. DePasquale, A. Pagan (STScI), R. Hurt (Caltech/IPAC), D. Fadda (STScI), M. Rizzo (NASA-GSFC)", "license": "public domain",
+                        "fit": [[-112.690311, -20.004846, 0.615306], [20.001292, -112.68984, 0.479792]],
+                        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gabriela_Mistral_Nebula_(NGC_3324)_close-up_(Nancy_Grace_Roman_Space_Telescope).jpg?width=2048",
+                        "page": "https://science.nasa.gov/asset/roman/carina-nebula-complex/",
+                        "sha256": "3933570657580f15cb5e95f779018c4eba85753a86a89f29158c5bf0ac8f5d16"}
+# Matched to the Chandra Data Archive's color map of the sky; seven point sources agree to about an arcsecond.
+ESO["chandra-g292"] = {"ra": 171.1, "dec": -59.265, "width": 11.444, "credit": "NASA/CXC/Penn State/S. Park et al.", "license": "public domain",
+                       "fit": [[-300.399134, 0.097868, 0.62343], [-0.097868, -300.399134, 0.493511]],
+                       "url": "https://chandra.harvard.edu/photo/2007/g292/g292_xray.tif", "page": "https://chandra.harvard.edu/photo/2007/g292/more.html",
+                       "sha256": "40338917860868380bed9324e2cfa9d5516ed3ed9d5f72a0c89b7f43abab79cc"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
@@ -473,7 +493,7 @@ NEBULAE = {
     "cats-eye-nebula": {"field": 1.3, "image": "heic0414a", "photo_black": 8, "filaments": True, "stars": []},
     "homunculus-nebula": {"field": 0.6, "warm": "light", "image": "heic1912a", "photo_black": 20, "power": 3, "filaments": True, "stars": []},
     "m1-67": {"field": 2.9, "warm": "herschel-70", "warm_black": 78, "image": "potw1533a", "photo_black": 25, "filaments": True, "stars": [[287.8786, 16.8606, 0.07]]},
-    "pistol-nebula": {"field": 1.2, "warm": "light", "image": "opo9733a", "photo_black": 30, "grain": 5, "glare": [0.3, 0.42], "filaments": True, "stars": [[266.5635, -28.8343, 0.05]]},
+    "pistol-nebula": {"field": 1.2, "warm": "light", "image": "opo9733a", "invented": True, "photo_black": 30, "grain": 5, "glare": [0.3, 0.42], "filaments": True, "stars": [[266.5635, -28.8343, 0.05]]},
     # Dust hides it in visible light.
     "w49a": {"field": 13, "warm": "herschel-70", "map": SPITZER, "black": 45, "power": 0.75, "median": 2, "tint": [2.8, 0.78, 0.98], "around_only": [[0, 0], 3.4, 5.4], "stars": []},
     # T Tauri itself burns out the WISE map. Without the glare of the bright star south of it.
@@ -503,7 +523,7 @@ NEBULAE = {
     "ant-nebula": {"field": 2.2, "lines": [[0.36, 0.4, 0.3], [0.07, 0.11, 0.2], [0.08, 0.13, 0.3]], "warm": "light", "image": "heic0101a", "photo_black": 45, "gain": 1.3, "filaments": True,
                    "stars": [[244.3119, -51.9984, 0.13], [244.2945, -52.0008, 0.09], [244.2851, -51.9962, 0.09], [244.3094, -51.9821, 0.05], [244.3170, -51.9781, 0.07], [244.2956, -51.9742, 0.05], [244.2903, -51.9768, 0.05], [244.2963, -51.9795, 0.06]]},
     "ngc-2392": {"field": 1.3, "warm": "light", "image": "heic9910a", "photo_black": 8, "filaments": True, "stars": []},
-    "crab-nebula": {"field": 9, "image": "heic0515a", "pixels": 512, "photo_black": 10, "filaments": True, "warm": "light", "stars": []},
+    "crab-nebula": {"field": 9, "image": "heic0515a", "invented": True, "pixels": 512, "photo_black": 10, "filaments": True, "warm": "light", "stars": []},
     "cassiopeia-a": {"field": 8.4, "image": "heic0609a", "photo_black": 78, "power": 0.75, "gain": 2.6, "filaments": True, "around_only": [[0, 0], 2.6, 3.6], "warm_black": 40,
                      "stars": [[350.7940, 58.8126, 0.35], [350.8478, 58.7543, 0.3], [350.8455, 58.7803, 0.25], [350.8244, 58.8485, 0.2], [350.8411, 58.7636, 0.25], [350.7668, 58.7849, 0.2], [350.8160, 58.8152, 0.22], [350.8433, 58.8065, 0.25], [350.8365, 58.7698, 0.15], [350.8841, 58.8122, 0.12], [350.9079, 58.8087, 0.12], [350.8802, 58.7770, 0.12], [350.9106, 58.8461, 0.12], [350.9008, 58.8172, 0.1], [350.8919, 58.7807, 0.1]]},
     "ngc-1333": {"field": 36, "image": "noao0706b", "photo_black": 35, "gain": 1.3, "filaments": True, "surroundings": True, "around_only": [[4, -1.5], 6, 12],
@@ -539,7 +559,7 @@ NEBULAE = {
                      "stars": [[114.821, 5.221, 45], [104.976, 14.266, 45], [117.831, 14.744, 42], [102.715, 25.029, 40], [99.445, 16.372, 40], [116.2, 3.545, 40], [100.248, 9.907, 40], [119.711, 16.294, 35], [105.59, 25.882, 35]]},
     "g1-9p0-3": {"field": 3, "warm": "light", "picture": CHANDRA, "black": 40, "power": 1.2, "around_only": [[-0.12, -0.03], 1.08, 1.3], "stars": []},
     # The circle leaves out the gaps between Chandra's fields, which are white.
-    "msh-15-52": {"field": 24, "warm": "light", "picture": CHANDRA, "black": 45, "power": 0.8, "gain": 1.6, "grain": 2.2, "around_only": [[1.6, 0.4], 8.4, 9.8], "stars": []},
+    "msh-15-52": {"field": 24, "lines": [[0.95, 0.08, 0.06], [0.08, 0.3, 0.32], [0.08, 0.22, 0.65]], "warm": "light", "picture": CHANDRA, "black": 45, "power": 0.8, "gain": 1.6, "grain": 2.2, "around_only": [[1.6, 0.4], 8.4, 9.8], "stars": []},
     "pa-30": {"field": 4.6, "gain": 1.4, "warm": "light", "image": "noirlab2624a", "pixels": 512, "photo_black": 45, "power": 0.8, "filaments": True, "around_only": [[0, 0], 1.55, 1.9], "glare": [0.5, 0.3], "stars": [[13.28076, 67.50018, 0.2], [13.30967, 67.51498, 0.12]]},
     "v838-monocerotis-light-echo": {"field": 3, "warm": "light", "image": "heic0405a", "pixels": 512, "photo_black": 40, "power": 0.8, "filaments": True, "around_only": [[0, 0], 1.05, 1.25],
                                     "stars": [[106.02009, -3.8474, 0.24], [106.02527, -3.85112, 0.08], [106.02733, -3.83932, 0.08], [106.02426, -3.84404, 0.09], [106.03114, -3.85168, 0.09], [106.02284, -3.84703, 0.06], [106.00701, -3.85667, 0.05]]},
@@ -575,6 +595,11 @@ NEBULAE = {
     "seagull-nebula": {"field": 250, "black": 45, "stretch": 2, "gain": 1.7, "glare": [0.3, 0.36], "around_only": [[0, 0], 80, 115], "stars": [[106.7006, -11.3182, 5, 30], [107.3659, -10.3695, 4, 30], [106.0069, -10.1413, 4, 20], [105.4689, -10.8995, 3], [106.3446, -12.3513, 8], [106.666, -12.4144, 4, 20]]},
     "cocoon-nebula": {"field": 24, "image": "noao-ic5146wideblock", "pixels": 512, "photo_black": 45, "filaments": True, "around_only": [[0.8, 0.8], 5.2, 7.6], "stars": [[328.3712, 47.268, 0.5], [328.3771, 47.2018, 0.5], [328.395, 47.2318, 0.3], [328.4325, 47.2747, 0.3], [328.3618, 47.3025, 0.25], [328.4291, 47.259, 0.3], [328.2899, 47.2568, 0.3], [328.4445, 47.2406, 0.25], [328.3529, 47.2356, 0.25], [328.3511, 47.2849, 0.2], [328.3767, 47.2208, 0.2], [328.4197, 47.3148, 0.2], [328.3734, 47.2329, 0.2], [328.4218, 47.2678, 0.2]]},
     "cave-nebula": {"field": 66, "image": "noao-sh2-155", "photo_black": 15, "filaments": True, "surroundings": True, "around_only": [[0, 0], 18, 30], "stars": [[343.9954, 62.4329, 2.2], [344.1751, 62.6235, 0.8], [344.2029, 62.7291, 0.9], [344.9699, 62.7804, 1.3], [344.7423, 62.6682, 0.9], [343.9341, 62.3067, 0.9]]},
+    "ngc-1491": {"field": 44, "image": "noao-ngc1491", "photo_black": 45, "filaments": True, "surroundings": True, "blue_lines": [0, 0.25], "glare": [0.44, 0.42], "around_only": [[2, 1.5], 10.5, 15],
+                 "stars": [[60.7968, 51.4714, 1.2], [61.103, 51.4825, 1], [60.7208, 51.5448, 1.2]]},
+    "ngc-3324": {"field": 40, "image": "eso1207a", "invented": "roman-ngc3324", "photo_black": 30, "filaments": True, "surroundings": True, "glare": [0.86, 0.72], "around_only": [[0, 2], 6.5, 14.5],
+                 "stars": [[159.3627, -58.7333, 1.5], [159.3428, -58.623, 0.3], [159.3276, -58.6283, 0.25], [159.3089, -58.612, 0.15]]},
+    "g292-0p1-8": {"field": 13, "lines": [[0.75, 0.04, 0], [0.08, 0.52, 0.36], [0.08, 0.42, 0.5]], "image": "chandra-g292", "pixels": 512, "photo_black": 45, "feather": 0.02, "warm": "light", "around_only": [[-0.3, 0], 5.5, 6.3], "stars": None},
     "skull-nebula": {"field": 7, "image": "eso2019a", "pixels": 512, "photo_black": 15, "feather": 0.02, "filaments": True, "warm": "light", "around_only": [[0, 0], 2.5, 3.2], "stars": [[11.7416, -11.8433, 0.17], [11.7504, -11.8798, 0.14], [11.7639, -11.8719, 0.12]]},
     "sh-2-68": {"field": 22, "image": "noao-sh2-68", "pixels": 512, "photo_black": 45, "filaments": True, "warm": "light", "around_only": [[0, 1], 5.5, 9], "stars": []},
     "ic-432": {"field": 30, "black": 60, "scattered": True, "stretch": 1.8, "around_only": [[0, 0], 4, 7], "stars": [[85.2375, -1.50833, 0.7]]},
@@ -949,6 +974,18 @@ def hydrogen(directory, name, nebula, field, size):
     return 1 - np.exp(-depth)
 
 
+def developed(directory, name, nebula, picture, black):
+    """A photograph without its stars and sky, and its coverage."""
+    settings = NEBULAE[name]
+    field, size = settings["field"], settings.get("pixels", 1024)
+    image, coverage = photograph(directory, picture, nebula, field, 2 * size, settings.get("feather", 0.09))
+    # An X-ray picture shows none, only bright knots that would go with them.
+    if settings["stars"] is not None:
+        image = starless(image, nebula, field, settings["stars"], settings.get("filaments"))
+    image, coverage = (np.stack([halved(grid[..., c]) for c in range(grid.shape[2])], axis=-1) for grid in (image, coverage[..., None]))
+    return without_sky(image, black, coverage[..., 0] > 0.9), coverage
+
+
 def prepare(directory, name, nebula):
     """Writes the pictures of a nebula's light and warm dust; returns its entry in the app."""
     settings = NEBULAE[name]
@@ -969,16 +1006,16 @@ def prepare(directory, name, nebula):
             image = without_star(image, nebula, field, *star)
         image = 1 - (1 - np.clip(resized(image, size), 0, 1)) ** settings["stretch"]
     else:
-        image, coverage = photograph(directory, settings["image"], nebula, field, 2 * size, settings.get("feather", 0.09))
-        image = starless(image, nebula, field, settings["stars"], settings.get("filaments"))
-        image, coverage = (np.stack([halved(grid[..., c]) for c in range(grid.shape[2])], axis=-1) for grid in (image, coverage[..., None]))
-        image = without_sky(image, settings["photo_black"], coverage[..., 0] > 0.9)
+        image, coverage = developed(directory, name, nebula, settings["image"], settings["photo_black"])
         # H-alpha filters miss hydrogen's fainter blue lines, whose share of the red light this adds.
         image[..., 1:] = np.maximum(image[..., 1:], image[..., :1] * np.array(settings.get("blue_lines", [0, 0])))
     if "power" in settings and "image" in settings:
         image = image ** settings["power"]
+    if invented := settings.get("invented"):
+        # The gas has colors of its own. Those of the picture, or of another one, follow as three more channels, as for `lines` below.
+        image = np.concatenate([image, image if invented is True else developed(directory, name, nebula, invented, settings["photo_black"])[0]], axis=2)
     if "glare" in settings:
-        image[..., 1:] = np.minimum(image[..., 1:], image[..., :1] * np.array(settings["glare"]))
+        image[..., 1:3] = np.minimum(image[..., 1:3], image[..., :1] * np.array(settings["glare"]))
     if "around_only" in settings and "tint" not in settings:
         (north, east), inner, outer = settings["around_only"]
         steps = ((np.arange(size) + 0.5) / size - 0.5) * field
