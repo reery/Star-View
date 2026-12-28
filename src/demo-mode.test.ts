@@ -93,7 +93,7 @@ it('keeps the camera moving through every move and handover', () => {
     let selectedId: string | null = null
     const camera = { position: [0, 2, 6], target: [0, 0, 0] }
     const tour = createDemoTour({
-    mode: () => 'normal',
+      mode: () => 'normal',
       objects: () => stars,
       position: (id) => { const star = stars.find((candidate) => candidate.id === id)!; return new Vector3(star.x_pc, star.z_pc, -star.y_pc) },
       view: () => camera,
@@ -182,7 +182,7 @@ it('eases between fast and slow moves without jolts', () => {
     let selectedId: string | null = null
     const camera = { position: [0, 2, 6], target: [0, 0, 0] }
     const tour = createDemoTour({
-    mode: () => 'normal',
+      mode: () => 'normal',
       objects: () => stars,
       position: (id) => { const star = stars.find((candidate) => candidate.id === id)!; return new Vector3(star.x_pc, star.z_pc, -star.y_pc) },
       view: () => camera,
@@ -238,7 +238,7 @@ it('flies close by stars, never into them, and never close by extended objects',
     let selectedId: string | null = null
     const camera = { position: [0, 3, 10], target: [0, 0, 0] }
     const tour = createDemoTour({
-    mode: () => 'normal',
+      mode: () => 'normal',
       objects: () => stars,
       position: (id) => world(stars.find((star) => star.id === id)!),
       view: () => camera,

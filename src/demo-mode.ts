@@ -19,9 +19,10 @@ export interface DemoHost {
   select(id: string): void
 }
 
-type MoveKind = 'glide' | 'cruise' | 'voyage' | 'journey' | 'orbit' | 'reveal' | 'swoop' | 'flyby' | 'pass' | 'gaze' | 'skim'
 const TRAVEL_MOVES = ['glide', 'cruise'] as const
 const LOCAL_MOVES = ['orbit', 'reveal', 'swoop', 'flyby', 'pass', 'gaze', 'skim'] as const
+type LocalMoveKind = typeof LOCAL_MOVES[number]
+type MoveKind = typeof TRAVEL_MOVES[number] | LocalMoveKind | 'voyage' | 'journey'
 const NO_SKIM_MOVES = LOCAL_MOVES.filter((kind) => kind !== 'skim')
 /** A swoop suits extended objects only. */
 const STAR_MOVES = LOCAL_MOVES.filter((kind) => kind !== 'swoop')
@@ -128,6 +129,11 @@ const wrapAngle = (angle: number) => angle - 2 * Math.PI * Math.round(angle / (2
 /** Headings grow as the view turns left, seen from above. */
 const yawOf = (v: Vector3) => Math.atan2(v.x, v.z)
 const pitchOf = (v: Vector3) => Math.atan2(v.y, Math.hypot(v.x, v.z))
+const fromAngles = (yaw: number, pitch: number, length: number, out: Vector3) =>
+  out.set(Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), Math.cos(pitch) * Math.cos(yaw)).multiplyScalar(length)
+const createPose = (): DemoPose => ({ position: new Vector3(), target: new Vector3() })
+/** World axes are Galactic x, z and -y. */
+const catalogDistance = (star: Star, from: Vector3) => Math.hypot(star.x_pc - from.x, star.z_pc - from.y, -star.y_pc - from.z)
 
 function perpendicular(v: Vector3, out = new Vector3()): Vector3 {
   out.crossVectors(v, UP)
@@ -147,7 +153,7 @@ function createSwing() {
     const yaw = yawOf(from) + turn * share
     const pitch = pitchOf(from) + (pitchOf(to) - pitchOf(from)) * share
     const length = from.length() + (to.length() - from.length()) * share
-    return out.set(Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), Math.cos(pitch) * Math.cos(yaw)).multiplyScalar(length)
+    return fromAngles(yaw, pitch, length, out)
   }
 }
 
@@ -158,26 +164,27 @@ function createSwing() {
  */
 function travelProfile(distance: number, seconds: number, startSpeed: number, endSpeed: number, slowestStart = endSpeed * 0.2, speedChange = SPEED_CHANGE): { seconds: number; share(t: number): number } {
   const cruise = Math.max(distance / (seconds * 0.75), endSpeed)
-  const last = endSpeed, first = clamp(startSpeed, Math.min(slowestStart, cruise), cruise)
-  if (distance < 1e-9 || cruise <= last * 1.01) return { seconds: distance / cruise || seconds, share: (t) => clamp(t * cruise / distance, 0, 1) }
+  const first = clamp(startSpeed, Math.min(slowestStart, cruise), cruise)
+  if (distance < 1e-9 || cruise <= endSpeed * 1.01) return { seconds: distance / cruise || seconds, share: (t) => clamp(t * cruise / distance, 0, 1) }
   // Faster when needed, so speeding up and slowing down cover at most two thirds of the way.
-  const rate = Math.max(speedChange, (2 * cruise - first - last) / (distance * 2 / 3))
+  const rate = Math.max(speedChange, (2 * cruise - first - endSpeed) / (distance * 2 / 3))
   const upRate = Math.max(rate, Math.log(cruise / first) / SPEED_UP_MAX_S)
-  const up = Math.log(cruise / first) / upRate, down = Math.log(cruise / last) / rate
-  const upDistance = (cruise - first) / upRate, downDistance = (cruise - last) / rate
+  const up = Math.log(cruise / first) / upRate, down = Math.log(cruise / endSpeed) / rate
+  const upDistance = (cruise - first) / upRate, downDistance = (cruise - endSpeed) / rate
   const total = up + down + (distance - upDistance - downDistance) / cruise
   return {
     seconds: total,
     share(t) {
       if (t <= up) return first * (Math.exp(upRate * Math.max(t, 0)) - 1) / upRate / distance
-      if (t >= total - down) return clamp(1 - last * (Math.exp(rate * Math.max(total - t, 0)) - 1) / rate / distance, 0, 1)
+      if (t >= total - down) return clamp(1 - endSpeed * (Math.exp(rate * Math.max(total - t, 0)) - 1) / rate / distance, 0, 1)
       return (upDistance + (t - up) * cruise) / distance
     },
   }
 }
 
 /** Traces a curve in even steps of its parameter, so it can be flown by distance at a steady speed. */
-function tracePath(curve: (s: number, out: Vector3) => Vector3, steps = 256) {
+function tracePath(curve: (s: number, out: Vector3) => Vector3) {
+  const steps = 256
   const points = Array.from({ length: steps + 1 }, (_, index) => curve(index / steps, new Vector3()))
   const lengths = [0]
   for (let index = 1; index <= steps; index++) lengths.push(lengths[index - 1]! + points[index]!.distanceTo(points[index - 1]!))
@@ -200,21 +207,17 @@ function tracePath(curve: (s: number, out: Vector3) => Vector3, steps = 256) {
   }
 }
 
+const PITCH_SPAN = PITCH_LIMIT - PITCH_KNEE
 const lookVector = new Vector3()
 /** Softly limits how steeply the view looks up or down, keeping its heading or, looking straight along up, the given one. */
 function limitPitch(pose: DemoPose, heading: Vector3): void {
   lookVector.subVectors(pose.target, pose.position)
-  const length = lookVector.length()
-  const level = Math.hypot(lookVector.x, lookVector.z)
-  const pitch = Math.atan2(lookVector.y, level)
+  const pitch = pitchOf(lookVector)
   if (Math.abs(pitch) <= PITCH_KNEE) return
-  const span = PITCH_LIMIT - PITCH_KNEE
-  const limited = Math.sign(pitch) * (PITCH_KNEE + span * Math.tanh((Math.abs(pitch) - PITCH_KNEE) / span))
-  if (level < 1e-9 * length) lookVector.set(heading.x, 0, heading.z)
-  let horizontal = Math.hypot(lookVector.x, lookVector.z)
-  if (horizontal < 1e-12) [lookVector.x, lookVector.z, horizontal] = [0, -1, 1]
-  const scale = Math.cos(limited) * length / horizontal
-  pose.target.set(pose.position.x + lookVector.x * scale, pose.position.y + Math.sin(limited) * length, pose.position.z + lookVector.z * scale)
+  const limited = Math.sign(pitch) * (PITCH_KNEE + PITCH_SPAN * Math.tanh((Math.abs(pitch) - PITCH_KNEE) / PITCH_SPAN))
+  const length = lookVector.length()
+  const yaw = yawOf(Math.hypot(lookVector.x, lookVector.z) < 1e-9 * length ? heading : lookVector)
+  fromAngles(yaw, limited, length, pose.target).add(pose.position)
 }
 
 /** Undoes the soft limit on a view the tour already limited, so the next move does not tilt it again with a jerk. */
@@ -222,10 +225,8 @@ function unlimitPitch(pose: DemoPose): void {
   lookVector.subVectors(pose.target, pose.position)
   const pitch = pitchOf(lookVector)
   if (Math.abs(pitch) <= PITCH_KNEE) return
-  const span = PITCH_LIMIT - PITCH_KNEE
-  const free = Math.min(1.2, PITCH_KNEE + span * Math.atanh(Math.min(0.999, (Math.abs(pitch) - PITCH_KNEE) / span)))
-  const yaw = yawOf(lookVector), length = lookVector.length(), level = Math.cos(free) * length
-  pose.target.set(Math.sin(yaw) * level, Math.sign(pitch) * Math.sin(free) * length, Math.cos(yaw) * level).add(pose.position)
+  const free = Math.sign(pitch) * Math.min(1.2, PITCH_KNEE + PITCH_SPAN * Math.atanh(Math.min(0.999, (Math.abs(pitch) - PITCH_KNEE) / PITCH_SPAN)))
+  fromAngles(yawOf(lookVector), free, lookVector.length(), pose.target).add(pose.position)
 }
 
 /** Extended objects are framed from farther away. */
@@ -248,13 +249,13 @@ function isStop(star: Star, mode: DemoMode): boolean {
 /** Picks random camera moves: travels between nearby objects and local moves around each of them. */
 export function createDemoTour(host: DemoHost, random = Math.random) {
   const visited = new Set<string>()
-  const start: DemoPose = { position: new Vector3(), target: new Vector3() }
-  const pose: DemoPose = { position: new Vector3(), target: new Vector3() }
-  const output: DemoPose = { position: new Vector3(), target: new Vector3() }
-  const previous: DemoPose = { position: new Vector3(), target: new Vector3() }
+  const start = createPose()
+  const pose = createPose()
+  const output = createPose()
+  const previous = createPose()
   /** In demo seconds: the camera's speed over the last frame, and at the start of the current move. */
-  const velocity: DemoPose = { position: new Vector3(), target: new Vector3() }
-  const startVelocity: DemoPose = { position: new Vector3(), target: new Vector3() }
+  const velocity = createPose()
+  const startVelocity = createPose()
   /** The camera's start relative to the move's, and its earlier speed relative to the move's own. */
   const startOffset = new Vector3(), startMismatch = new Vector3(), startSwerve = new Vector3()
   let tracked = false
@@ -277,9 +278,10 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
   /** The way the view turns, 1 to the left and -1 to the right; moves keep turning this way instead of turning back. */
   let sense = random() < 0.5 ? -1 : 1
   let turnRate = 0
-  const look = new Vector3(), lastLook = new Vector3(), poseLook = new Vector3()
+  let lastYaw = 0
+  const look = new Vector3(), poseLook = new Vector3()
   const handover = createSwing()
-  const probe: DemoPose = { position: new Vector3(), target: new Vector3() }
+  const clearancePath = Array.from({ length: CLEARANCE_SAMPLES + 1 }, () => new Vector3())
 
   /** Across the line of sight the way the camera already moves, or any way across it when heading straight in or out. */
   const acrossMotion = (inward: Vector3) => {
@@ -303,8 +305,7 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     const nearest: { star: Star; distanceSq: number; ahead: boolean; onSide: boolean }[] = []
     for (const star of objects) {
       if (star.id === currentId || visited.has(star.id)) continue
-      // World axes are Galactic x, z and -y.
-      if (avoid && Math.hypot(star.x_pc - avoid.center.x, star.z_pc - avoid.center.y, -star.y_pc - avoid.center.z) < avoid.radius) continue
+      if (avoid && catalogDistance(star, avoid.center) < avoid.radius) continue
       const dx = star.x_pc - from.x, dy = star.z_pc - from.y, dz = -star.y_pc - from.z
       const distanceSq = dx * dx + dy * dy + dz * dz
       const kept = DISTANT_RANKS[1]
@@ -337,7 +338,7 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     for (let attempt = 0; attempt < 32 && objects.length; attempt++) {
       const star = objects[Math.floor(random() * objects.length)]!
       if (star.id === currentId || visited.has(star.id)) continue
-      if (Math.hypot(star.x_pc - from.x, star.z_pc - from.y, -star.y_pc - from.z) >= AREA_MIN_ESCAPE_PC * 3) return star
+      if (catalogDistance(star, from) >= AREA_MIN_ESCAPE_PC * 3) return star
     }
     return null
   }
@@ -353,30 +354,37 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     return options[Math.floor(random() * options.length)] ?? null
   }
 
+  /** A move around the object the camera is at. */
+  function stayAt(kind: LocalMoveKind, view: DemoPose, star: Star, at: Vector3, all: readonly Star[]): Move {
+    lastKind = kind
+    visited.add(star.id)
+    return clearOf(() => localMove(kind, view, at, framingPc(star)), all, star.id)
+  }
+
+  /** A flight to the object, from the one at the given position, if any. */
+  function flyTo(kind: typeof TRAVEL_MOVES[number], view: DemoPose, star: Star, to: Vector3, leaving: Vector3 | null | undefined, all: readonly Star[]): Move {
+    lastKind = lastTravel = kind
+    const framing = framingPc(star)
+    return clearOf(() => kind === 'glide' ? glide(view, star.id, to, framing) : cruise(view, star.id, to, framing, leaving), all, star.id, host.selectedId())
+  }
+
   /** A nebula or galaxy tour: it leaps to a random one, swoops around it, sometimes adds another move, and leaps on. */
-  function showpieceMove(view: DemoPose, objects: readonly Star[], selectedId: string | null): Move | null {
-    const current = objects.find((star) => star.id === selectedId)
+  function showpieceMove(view: DemoPose, all: readonly Star[], stops: readonly Star[], selectedId: string | null): Move | null {
+    const current = stops.find((star) => star.id === selectedId)
     const at = current && host.position(current.id)
-    const near = at && view.position.distanceTo(at) < extentPc(current!) * 24
-    if (current && at && near && (localMoves < localTarget || objects.length === 1)) {
-      lastKind = localMoves++ ? pick(SHOWPIECE_MOVES) : 'swoop'
-      visited.add(current.id)
-      return clearOf(() => localMove(lastKind as typeof LOCAL_MOVES[number], view, at, framingPc(current)), current.id)
-    }
-    const next = current && at && !near ? current : randomDestination(objects, selectedId)
+    const near = at && view.position.distanceTo(at) < extentPc(current) * 24
+    if (near && (localMoves < localTarget || stops.length === 1)) return stayAt(localMoves++ ? pick(SHOWPIECE_MOVES) : 'swoop', view, current, at, all)
+    const next = at && !near ? current : randomDestination(stops, selectedId)
     const to = next && host.position(next.id)
-    if (!next || !to) return null
+    if (!to) return null
     visited.add(next.id)
     localMoves = 0
     localTarget = random() < 0.5 ? 1 : 2
     const ahead = to.clone().sub(view.position)
     const behind = ahead.dot(view.target.clone().sub(view.position)) < 0
     // A cruise veers off around an object in the way, which a glide would cross.
-    const blocked = near && ahead.angleTo(at!.clone().sub(view.position)) < BLOCKING_ANGLE
-    const kind = blocked ? 'cruise' : behind ? 'glide' : pick(TRAVEL_MOVES)
-    lastKind = lastTravel = kind
-    const framing = framingPc(next)
-    return clearOf(() => kind === 'glide' ? glide(view, next.id, to, framing) : cruise(view, next.id, to, framing, at), next.id, selectedId)
+    const blocked = near && ahead.angleTo(at.clone().sub(view.position)) < BLOCKING_ANGLE
+    return flyTo(blocked ? 'cruise' : behind ? 'glide' : pick(TRAVEL_MOVES), view, next, to, at, all)
   }
 
   function nextMove(view: DemoPose): Move | null {
@@ -387,34 +395,32 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     mode = host.mode()
     if (mode !== 'normal') {
       const stops = all.filter((star) => isStop(star, mode))
-      if (stops.length) return showpieceMove(view, stops, selectedId)
+      if (stops.length) return showpieceMove(view, all, stops, selectedId)
       // Another filter hides them all, so the tour shows what there is.
       mode = 'normal'
     }
     const objects = all.filter((star) => isStop(star, mode))
     const at = current && host.position(current.id)
-    const near = at && view.position.distanceTo(at) < Math.max(extentPc(current!) * 3, 1.6) * 8
-    if (current && at && near && localMoves < localTarget && localTime < travelTime * LOCAL_SHARE) {
+    const near = at && view.position.distanceTo(at) < Math.max(extentPc(current) * 3, 1.6) * 8
+    if (near && localMoves < localTarget && localTime < travelTime * LOCAL_SHARE) {
       localMoves++
       // A close flyby heads for the object, so it does not follow a move leaving it, nor suit extended objects.
       const leaving = velocity.position.dot(at.clone().sub(view.position)) < 0
       const kind = pick(extentPc(current) > 0 ? NO_SKIM_MOVES : leaving ? STAR_NO_SKIM_MOVES : STAR_MOVES)
-      lastKind = kind
       // A look around and a close flyby end facing away, so a flight follows, setting off the way it looks.
       if (kind === 'gaze' || kind === 'skim') localMoves = localTarget
-      visited.add(current.id)
-      return clearOf(() => localMove(kind, view, at, framingPc(current!)), current.id)
+      return stayAt(kind, view, current, at, all)
     }
     const forward = new Vector3().subVectors(view.target, view.position).normalize()
     // A journey leaves the selection far behind, so the tour carries on from where the camera is.
     const afterJourney = lastTravel === 'journey'
     const from = afterJourney ? view.position : at ?? view.position
-    let next = current && at && !near && !afterJourney ? current : null
+    let next = at && !near && !afterJourney ? current : null
     if (!next && !afterJourney && lastTravel !== 'voyage' && random() < JOURNEY_CHANCE) {
       lastKind = lastTravel = 'journey'
       localMoves = localTarget = 0
       area.length = 0
-      return clearOf(() => journey(view, at), selectedId)
+      return clearOf(() => journey(view, at), all, selectedId)
     }
     let voyaging = false
     if (!next && at && !afterJourney && lastTravel !== 'voyage' && random() < VOYAGE_CHANCE) {
@@ -448,11 +454,11 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     // A cruise would turn back on the spot to an object behind, where a glide turns the view first. A close flyby
     // leaves fast, so otherwise a cruise carries straight on.
     const behind = forward.dot(to.clone().sub(view.position).normalize()) < -0.2
-    const kind = voyaging ? 'voyage' : behind ? 'glide' : lastKind === 'skim' ? 'cruise' : pick(TRAVEL_MOVES)
-    lastKind = lastTravel = kind
-    const framing = framingPc(next)
-    if (kind === 'voyage') return voyage(view, at!, next.id, to, framing)
-    return clearOf(() => kind === 'glide' ? glide(view, next.id, to, framing) : cruise(view, next.id, to, framing, at), next.id, selectedId)
+    if (voyaging) {
+      lastKind = lastTravel = 'voyage'
+      return voyage(view, at!, next.id, to, framingPc(next))
+    }
+    return flyTo(behind ? 'glide' : lastKind === 'skim' ? 'cruise' : pick(TRAVEL_MOVES), view, next, to, at, all)
   }
 
   return {
@@ -508,20 +514,21 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
       const coast = MOMENTUM_S * (1 - Math.exp(-time / MOMENTUM_S))
       look.copy(start.target).addScaledVector(startVelocity.target, coast).sub(start.position).addScaledVector(startVelocity.position, -coast)
       handover(look, poseLook.subVectors(pose.target, pose.position), blend, look)
-      output.target.copy(output.position).add(look)
       const lookLength = look.length()
-      if (lookLength < 1e-9) output.target.set(output.position.x, output.position.y, output.position.z - MIN_LOOK_PC)
-      else if (lookLength < MIN_LOOK_PC) output.target.sub(output.position).multiplyScalar(MIN_LOOK_PC / lookLength).add(output.position)
+      if (lookLength < 1e-9) look.set(0, 0, -MIN_LOOK_PC)
+      else if (lookLength < MIN_LOOK_PC) look.setLength(MIN_LOOK_PC)
+      output.target.copy(output.position).add(look)
       limitPitch(output, heading)
-      if (Math.hypot(output.target.x - output.position.x, output.target.z - output.position.z) > 1e-9) heading.subVectors(output.target, output.position)
       look.subVectors(output.target, output.position)
+      if (Math.hypot(look.x, look.z) > 1e-9) heading.copy(look)
+      const yaw = yawOf(look)
       if (tracked && seconds > 0) {
         velocity.position.subVectors(output.position, previous.position).divideScalar(seconds)
         velocity.target.subVectors(output.target, previous.target).divideScalar(seconds)
-        turnRate += (wrapAngle(yawOf(look) - yawOf(lastLook)) / seconds - turnRate) * Math.min(1, seconds / TURN_MEMORY_S)
+        turnRate += (wrapAngle(yaw - lastYaw) / seconds - turnRate) * Math.min(1, seconds / TURN_MEMORY_S)
         if (Math.abs(turnRate) > 0.02) sense = Math.sign(turnRate)
       }
-      lastLook.copy(look)
+      lastYaw = yaw
       previous.position.copy(output.position)
       previous.target.copy(output.target)
       tracked = true
@@ -547,19 +554,26 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
    * Makes a move whose camera keeps clear of extended objects other than the one it leaves or heads for, trying
    * again a few times, so the tour never flies through a nebula or bubble on its way.
    */
-  function clearOf(make: () => Move, ...ends: (string | null | undefined)[]): Move {
-    // A normal tour stays inside the Milky Way.
-    const extended = host.objects().filter((star) => extentPc(star) > 0 && (mode === 'galaxy' || !star.galaxy) && !ends.includes(star.id))
+  function clearOf(make: () => Move, objects: readonly Star[], ...ends: (string | null)[]): Move {
     let move = make()
-    for (let attempt = 1; attempt < 4 && extended.length; attempt++) {
-      const points = Array.from({ length: CLEARANCE_SAMPLES + 1 }, (_, index) => {
-        move.pose(move.seconds * index / CLEARANCE_SAMPLES, probe)
-        return probe.position.clone()
+    const obstacles: { at: Vector3; radius: number }[] = []
+    for (const star of objects) {
+      const extent = extentPc(star)
+      // A normal tour stays inside the Milky Way.
+      if (!extent || star.galaxy && mode !== 'galaxy' || ends.includes(star.id)) continue
+      const at = host.position(star.id)
+      if (at) obstacles.push({ at, radius: extent * 1.5 })
+    }
+    for (let attempt = 1; attempt < 4 && obstacles.length; attempt++) {
+      let spacing = 0
+      clearancePath.forEach((point, index) => {
+        move.pose(move.seconds * index / CLEARANCE_SAMPLES, pose)
+        point.copy(pose.position)
+        if (index) spacing = Math.max(spacing, point.distanceTo(clearancePath[index - 1]!))
       })
-      const spacing = Math.max(...points.slice(1).map((point, index) => point.distanceTo(points[index]!)))
-      const crosses = extended.some((star) => {
-        const at = host.position(star.id), clearance = extentPc(star) * 1.5 + spacing
-        return at !== null && points.some((point) => point.distanceToSquared(at) < clearance * clearance)
+      const crosses = obstacles.some(({ at, radius }) => {
+        const clearanceSq = (radius + spacing) ** 2
+        return clearancePath.some((point) => point.distanceToSquared(at) < clearanceSq)
       })
       if (!crosses) break
       move = make()
@@ -662,11 +676,11 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     const startRadius = Math.max(offset.length(), 1e-3)
     if (offset.lengthSq() < 1e-12) offset.copy(randomUnit())
     offset.normalize()
-    const azimuth = Math.atan2(offset.z, offset.x)
+    const heading = yawOf(offset)
     const elevation = Math.asin(clamp(offset.y, -0.95, 0.95))
     // It keeps circling the way the view turns, even at the far point, and arrives a little farther around.
-    const spin = -sense * 0.8
-    const arrivalTurn = -sense * random() * 0.8
+    const spin = sense * 0.8
+    const arrivalTurn = sense * random() * 0.8
     const arrivalElevation = (random() - 0.5) * 0.6
     const far = VOYAGE_DISTANCE_PC[0] + random() * (VOYAGE_DISTANCE_PC[1] - VOYAGE_DISTANCE_PC[0])
     const [nearLog, farLog, endLog] = [Math.log(startRadius), Math.log(far), Math.log(framing)]
@@ -682,11 +696,11 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
         const rise = smooth(Math.min(1, u / peak))
         const arrive = smooth(clamp((u - peak) / (1 - peak), 0, 1))
         const radius = Math.exp(arrive > 0 ? farLog + (endLog - farLog) * arrive : nearLog + (farLog - nearLog) * rise)
-        const turn = azimuth + spin * u + arrivalTurn * arrive
+        const turn = heading + spin * u + arrivalTurn * arrive
         const tilt = (elevation + (VOYAGE_ELEVATION - elevation) * rise) * (1 - arrive) + arrivalElevation * arrive
         // It crosses over to the destination while still far out, where that is slow on screen, not while closing in.
         center.lerpVectors(from, to, smoother(Math.min(1, arrive * 1.6)))
-        out.position.set(Math.cos(tilt) * Math.cos(turn), Math.sin(tilt), Math.cos(tilt) * Math.sin(turn)).multiplyScalar(radius).add(center)
+        fromAngles(turn, tilt, radius, out.position).add(center)
         // The view swings to the destination early in the dive.
         out.target.lerpVectors(from, to, smooth(clamp((u - peak * 0.9) / 0.35, 0, 1)))
       },
@@ -745,7 +759,7 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     }
   }
 
-  function localMove(kind: typeof LOCAL_MOVES[number], view: DemoPose, at: Vector3, framing: number): Move {
+  function localMove(kind: LocalMoveKind, view: DemoPose, at: Vector3, framing: number): Move {
     if (kind === 'flyby') return flyby(view, at, framing)
     if (kind === 'pass') return pass(view, at, framing)
     if (kind === 'gaze') return gaze(view)
@@ -764,15 +778,15 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     if (offset.lengthSq() < 1e-12) offset.set(framing, 0, 0)
     // It starts at the camera's distance, easing to its own.
     const radius = offset.length()
-    const azimuth = Math.atan2(offset.z, offset.x)
+    const heading = yawOf(offset)
     // Within the tilt limit from the start, so the orbit never runs into it; the handover covers the difference.
-    const elevation = clamp(Math.asin(clamp(offset.y / offset.length(), -1, 1)), -1.1, 1.1)
+    const elevation = clamp(pitchOf(offset), -1.1, 1.1)
     const finalElevation = swoop ? (elevation < 0 ? 1 : -1) * (0.3 + random() * 0.25) : (random() - 0.5) * 0.8
     const settled = reveal ? framing : swoop ? framing * (1 + random() * 0.4) : framing * (2.5 + random() * 2)
     // A swoop's closest point stays outside the object, which fills a third of the framing distance.
     const zoom = reveal ? 6 + random() * 8 : swoop ? Math.min(1, framing * (0.55 + random() * 0.15) / Math.sqrt(radius * settled)) : 1
-    // Orbiting turns the view against the orbit.
-    const spin = -sense * Math.PI * 2 / (reveal ? 70 : swoop ? 34 : 90)
+    // Circling this way turns the view the same way.
+    const spin = sense * Math.PI * 2 / (reveal ? 70 : swoop ? 34 : 90)
     const seconds = reveal ? 20 + random() * 4 : swoop ? 16 + random() * 5 : 12 + random() * 6
     return {
       seconds,
@@ -781,8 +795,8 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
         const u = Math.min(1, t / seconds), arc = Math.sin(Math.PI * smooth(u))
         const distance = (radius + (settled - radius) * smooth(u)) * zoom ** arc
         const tilt = elevation + (finalElevation - elevation) * smooth(u) + (reveal ? 0.3 * arc : 0)
-        const turn = azimuth + spin * t
-        out.position.set(Math.cos(tilt) * Math.cos(turn), Math.sin(tilt), Math.cos(tilt) * Math.sin(turn)).multiplyScalar(distance).add(at)
+        const turn = heading + spin * t
+        fromAngles(turn, tilt, distance, out.position).add(at)
         out.target.copy(at)
       },
     }
@@ -899,7 +913,7 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
     const look = view.target.clone().sub(from)
     const distance = Math.max(0.5, look.length())
     look.normalize()
-    const heading = Math.atan2(look.x, look.z)
+    const heading = yawOf(look)
     const pitch = Math.asin(clamp(look.y, -0.95, 0.95))
     const sweep = sense * Math.PI * (0.8 + random() * 0.3)
     const seconds = 15 + random() * 5
@@ -910,7 +924,7 @@ export function createDemoTour(host: DemoHost, random = Math.random) {
         const yaw = heading + sweep * turnEase(u)
         const tilt = clamp(pitch * (1 - Math.sin(Math.PI * u)) + 0.25 * Math.sin(Math.PI * 2 * u), -0.9, 0.9)
         out.position.copy(from).addScaledVector(look, distance * 0.15 * turnEase(u))
-        out.target.set(Math.cos(tilt) * Math.sin(yaw), Math.sin(tilt), Math.cos(tilt) * Math.cos(yaw)).multiplyScalar(distance).add(out.position)
+        fromAngles(yaw, tilt, distance, out.target).add(out.position)
       },
     }
   }
