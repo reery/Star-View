@@ -1209,9 +1209,13 @@
     {
      "name": "EZ Canis Majoris",
      "value": 89100,
-     "distance_pc": 1809,
+     "distance_pc": 1518,
      "constellation": "Canis Major",
-     "object": null
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "ez-canis-majoris",
+      "designation": "HIP 33165"
+     }
     },
     {
      "name": "WR 36",
@@ -4911,6 +4915,16 @@
        }
       },
       {
+       "name": "EZ Canis Majoris",
+       "distance_pc": 1518.0,
+       "constellation": "Canis Major",
+       "object": {
+        "catalog": "notable-distant-stars",
+        "id": "ez-canis-majoris",
+        "designation": "HIP 33165"
+       }
+      },
+      {
        "name": "WR 140 A",
        "distance_pc": 1518.0,
        "constellation": "Cygnus",
@@ -4938,16 +4952,6 @@
         "catalog": "naked-eye-stars",
         "id": "hip-82775",
         "designation": "HIP 82775"
-       }
-      },
-      {
-       "name": "WR 136",
-       "distance_pc": 1732.0,
-       "constellation": "Cygnus",
-       "object": {
-        "catalog": "notable-distant-stars",
-        "id": "wr-136",
-        "designation": null
        }
       }
      ]
@@ -7055,6 +7059,17 @@
        }
       },
       {
+       "name": "Dolphin Head Nebula",
+       "value": 19.43,
+       "distance_pc": 1518.0,
+       "constellation": "Canis Major",
+       "object": {
+        "catalog": "nebulae",
+        "id": "dolphin-head-nebula",
+        "designation": null
+       }
+      },
+      {
        "name": "Lobster Nebula",
        "value": 42.99,
        "distance_pc": 1642.0,
@@ -7176,6 +7191,17 @@
        }
       },
       {
+       "name": "NGC 3324",
+       "value": 10.25,
+       "distance_pc": 2350.0,
+       "constellation": "Carina",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-3324",
+        "designation": null
+       }
+      },
+      {
        "name": "Carina Nebula",
        "value": 143.6,
        "distance_pc": 2350.0,
@@ -7216,6 +7242,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "pacman-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 1491",
+       "value": 19.86,
+       "distance_pc": 2731.0,
+       "constellation": "Perseus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-1491",
         "designation": null
        }
       },
@@ -8604,6 +8641,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "w50",
+        "designation": null
+       }
+      },
+      {
+       "name": "G292.0+1.8",
+       "value": 15.87,
+       "distance_pc": 6200.0,
+       "constellation": "Centaurus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "g292-0p1-8",
         "designation": null
        }
       },

@@ -37,7 +37,7 @@
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "825a9d221e3836f39519bd587ed14ad289db529e8cd968966d8ae2ab0bd88901"
+      "sha256": "4c9e652e39dcc5db28f5fdbea7b1ad189c774b6dd89edfcf4a1c536f426e9704"
     }
   ],
   "systemsReviewed": 1929,
@@ -2761,7 +2761,15 @@
       }
     }
   ],
-  "unreviewedNameGroups": [],
+  "unreviewedNameGroups": [
+    {
+      "name": "HD 92206",
+      "components": {
+        "A": "hd-92206-a",
+        "B": "hd-92206-b"
+      }
+    }
+  ],
   "identityAmbiguities": [
     {
       "catalog": "ORB6",

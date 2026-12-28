@@ -2199,6 +2199,20 @@
           "label": "B"
         }
       ]
+    },
+    {
+      "id": "hd-92206-c-system",
+      "name": "HD 92206 C",
+      "components": [
+        {
+          "starId": "hd-92206-ca",
+          "label": "A"
+        },
+        {
+          "starId": "hd-92206-cb",
+          "label": "B"
+        }
+      ]
     }
   ]
 }

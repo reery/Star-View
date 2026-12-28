@@ -21,6 +21,7 @@ it('tours every visible object in finite poses that keep the camera off its targ
   const camera = { position: [0, 3, 10], target: [0, 0, 0] }
   const reached = new Set<string>()
   const tour = createDemoTour({
+    mode: () => 'normal',
     objects: () => stars,
     position: (id) => { const star = stars.find((candidate) => candidate.id === id); return star ? world(star) : null },
     view: () => camera,
@@ -43,6 +44,7 @@ it('continues from the visitor’s selection after a restart', () => {
   const stars = [{ id: 'near', x_pc: 1, y_pc: 0, z_pc: 0 }, { id: 'far', x_pc: 300, y_pc: 0, z_pc: 0 }] as Star[]
   let selectedId: string | null = 'near'
   const tour = createDemoTour({
+    mode: () => 'normal',
     objects: () => stars,
     position: (id) => { const star = stars.find((candidate) => candidate.id === id)!; return new Vector3(star.x_pc, star.z_pc, -star.y_pc) },
     view: () => ({ position: [0, 0, 1], target: [1, 0, 0] }),
@@ -66,6 +68,7 @@ it('mostly hops to near neighbors, now and then a bit farther', () => {
   const camera = { position: [8, 1, -8], target: [8, 0, -8.5] }
   const hops: number[] = []
   const tour = createDemoTour({
+    mode: () => 'normal',
     objects: () => stars,
     position: (id) => world(stars.find((star) => star.id === id)!),
     view: () => camera,
@@ -90,6 +93,7 @@ it('keeps the camera moving through every move and handover', () => {
     let selectedId: string | null = null
     const camera = { position: [0, 2, 6], target: [0, 0, 0] }
     const tour = createDemoTour({
+      mode: () => 'normal',
       objects: () => stars,
       position: (id) => { const star = stars.find((candidate) => candidate.id === id)!; return new Vector3(star.x_pc, star.z_pc, -star.y_pc) },
       view: () => camera,
@@ -127,6 +131,7 @@ it('moves on from a crowded cluster after a few hops', () => {
   const camera = { position: [0, 0.5, 1.5], target: [0, 0, 0] }
   const reached: string[] = []
   const tour = createDemoTour({
+    mode: () => 'normal',
     objects: () => stars,
     position: (id) => { const star = stars.find((candidate) => candidate.id === id)!; return new Vector3(star.x_pc, star.z_pc, -star.y_pc) },
     view: () => camera,
@@ -148,6 +153,7 @@ it('now and then pulls back until the Milky Way shows, then dives into another o
   let selectedId: string | null = 'star-110'
   const camera = { position: [0, 1, 2], target: [0, 0, 0] }
   const tour = createDemoTour({
+    mode: () => 'normal',
     objects: () => stars,
     position: (id) => world(stars.find((star) => star.id === id)!),
     view: () => camera,
@@ -176,6 +182,7 @@ it('eases between fast and slow moves without jolts', () => {
     let selectedId: string | null = null
     const camera = { position: [0, 2, 6], target: [0, 0, 0] }
     const tour = createDemoTour({
+      mode: () => 'normal',
       objects: () => stars,
       position: (id) => { const star = stars.find((candidate) => candidate.id === id)!; return new Vector3(star.x_pc, star.z_pc, -star.y_pc) },
       view: () => camera,
@@ -204,6 +211,7 @@ it('journeys 30 to 300 ly on its own', () => {
   const camera = { position: [0, 1, 2], target: [0, 0, 0] }
   let lastSelection = new Vector3(), longestUnselected = 0
   const tour = createDemoTour({
+    mode: () => 'normal',
     objects: () => stars,
     position: (id) => world(stars.find((star) => star.id === id)!),
     view: () => camera,
@@ -230,6 +238,7 @@ it('flies close by stars, never into them, and never close by extended objects',
     let selectedId: string | null = null
     const camera = { position: [0, 3, 10], target: [0, 0, 0] }
     const tour = createDemoTour({
+      mode: () => 'normal',
       objects: () => stars,
       position: (id) => world(stars.find((star) => star.id === id)!),
       view: () => camera,
@@ -250,4 +259,50 @@ it('flies close by stars, never into them, and never close by extended objects',
   expect(star).toBeLessThan(0.045)
   expect(star).toBeGreaterThan(0.015)
   expect(closestApproach(true)).toBeGreaterThan(0.1)
+})
+
+it('leaps between random nebulae or galaxies, smoothly and never into them', () => {
+  const field = Array.from({ length: 40 }, (_, index) => ({ id: `star-${index}`, x_pc: index % 8, y_pc: Math.floor(index / 8), z_pc: index % 3 }) as Star)
+  // Very different sizes and distances, as in the catalogs.
+  const nebulae = Array.from({ length: 12 }, (_, index) => ({
+    id: `nebula-${index}`, x_pc: Math.cos(index * 2) * 120 * (index + 1), y_pc: Math.sin(index * 2) * 120 * (index + 1), z_pc: index * 5,
+    nebula: { shape: { semi_axes_pc: [1, 1, 1].map((axis) => axis * [0.1, 1, 30][index % 3]!) } },
+  }) as unknown as Star)
+  const galaxies = Array.from({ length: 12 }, (_, index) => ({
+    id: `galaxy-${index}`, x_pc: Math.cos(index * 2) * 8e5 * (index + 1), y_pc: Math.sin(index * 2) * 8e5 * (index + 1), z_pc: index * 1e5,
+    galaxy: { model_radius_pc: [900, 12_000, 60_000][index % 3]! },
+  }) as unknown as Star)
+  const faint = { id: 'faint-dwarf', x_pc: 3e4, y_pc: 0, z_pc: 0, galaxy: { model_radius_pc: 100, spheroid: { surface_brightness_v: 28 } } } as unknown as Star
+  const objects = [...field, ...nebulae, ...galaxies, faint]
+  const world = (star: Star) => new Vector3(star.x_pc, star.z_pc, -star.y_pc)
+  for (const [mode, stops] of [['nebula', nebulae], ['galaxy', galaxies]] as const) {
+    for (const seed of [1, 5, 9]) {
+      let selectedId: string | null = 'star-0'
+      const camera = { position: [0, 1, 2], target: [0, 0, 0] }
+      const reached: string[] = []
+      const tour = createDemoTour({
+        mode: () => mode,
+        objects: () => objects,
+        position: (id) => world(objects.find((star) => star.id === id)!),
+        view: () => camera,
+        selectedId: () => selectedId,
+        select: (id) => { selectedId = id; reached.push(id) },
+      }, seeded(seed))
+      let closest = Infinity, fastestTurn = 0
+      for (let frame = 0; frame < 40_000 && reached.length <= stops.length; frame++) {
+        const pose = tour.advance(1 / 30)!
+        const look = new Vector3(...camera.target).sub(new Vector3(...camera.position))
+        fastestTurn = Math.max(fastestTurn, look.angleTo(pose.target.clone().sub(pose.position)) * 30)
+        const current = stops.find((star) => star.id === selectedId)
+        if (current) closest = Math.min(closest, pose.position.distanceTo(world(current)) / (current.nebula ? current.nebula.shape.semi_axes_pc[0]! : current.galaxy!.model_radius_pc))
+        camera.position = pose.position.toArray()
+        camera.target = pose.target.toArray()
+      }
+      // Each once before any repeats, no star and no faint dwarf among them.
+      expect(new Set(reached.slice(0, stops.length))).toEqual(new Set(stops.map((star) => star.id)))
+      expect(closest).toBeGreaterThan(1.1)
+      // At most about 60° a second, also where the scale changes a million-fold.
+      expect(fastestTurn).toBeLessThan(1)
+    }
+  }
 })

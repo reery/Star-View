@@ -57,7 +57,7 @@ OXYGEN, HYDROGEN, SULFUR = (0.10, 1.0, 1.9), (1.9, 1.05, 0.18), (2.3, 0.22, 0.45
 # which the gas is smoother, and how much of its structure remains there. rings: radius, width, height, tilt from the line of sight, side it leans to
 # (degrees from north toward increasing longitude), density. scattered: stars whose light dust reflects (north, longitude, strength, depth), and
 # its reach. detail: the finest light that follows the
-# photograph, as a share of the volume. fine: size of the clumps, smaller for more,
+# photograph, as a share of the volume. hues: the same for the invented colors. fine: size of the clumps, smaller for more,
 # for bubbles that fill little of the volume. carved: whether hollows also clear the cold threads of the walls they cut into. stars: where the light comes from, the reach of its bubbles (None: everywhere), and the share of
 # directions in which it breaks out of the gas. reflect: clouds that also reflect starlight: how strongly, the distance from the first star where
 # that halves, and its color. bow: a shock around the moving first star: its lead, width of the arc, thickness, length, density, and the direction
@@ -699,6 +699,22 @@ NEBULAE = {
                              [[2.9, 0, 0.4, 0.6], [5.3, -0.4, 1, 0.42], [7, -0.3, 1.5, 0.6]], [[3.2, -1, -0.4, 0.55], [5.2, -1.6, 0, 0.42], [6.9, -1.9, 0.4, 0.5]],
                              [[8.1, 4.5, 0.6, 0.45], [7.4, 3.3, 1.4, 0.6]], [[6.8, 3, 1.6, 0.6], [7, 1.4, 3.2, 0.55], [6.8, 0, 3, 0.6], [6.6, -2.1, 1.4, 0.5]],
                              [[7.9, 3.4, 0, 0.5], [8.2, 0.9, 0.7, 0.6], [7.8, -0.9, 0.3, 0.5], [7.3, -2.3, 0, 0.5]], [[5.8, 2, 3, 0.45], [5.7, 1.1, 2.9, 0.45]]]},
+    # A smooth blast wave around clumps of the exploded star, in a shell where the reverse shock lights them (Bhalerao et al. 2015), a belt of gas that the star
+    # had shed around its equator (Park et al. 2007) and the glow around the pulsar. The clouds run through oxygen and X-ray knots, whose measured velocities
+    # give their depths (Plunkett et al. 2026; Bhalerao et al. 2015). They follow Chandra; the tilt of the belt and all other depths are estimated.
+    "g292-0p1-8": {"field": 13, "center": [-0.1, -0.4], "half": 6.5, "seed": 12, "ragged": 0.05, "rough": 0.05, "threads": 0, "back": 1, "raise": 16, "detail": 120, "hues": 100, "contrast": 1.7, "fine": 3.2, "round": 5.5, "top": 99.99, "thin": 0.05,
+                   "colors": [[2.1, 0.6, 0.55], [0.9, 1.1, 1.4]], "stars": [], "bubbles": [], "scattered": [[0, -0.2, 1.6, 0]], "reach": 3, "fray": [0.3, 6],
+                   "husks": [[4.4, 4.4, 0.02, 0, 0, 0.6, -0.1, -0.4, 0], [4.05, 4.3, 0.025, 60, 40, 0.35, 0.2, -0.3, 0], [2.9, 2.9, 0.24, 0, 0, 0.28, 0, -0.3, 0]],
+                   "rings": [[2.3, 0.18, 0.11, 86, -27, 5, 0, -0.1, -0.3, 0]],
+                   "opaque": 1,
+                   "clouds": [[[-0.25, 0.71, 0, 0.55], [-0.7, 0.45, 0, 0.8]],
+                              [[1.9, 2.9, -0.9, 0.2], [1.45, 2.68, -0.84, 0.3], [0.9, 2.3, -0.4, 0.4], [0.25, 2.08, 0.07, 0.35]], [[1.97, 1.67, -0.08, 0.4], [1.3, 1.5, 0, 0.3], [0.66, 1.2, 0.07, 0.35], [-0.5, 1.55, -0.15, 0.3]],
+                              [[0.75, 1.67, 0.7, 0.3], [0.2, 1.3, 1.6, 0.35], [-0.7, 1.9, 1.7, 0.4], [-1.44, 1.7, 1.15, 0.4]], [[1.8, 1.7, -1.8, 0.4], [1.36, -0.33, -1.77, 0.35], [0.36, -1.17, -2.3, 0.4], [-0.45, -1.43, -1.75, 0.3]],
+                              [[3.2, 0.3, -0.2, 0.3], [3.3, -0.44, -0.3, 0.3], [3.5, -0.7, 0.8, 0.25], [3.1, -1.35, 1.2, 0.35]], [[2.35, -2.44, 0.54, 0.4], [1.74, -2.1, -0.4, 0.35], [1.4, -2.08, -0.9, 0.3], [0.53, -2.24, -0.67, 0.35]],
+                              [[1.02, -3.14, -0.46, 0.35], [0.59, -2.81, -0.13, 0.35], [0.03, -2.45, 0.65, 0.4]], [[2.6, -0.73, -1.17, 0.35], [2.15, -1.05, -1, 0.3], [1.04, -0.72, -1.5, 0.35]],
+                              [[-2.3, 1.85, 0.58, 0.35], [-2.83, 1.95, 0.12, 0.3], [-3.45, 1.95, 0.3, 0.3], [-3.9, 1.6, 0.3, 0.25]], [[-1.35, 1.97, -2, 0.4], [-2.9, 1.95, -1.1, 0.3]], [[-1.3, 1, -2.15, 0.35], [-1.5, 0.5, -3.2, 0.35], [-1, -1.17, -3.09, 0.4]],
+                              [[-2.36, -2.09, 0.37, 0.4], [-2.35, -1.16, 0.83, 0.35], [-3.25, -0.8, 2, 0.4], [-3.2, -0.26, 2.66, 0.35]], [[-4, 0.3, 0.4, 0.4], [-4.5, 0.5, 0.3, 0.3], [-4.8, 0.05, 0.5, 0.3]],
+                              [[-4.4, 0.6, 0.2, 0.3], [-4.75, 0.85, 0.1, 0.25]], [[-0.13, 0.9, 2.37, 0.4], [-0.6, 1.05, 1.75, 0.35]]]},
     # Hundreds of straight threads of sulfur that fly out from the star, between 700 and 1300 km/s since 1181, around an empty middle (Cunningham et al. 2024). Slightly
     # more lies on the far side. Each thread is simulated.
     "pa-30": {"field": 4.6, "size": 240, "center": [0, 0], "half": 1.95, "seed": 21, "ragged": 0.05, "threads": 0, "back": 1, "raise": 4, "detail": 30, "contrast": 2.8, "swept": 0.05, "rays": [23, 50], "plain": True, "round": 1.6, "top": 99.998, "thin": 0.2,
@@ -876,6 +892,24 @@ NEBULAE = {
                     "colors": [[1.9, 1.05, 0.7], [2.0, 0.75, 0.42], [2.1, 0.5, 0.24]], "bubbles": [[-4, 0, 1, 22, 0, 8], [5, 0, 5, 14, 60, 3]],
                     "clouds": [[[-1.4, 1.2, -4, 1.7], [-4, 3.2, -4.5, 2.6], [-8, 5.4, -4.5, 3.4], [-13, 7.5, -4, 4], [-19, 8.5, -3, 4.2], [-25, 9, -2, 4]], [[-1.5, 8, -4, 1.4], [-2, 14, -3, 1.6], [-1.5, 20, -1, 1.4]], [[-8, -9, -6, 1], [-11, -14, -5, 1.4]]],
                     "stars": [[5.87, 0.39, None, 0.4, -2]]},
+    # A cavity around HD 92206, open toward us, whose wall in the west, the Cosmic Cliffs, is steep and near the stars, while thinner gas streams away to the
+    # east. It follows the photograph; all depths are estimated.
+    "ngc-3324": {"field": 40, "center": [0.5, 3.5], "half": 15.5, "seed": 53, "ragged": 0.18, "threads": 0.9, "dull": 0.88, "back": 1, "raise": 5, "veil": 0.08,
+                 "carved": True, "bare": 0.16, "detail": 90, "swept": 0.85, "contrast": 1.4, "fine": 1.4, "round": 13, "top": 99.99, "flat": 0.85, "fray": [0.6, 6], "opaque": [2.4, 2.2, 1.6], "torn": 0.6,
+                 "colors": [[1.5, 1.05, 0.95], [1.95, 0.7, 0.6], [2.2, 0.42, 0.36]], "bubbles": [[1, 4.5, 1, 11.5, 0, 3.5], [0, 1.3, 4.7, 9, 62, 0], [2, 6.5, 3.4, 8, 58, 0.5]],
+                 "clouds": [[[6.5, -2, 0, 0.7], [4, -4.6, 0, 0.9], [0.5, -5.2, 0, 1], [-3, -4.8, 0, 0.8]], [[4.6, 9.5, -5, 1.2], [3.4, 7.6, -5.5, 1], [2, 5.4, -5.5, 0.6]], [[-2, 5, -5, 0.4], [-2.8, 3.6, -5, 0.4]]],
+                 "stars": [[0, 0, None, 0.4, 0]]},
+    # A blister: BD+50 886 has hollowed out the face of a cloud, whose bright front surrounds it to the south and west (Deharveng et al. 2000), and thinner gas
+    # streams away to the east. It follows the photograph; all depths are estimated.
+    "ngc-1491": {"field": 44, "center": [2, 1.5], "half": 17, "seed": 21, "ragged": 0.2, "threads": 0.9, "dull": 0.88, "back": 1, "raise": 5, "veil": 0.08,
+                 "carved": True, "bare": 0.16, "detail": 70, "swept": 0.85, "contrast": 1.7, "fine": 1.4, "flare": [5, 2], "round": 14, "top": 99.99, "flat": 0.85, "fray": [0.6, 6], "opaque": [2.4, 2, 2, 1.8], "torn": 0.8,
+                 "colors": [[1.6, 0.9, 1.0], [1.95, 0.66, 0.68], [2.15, 0.44, 0.44]], "bubbles": [[2.6, 1.8, 1, 12, 0, 3.5], [0.4, 0.2, 2, 5, 62, 0]],
+                 "clouds": [[[5.4, 2, -7.5, 0.4], [4, 1.6, -7.5, 0.6], [2.4, 0.9, -7, 0.45]], [[4.6, 6.6, -7, 0.6], [4.9, 9, -6, 1], [4.4, 11, -4.5, 1]], [[7.4, -4.4, -6.5, 0.8], [8.6, -2, -7, 0.7], [7.6, 0.2, -7.5, 0.5]], [[-5.6, 3, -2, 0.8], [-5, -1, -2.5, 0.8], [-4.4, -4.5, -2, 0.9]]],
+                 "stars": [[0, 0, None, 0.4, 0]]},
+    # The bubble that the wind of WR 6 blows into gas the star shed before, its hydrogen in clumps inside a skin of oxygen, with a blowout in the
+    # northwest (Chu et al. 2003; Toalá et al. 2012). Its outline follows the photograph; the smaller spheres are the blowout.
+    "dolphin-head-nebula": {"field": 62, "center": [2, -1], "half": 30, "seed": 14, "raise": 12, "detail": 72, "fine": 1.6, "sheet": 0.75, "top": 99.98, "thin": 0.2, "colors": [[0.12, 1.1, 1.3], [1.5, 0.75, 0.75]],
+                            "shocks": [[2.7, 3.1, 0, 20], [1.2, -11.5, 0, 14], [0.6, -17.5, 0, 8.6], [0, -20.8, 0, 5.4], [-0.5, -23, 0, 3]], "layers": [[1.0, 0.02], [0.97, 0.03], [0.93, 0.04], [0.87, 0.05]]},
     # An uneven shell with thin, dark holes around a filled inside. It follows the photograph; how deep the holes reach is estimated.
     "skull-nebula": {"field": 7, "center": [0, 0.25], "half": 2.95, "seed": 21, "ragged": 0.06, "rough": 0.06, "threads": 0, "back": 1, "raise": 6, "detail": 110, "contrast": 1.1, "fine": 1.5, "carved": True, "round": 2.5, "top": 99.98, "thin": 0.4, "hot": 1.2, "bare": 0.1,
                      "colors": [[1.5, 0.85, 0.8], [1.35, 1.0, 1.05], [0.95, 1.05, 1.4]], "bubbles": [[0, 0.25, 0.1, 2.05, 0, 0], [-0.6, 1.45, 0.42, 0.7, 0, -0.5], [0.35, 0.35, 0.2, 0.36, 0, -0.5], [0.15, -1.25, 0.2, 0.36, 0, -0.7], [1.1, 1.1, 0.26, 0.44, 0, 0.8], [1.1, -1, 0.24, 0.4, 0, 0.7]],
@@ -1049,6 +1083,9 @@ HD = {
     "seagull-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "cocoon-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "cave-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
+    "ngc-3324": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "ngc-1491": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "dolphin-head-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "skull-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.35},
     "helix-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "heart-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
@@ -1056,6 +1093,7 @@ HD = {
     "omega-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "north-america-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "tarantula-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "g292-0p1-8": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "msh-15-52": {"size": 384, "waves": 240, "steps": 256, "wisps": 0.45},
 }
 # What touch devices take instead, within the 64 MB that src/nebula-volume.ts allows them.
@@ -1678,16 +1716,16 @@ def steered(directory, name):
         dust = dust * packed(0.06 + 0.94 * smoothstep(settings["bare"] / 8, settings["bare"], blur(wanted.max(axis=-1, keepdims=True), size / 40)), settings)[None, ..., 0].astype(np.float32)
     seen = gathered()
     if (directory / f"{name}.invented.png").exists():
-        settings["invented"] = reinvented(directory, name, seen)
+        settings["invented"] = reinvented(directory, name, seen, settings.get("hues", 40))
     print(name, "mean difference from the photograph", round(float(np.abs(np.exp(-seen) - np.exp(-wanted)).mean()), 4))
     return light, dust
 
 
-def reinvented(directory, name, seen):
+def reinvented(directory, name, seen, hues=40):
     """What turns the gas's natural colors into the invented ones of the picture it follows, line of sight by line of sight."""
     wanted = photographed(directory, name, "invented")
     # As broad as the steering, or the picture itself would show on the gas.
-    wanted, seen = (blur(image, len(seen) / 40) + 0.004 for image in (wanted, seen))
+    wanted, seen = (blur(image, len(seen) / hues) + 0.004 for image in (wanted, seen))
     return np.clip(wanted / seen, 0, 9).astype(np.float32)
 
 

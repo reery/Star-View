@@ -320,7 +320,7 @@ export const TIPS: readonly Tip[] = [
     text: 'Sit back and watch: [Demo mode] tours the map on its own, from one object to the next.',
     step: {
       title: 'Demo mode',
-      body: 'The camera glides, orbits and flies between nearby objects. Its card turns [Labels] and [Show UI] on and sets the [Demo speed].',
+      body: 'The camera glides, orbits and flies from object to object. In its card, [Flyby mode] picks a tour of nebulae or galaxies, and [Demo speed] sets the pace.',
       target: '#demo-toggle', flyout: '.info-controls',
     },
   },

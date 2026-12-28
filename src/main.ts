@@ -67,7 +67,7 @@ import { loadDataShardEntry } from './data-shards'
 import { appendConstellationContent } from './constellation-card-content'
 import { initializeToolbarTouch } from './toolbar-touch'
 import { initializeHideUi } from './hide-ui'
-import type { createDemoTour } from './demo-mode'
+import type { createDemoTour, DemoMode } from './demo-mode'
 import { initializeTips, noteTipFeature } from './tips'
 import { FOLD_CLOSE, FOLD_OPEN, initializeCardSwipes } from './card-swipe'
 import { initializeTouchTooltips } from './touch-tooltips'
@@ -567,6 +567,7 @@ let demoLabels = false
 let demoSelection = false
 let demoUi = false
 let demoSpeedLevel = 2
+let demoMode: DemoMode = 'normal'
 /** Whether the demo rates brightness from the camera, as an imaginary ship. */
 let demoShipView = false
 const DEMO_HOLD_MS = 4000
@@ -2762,6 +2763,7 @@ async function startDemo(): Promise<void> {
   if (spaceship?.piloting) setSpaceshipPiloting(false)
   setAutoRotation(null)
   demoTour = result.value.createDemoTour({
+    mode: () => demoMode,
     objects: paintableStars,
     position: (id) => viewer?.objectPosition(id) ?? null,
     view: () => viewer!.getViewState(),
@@ -2771,7 +2773,15 @@ async function startDemo(): Promise<void> {
   demoPreviousTime = 0
   demoResumeTime = 0
   demoFrameRequest = requestAnimationFrame(stepDemo)
+  showDemoStops()
   renderDemo()
+}
+
+/** Turns on the nebulae or galaxies the demo flies to, which stay on afterwards. */
+function showDemoStops(): void {
+  if (demoMode === 'galaxy') {
+    if (!milkyWayVisible) element<HTMLInputElement>('milky-way-visible').click()
+  } else if (!NEBULA_OBJECT_TYPES.some((type) => visibleKeys.has(type))) enableFilterCategory('interstellar_medium')
 }
 
 function stopDemo(): void {
@@ -5488,6 +5498,12 @@ for (const [id, set] of [['demo-labels', (on: boolean) => { demoLabels = on }], 
     renderDemo()
   }, { signal: events.signal })
 }
+element('demo-mode').addEventListener('change', () => {
+  demoMode = element<HTMLSelectElement>('demo-mode').value as DemoMode
+  if (!demoTour) return
+  showDemoStops()
+  demoTour.skip()
+}, { signal: events.signal })
 element('demo-speed').addEventListener('input', () => {
   const input = element<HTMLInputElement>('demo-speed')
   demoSpeedLevel = input.valueAsNumber
@@ -5866,7 +5882,7 @@ for (const band of WAVELENGTH_BANDS) {
   element('wavelength-bands').append(button)
 }
 element('nebula-bands').append(wavelengthButton('composite', 'All wavelengths', 'All wavelengths · False-color composite', Sparkles),
-  wavelengthButton('invented', 'Invented colors', 'Invented colors · As in the photograph', Palette))
+  wavelengthButton('invented', 'Invented colors', 'Invented colors · As in the source image', Palette))
 icon('nebula-objects', [
   ['path', { d: 'M8 3Q9 10 15 11Q9 12 8 19Q7 12 1 11Q7 10 8 3Z' }],
   ['path', { d: 'M18 1L19.2 4.8L23 6L19.2 7.2L18 11L16.8 7.2L13 6L16.8 4.8Z M18 14L19 17L22 18L19 19L18 22L17 19L14 18L17 17Z', fill: 'currentColor', stroke: 'none' }],

@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-26",
+  "reviewedAt": "2026-12-28",
   "articles": {
     "pleiades-nebula": {
       "name": "Pleiades Nebula",
@@ -5897,6 +5897,274 @@
           "source": {
             "title": "Zhang et al. 2025, High-resolution radio study of MSH 15-52",
             "url": "https://arxiv.org/abs/2508.14476"
+          }
+        }
+      ]
+    },
+    "ngc-1491": {
+      "name": "NGC 1491",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1491",
+      "introduction": "is a cloud of glowing gas in Perseus, about 8,900 light-years away and some 65 light-years across. It is also called the Fossil Footprint Nebula. A single star lights all of it: BD+50 886, which belongs to one of the hottest classes of stars.",
+      "image": {
+        "file": "ngc-1491.avif",
+        "width": 600,
+        "height": 578,
+        "alt": "A ragged cloud of deep red and orange gas with thin dark lanes and one small, almost white spot below its middle.",
+        "caption": "T.A. Rector, H. Schweiker & S. Pakzad / NOIRLab/NSF/AURA · Mayall 4-meter Telescope, visible and near-infrared light",
+        "credit": "T.A. Rector (University of Alaska Anchorage), H. Schweiker & S. Pakzad (NOIRLab/NSF/AURA). Mosaic camera on the Mayall 4-meter Telescope at Kitt Peak. North is to the right. Cropped, resized to 600 × 578 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: Emission Nebula NGC 1491",
+          "url": "https://noirlab.edu/public/images/noao-ngc1491/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "One star does all the work",
+          "text": "The Rosette Nebula needs a whole cluster of hot stars to shine. NGC 1491 makes do with one. Ultraviolet light from BD+50 886 strips the hydrogen around it of its electrons, and the gas glows red as they return. The brightest part of the nebula wraps around the star to the south and west. There its light is eating into denser gas.",
+          "source": {
+            "title": "Patra et al. (2022) · Tracers of Dense Gas in the Outer Galaxy",
+            "url": "https://arxiv.org/abs/2207.11613"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A blister on a dark cloud",
+          "text": "The nebula sits on the edge of a cold, dense cloud of molecules, like a blister on skin. In the infrared one can see the cloud itself light up: the star’s light excites its hydrogen molecules, which glow in fine threads, most of them west of the star.",
+          "source": {
+            "title": "2MASS Atlas Image Gallery: NGC 1491",
+            "url": "https://www.ipac.caltech.edu/2mass/gallery/images_hii.html"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Dimmed almost fifty times",
+          "text": "BD+50 886 looks like an ordinary star of the 11th magnitude, far too faint for the naked eye. Most of its light never arrives: dust on the way to us swallows all but about a fiftieth of it. Without that dust it would be a star of the 7th magnitude, within easy reach of binoculars from almost 9,000 light-years away.",
+          "source": {
+            "title": "Maíz Apellániz & Barbá (2018) · Extinction towards Galactic O stars",
+            "url": "https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M"
+          }
+        },
+        {
+          "id": "4",
+          "title": "Found by William Herschel",
+          "text": "William Herschel discovered the nebula in December 1790. It shares its constellation with the California Nebula, which one hot star lights as well, but which lies more than six times closer to us."
+        }
+      ]
+    },
+    "g292-0p1-8": {
+      "name": "G292.0+1.8",
+      "source": {
+        "title": "Plunkett et al. (2026) · Three-dimensional kinematics of G292.0+1.8",
+        "url": "https://arxiv.org/abs/2602.15165"
+      },
+      "introduction": "is the wreck of a massive star that blew apart about 3,000 years ago, some 20,000 light-years away in Centaurus. It has everything astronomers expect a star’s collapse to leave behind: a blast wave, pieces of the star’s inside, and a pulsar in a glowing cloud of its own. It is also known as MSH 11-54.",
+      "image": {
+        "file": "g292-0p1-8.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A round cloud of tangled orange, green, blue and violet wisps inside a thin red shell, with a bright white line across its middle.",
+        "caption": "NASA/CXC/Penn State/S. Park et al. · Chandra X-ray · 2007",
+        "credit": "NASA/CXC/Penn State/S. Park et al. Chandra X-rays in false color (low energies red and orange, medium green, high blue), released in 2007. Cropped, resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Chandra X-ray Observatory: G292.0+1.8 (2007)",
+          "url": "https://chandra.harvard.edu/photo/2007/g292/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Oxygen straight from a star",
+          "text": "Massive stars build up oxygen in their cores before they explode. Here it lies bare. Knots of glowing oxygen fly outward at more than 1,000 kilometers per second, with no trace of hydrogen in them: they are pieces from deep inside the star that have hardly mixed with anything since. Only two other remnants in the Milky Way are known to show this, Cassiopeia A and Puppis A."
+        },
+        {
+          "id": "2",
+          "title": "Two cones of debris",
+          "text": "In 2026, astronomers published the speeds of 93 oxygen knots toward us or away from us, and turned the flat picture into a map in depth. The debris did not fly out evenly. It fills two broad cones that point north and south, as if the explosion had pushed hardest in two opposite directions."
+        },
+        {
+          "id": "3",
+          "title": "A pulsar with a kick",
+          "text": "The explosion was lopsided enough to throw out its own neutron star. Chandra pictures from 2006 and 2016 show the pulsar PSR J1124-5916 racing away from the center at about 600 kilometers per second, more than 2 million kilometers per hour. At that speed it would get from Earth to the Moon in some ten minutes.",
+          "source": {
+            "title": "Chandra X-ray Observatory: G292.0+1.8 (2022)",
+            "url": "https://chandra.harvard.edu/photo/2022/g292/"
+          }
+        },
+        {
+          "id": "4",
+          "title": "The star’s lost belt",
+          "text": "The white line across the middle is older than the explosion. It is gas that the star had already shed, probably around its equator, and that the blast wave has now heated until it shines in X-rays. The mix of nitrogen and oxygen in it shows that the star had lost its outer layers before it died.",
+          "source": {
+            "title": "Narita et al. (2024) · Evidence for a Type Ib/c origin of G292.0+1.8",
+            "url": "https://arxiv.org/abs/2409.17542"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A supernova nobody wrote down",
+          "text": "The light of the explosion must have reached Earth in historical times, but no record of it is known. Most of the northern civilizations that kept lists of new stars could not see it, because it stood below their horizon.",
+          "source": {
+            "title": "Chandra X-ray Observatory: G292.0+1.8 (2022)",
+            "url": "https://chandra.harvard.edu/photo/2022/g292/"
+          }
+        },
+        {
+          "id": "6",
+          "title": "How old is it?",
+          "text": "The clocks disagree. The oxygen knots, traced back to where they started, give 2,990 years. The pulsar’s motion points to about 2,000. The outer blast wave, measured for the first time in 2026, gives between 2,500 and 4,100 years, depending on how much gas the star had left in its way.",
+          "source": {
+            "title": "Expansion rate of the supernova remnant G292.0+1.8 (2026)",
+            "url": "https://arxiv.org/abs/2606.30643"
+          }
+        }
+      ]
+    },
+    "ngc-3324": {
+      "name": "NGC 3324",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3324",
+      "introduction": "is a glowing hollow in a cloud of gas in Carina, about 7,700 light-years away and some 33 light-years across. Its edge is the Cosmic Cliffs, one of the most famous pictures of the James Webb Space Telescope. The hot stars of HD 92206 dug it out and make it shine. It is also called the Gabriela Mistral Nebula and Gum 31, and lies beside the much larger Carina Nebula.",
+      "source": {
+        "title": "Cappa et al. (2008) · The environs of the H II region Gum 31",
+        "url": "https://arxiv.org/abs/0707.2004"
+      },
+      "image": {
+        "file": "ngc-3324.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A round, pale orange glow with a sharp edge on the right that looks like a face in profile, surrounded by deep red gas and many stars.",
+        "caption": "ESO · MPG/ESO 2.2-metre telescope, visible light · 2012",
+        "credit": "ESO. Wide Field Imager on the MPG/ESO 2.2-metre telescope at La Silla, released in 2012. Cropped, resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: The star formation region NGC 3324 (eso1207a)",
+          "url": "https://www.eso.org/public/images/eso1207a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Cliffs seven light-years high",
+          "text": "In July 2022, the western edge of the nebula became one of the first pictures of the James Webb Space Telescope. It looks like a mountain range on a moonlit evening, and it is known as the Cosmic Cliffs. In truth it is the wall of the hollow, and its tallest peaks rise about 7 light-years. The mist above them is hot gas and dust that the light of the young stars drives off the wall.",
+          "source": {
+            "title": "NASA: Webb Reveals Cosmic Cliffs",
+            "url": "https://www.nasa.gov/image-article/nasas-webb-reveals-cosmic-cliffs-glittering-landscape-of-star-birth/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The face of a poet",
+          "text": "The same wall draws a human face in profile, with a bump in the middle for the nose. The nebula is therefore named after Gabriela Mistral, the Chilean poet who won the Nobel Prize. The crimson glow comes from hydrogen. Toward the center, oxygen adds a greenish-yellow tint.",
+          "source": {
+            "title": "ESO: A Pocket of Star Formation (eso1207)",
+            "url": "https://www.eso.org/public/news/eso1207/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Two giants, one two-day dance",
+          "text": "HD 92206 is not one star but a small crowd. Its component C alone holds a tight pair that circles once in two days. The heavier of the two races along at more than 200 kilometers per second. Together they hold at least 26 times the mass of the Sun, and a fainter third star keeps them company.",
+          "source": {
+            "title": "Mayer et al. (2017) · Seven binary and multiple OB systems",
+            "url": "https://arxiv.org/abs/1701.06826"
+          }
+        },
+        {
+          "id": "4",
+          "title": "Newborn stars give themselves away",
+          "text": "The stars forming inside the wall are hidden by dust, but their jets are not. Young stars shoot out gas while they grow, and it glows where it rams into its surroundings. Webb’s pictures showed 24 such outflows that nobody had seen before.",
+          "source": {
+            "title": "Reiter et al. (2022) · Deep diving off the Cosmic Cliffs",
+            "url": "https://arxiv.org/abs/2210.01101"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A flare-up between two telescopes",
+          "text": "In October 2026, the Nancy Grace Roman Space Telescope took one of its first pictures here. Astronomers laid it beside Webb’s from 2022 and found a small cloud at the foot of a jet that had become about eight times brighter. The hidden star inside may have swallowed a large helping of gas.",
+          "source": {
+            "title": "Protoplanetary Disks and Outflows in the First Public Roman Images (2026)",
+            "url": "https://arxiv.org/abs/2612.34154"
+          }
+        },
+        {
+          "id": "6",
+          "title": "Did two clouds collide?",
+          "text": "The hot stars do not stand in the middle of their hollow, and the cold gas around it does not seem to be flying apart. That is odd for a bubble blown from inside. One explanation is that two clouds ran into each other about a million years ago. The crash would have pressed the gas together until it formed the stars.",
+          "source": {
+            "title": "Fujita et al. (2021) · A cloud-cloud collision in Gum 31",
+            "url": "https://arxiv.org/abs/2107.06671"
+          }
+        }
+      ]
+    },
+    "dolphin-head-nebula": {
+      "name": "Dolphin Head Nebula",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sh_2-308",
+      "introduction": "is a bubble of glowing gas in Canis Major, about 4,950 light-years away and some 60 light-years across. A single star blew it and makes it shine: EZ Canis Majoris, one of the brightest Wolf–Rayet stars in the sky. Its round head and pointed snout give the nebula its name. It is also known as Sh 2-308.",
+      "source": {
+        "title": "Chu et al. (2003) · Hot gas in the circumstellar bubble S 308",
+        "url": "https://arxiv.org/abs/astro-ph/0309192"
+      },
+      "image": {
+        "file": "dolphin-head-nebula.avif",
+        "width": 600,
+        "height": 562,
+        "alt": "A round, electric-blue bubble of fine threads with a pointed snout at the upper left, like the head of a dolphin, among many stars.",
+        "caption": "Jim DeLillo / Wikimedia Commons · visible light through hydrogen and oxygen filters · 2022",
+        "credit": "Jim DeLillo. Taken with a remote telescope through narrow filters, with ionized oxygen in blue and hydrogen in red. North is to the left. The bright orange star at the right is Omicron1 Canis Majoris. Cropped, resized to 600 × 562 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: SH2-308",
+          "url": "https://commons.wikimedia.org/wiki/File:SH2-308.jpg"
+        },
+        "license": {
+          "title": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A gale that caught up with a breeze",
+          "text": "The star was once a red supergiant. For some 150,000 years it lost gas in a slow, dense wind. Then its hot core lay bare, and about 140,000 years ago a new wind began to blow at 1,700 kilometers per second. It ran into the older gas and swept it up into this shell. The bubble still grows by about 63 kilometers per second in every direction."
+        },
+        {
+          "id": "2",
+          "title": "How the dolphin got its snout",
+          "text": "The bubble is almost round, except in the northwest. There the shell has already broken through the gas that the star shed as a supergiant, and what was inside bulges out into thinner space. From Earth, the breakout looks like a snout."
+        },
+        {
+          "id": "3",
+          "title": "A cool heart in a hot shell",
+          "text": "The space telescope XMM-Newton found gas at about a million degrees inside the bubble. One might expect the hottest glow around the star, but the middle is almost dark in X-rays. The hot gas shines in a thick layer just behind the visible shell, and brightest of all in the snout.",
+          "source": {
+            "title": "Toalá et al. (2012) · X-ray emission from the Wolf–Rayet bubble S 308",
+            "url": "https://arxiv.org/abs/1201.2879"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A riddle every 3.77 days",
+          "text": "EZ Canis Majoris changes its light and its spectrum every 3.77 days. For decades astronomers have wondered whether a hidden companion circles it, perhaps a neutron star. Spectra taken to test the idea speak against it. More likely the star is alone, and dense streams in its wind sweep past us as it turns.",
+          "source": {
+            "title": "Barclay et al. (2024) · Is EZ CMa a fast-precessing binary?",
+            "url": "https://arxiv.org/abs/2310.15986"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A bubble with an end date",
+          "text": "Such bubbles do not last. The star has already thrown off its outer layers, and one day it will explode as a supernova. The blast will run through the bubble and swallow it.",
+          "source": {
+            "title": "ESA/Hubble: Blowing cosmic bubbles",
+            "url": "https://esahubble.org/images/potw1716a/"
           }
         }
       ]

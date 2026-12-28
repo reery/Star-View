@@ -723,10 +723,15 @@ export function createStarViewer(container: HTMLElement, stars: readonly Star[],
     ? nebulaMap.createNebulaLayer(nebulaIndices.map((index) => stars[index]!), galacticToWorld(sun), starColorMode, () => requestRender())
     : null
   if (nebulaLayer) scene.add(nebulaLayer.mesh)
-  // Sky-plane picking radius in pc; the volume center alone is too small a target.
+  // Sky-plane picking radius in pc; the volume center alone is too small a target. Simulated gas is picked where
+  // it is drawn, as catalog sizes can be far larger (the Carina Nebula) or smaller (NGC 3324) than its frame.
   const nebulaPickRadii = nebulaIndices.map((index) => {
-    const [, major, minor] = stars[index]!.nebula!.shape.semi_axes_pc
-    return 0.6 * Math.max(major, minor)
+    const star = stars[index]!
+    const [, major, minor] = star.nebula!.shape.semi_axes_pc
+    const catalogRadius = 0.6 * Math.max(major, minor)
+    if (!nebulaMap?.hasNebulaVolume(star.id)) return catalogRadius
+    const { radius, center } = nebulaMap.nebulaFrame(star)
+    return Math.max(radius - center.length(), Math.min(radius, catalogRadius))
   })
   // Mask-shaped nebulae are also picked wherever their glow is drawn, even with the center off screen.
   const nebulaMaskHits = nebulaIndices.map((index) => nebulaMap?.nebulaMaskHitTest(stars[index]!, galacticToWorld(sun)))

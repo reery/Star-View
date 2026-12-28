@@ -475,6 +475,12 @@
       "matches": [
         "Crowther et al. 2010"
       ]
+    },
+    "hamann-2019": {
+      "reference": "Hamann et al. 2019, A&A 625, A57",
+      "source_url": "https://arxiv.org/abs/1904.04687",
+      "scope": "From the mass-luminosity relation of helium-burning stars that the paper uses (Gräfener et al. 2011), at the star's Gaia DR4 distance.",
+      "matches": []
     }
   },
   "reviewed": {
@@ -756,6 +762,9 @@
     },
     "ngc-3603-c": {
       "source": "crowther-2010"
+    },
+    "ez-canis-majoris": {
+      "source": "hamann-2019"
     }
   },
   "measuredSources": {

@@ -2607,6 +2607,69 @@
         "hot_gas_source": null,
         "drawn_as": "Synchrotron glow and hot debris in X-ray false color"
       }
+    },
+    {
+      "id": "ngc-1491", "name": "NGC 1491", "type": "hii_region",
+      "designations": ["Fossil Footprint Nebula", "Sh 2-206", "LBN 704"],
+      "ra_deg": 60.83644, "dec_deg": 51.314578, "position_source": "Gaia DR4 position of BD+50 886, the star that lights the nebula",
+      "distance": {"parallax_mas": 0.3661, "error_mas": 0.0091, "star": "BD+50 886, the star that lights the nebula", "reference": "gaia-dr4"},
+      "angular_size_arcmin": [25, 25],
+      "illuminating_stars": "BD+50 886 (O4 V), alone",
+      "illuminating_star_links": [{"catalog": "notable-distant-stars", "id": "bd-p50-886", "name": "BD+50 886"}],
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "Glowing gas at the edge of a dark cloud in Perseus. One very hot star, BD+50 886, lights all of it and has hollowed out its bright heart.",
+      "source_label": "Lynds (1965), Catalogue of Bright Nebulae", "source_url": "https://ui.adsabs.harvard.edu/abs/1965ApJS...12..163L",
+      "model_note": "Sky extent from Lynds (1965): 25 arcmin for the whole glow, LBN 705, around the bright core of 9 × 6 arcmin, LBN 704. Up close, the gas is simulated: a hollow around BD+50 886 in the face of a cloud, with the bright front of ionized gas south and west of the star, and thinner gas streaming away to the east. Its broad light and colors as seen from the Sun follow a photograph by T.A. Rector (University of Alaska Anchorage), H. Schweiker and S. Pakzad (NOIRLab/NSF/AURA, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its warm dust follows WISE 12 μm maps. Depth, dust lanes and all threads and clumps are illustrative."
+    },
+    {
+      "id": "g292-0p1-8", "name": "G292.0+1.8", "type": "supernova_remnant",
+      "designations": ["MSH 11-54", "SNR G292.0+01.8"],
+      "ra_deg": 171.143333, "dec_deg": -59.264167, "position_source": "Center of the explosion, from the motions of its oxygen knots; Winkler et al. 2009, ApJ 692, 1489",
+      "distance": {"pc": 6200, "error_pc": 900, "source": "H I absorption, 6.2 ± 0.9 kpc; Gaensler & Wallace 2003, ApJ 594, 326. Its pulsar PSR J1124-5916 takes the same distance"},
+      "angular_size_arcmin": [8.8, 8.8],
+      "illuminating_stars": "The supernova’s blast wave",
+      "calibrate": false,
+      "shape": "shell", "palette": "soft_xray", "brightness": 0.1,
+      "notes": "The remnant of a massive star that exploded about 3,000 years ago. It is one of only three known in the Milky Way where nearly pure oxygen from inside the star still glows, and it holds a pulsar, PSR J1124-5916.",
+      "source_label": "Lee et al. (2010)", "source_url": "https://arxiv.org/abs/1001.4045",
+      "model_note": "A blast wave 8.8 arcminutes across (Lee et al. 2010; about 16 pc at 6.2 kpc) around the center of the explosion. Its gas is simulated: a thin outer shell, clumps of the exploded star, the belt of gas that the star shed around its equator, and the cloud of fast particles around the pulsar. How far the clumps lie before or behind the center follows the measured velocities of 68 oxygen knots (Plunkett et al. 2026) and of X-ray knots (Bhalerao et al. 2015). The broad light and colors as seen from the Sun follow Chandra’s X-rays in false color (NASA/CXC/Penn State/S. Park et al.), with low energies in red and high ones in blue. The tilt of the belt, the depth of the rest and all threads are illustrative.",
+      "remnant": {
+        "age_yr": [2500, 4100],
+        "age_source": "Expansion of its blast wave between Chandra images of 2006 and 2016: about 2,500 years in even gas, 4,100 in the wind of its star (arXiv:2606.30643). Its oxygen knots give 2,990 ± 60 years if nothing slowed them; Winkler et al. 2009",
+        "neutron_star": {"id": "psr-j1124m5916", "name": "PSR J1124-5916"},
+        "hot_gas_kev": null,
+        "hot_gas_source": null,
+        "drawn_as": "Shocked gas and debris in X-ray false color"
+      }
+    },
+    {
+      "id": "ngc-3324", "name": "NGC 3324", "type": "hii_region",
+      "designations": ["Gabriela Mistral Nebula", "Cosmic Cliffs", "Gum 31", "IC 2599"],
+      "ra_deg": 159.342768, "dec_deg": -58.623001, "position_source": "Gaia DR4 position of HD 92206 A, the brightest of the stars that light the nebula",
+      "distance": {"pc": 2350, "error_pc": 60, "source": "Gaia EDR3 parallaxes of 455 young X-ray stars of NGC 3324, 2.35 ± 0.06 kpc; Göppl & Preibisch 2022, A&A 660, A11"},
+      "angular_size_arcmin": [15, 15],
+      "illuminating_stars": "HD 92206 A, HD 92206 B and HD 92206 C, the O stars of its young cluster",
+      "illuminating_star_links": [{"catalog": "notable-distant-stars", "id": "hd-92206-a", "name": "HD 92206 A"}, {"catalog": "notable-distant-stars", "id": "hd-92206-b", "name": "HD 92206 B"}, {"catalog": "notable-distant-stars", "id": "hd-92206-ca", "name": "HD 92206 C"}],
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A hollow that young, hot stars have blown into a cloud at the edge of the Carina Nebula. Its western wall is the Cosmic Cliffs, one of the first pictures of the James Webb Space Telescope.",
+      "source_label": "Cappa et al. (2008), The environs of the H II region Gum 31", "source_url": "https://arxiv.org/abs/0707.2004",
+      "model_note": "Sky extent from Cappa et al. (2008): 15 arcmin, about 10 pc at 2.35 kpc. Up close, the gas is simulated: a cavity around the O stars HD 92206 A, B and C, open toward us, with the bright, steep wall of the Cosmic Cliffs in the west and thinner gas streaming away to the east. Its broad light and colors as seen from the Sun follow a photograph by ESO (eso1207a, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its invented colors follow a near-infrared picture by the Roman Space Telescope (NASA, STScI, Caltech/IPAC). Its warm dust follows WISE 12 μm maps. Depth, dust lanes, the young stars and all threads and clumps are illustrative."
+    },
+    {
+      "id": "dolphin-head-nebula", "name": "Dolphin Head Nebula", "type": "hii_region",
+      "designations": ["Sh 2-308", "RCW 11", "LBN 1052", "Dolphin Nebula"],
+      "ra_deg": 103.554327, "dec_deg": -23.928325, "position_source": "Gaia DR4 position of EZ Canis Majoris (WR 6), the star that blew the bubble",
+      "distance": {"parallax_mas": 0.6589, "error_mas": 0.0099, "star": "EZ Canis Majoris, the star that blew the bubble", "reference": "gaia-dr4"},
+      "angular_size_arcmin": [44, 40],
+      "illuminating_stars": "EZ Canis Majoris (WR 6, WN4), alone",
+      "illuminating_star_links": [{"catalog": "notable-distant-stars", "id": "ez-canis-majoris", "name": "EZ Canis Majoris"}],
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "wind-shell", "axis_pa_deg": 135, "puff_count": 1024, "palette": "planetary_shell",
+      "notes": "A bubble that the fast wind of EZ Canis Majoris blows into gas the star shed earlier. It grows by 63 ± 3 km/s in every direction and drifts away from us at about 40 km/s.",
+      "source_label": "Chu et al. (2003), Hot gas in the circumstellar bubble S 308", "source_url": "https://arxiv.org/abs/astro-ph/0309192",
+      "model_note": "Sky extent of 44 × 40 arcmin from Toalá et al. (2012), about 19 × 18 pc at 1.52 kpc. Up close, the gas is simulated: thin, crumpled sheets of oxygen and hydrogen on a bubble around EZ Canis Majoris, with the blowout in the northwest that looks like a dolphin's snout. Its outline and its broad light as seen from the Sun follow a photograph through hydrogen and oxygen filters by Jim DeLillo (Wikimedia Commons, CC BY-SA 4.0). Depth and all threads and clumps are illustrative."
     }
   ]
 }
