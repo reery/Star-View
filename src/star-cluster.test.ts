@@ -76,6 +76,12 @@ describe('star-cluster overlay', () => {
     ])
   })
 
+  it('gives an open cluster integrated magnitudes only where a published sum agrees with its Gaia members', () => {
+    expect(clusters.filter(({ type, cluster: details }) => type !== 'globular_cluster' && details!.apparent_v !== null)
+      .map(({ id, cluster: details }) => [id, details!.apparent_v, details!.absolute_v]))
+      .toEqual([['beehive-cluster', 3.1, -3.38], ['ngc-869', 5.3, -8.07], ['ngc-884', 6.1, -7.28], ['ngc-3532', 3, -5.49], ['jewel-box', 4.2, -8.37]])
+  })
+
   it('moves each cluster with the published space velocity of its members', () => {
     // Gaia EDR3 (U, V, W) of the Hyades: (−42.11, −19.09, −1.32) km/s; Pleiades about (−6.7, −28.0, −14.0) km/s.
     const hyades = cluster('hyades')

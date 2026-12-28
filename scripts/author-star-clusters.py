@@ -7,7 +7,9 @@ and the super star clusters Westerlund 1 and 2, NGC 3603, the Arches and Quintup
 Open clusters: centers, member counts, masses, radii, proper motions and radial velocities come from the frozen
 Hunt & Reffert (2024) Gaia DR3 rows, metallicities from the frozen Netopil et al. (2016) rows, both
 in catalog-work/star-clusters. A cluster may name a stronger reviewed distance, metallicity or radial
-velocity instead. Each cluster's age is the most accurate one reviewed for it: lithium-depletion-boundary
+velocity instead. Apparent V magnitudes are Skiff's star-by-star sums in the frozen Lyngå (1987) rows, adopted only where the
+summed light of the Gaia DR3 members agrees within 0.1 mag; absolute ones follow from the adopted distance and the
+Hunt & Reffert extinction. Each cluster's age is the most accurate one reviewed for it: lithium-depletion-boundary
 ages for the Hyades and the Pleiades, dedicated studies for the others. Positions and space velocities
 are derived with the same IAU rotation the app uses. Notable members are reviewed SIMBAD members that a
 bundled catalog holds.
@@ -62,6 +64,9 @@ FANELLI_2022 = source('Fanelli et al. (2022), 27 red supergiants of the Perseus 
 DOUBLE_CLUSTER_VELOCITY = (-47.4, 2.9, DALESSANDRO_2021)
 # Mean of 27 red supergiants across the complex around both clusters; the error is their dispersion.
 DOUBLE_CLUSTER_METALLICITY = (-0.30, 0.03, FANELLI_2022)
+LYNGA_1987 = source('Lyngå (1987), Catalogue of Open Cluster Data; total light of its stars summed by B. Skiff', 'https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/92A')
+# Its rounding, and the largest difference from the summed light of the Hunt & Reffert (2023) members.
+LYNGA_ERROR = 0.1
 WESTERN = 'western-constellation-stars'
 NAKED_EYE = 'naked-eye-stars'
 
@@ -113,6 +118,7 @@ CLUSTERS = [
         'designations': ['Praesepe', 'Messier 44', 'M44', 'NGC 2632', 'Melotte 88', 'Collinder 189'],
         'constellation': 'Cancer',
         'row': 'NGC_2632',
+        'magnitude_row': 'NGC 2632',
         'metallicity_row': 'NGC 2632',
         'notes': 'Asellus Borealis and Asellus Australis, the two donkeys of the myth that flank the cluster, lie far in front of it and are not members.',
         'distance': ('hunt-reffert', 'Gaia DR3 parallaxes of 728 members', HUNT_REFFERT_2023),
@@ -131,6 +137,7 @@ CLUSTERS = [
         'designations': ['h Persei', 'Double Cluster', 'Caldwell 14', 'Melotte 13', 'Collinder 24'],
         'constellation': 'Perseus',
         'row': 'NGC_869',
+        'magnitude_row': 'NGC 869',
         'metallicity': DOUBLE_CLUSTER_METALLICITY,
         'radial_velocity': DOUBLE_CLUSTER_VELOCITY,
         'notes': 'The western half of the Double Cluster; NGC 884 lies 0.4° to the east at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022).',
@@ -147,6 +154,7 @@ CLUSTERS = [
         'designations': ['Chi Persei Cluster', 'Double Cluster', 'Caldwell 14', 'Melotte 14', 'Collinder 25'],
         'constellation': 'Perseus',
         'row': 'NGC_884',
+        'magnitude_row': 'NGC 884',
         'metallicity': DOUBLE_CLUSTER_METALLICITY,
         'radial_velocity': DOUBLE_CLUSTER_VELOCITY,
         'notes': 'The eastern half of the Double Cluster; NGC 869 lies 0.4° to the west at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022).',
@@ -178,6 +186,7 @@ CLUSTERS = [
         'designations': ['Wishing Well Cluster', 'Football Cluster', 'Caldwell 91', 'Melotte 103', 'Collinder 238'],
         'constellation': 'Carina',
         'row': 'NGC_3532',
+        'magnitude_row': 'NGC 3532',
         'metallicity_row': 'NGC 3532',
         'notes': 'HD 96544, a K giant near the center, is the brightest member that a bundled catalog holds; x Carinae, 0.5° away, lies far behind the cluster and is not a member.',
         'distance': ('hunt-reffert', 'Gaia DR3 parallaxes of 1,706 members', HUNT_REFFERT_2023),
@@ -193,6 +202,7 @@ CLUSTERS = [
         'designations': ['NGC 4755', 'Kappa Crucis Cluster', 'Caldwell 94', 'Melotte 114', 'Collinder 264'],
         'constellation': 'Crux',
         'row': 'NGC_4755',
+        'magnitude_row': 'NGC 4755',
         'metallicity': None,
         # Mean of 56 stars; the error is their dispersion.
         'radial_velocity': (-20, 5, source('Evans et al. (2005), VLT-FLAMES velocities of the cluster stars', 'https://doi.org/10.1051/0004-6361:20042446')),
@@ -227,6 +237,7 @@ PORTEGIES_ZWART_2010_URL = 'https://doi.org/10.1146/annurev-astro-081309-130834'
 SOURCES = [
     {'name': 'Hunt & Reffert (2023); Gaia DR3 cluster centers, members, distances, proper motions and radial velocities', 'url': HUNT_REFFERT_2023['url']},
     {'name': 'Hunt & Reffert (2024); Gaia DR3 cluster masses, tidal radii and member counts', 'url': HUNT_REFFERT_2024['url']},
+    {'name': 'Lyngå (1987); integrated V magnitudes of the open clusters', 'url': LYNGA_1987['url']},
     {'name': 'Netopil et al. (2016); spectroscopic cluster metallicities', 'url': NETOPIL_2016['url']},
     {'name': 'Alfonso & García-Varela (2023); Gaia DR3 distance to the Pleiades', 'url': 'https://doi.org/10.1051/0004-6361/202346569'},
     {'name': 'Stauffer, Schultz & Kirkpatrick (1998); lithium-depletion-boundary age of the Pleiades', 'url': 'https://doi.org/10.1086/311379'},
@@ -299,7 +310,16 @@ def catalog_ids(catalog: str) -> set[str]:
         return {row['id'] for row in csv.DictReader(file)}
 
 
-def record(cluster: dict, rows: dict, metallicities: dict, members_available: dict[str, set[str]]) -> dict:
+def absolute_magnitude(apparent: float, apparent_error: float, distance_pc: float, distance_error: float, extinction: float, extinction_error: float, extinction_source: dict) -> dict:
+    """Absolute V magnitude at the adopted distance, less dust, with its error and source."""
+    return {
+        'absolute_v': round(apparent - 5 * math.log10(distance_pc / 10) - extinction, 2),
+        'absolute_v_error': round(math.hypot(apparent_error, 5 / math.log(10) * distance_error / distance_pc, extinction_error), 2),
+        'absolute_v_source': source(f'Apparent magnitude at the adopted distance, less {extinction:.2f} mag of dust: {extinction_source["label"]}', extinction_source['url']),
+    }
+
+
+def record(cluster: dict, rows: dict, metallicities: dict, magnitudes: dict, members_available: dict[str, set[str]]) -> dict:
     row = rows[cluster['row']]
     number = lambda key: float(row[key])
     ra, dec = number('RA_ICRS'), number('DE_ICRS')
@@ -321,6 +341,15 @@ def record(cluster: dict, rows: dict, metallicities: dict, members_available: di
     missing = [f'{catalog}/{member}' for catalog, member, _ in cluster['notable_members'] if member not in members_available[catalog]]
     if missing:
         raise SystemExit(f'{cluster["id"]}: notable members missing from their catalogs: {", ".join(missing)}')
+    if 'magnitude_row' in cluster:
+        apparent_v = float(magnitudes[cluster['magnitude_row']]['Vmag'])
+        extinction = number('AV50')
+        magnitude = {
+            'apparent_v': apparent_v, 'apparent_v_error': LYNGA_ERROR, 'apparent_v_source': LYNGA_1987,
+            **absolute_magnitude(apparent_v, LYNGA_ERROR, distance_pc, distance_error, extinction, max(number('AV84') - extinction, extinction - number('AV16')), HUNT_REFFERT_2023),
+        }
+    else:
+        magnitude = dict.fromkeys(('apparent_v', 'apparent_v_error', 'apparent_v_source', 'absolute_v', 'absolute_v_error', 'absolute_v_source'))
     longitude = math.degrees(math.atan2(position[1], position[0])) % 360
     latitude = math.degrees(math.asin(position[2] / math.hypot(*position)))
     details = {
@@ -338,8 +367,7 @@ def record(cluster: dict, rows: dict, metallicities: dict, members_available: di
         'structure_source': HUNT_REFFERT_2024,
         'radial_velocity_kms': radial_velocity[0], 'radial_velocity_error_kms': radial_velocity[1],
         'radial_velocity_source': radial_velocity[2],
-        'apparent_v': None, 'apparent_v_error': None, 'apparent_v_source': None,
-        'absolute_v': None, 'absolute_v_error': None, 'absolute_v_source': None,
+        **magnitude,
         'notable_members': [{'catalog': catalog, 'id': member, 'name': name} for catalog, member, name in cluster['notable_members']],
         'palette': cluster['palette'],
         'position_source': f'Hunt & Reffert (2023) Gaia DR3 member center (l = {longitude:.2f}°, b = {latitude:.2f}°) at the {distance_source["label"]} distance',
@@ -592,8 +620,6 @@ def globular_record(cluster: dict, rows: dict, metallicities: dict, ages: dict, 
         # Harris gives his reddenings to 10 percent, and to no better than 0.01 mag.
         reddening = float(reddenings[cluster['row']]['E(B-V)'])
         extinction, extinction_error, extinction_source = STANDARD_DUST_RATIO * reddening, STANDARD_DUST_RATIO * max(0.1 * reddening, 0.01), HARRIS_2010
-    absolute_v = round(apparent_v - 5 * math.log10(distance_pc / 10) - extinction, 2)
-    absolute_error = round(math.hypot(apparent_error, 5 / math.log(10) * distance_error / distance_pc, extinction_error), 2)
     missing = [f'{catalog}/{member}' for catalog, member, _ in cluster['notable_members'] if member not in members_available[catalog]]
     if missing:
         raise SystemExit(f'{cluster["id"]}: notable members missing from their catalogs: {", ".join(missing)}')
@@ -615,8 +641,7 @@ def globular_record(cluster: dict, rows: dict, metallicities: dict, ages: dict, 
             'source': BAUMGARDT_ORBITS,
         },
         'apparent_v': apparent_v, 'apparent_v_error': apparent_error, 'apparent_v_source': BAUMGARDT_2020,
-        'absolute_v': absolute_v, 'absolute_v_error': absolute_error,
-        'absolute_v_source': source(f'Apparent magnitude at the adopted distance, less {extinction:.2f} mag of dust: {extinction_source["label"]}', extinction_source['url']),
+        **absolute_magnitude(apparent_v, apparent_error, distance_pc, distance_error, extinction, extinction_error, extinction_source),
         'notable_members': [{'catalog': catalog, 'id': member, 'name': name} for catalog, member, name in cluster['notable_members']],
         'palette': cluster['palette'],
         'position_source': f'Cluster center of {"Lanzoni et al. (2010)" if cluster["row"] == "Ter 5" else cluster.get("center", "Goldsbury et al. (2010)")} at the Baumgardt & Vasiliev (2021) distance',
@@ -791,13 +816,14 @@ def super_record(cluster: dict, rows: dict, members_available: dict[str, set[str
 def files() -> dict[str, str]:
     rows = read_tsv('hunt-reffert-2024.tsv', 'Name')
     metallicities = read_tsv('netopil-2016.tsv', 'Cluster')
+    magnitudes = read_tsv('lynga-1987.tsv', 'Cluster')
     members_available = {catalog: catalog_ids(catalog) for catalog in {member[0] for cluster in CLUSTERS + GLOBULARS + SUPER_STAR_CLUSTERS for member in cluster['notable_members']}}
     globular_rows = read_tsv('baumgardt-globular-clusters.tsv', 'Cluster')
     globular_metallicities = read_tsv('carretta-2009.tsv', 'Cluster')
     ages = read_tsv('vandenberg-2013.tsv', 'NGC')
     reddenings = read_tsv('harris-2010.tsv', 'Cluster')
     young_rows = read_tsv('portegies-zwart-2010.tsv', 'Name')
-    objects = [record(cluster, rows, metallicities, members_available) for cluster in CLUSTERS] + [
+    objects = [record(cluster, rows, metallicities, magnitudes, members_available) for cluster in CLUSTERS] + [
         globular_record(cluster, globular_rows, globular_metallicities, ages, reddenings, members_available) for cluster in GLOBULARS] + [
         super_record(cluster, young_rows, members_available) for cluster in SUPER_STAR_CLUSTERS]
     manifest = {
@@ -810,7 +836,7 @@ def files() -> dict[str, str]:
         'counts': {kind: sum(row['type'] == kind for row in objects) for kind in ('open_cluster', 'globular_cluster', 'super_star_cluster')},
         'sources': SOURCES,
         'cutoffPolicy': 'Reviewed landmark open clusters: the Hyades, the Pleiades, the Beehive Cluster, the two halves of the Double Cluster, Messier 67, NGC 3532, the Jewel Box and Trumpler 14; further open clusters follow from the Hunt & Reffert (2024) census. Reviewed landmark globular clusters: Omega Centauri, 47 Tucanae, Messier 4, Messier 13, Messier 22, Messier 15, Terzan 5, Messier 3, 5, 10, 12, 14, 30, 54, 68, 71, 80, 92 and 107, NGC 2419, NGC 2808, NGC 3201, NGC 4833, NGC 6397, NGC 6752 and Palomar 5; further globular clusters follow from Baumgardt’s database. Super star clusters: the young massive clusters of Portegies Zwart et al. (2010) of at least 10^4 M☉ that are not open clusters of the app (h and χ Persei, Trumpler 14) or Galactic-center candidates without a dedicated record ([DBS2003] 179), and R136.',
-        'snapshot': 'J2000 Galactic frame; values reviewed 2026-11-18, super star clusters and Trumpler 14 on 2026-11-19, globular cluster magnitudes, the Jewel Box and twelve more globular clusters on 2026-12-26, the orbits and seven more globular clusters on 2026-12-27.',
+        'snapshot': 'J2000 Galactic frame; values reviewed 2026-11-18, super star clusters and Trumpler 14 on 2026-11-19, globular cluster magnitudes, the Jewel Box and twelve more globular clusters on 2026-12-26, the orbits and seven more globular clusters on 2026-12-27, open cluster magnitudes on 2026-12-28.',
     }
     dump = lambda value: json.dumps(value, indent=2, ensure_ascii=False) + '\n'
     return {

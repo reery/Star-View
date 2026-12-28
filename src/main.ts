@@ -30,7 +30,8 @@ import { targetRenderFps } from './render-scheduling'
 import { renderSelectedStarPreview } from './selected-star-preview'
 import { COMPARISON_DETAIL_TOGGLES, initializeStarComparison } from './star-comparison'
 import { radialVelocitySource, specValues, type SpecValue } from './spec-values'
-import { clusterOrbit } from './galactic-orbit'
+import type { GraphOrbits } from './graphs'
+import { clusterOrbit, isRetrograde, tripAhead } from './galactic-orbit'
 import { GALACTIC_CENTER_ID, GALACTIC_CENTER_SYSTEM_ID } from './galactic-center-layer'
 import { starInfoAvailable } from './star-info-availability'
 import { hdTrialFailed } from './hd-guard'
@@ -1363,7 +1364,7 @@ function initializeGraphs({ module, overlayObjects }: Awaited<ReturnType<typeof 
   let unfiltered: { mapItems: Items; items: Items; systems: ReadonlyMap<string, StarSystem> } | undefined
   graphs = module.initializeGraphs(events.signal, () => {
     const sun = starById('sun'), reference = starById(referenceId)
-    const options = { onFilter: setGraphFilter, sun, reference, referenceName: reference?.name ?? 'Sun', distanceUnit, colorMode: starColorMode,
+    const options = { onFilter: setGraphFilter, onShowOrbits: showGraphOrbits, sun, reference, referenceName: reference?.name ?? 'Sun', distanceUnit, colorMode: starColorMode,
       lock: () => { if (!lockedPanels.has('graphs')) togglePanelLock('graphs') } }
     if (graphsExcludeFiltered.getAttribute('aria-pressed') === 'true') {
       return { ...options, items: objectList.mapItems(baseMapFilter()), systems: starSystems }
@@ -3729,7 +3730,7 @@ function renderStarClusterProperties(star: Star, cluster: StarClusterDetails): v
   element('cluster-velocity-row').hidden = cluster.radial_velocity_kms === null
   text('cluster-velocity', measurement(cluster.radial_velocity_kms, cluster.radial_velocity_error_kms, 'km/s', 2))
   element('cluster-velocity').title = cluster.radial_velocity_source?.label ?? ''
-  renderClusterOrbit(star, cluster.orbit)
+  renderClusterOrbit(star)
   const members = cluster.notable_members.flatMap((member, index) => index ? [', ', catalogStarButton(member)] : [catalogStarButton(member)])
   element('cluster-notable-members-row').hidden = members.length === 0
   element('cluster-notable-members').replaceChildren(...members)
@@ -3739,10 +3740,12 @@ function renderStarClusterProperties(star: Star, cluster: StarClusterDetails): v
   source.href = cluster.distance_source.url
 }
 
-function renderClusterOrbit(star: Star, range: StarClusterDetails['orbit']): void {
-  element('cluster-orbit-row').hidden = !range
-  if (!range) return
-  const { periodYears, tiltDeg, retrograde } = clusterOrbit(star)
+function renderClusterOrbit(star: Star): void {
+  // Super star clusters have no measured space motion to follow.
+  element('cluster-orbit-row').hidden = star.vx_kms === null
+  if (star.vx_kms === null) return
+  const { periodYears, tiltDeg, retrograde, nearestPc, farthestPc } = clusterOrbit(star)
+  const published = star.cluster!.orbit
   const period = periodYears >= 1e9 ? `${(periodYears / 1e9).toFixed(1)} billion` : `${Number((periodYears / 1e6).toPrecision(2))} million`
   const value = element('cluster-orbit-value')
   value.textContent = `${period} years · tilted ${Math.round(tiltDeg)}°${retrograde ? ' · retrograde' : ''}`
@@ -3752,10 +3755,10 @@ function renderClusterOrbit(star: Star, range: StarClusterDetails['orbit']): voi
   element('cluster-orbit').setAttribute('aria-pressed', String(shown))
   const distance = (pc: number) => Number((pc * (distanceUnit === 'ly' ? LIGHT_YEARS_PER_PARSEC : 1)).toPrecision(3)).toLocaleString('en-US')
   const rangeValue = element('cluster-orbit-range')
-  rangeValue.textContent = `${distance(range.nearest_pc)}–${distance(range.farthest_pc)} ${distanceUnit}`
+  rangeValue.textContent = `${distance(published?.nearest_pc ?? nearestPc)}–${distance(published?.farthest_pc ?? farthestPc)} ${distanceUnit}`
   rangeValue.className = 'unresolved-measurement'
   element('cluster-orbit').setAttribute('aria-label', `${shown ? 'Hide' : 'Show'} the orbit of ${star.name}: ${value.textContent}, ${rangeValue.textContent}`)
-  rangeValue.title = `Modelled, not measured. ${range.source.label}`
+  rangeValue.title = published ? `Modelled, not measured. ${published.source.label}` : 'Modelled, not measured: followed from today’s position and motion.'
 }
 
 /** Activates a Specs row anywhere but on its labels, which explain themselves or open the Glossary. */
@@ -3765,12 +3768,35 @@ function onSpecRowClick(id: string, activate: () => void): void {
   }, { signal: events.signal })
 }
 
-/** The globular cluster whose orbit is on the map; another selection removes it. */
+/** The star cluster whose orbit is on the map; another selection removes it. */
 let orbitClusterId: string | null = null
 function showClusterOrbit(id: string | null, frame = false): void {
   orbitClusterId = id
   const star = starById(id)
-  viewer?.setGalacticOrbit(star ? clusterOrbit(star) : null, frame)
+  drawGalacticOrbits(star && frame ? clusterOrbit(star).farthestPc : undefined)
+}
+/** The orbits Graphs shows on the map, whatever the filters hide. */
+let graphOrbits: GraphOrbits | null = null
+function showGraphOrbits(orbits: GraphOrbits | null, frame = false): void {
+  const toggled = !orbits !== !graphOrbits
+  graphOrbits = orbits
+  if (toggled) syncGraphsIndicator()
+  if (frame && observerView) setObserverViewAnchor(null)
+  // The widest orbits reach far beyond; framing them would leave the galaxy tiny.
+  drawGalacticOrbits(frame ? 20000 : undefined)
+}
+/** The selected cluster's three trips, over the trips ahead of each cluster from Graphs in its colors. */
+function drawGalacticOrbits(frameRadiusPc?: number): void {
+  const star = starById(orbitClusterId)
+  const { clusters = [], highlighted = new Set<string>(), years = 0, trips = 1 } = graphOrbits ?? {}
+  viewer?.setGalacticOrbits([
+    // Highlighted orbits come last, on top of the faint ones.
+    ...clusters.filter(({ id }) => id !== star?.id).sort((a, b) => Number(highlighted.has(a.id)) - Number(highlighted.has(b.id))).map((cluster) => {
+      const path = tripAhead(cluster, years, trips)
+      return { path, color: isRetrograde(path) ? 0xfad64d : 0x4d73f2, dot: 2.5, ...highlighted.size && (highlighted.has(cluster.id) ? { width: 2, dot: 3.5 } : { strength: 0.25 }) }
+    }),
+    ...star ? [{ path: clusterOrbit(star).path }] : [],
+  ], frameRadiusPc)
 }
 onSpecRowClick('cluster-orbit-row', () => {
   if (selectedId === null) return
@@ -4043,8 +4069,16 @@ function setGraphFilter(filter: ObjectListFilter | null): void {
   graphFilter = filter
   viewer?.setObjectPredicate(mapObjectPredicate())
   viewer?.setObjectHighlight(graphHighlightActive())
-  setActiveIndicator('graph-filter-active', !!filter)
+  syncGraphsIndicator()
   updateObjectListFilter()
+}
+
+/** A closed Graphs card shows that it filters the map or draws orbits on it. */
+function syncGraphsIndicator(): void {
+  const indicator = element('graph-filter-active'), label = graphFilter || !graphOrbits ? 'Graph filter active' : 'Cluster orbits shown'
+  indicator.setAttribute('aria-label', label)
+  indicator.querySelector('.tooltip')!.textContent = label
+  setActiveIndicator('graph-filter-active', !!(graphFilter || graphOrbits))
 }
 
 /** Graphs rings the objects its selection keeps while Highlight faint objects is on. */
@@ -4465,7 +4499,7 @@ async function switchCatalog(id: string, refresh = false): Promise<void> {
     created.setLabelLimit(labelLimit)
     created.setLabelStyle(labelStyle)
     created.setMotionArrowsVisible(motionArrowsVisible)
-    if (orbitClusterId !== null) showClusterOrbit(orbitClusterId)
+    drawGalacticOrbits()
     applyMotionFrame()
     created.setMotionYears(motionYears)
     created.setFollowSelection(followSelection)

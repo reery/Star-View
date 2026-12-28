@@ -339,12 +339,18 @@
           "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
           "url": "https://doi.org/10.1051/0004-6361/202346285"
         },
-        "apparent_v": null,
-        "apparent_v_error": null,
-        "apparent_v_source": null,
-        "absolute_v": null,
-        "absolute_v_error": null,
-        "absolute_v_source": null,
+        "apparent_v": 3.1,
+        "apparent_v_error": 0.1,
+        "apparent_v_source": {
+          "label": "Lyngå (1987), Catalogue of Open Cluster Data; total light of its stars summed by B. Skiff",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/92A"
+        },
+        "absolute_v": -3.38,
+        "absolute_v_error": 0.18,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.16 mag of dust: Hunt & Reffert (2023), Gaia DR3 cluster census",
+          "url": "https://doi.org/10.1051/0004-6361/202346285"
+        },
         "notable_members": [
           {
             "catalog": "western-constellation-stars",
@@ -453,12 +459,18 @@
           "label": "Dalessandro et al. (2021), HARPS-N velocities of the cluster stars",
           "url": "https://doi.org/10.3847/1538-4357/abda43"
         },
-        "apparent_v": null,
-        "apparent_v_error": null,
-        "apparent_v_source": null,
-        "absolute_v": null,
-        "absolute_v_error": null,
-        "absolute_v_source": null,
+        "apparent_v": 5.3,
+        "apparent_v_error": 0.1,
+        "apparent_v_source": {
+          "label": "Lyngå (1987), Catalogue of Open Cluster Data; total light of its stars summed by B. Skiff",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/92A"
+        },
+        "absolute_v": -8.07,
+        "absolute_v_error": 0.21,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 1.58 mag of dust: Hunt & Reffert (2023), Gaia DR3 cluster census",
+          "url": "https://doi.org/10.1051/0004-6361/202346285"
+        },
         "notable_members": [],
         "palette": {
           "real": "#dce6ff",
@@ -541,12 +553,18 @@
           "label": "Dalessandro et al. (2021), HARPS-N velocities of the cluster stars",
           "url": "https://doi.org/10.3847/1538-4357/abda43"
         },
-        "apparent_v": null,
-        "apparent_v_error": null,
-        "apparent_v_source": null,
-        "absolute_v": null,
-        "absolute_v_error": null,
-        "absolute_v_source": null,
+        "apparent_v": 6.1,
+        "apparent_v_error": 0.1,
+        "apparent_v_source": {
+          "label": "Lyngå (1987), Catalogue of Open Cluster Data; total light of its stars summed by B. Skiff",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/92A"
+        },
+        "absolute_v": -7.28,
+        "absolute_v_error": 0.23,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 1.58 mag of dust: Hunt & Reffert (2023), Gaia DR3 cluster census",
+          "url": "https://doi.org/10.1051/0004-6361/202346285"
+        },
         "notable_members": [
           {
             "catalog": "naked-eye-stars",
@@ -724,12 +742,18 @@
           "label": "Hunt & Reffert (2023), Gaia DR3 cluster census",
           "url": "https://doi.org/10.1051/0004-6361/202346285"
         },
-        "apparent_v": null,
-        "apparent_v_error": null,
-        "apparent_v_source": null,
-        "absolute_v": null,
-        "absolute_v_error": null,
-        "absolute_v_source": null,
+        "apparent_v": 3.0,
+        "apparent_v_error": 0.1,
+        "apparent_v_source": {
+          "label": "Lyngå (1987), Catalogue of Open Cluster Data; total light of its stars summed by B. Skiff",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/92A"
+        },
+        "absolute_v": -5.49,
+        "absolute_v_error": 0.14,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 0.12 mag of dust: Hunt & Reffert (2023), Gaia DR3 cluster census",
+          "url": "https://doi.org/10.1051/0004-6361/202346285"
+        },
         "notable_members": [
           {
             "catalog": "naked-eye-stars",
@@ -815,12 +839,18 @@
           "label": "Evans et al. (2005), VLT-FLAMES velocities of the cluster stars",
           "url": "https://doi.org/10.1051/0004-6361:20042446"
         },
-        "apparent_v": null,
-        "apparent_v_error": null,
-        "apparent_v_source": null,
-        "absolute_v": null,
-        "absolute_v_error": null,
-        "absolute_v_source": null,
+        "apparent_v": 4.2,
+        "apparent_v_error": 0.1,
+        "apparent_v_source": {
+          "label": "Lyngå (1987), Catalogue of Open Cluster Data; total light of its stars summed by B. Skiff",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/92A"
+        },
+        "absolute_v": -8.37,
+        "absolute_v_error": 0.22,
+        "absolute_v_source": {
+          "label": "Apparent magnitude at the adopted distance, less 1.09 mag of dust: Hunt & Reffert (2023), Gaia DR3 cluster census",
+          "url": "https://doi.org/10.1051/0004-6361/202346285"
+        },
         "notable_members": [
           {
             "catalog": "naked-eye-stars",
