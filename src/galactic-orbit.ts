@@ -109,25 +109,27 @@ function clusterStart(star: Mover): [Vector, Vector] {
 interface OrbitTrack { phase: Phase; years: number[]; turned: number[]; path: number[] }
 const orbitTracks = new WeakMap<Mover, OrbitTrack>()
 
-/**
- * The next `trips` of a star or cluster around the center, `years` from now: x, y, z in parsecs from the center along the galactic axes,
- * starting where it is then. The Sun's own orbit follows from a mover at rest at the origin.
- */
-export function tripAhead(star: Mover, years = 0, trips = 1): Float32Array {
+function orbitTrack(star: Mover): OrbitTrack {
   let track = orbitTracks.get(star)
   if (!track) {
     const start = clusterStart(star)
     orbitTracks.set(star, track = { phase: startPhase(...start), years: [0], turned: [0], path: [...start[0]] })
   }
-  const { years: times, turned, path } = track
-  const follow = () => {
-    const { phase } = track, step = stepTime(phase, Math.hypot(phase[0], phase[1], phase[2])), next = advance(phase, step)
-    times.push(times.at(-1)! + step * YEARS_PER_UNIT)
-    turned.push(turned.at(-1)! + Math.abs(turn(phase, next)))
-    path.push(next[0] * 1000, next[1] * 1000, next[2] * 1000)
-    track.phase = next
-  }
-  while (times.at(-1)! <= years) follow()
+  return track
+}
+
+function follow(track: OrbitTrack): void {
+  const { phase, years, turned, path } = track, step = stepTime(phase, Math.hypot(phase[0], phase[1], phase[2])), next = advance(phase, step)
+  years.push(years.at(-1)! + step * YEARS_PER_UNIT)
+  turned.push(turned.at(-1)! + Math.abs(turn(phase, next)))
+  path.push(next[0] * 1000, next[1] * 1000, next[2] * 1000)
+  track.phase = next
+}
+
+/** Where a track is `years` from now: the points around that time and the share of the way from one to the other. */
+function locate(track: OrbitTrack, years: number) {
+  const { years: times } = track
+  while (times.at(-1)! <= years) follow(track)
   // The last point no later than the asked time.
   let first = 0, after = times.length - 1
   while (after - first > 1) {
@@ -136,14 +138,39 @@ export function tripAhead(star: Mover, years = 0, trips = 1): Float32Array {
     else after = middle
   }
   const share = (years - times[first]!) / (times[after]! - times[first]!)
-  const between = (from: number, to: number) => from + (to - from) * share
+  return { first, after, share, between: (from: number, to: number) => from + (to - from) * share }
+}
+
+/**
+ * The next `trips` of a star or cluster around the center, `years` from now: x, y, z in parsecs from the center along the galactic axes,
+ * starting where it is then. The Sun's own orbit follows from a mover at rest at the origin.
+ */
+export function tripAhead(star: Mover, years = 0, trips = 1): Float32Array {
+  const track = orbitTrack(star), { turned, path } = track, { first, after, between } = locate(track, years)
   const end = between(turned[first]!, turned[after]!) + trips * 2 * Math.PI
-  while (turned.at(-1)! < end) follow()
+  while (turned.at(-1)! < end) follow(track)
   let last = after
   while (turned[last]! < end) last++
   const trip = new Float32Array(3 * (last - first + 1))
   for (let axis = 0; axis < 3; axis++) trip[axis] = between(path[3 * first + axis]!, path[3 * after + axis]!)
   for (let index = 3 * after; index < 3 * (last + 1); index++) trip[index - 3 * first] = path[index]!
+  return trip
+}
+
+/** The way since today, at most the last `trips`, like `tripAhead` but running back in time from where it is `years` from now. Empty today. */
+export function tripBehind(star: Mover, years = 0, trips = 1): Float32Array {
+  const track = orbitTrack(star), { turned, path } = track, { first, after, share, between } = locate(track, years)
+  const end = between(turned[first]!, turned[after]!) - trips * 2 * Math.PI
+  // On a point exactly, the way back begins with the one before.
+  const start = share ? first : first - 1
+  if (start < 0) return new Float32Array()
+  let last = start
+  while (last > 0 && turned[last]! > end) last--
+  const trip = new Float32Array(3 * (start - last + 2))
+  for (let axis = 0; axis < 3; axis++) {
+    trip[axis] = between(path[3 * first + axis]!, path[3 * after + axis]!)
+    for (let point = start; point >= last; point--) trip[3 * (start - point + 1) + axis] = path[3 * point + axis]!
+  }
   return trip
 }
 

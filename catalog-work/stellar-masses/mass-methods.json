@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-26",
+  "reviewedOn": "2026-12-29",
   "policy": "A mass read from stellar-evolution tracks, isochrones or brown-dwarf cooling models is a model value: it ships as stellar_observations.mass_model and leaves mass_solar empty. Masses from orbits, eclipses, lensing, asteroseismic or granulation scaling, surface gravity with radius, and empirical mass-luminosity relations stay in mass_solar. White-dwarf masses stay there too: they follow from a measured radius or gravity and the mass-radius relation, not from an evolutionary track.",
   "measuredStatuses": [
     "dynamical",
@@ -481,6 +481,18 @@
       "source_url": "https://arxiv.org/abs/1904.04687",
       "scope": "From the mass-luminosity relation of helium-burning stars that the paper uses (Gräfener et al. 2011), at the star's Gaia DR4 distance.",
       "matches": []
+    },
+    "el-badry-2026-openorbit": {
+      "reference": "El-Badry et al. 2026 (OpenOrbit)",
+      "source_url": "https://arxiv.org/abs/2612.30798",
+      "scope": "Read from stellar-evolution models that match the star's colour and brightness.",
+      "matches": []
+    },
+    "el-badry-2026-long-period": {
+      "reference": "El-Badry et al. 2026 (long-period black holes)",
+      "source_url": "https://arxiv.org/abs/2612.41239",
+      "scope": "Read from stellar-evolution models that match the star's colour and brightness.",
+      "matches": []
     }
   },
   "reviewed": {
@@ -555,6 +567,60 @@
     },
     "gaia-bh26-b": {
       "source": "mazeh-2026"
+    },
+    "gaia-bh28-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh29-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh30-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh32-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh33-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh35-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh36-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh37-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh38-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh39-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh40-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh41-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh42-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh43-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh45-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh47-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh49-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh51-b": {
+      "source": "el-badry-2026-long-period"
     },
     "v404-cygni-c": {
       "source": "burdge-2024"

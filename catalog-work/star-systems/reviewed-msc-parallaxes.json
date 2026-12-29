@@ -481,6 +481,34 @@
         "reviewedOn": "2026-12-26",
         "evidence": "QZ Carinae, brightest star of Collinder 228 in the Carina Nebula. Its own parallaxes are unusable: Gaia DR3 0.736 +/- 0.109 mas and Gaia DR4 0.747 +/- 0.054 mas (RUWE 5.3). MSC rounds a literature value to 0.33 mas (3030 pc). Broz et al. 2022 find 2800 +/- 100 pc from their nominal model and 2450 pc from the alternative one."
       }
+    },
+    "06410+0954": {
+      "A": {
+        "mscParallax": 1.2,
+        "source": {
+          "literature": {
+            "parallaxMas": 1.422475,
+            "errorMas": 0.0101,
+            "reference": "NGC 2264 distance 703 +/- 5 pc, Gaia EDR3 (Villafranca O-016; Maíz Apellániz et al. 2022, 2022A&A...657A.131M)"
+          }
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-29",
+        "evidence": "15 Monocerotis, brightest star of NGC 2264, which lights the gas around the Cone Nebula. MSC's 1.2 mas is dynamical, from an Aa-Ab orbit that MSC itself notes contradicts the spectroscopic one; it placed the star 130 pc behind its cluster. MSC also cites 719 pc for NGC 2264 (Maiz Apellaniz 2019). Hipparcos 2007 gives 3.55 +/- 0.50 mas. The naked-eye row adopts the same distance (landmark-stars/distance-overrides.csv)."
+      },
+      "B": {
+        "mscParallax": 1.4,
+        "source": {
+          "literature": {
+            "parallaxMas": 1.422475,
+            "errorMas": 0.0101,
+            "reference": "NGC 2264 distance 703 +/- 5 pc, Gaia EDR3 (Villafranca O-016; Maíz Apellániz et al. 2022, 2022A&A...657A.131M)"
+          }
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-29",
+        "evidence": "15 Monocerotis B, 2.9\" from A. Its Gaia DR3 parallax, 1.402 +/- 0.098 mas (RUWE 1.27), agrees with the cluster distance; taking the cluster's more precise value keeps the system together."
+      }
     }
   }
 }

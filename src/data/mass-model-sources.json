@@ -298,5 +298,15 @@
     "reference": "Hamann et al. 2019, A&A 625, A57",
     "source_url": "https://arxiv.org/abs/1904.04687",
     "scope": "From the mass-luminosity relation of helium-burning stars that the paper uses (Gräfener et al. 2011), at the star's Gaia DR4 distance."
+  },
+  "el-badry-2026-openorbit": {
+    "reference": "El-Badry et al. 2026 (OpenOrbit)",
+    "source_url": "https://arxiv.org/abs/2612.30798",
+    "scope": "Read from stellar-evolution models that match the star's colour and brightness."
+  },
+  "el-badry-2026-long-period": {
+    "reference": "El-Badry et al. 2026 (long-period black holes)",
+    "source_url": "https://arxiv.org/abs/2612.41239",
+    "scope": "Read from stellar-evolution models that match the star's colour and brightness."
   }
 }

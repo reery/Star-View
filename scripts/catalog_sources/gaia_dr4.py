@@ -285,6 +285,9 @@ def adopt_bulk(row, provenance=None):
     if item["parallax_mas"]:
         geometric = GEOMETRIC in row["notes"]
         scale = 1000 / float(item["parallax_mas"]) / distance if geometric else float(row["parallax_mas"]) / float(item["parallax_mas"])
+        if ((provenance or {}).get("adoptedDistance") or {}).get("note"):
+            # A reviewed distance, such as that of the star's cluster, does not rest on the row's parallax (9 Sgr).
+            scale = 1
         if abs(scale - 1) > 0.0501 and (row["luminosity_solar"] or row["radius_solar"]):
             raise ValueError(f"Gaia DR4 distance change needs a physical-value review: {row['id']}")
         previous["distance_pc"] = distance

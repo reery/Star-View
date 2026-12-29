@@ -6003,7 +6003,7 @@
         "distance_source": "Gaia EDR3 distance of the Villafranca O-018 group (NGC 6530 and NGC 6523), 1234 ± 16 pc; Maíz Apellániz et al. 2022, A&A 657, A131",
         "position_source": "SIMBAD M 8",
         "angular_size_arcmin": [90, 90],
-        "illuminating_stars": "9 Sagittarii (O3.5 V + O5 V binary), Herschel 36 and the O stars of NGC 6530. Others in its cluster: HD 165052, HD 164816 and HD 165246",
+        "illuminating_stars": "9 Sagittarii (O3 V + O5 V binary), Herschel 36 and the O stars of NGC 6530. Others in its cluster: HD 165052, HD 164816 and HD 165246",
         "illuminating_star_links": [
           {
             "catalog": "naked-eye-stars",
@@ -10723,6 +10723,69 @@
         "source_label": "Chu et al. (2003), Hot gas in the circumstellar bubble S 308",
         "source_url": "https://arxiv.org/abs/astro-ph/0309192",
         "model_note": "Sky extent of 44 × 40 arcmin from Toalá et al. (2012), about 19 × 18 pc at 1.52 kpc. Up close, the gas is simulated: thin, crumpled sheets of oxygen and hydrogen on a bubble around EZ Canis Majoris, with the blowout in the northwest that looks like a dolphin's snout. Its outline and its broad light as seen from the Sun follow a photograph through hydrogen and oxygen filters by Jim DeLillo (Wikimedia Commons, CC BY-SA 4.0). Depth and all threads and clumps are illustrative."
+      }
+    },
+    {
+      "type": "supernova_remnant",
+      "id": "cta-1",
+      "name": "CTA 1",
+      "spectral_type": null,
+      "constellation": "Cepheus",
+      "x_pc": -529.599757,
+      "y_pc": 933.049115,
+      "z_pc": 192.466739,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The broken shell of a star that exploded 5,000 to 15,000 years ago, more than three times as wide as the full Moon in the sky. Its pulsar, PSR J0007+7303, was the first that seemed to flash only in gamma rays.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["SNR G119.5+10.2"],
+        "ra_deg": 1.666667,
+        "dec_deg": 72.75,
+        "distance_pc": 1090,
+        "distance_error_pc": 200,
+        "distance_source": "Velocity of the hydrogen shell around it with the Galactic rotation curve of Reid et al. 2019, 1.09 ± 0.2 kpc; Do et al. 2024, ApJ 977, 271. It replaces 1.4 ± 0.3 kpc (Pineault et al. 1993). Its pulsar PSR J0007+7303 takes the same distance",
+        "position_source": "Green (2025), A catalogue of Galactic supernova remnants: G119.5+10.2",
+        "angular_size_arcmin": [108, 108],
+        "illuminating_stars": "The supernova’s blast wave",
+        "shape": {
+          "kind": "shell",
+          "semi_axes_pc": [17.123088, 17.123088, 17.123088],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#e8a4ac", "#c45468", "#8cbcb6"],
+          "exaggerated": ["#ff8a6a", "#ff3355", "#00fff0"]
+        },
+        "surface_brightness_mag_arcsec2": 28.3,
+        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 2.9 R above the diffuse background at 6 arcmin resolution",
+        "surface_brightness_estimated": false,
+        "puff_count": 130,
+        "seed": 4729,
+        "source_label": "Fesen et al. (2024)",
+        "source_url": "https://arxiv.org/abs/2403.00317",
+        "model_note": "A shell 108 arcminutes across, the size of its radio shell (Pineault et al. 1993; about 34 pc at 1.09 kpc), centered on the Green (2025) position. Up close, the gas is simulated: crumpled sheets of shocked gas that look like threads where they are seen edge on, blue-green for oxygen and red for hydrogen. Where they are bright as seen from the Sun follows a photograph through an oxygen filter by Sean Jackson (data provided by Hunting Horn, CC BY 4.0), so the shell stays open in the north and northwest, where the blast wave broke out into thinner gas. Its warm dust follows WISE 12 μm maps, which also show dust before and behind the remnant. Depth, all threads and which of them shine in which color are illustrative.",
+        "remnant": {
+          "age_yr": [5000, 15000],
+          "age_source": "From its radio waves and X-rays; Gagnon et al. 2026, arXiv:2605.21278, after Pineault et al. 1993 and Slane et al. 1997 and 2004. The pulsar’s spin-down gives 13,900 years",
+          "neutron_star": {
+            "id": "psr-j0007p7303",
+            "name": "PSR J0007+7303"
+          },
+          "hot_gas_kev": null,
+          "hot_gas_source": null,
+          "drawn_as": "Simulated filaments in the blue-green of oxygen and the red of hydrogen"
+        }
       }
     }
   ]

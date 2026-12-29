@@ -20042,20 +20042,6 @@
       ]
     },
     {
-      "id": "spectroscopic-hip-106886",
-      "name": "HD 206267",
-      "components": [
-        {
-          "starId": "hip-106886",
-          "label": "A"
-        },
-        {
-          "starId": "hip-106886-component-b",
-          "label": "B"
-        }
-      ]
-    },
-    {
       "id": "spectroscopic-hip-108317",
       "name": "VV Cep",
       "components": [
@@ -20065,6 +20051,20 @@
         },
         {
           "starId": "hip-108317-component-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "spectroscopic-hip-106886",
+      "name": "HD 206267",
+      "components": [
+        {
+          "starId": "hip-106886",
+          "label": "A"
+        },
+        {
+          "starId": "hip-106886-component-b",
           "label": "B"
         }
       ]
@@ -23509,6 +23509,20 @@
         },
         {
           "starId": "orb6-18024+2050-a-b-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "orb6-18039-2422-a-b",
+      "name": "9 Sgr",
+      "components": [
+        {
+          "starId": "hip-88469",
+          "label": "A"
+        },
+        {
+          "starId": "orb6-18039-2422-a-b-b",
           "label": "B"
         }
       ]

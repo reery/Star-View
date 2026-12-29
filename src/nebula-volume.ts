@@ -108,6 +108,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   'thors-helmet': [8.5, -1, 0],
   'ic-443': [31, -2, 2],
   'simeis-147': [100, 4, 4],
+  'cta-1': [72, 9, 3],
   'ic-4604': [52, 4, 2],
   'ic-4606': [68, 20, 22],
   'ring-nebula': [0.95, 0, 0],

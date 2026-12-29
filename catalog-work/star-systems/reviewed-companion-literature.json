@@ -4641,6 +4641,271 @@
         }
       },
       "note": "Temperature, radius and share of the visible light from Brož et al. 2022, whose model puts the system at 2,800 ± 100 pc; it is drawn at 2,350 pc with the Carina Nebula. Their second model puts the system at 2,450 pc."
+    },
+    "hip-88469": {
+      "expectedName": "9 Sgr A",
+      "systemId": "orb6-18039-2422-a-b",
+      "component": "A",
+      "fields": {
+        "temperature_k": {
+          "value": 46000,
+          "uncertainty": 1000,
+          "status": "spectroscopic",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra"
+        },
+        "luminosity_solar": {
+          "value": 425000.0,
+          "uncertainty": 78000.0,
+          "status": "derived",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra",
+          "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+          "sourceValue": "log L = 5.68 +/- 0.08"
+        },
+        "radius_solar": {
+          "value": 10.2,
+          "uncertainty": 0.9,
+          "status": "derived",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra",
+          "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+          "sourceValue": "10.8 +/- 1.0 R_sun"
+        },
+        "apparent_mag": {
+          "value": 6.49,
+          "uncertainty": null,
+          "status": "decomposed-photometry",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra",
+          "caveat": "Combined V 5.97 split by the PIONIER H-band flux ratio of 0.62, which the paper also uses in the K band; stars this hot have nearly the same color"
+        },
+        "absolute_mag": {
+          "value": -3.966576,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra",
+          "method": "Component V 6.49 at the adopted 1,234 pc; no extinction correction"
+        },
+        "mass_solar": {
+          "value": 53,
+          "uncertainty": null,
+          "status": "dynamical",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Section 3.3 and abstract, orbit with K1 = 36 and K2 = 49 km/s and i = 86.5 deg",
+          "scope": "Independent of the distance; the paper gives no error for the component masses"
+        },
+        "age_gyr": {
+          "value": 0.001,
+          "uncertainty": null,
+          "status": "model-derived",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Section 5, both stars about 1 Myr old on BEC evolutionary tracks"
+        }
+      },
+      "note": "The two stars circle each other every 8.9 years. Luminosity and radius are scaled from 1,310 pc, the distance from their orbit, to the 1,234 pc of the Lagoon Nebula's cluster."
+    },
+    "orb6-18039-2422-a-b-b": {
+      "expectedName": "9 Sgr B",
+      "systemId": "orb6-18039-2422-a-b",
+      "component": "B",
+      "fields": {
+        "temperature_k": {
+          "value": 42000,
+          "uncertainty": 1000,
+          "status": "spectroscopic",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra"
+        },
+        "luminosity_solar": {
+          "value": 199000.0,
+          "uncertainty": 37000.0,
+          "status": "derived",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra",
+          "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+          "sourceValue": "log L = 5.35 +/- 0.08"
+        },
+        "radius_solar": {
+          "value": 8.4,
+          "uncertainty": 1.1,
+          "status": "derived",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra",
+          "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+          "sourceValue": "8.9 +/- 1.2 R_sun"
+        },
+        "apparent_mag": {
+          "value": 7.01,
+          "uncertainty": null,
+          "status": "decomposed-photometry",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra",
+          "caveat": "Combined V 5.97 split by the PIONIER H-band flux ratio of 0.62, which the paper also uses in the K band; stars this hot have nearly the same color"
+        },
+        "absolute_mag": {
+          "value": -3.446576,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Table 4, FASTWIND fit of the disentangled spectra",
+          "method": "Component V 7.01 at the adopted 1,234 pc; no extinction correction"
+        },
+        "mass_solar": {
+          "value": 39,
+          "uncertainty": null,
+          "status": "dynamical",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Section 3.3 and abstract, orbit with K1 = 36 and K2 = 49 km/s and i = 86.5 deg",
+          "scope": "Independent of the distance; the paper gives no error for the component masses"
+        },
+        "age_gyr": {
+          "value": 0.001,
+          "uncertainty": null,
+          "status": "model-derived",
+          "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+          "sourceUrl": "https://arxiv.org/abs/2105.09968",
+          "section": "Section 5, both stars about 1 Myr old on BEC evolutionary tracks"
+        }
+      },
+      "note": "The two stars circle each other every 8.9 years. Luminosity and radius are scaled from 1,310 pc, the distance from their orbit, to the 1,234 pc of the Lagoon Nebula's cluster."
+    },
+    "hip-106886": {
+      "expectedName": "HD 206267 A",
+      "systemId": "spectroscopic-hip-106886",
+      "component": "A",
+      "fields": {
+        "temperature_k": {
+          "value": 41000,
+          "uncertainty": 1500,
+          "status": "spectroscopic",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11"
+        },
+        "luminosity_solar": {
+          "value": 257000.0,
+          "uncertainty": 95000.0,
+          "status": "derived",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+          "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+          "sourceValue": "log L = 5.54 +/- 0.16"
+        },
+        "radius_solar": {
+          "value": 10.1,
+          "uncertainty": 2.0,
+          "status": "derived",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+          "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+          "sourceValue": "11.7 +/- 2.3 R_sun"
+        },
+        "apparent_mag": {
+          "value": 6.14,
+          "uncertainty": null,
+          "status": "decomposed-photometry",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+          "caveat": "Combined V 5.62 less the 25% of the third star HD 206267 Ab, split by the published brightness ratio of 4.75 +/- 1.79"
+        },
+        "absolute_mag": {
+          "value": -3.645641,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+          "method": "Component V 6.14 at the adopted 906 pc; no extinction correction"
+        }
+      },
+      "note": "Luminosity and radius are scaled from the paper's 1,052 pc to the 906 pc of the cluster IC 1396. A third O star, HD 206267 Ab, gives about a quarter of the system's light."
+    },
+    "hip-106886-component-b": {
+      "expectedName": "HD 206267 B",
+      "systemId": "spectroscopic-hip-106886",
+      "component": "B",
+      "fields": {
+        "temperature_k": {
+          "value": 35500,
+          "uncertainty": 1500,
+          "status": "spectroscopic",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11"
+        },
+        "luminosity_solar": {
+          "value": 37200.0,
+          "uncertainty": 18000.0,
+          "status": "derived",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+          "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+          "sourceValue": "log L = 4.7 +/- 0.21"
+        },
+        "radius_solar": {
+          "value": 5.1,
+          "uncertainty": 1.3,
+          "status": "derived",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+          "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+          "sourceValue": "5.9 +/- 1.5 R_sun"
+        },
+        "apparent_mag": {
+          "value": 7.83,
+          "uncertainty": null,
+          "status": "decomposed-photometry",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+          "caveat": "Combined V 5.62 less the 25% of the third star HD 206267 Ab, split by the published brightness ratio of 4.75 +/- 1.79"
+        },
+        "absolute_mag": {
+          "value": -1.955641,
+          "uncertainty": null,
+          "status": "derived",
+          "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+          "sourceUrl": "https://arxiv.org/abs/1803.00243",
+          "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+          "method": "Component V 7.83 at the adopted 906 pc; no extinction correction"
+        }
+      },
+      "note": "Luminosity and radius are scaled from the paper's 1,052 pc to the 906 pc of the cluster IC 1396. A third O star, HD 206267 Ab, gives about a quarter of the system's light."
+    },
+    "msc-06410+0954-ab": {
+      "expectedName": "15 Mon Ab",
+      "systemId": "msc-06410+0954",
+      "component": "Ab",
+      "fields": {
+        "spectral_type": {
+          "value": "B1:Vn",
+          "status": "measured",
+          "reference": "Maíz Apellániz & Barbá 2020, 2020A&A...636A..28M",
+          "sourceUrl": "https://arxiv.org/abs/2002.12149",
+          "section": "Table 2, HST/STIS spectrum that separates Ab from Aa"
+        }
+      },
+      "note": "Spectral type from a Hubble spectrum that separates the star from Aa."
     }
   },
   "sourceReviews": {

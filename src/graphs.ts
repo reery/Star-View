@@ -4,7 +4,7 @@ import { LIGHT_YEARS_PER_PARSEC, SOLAR_PECULIAR_VELOCITY_KMS, galacticVelocityTo
 import { COMPACT_OBJECT_TYPES, MOLECULAR_CLOUD_OBJECT_TYPES, NEBULA_OBJECT_TYPES, STAR_CLUSTER_OBJECT_TYPES, STELLAR_OBJECT_TYPES, type Star } from './catalog-model'
 import { choiceButtons } from './choice-buttons'
 import { significant } from './format'
-import { isRetrograde, tripAhead } from './galactic-orbit'
+import { isRetrograde, tripAhead, tripBehind } from './galactic-orbit'
 import { player, slider } from './glossary-widget'
 import { MAGNITUDE_VISIBILITY_GUIDES } from './magnitude-properties'
 import { clamp } from './math'
@@ -1253,7 +1253,7 @@ const diskArms = ARMS.map((arm) => ({
 }))
 
 /**
- * The trips ahead of every globular or open cluster around a simplified Milky Way, turned by dragging. The parts behind the disk show dimmed through it,
+ * The trips ahead of every globular or open cluster around a simplified Milky Way, and fainter the way since today, turned by dragging. The parts behind the disk show dimmed through it,
  * and each orbit is a toggle like a bar. Without an `orbitKind` it holds both types, for restoring a saved selection.
  */
 function clusterOrbitMap(context: GraphContext): Node[] {
@@ -1281,18 +1281,22 @@ function clusterOrbitMap(context: GraphContext): Node[] {
   const lines = orbits.map(({ star, retrograde }) => {
     const active = kept.has(star), state = !active ? ' is-full' : !chosen.length ? '' : chosen.some(({ key }) => key === star.id) ? ' is-chosen' : ' is-muted'
     const stroke = velocityColor(retrograde ? 1 : -1)
-    const far = svgNode('path', { class: `graph-orbit is-far${state}`, stroke }), near = svgNode('path', { class: `graph-orbit${state}`, stroke })
+    // The way since today and the way ahead, each split by the disk.
+    const split = (time: string) => ({
+      far: svgNode('path', { class: `graph-orbit is-far${time}${state}`, stroke }), near: svgNode('path', { class: `graph-orbit${time}${state}`, stroke }),
+    })
+    const past = split(' is-past'), ahead = split('')
     const target = svgNode('path', { class: 'graph-orbit-target' }), dot = svgNode('path', { class: `graph-orbit-dot${state}`, stroke })
     const group = svgNode('g')
-    group.append(near, dot)
+    group.append(past.near, ahead.near, dot)
     if (active) {
       group.append(target)
       for (const [name, value] of [['data-select', star.id], ['role', 'button'], ['tabindex', '0'], ['aria-pressed', 'false'], ['aria-label', star.name]] as const) group.setAttribute(name, value)
       selections.set(group, { key: star.id, label: star.name, test: ({ id }) => id === star.id })
     }
-    return { star, far, near, target, dot, group, at: [0, 0] as readonly [number, number] }
+    return { star, past, ahead, target, dot, group, at: [0, 0] as readonly [number, number] }
   })
-  chart.append(...lines.map(({ far }) => far), disk, ...arms.map(({ line }) => line), bulge, ...lines.map(({ group }) => group))
+  chart.append(...lines.flatMap(({ past, ahead }) => [past.far, ahead.far]), disk, ...arms.map(({ line }) => line), bulge, ...lines.map(({ group }) => group))
   const sunMark = Object.assign(document.createElement('span'), { className: 'graph-plot-marker is-muted', title: 'Sun' })
   sunMark.append(svg(Sun, 12))
   const nameLabel = (star: Star | null) => ({ star, label: Object.assign(document.createElement('span'), { className: 'graph-globe-label', textContent: star?.name ?? '' }) })
@@ -1320,23 +1324,24 @@ function clusterOrbitMap(context: GraphContext): Node[] {
       for (const { points, line } of arms) line.setAttribute('d', outline(points))
       const point = new Vector3()
       for (const line of lines) {
-        const trip = tripAhead(line.star, clock.years, clock.trips)
-        let whole = '', near = '', far = '', side: boolean | undefined
-        for (let index = 0; index < trip.length; index += 3) {
-          // Galactic +y is the scene's −z and galactic north its y.
-          const at = place(point.set(trip[index]!, trip[index + 2]!, -trip[index + 1]!)), text = `${at[0].toFixed(1)} ${at[1].toFixed(1)}`
-          if (!index) line.at = at
-          const front = trip[index + 2]! >= 0 === above
-          whole += `${index ? 'L' : 'M'}${text}`
-          // Crossing the disk ends the run on one side where the other begins.
-          const step = side === undefined ? 'M' : 'L'
-          if (side === true || front) near += `${front && side === false ? 'M' : step}${text}`
-          if (side === false || !front) far += `${!front && side === true ? 'M' : step}${text}`
-          side = front
+        for (const [paths, trip] of [[line.past, tripBehind(line.star, clock.years, clock.trips)], [line.ahead, tripAhead(line.star, clock.years, clock.trips)]] as const) {
+          let whole = '', near = '', far = '', side: boolean | undefined
+          for (let index = 0; index < trip.length; index += 3) {
+            // Galactic +y is the scene's −z and galactic north its y.
+            const at = place(point.set(trip[index]!, trip[index + 2]!, -trip[index + 1]!)), text = `${at[0].toFixed(1)} ${at[1].toFixed(1)}`
+            if (!index) line.at = at
+            const front = trip[index + 2]! >= 0 === above
+            whole += `${index ? 'L' : 'M'}${text}`
+            // Crossing the disk ends the run on one side where the other begins.
+            const step = side === undefined ? 'M' : 'L'
+            if (side === true || front) near += `${front && side === false ? 'M' : step}${text}`
+            if (side === false || !front) far += `${!front && side === true ? 'M' : step}${text}`
+            side = front
+          }
+          paths.far.setAttribute('d', far)
+          paths.near.setAttribute('d', near)
+          if (paths === line.ahead) line.target.setAttribute('d', whole)
         }
-        line.far.setAttribute('d', far)
-        line.near.setAttribute('d', near)
-        line.target.setAttribute('d', whole)
         line.dot.setAttribute('d', `M${line.at.join(' ')}h0`)
       }
       const sun = tripAhead(sunMover, clock.years, 0), [sunX, sunY] = place(point.set(sun[0]!, sun[2]!, -sun[1]!))
@@ -1348,7 +1353,7 @@ function clusterOrbitMap(context: GraphContext): Node[] {
   const highlight = (event: Event) => {
     const group = event.type === 'pointerleave' || event.type === 'focusout' ? null : (event.target as Element).closest('[data-select]')
     const line = lines.find((candidate) => candidate.group === group)
-    for (const { star, far, near } of lines) for (const path of [far, near]) path.classList.toggle('is-active', star === line?.star)
+    for (const { star, past, ahead } of lines) for (const path of [past.far, past.near, ahead.far, ahead.near]) path.classList.toggle('is-active', star === line?.star)
     hovered.star = line && !named.some(({ star }) => star === line.star) ? line.star : null
     hovered.label.textContent = hovered.star?.name ?? ''
     placeLabel(hovered)
@@ -1417,7 +1422,7 @@ function clusterOrbitMap(context: GraphContext): Node[] {
   key.prepend(sceneButton)
   const beyond = shown.filter(({ farthest }) => farthest > extent).length
   return [plot, timeline, key, hint([
-    'Modelled: each line shows the way ahead of its cluster, the dot', 'The arms stay as they are today', `Disk: about ${significant(2 * DISK_RADIUS_PC * unitScale(distanceUnit), 2)} ${distanceUnit} wide`,
+    'Modelled: each line shows the way ahead of its cluster, the dot, and fainter the way since today', 'The arms stay as they are today', `Disk: about ${significant(2 * DISK_RADIUS_PC * unitScale(distanceUnit), 2)} ${distanceUnit} wide`,
     ...beyond ? [`${beyond} ${beyond === 1 ? 'orbit reaches' : 'orbits reach'} beyond the view`] : [],
   ].join(' · '))]
 }

@@ -194,6 +194,19 @@
       "BP-RP": 3.43921
     },
     {
+      "dr3SourceId": "1335844921954753024",
+      "dr4SourceId": "1335844921954753024",
+      "starIds": [
+        "gaia-bh51-b"
+      ],
+      "method": "colour",
+      "johnsonV": 15.4015,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 15.141317,
+      "BP-RP": 1.0557255
+    },
+    {
       "dr3SourceId": "1369305397250137728",
       "dr4SourceId": "1369305397250137728",
       "starIds": [
@@ -272,6 +285,19 @@
       "BP-RP": 0.45302057
     },
     {
+      "dr3SourceId": "1823058487259243392",
+      "dr4SourceId": "1823058487259243392",
+      "starIds": [
+        "gaia-bh36-b"
+      ],
+      "method": "colour",
+      "johnsonV": 15.737,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 15.515182,
+      "BP-RP": 0.972977
+    },
+    {
       "dr3SourceId": "1825387390297688832",
       "dr4SourceId": "1825387390297688832",
       "starIds": [
@@ -311,6 +337,19 @@
       "BP-RP": 3.023512
     },
     {
+      "dr3SourceId": "1960994248163670912",
+      "dr4SourceId": "1960994248163670912",
+      "starIds": [
+        "gaia-bh32-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.2437,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 15.885228,
+      "BP-RP": 1.260027
+    },
+    {
       "dr3SourceId": "1967933059893033472",
       "dr4SourceId": "1967933059893033472",
       "starIds": [
@@ -322,6 +361,32 @@
       "calibrationScatter": 0.026,
       "G": 16.764965,
       "BP-RP": 1.3112202
+    },
+    {
+      "dr3SourceId": "2008025716301531392",
+      "dr4SourceId": "2008025716301531392",
+      "starIds": [
+        "gaia-bh37-b"
+      ],
+      "method": "colour",
+      "johnsonV": 12.441,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 12.324023,
+      "BP-RP": 0.605392
+    },
+    {
+      "dr3SourceId": "2039913962995878784",
+      "dr4SourceId": "2039913962995878784",
+      "starIds": [
+        "gaia-bh35-b"
+      ],
+      "method": "colour",
+      "johnsonV": 17.2548,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 16.991978,
+      "BP-RP": 1.067814
     },
     {
       "dr3SourceId": "2045232781772137984",
@@ -428,6 +493,19 @@
       "BP-RP": 0.5792918
     },
     {
+      "dr3SourceId": "2232326539342829056",
+      "dr4SourceId": "2232326539342829056",
+      "starIds": [
+        "gaia-bh29-b"
+      ],
+      "method": "colour",
+      "johnsonV": 11.61,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 11.574593,
+      "BP-RP": 0.293568
+    },
+    {
       "dr3SourceId": "2261448410473727616",
       "dr4SourceId": "2261448410473727616",
       "starIds": [
@@ -452,6 +530,19 @@
       "calibrationScatter": 0.02,
       "G": 16.544905,
       "BP-RP": 0.73576736
+    },
+    {
+      "dr3SourceId": "2283891946759932032",
+      "dr4SourceId": "2283891946759932032",
+      "starIds": [
+        "gaia-bh43-b"
+      ],
+      "method": "colour",
+      "johnsonV": 18.7635,
+      "photometricError": null,
+      "calibrationScatter": 0.029,
+      "G": 17.938347,
+      "BP-RP": 2.094128
     },
     {
       "dr3SourceId": "2420649585275393920",
@@ -647,6 +738,32 @@
       "calibrationScatter": 0.02,
       "G": 14.342033,
       "BP-RP": 0.73067284
+    },
+    {
+      "dr3SourceId": "3010351889256486656",
+      "dr4SourceId": "3010351889256486656",
+      "starIds": [
+        "gaia-bh46-b"
+      ],
+      "method": "colour",
+      "johnsonV": 20.2742,
+      "photometricError": null,
+      "calibrationScatter": 0.022,
+      "G": 20.259233,
+      "BP-RP": 0.193625
+    },
+    {
+      "dr3SourceId": "3018133201765350528",
+      "dr4SourceId": "3018133201765350528",
+      "starIds": [
+        "gaia-bh44-b"
+      ],
+      "method": "colour",
+      "johnsonV": 20.4449,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 20.298294,
+      "BP-RP": 0.68582
     },
     {
       "dr3SourceId": "3144837112115126400",
@@ -909,6 +1026,19 @@
       "BP-RP": 1.1218452
     },
     {
+      "dr3SourceId": "4254464831022874240",
+      "dr4SourceId": "4254464831022874240",
+      "starIds": [
+        "gaia-bh28-b"
+      ],
+      "method": "colour",
+      "johnsonV": 14.1596,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 13.454214,
+      "BP-RP": 1.851634
+    },
+    {
       "dr3SourceId": "4293406612283985024",
       "dr4SourceId": "4293406612283985024",
       "starIds": [
@@ -961,6 +1091,19 @@
       "BP-RP": 0.39037132
     },
     {
+      "dr3SourceId": "4360749599221880320",
+      "dr4SourceId": "4360749599221880320",
+      "starIds": [
+        "gaia-bh49-b"
+      ],
+      "method": "colour",
+      "johnsonV": 19.2173,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 18.67422,
+      "BP-RP": 1.61042
+    },
+    {
       "dr3SourceId": "4367026096925086464",
       "dr4SourceId": "4367026096925086464",
       "starIds": [
@@ -972,6 +1115,32 @@
       "calibrationScatter": 0.041,
       "G": 11.791598,
       "BP-RP": 2.5975227
+    },
+    {
+      "dr3SourceId": "4477619404565816448",
+      "dr4SourceId": "4477619404565816448",
+      "starIds": [
+        "gaia-bh38-b"
+      ],
+      "method": "colour",
+      "johnsonV": 13.5644,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 13.306465,
+      "BP-RP": 1.045499
+    },
+    {
+      "dr3SourceId": "4570685268486095744",
+      "dr4SourceId": "4570685268486095744",
+      "starIds": [
+        "gaia-bh41-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.2877,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 16.142015,
+      "BP-RP": 0.683685
     },
     {
       "dr3SourceId": "4631221011454900864",
@@ -1234,6 +1403,19 @@
       "BP-RP": 1.112176
     },
     {
+      "dr3SourceId": "5356853193518329984",
+      "dr4SourceId": "5356853193518329984",
+      "starIds": [
+        "gaia-bh39-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.1758,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 15.704188,
+      "BP-RP": 1.4752105
+    },
+    {
       "dr3SourceId": "5363990535794423680",
       "dr4SourceId": "5363990535794423680",
       "starIds": [
@@ -1351,6 +1533,19 @@
       "BP-RP": 3.0177202
     },
     {
+      "dr3SourceId": "5614271989676116352",
+      "dr4SourceId": "5614271989676116352",
+      "starIds": [
+        "gaia-bh47-b"
+      ],
+      "method": "colour",
+      "johnsonV": 18.7421,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 18.239504,
+      "BP-RP": 1.519491
+    },
+    {
       "dr3SourceId": "5620657678322625920",
       "dr4SourceId": "5620657678322625920",
       "starIds": [
@@ -1362,6 +1557,19 @@
       "calibrationScatter": 0.02,
       "G": 6.7530107,
       "BP-RP": 0.71673346
+    },
+    {
+      "dr3SourceId": "5717548807626661632",
+      "dr4SourceId": "5717548807626661632",
+      "starIds": [
+        "gaia-bh45-b"
+      ],
+      "method": "colour",
+      "johnsonV": 16.2653,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 16.110262,
+      "BP-RP": 0.783349
     },
     {
       "dr3SourceId": "5808063765921988864",
@@ -1388,6 +1596,45 @@
       "calibrationScatter": 0.026,
       "G": 15.574909,
       "BP-RP": 1.178649
+    },
+    {
+      "dr3SourceId": "5853116770338187392",
+      "dr4SourceId": "5853116770338187392",
+      "starIds": [
+        "gaia-bh40-b"
+      ],
+      "method": "colour",
+      "johnsonV": 14.798,
+      "photometricError": null,
+      "calibrationScatter": 0.027,
+      "G": 14.284997,
+      "BP-RP": 1.537344
+    },
+    {
+      "dr3SourceId": "5861156055765390080",
+      "dr4SourceId": "5861156055765390080",
+      "starIds": [
+        "gaia-bh30-b"
+      ],
+      "method": "colour",
+      "johnsonV": 14.2982,
+      "photometricError": null,
+      "calibrationScatter": 0.02,
+      "G": 14.153085,
+      "BP-RP": 0.718617
+    },
+    {
+      "dr3SourceId": "5926663687170359168",
+      "dr4SourceId": "5926663687170359168",
+      "starIds": [
+        "gaia-bh33-b"
+      ],
+      "method": "colour",
+      "johnsonV": 17.4731,
+      "photometricError": null,
+      "calibrationScatter": 0.026,
+      "G": 17.079184,
+      "BP-RP": 1.306148
     },
     {
       "dr3SourceId": "5931193640795532288",

@@ -906,6 +906,10 @@ NEBULAE = {
                  "colors": [[1.6, 0.9, 1.0], [1.95, 0.66, 0.68], [2.15, 0.44, 0.44]], "bubbles": [[2.6, 1.8, 1, 12, 0, 3.5], [0.4, 0.2, 2, 5, 62, 0]],
                  "clouds": [[[5.4, 2, -7.5, 0.4], [4, 1.6, -7.5, 0.6], [2.4, 0.9, -7, 0.45]], [[4.6, 6.6, -7, 0.6], [4.9, 9, -6, 1], [4.4, 11, -4.5, 1]], [[7.4, -4.4, -6.5, 0.8], [8.6, -2, -7, 0.7], [7.6, 0.2, -7.5, 0.5]], [[-5.6, 3, -2, 0.8], [-5, -1, -2.5, 0.8], [-4.4, -4.5, -2, 0.9]]],
                  "stars": [[0, 0, None, 0.4, 0]]},
+    # A shell open to the north, where the blast wave broke out into thinner gas (Pineault et al. 1997); the second sphere is the bulge in the northeast.
+    # It follows the photograph, and the depths are estimated.
+    "cta-1": {"field": 190, "center": [9, 3], "half": 86, "seed": 14, "raise": 14, "detail": 40, "fine": 1.4, "sheet": 0.65, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.12, 1.15, 1.4], [1.8, 0.42, 0.34]],
+              "shocks": [[12, -4, 0, 50], [46, 30, 0, 33]], "layers": [[1.2, 0.06], [1.04, 0.04], [0.98, 0.035], [0.92, 0.05]]},
     # The bubble that the wind of WR 6 blows into gas the star shed before, its hydrogen in clumps inside a skin of oxygen, with a blowout in the
     # northwest (Chu et al. 2003; Toalá et al. 2012). Its outline follows the photograph; the smaller spheres are the blowout.
     "dolphin-head-nebula": {"field": 62, "center": [2, -1], "half": 30, "seed": 14, "raise": 12, "detail": 72, "fine": 1.6, "sheet": 0.75, "top": 99.98, "thin": 0.2, "colors": [[0.12, 1.1, 1.3], [1.5, 0.75, 0.75]],
@@ -1085,6 +1089,7 @@ HD = {
     "cave-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "ngc-3324": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "ngc-1491": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "cta-1": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "dolphin-head-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "skull-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.35},
     "helix-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},

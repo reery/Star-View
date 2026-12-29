@@ -667,6 +667,454 @@
       },
       "note": "A massive, magnetic white dwarf with a carbon-rich atmosphere whose motion reveals the unseen black hole. It spins once every 1301.576 ± 0.001 s (21.7 minutes), and its dipole field is 3.43 ± 0.10 MG. Fast spin, strong field and carbon point to a past merger of two white dwarfs, so the system may once have been a triple. Mass, temperature, radius and log g = 8.83 ± 0.04 come from a fit to its DESI spectrum and spectral energy distribution; the mass uncertainty is inflated from 0.03 to 0.05 M_sun because the core composition (carbon-oxygen or oxygen-neon) is unknown. Cooling age about 0.7 Gyr."
     },
+    "gaia-bh28-b": {
+      "hostId": "gaia-bh28",
+      "host": "gaia-bh28",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 4254464831022874240",
+        "Gaia DR3 4254464831022874240"
+      ],
+      "mass_solar": 1.43,
+      "mass_error_solar": 0.7,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "note": "A red giant whose motion reveals the unseen companion. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh29-b": {
+      "hostId": "gaia-bh29",
+      "host": "gaia-bh29",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 2232326539342829056",
+        "Gaia DR3 2232326539342829056"
+      ],
+      "mass_solar": 4.4,
+      "mass_error_solar": 0.71,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "temperature_k": 14800,
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "note": "A B-type main-sequence star, possibly a fast rotator, whose motion reveals the unseen companion. Mass from stellar-evolution models fitted to its colour and brightness. Temperature from the same fit; Gaia's hot-star pipeline gives 15,800 K."
+    },
+    "gaia-bh30-b": {
+      "hostId": "gaia-bh30",
+      "host": "gaia-bh30",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 5861156055765390080",
+        "Gaia DR3 5861156055765390080"
+      ],
+      "mass_solar": 1.94,
+      "mass_error_solar": 0.19,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "note": "A star whose motion reveals the unseen companion. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh32-b": {
+      "hostId": "gaia-bh32",
+      "host": "gaia-bh32",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 1960994248163670912",
+        "Gaia DR3 1960994248163670912"
+      ],
+      "mass_solar": 0.86,
+      "mass_error_solar": 0.05,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "temperature_k": 5406,
+      "temperature_error_k": 173,
+      "radius_solar": 1.8,
+      "radius_note": "about 1.8 R_sun",
+      "luminosity_solar": 2.4,
+      "luminosity_note": "about 2.4 L_sun",
+      "metallicity_dex": -0.1,
+      "metallicity_note": "[Fe/H] = -0.10 +0.16/-0.18",
+      "atmosphere_source": {
+        "label": "Mouzykantskii et al. 2026",
+        "url": "https://arxiv.org/abs/2612.29369"
+      },
+      "note": "A G-type star whose motion reveals the unseen companion. Mass from stellar-evolution models fitted to its colour and brightness. Mouzykantskii et al. 2026 find 0.97 +0.08/-0.06 M_sun."
+    },
+    "gaia-bh33-b": {
+      "hostId": "gaia-bh33",
+      "host": "gaia-bh33",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 5926663687170359168",
+        "Gaia DR3 5926663687170359168"
+      ],
+      "mass_solar": 0.98,
+      "mass_error_solar": 0.12,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "note": "A Sun-like star whose motion reveals the unseen companion. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh35-b": {
+      "hostId": "gaia-bh35",
+      "host": "gaia-bh35",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 2039913962995878784",
+        "Gaia DR3 2039913962995878784"
+      ],
+      "mass_solar": 0.8,
+      "mass_error_solar": 0.05,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "note": "A main-sequence star whose motion reveals the unseen companion. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh36-b": {
+      "hostId": "gaia-bh36",
+      "host": "gaia-bh36",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 1823058487259243392",
+        "Gaia DR3 1823058487259243392"
+      ],
+      "mass_solar": 1.28,
+      "mass_error_solar": 0.15,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "temperature_k": 6169,
+      "temperature_error_k": 122,
+      "radius_solar": 1.8,
+      "radius_note": "about 1.8 R_sun",
+      "luminosity_solar": 4.0,
+      "luminosity_note": "about 4.0 L_sun",
+      "metallicity_dex": -0.04,
+      "metallicity_note": "[Fe/H] = -0.04 ± 0.12",
+      "atmosphere_source": {
+        "label": "Mouzykantskii et al. 2026",
+        "url": "https://arxiv.org/abs/2612.29369"
+      },
+      "note": "An F-type star near the main-sequence turnoff whose motion reveals the unseen companion. Mass from stellar-evolution models fitted to its colour and brightness. Mouzykantskii et al. 2026 find 1.23 +0.11/-0.13 M_sun."
+    },
+    "gaia-bh37-b": {
+      "hostId": "gaia-bh37",
+      "host": "gaia-bh37",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 2008025716301531392",
+        "Gaia DR3 2008025716301531392"
+      ],
+      "mass_solar": 6.14,
+      "mass_error_solar": 0.89,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "temperature_k": 18600,
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "note": "A B-type main-sequence star, possibly a fast rotator, whose motion reveals the unseen companion. Mass from stellar-evolution models fitted to its colour and brightness. Temperature from the same fit; Gaia's hot-star pipeline gives 21,500 K."
+    },
+    "gaia-bh38-b": {
+      "hostId": "gaia-bh38",
+      "host": "gaia-bh38",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 4477619404565816448",
+        "Gaia DR3 4477619404565816448"
+      ],
+      "mass_solar": 0.9,
+      "mass_error_solar": 0.05,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "note": "A G dwarf whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh39-b": {
+      "hostId": "gaia-bh39",
+      "host": "gaia-bh39",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 5356853193518329984",
+        "Gaia DR3 5356853193518329984"
+      ],
+      "mass_solar": 1.09,
+      "mass_error_solar": 0.13,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "note": "A subgiant whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh40-b": {
+      "hostId": "gaia-bh40",
+      "host": "gaia-bh40",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 5853116770338187392",
+        "Gaia DR3 5853116770338187392"
+      ],
+      "mass_solar": 1.28,
+      "mass_error_solar": 0.27,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "temperature_k": 4887,
+      "temperature_error_k": 120,
+      "radius_solar": 6.0,
+      "radius_note": "about 6.0 R_sun",
+      "luminosity_solar": 18,
+      "luminosity_note": "about 18 L_sun",
+      "metallicity_dex": 0.05,
+      "metallicity_note": "[Fe/H] = +0.05 +0.12/-0.11",
+      "atmosphere_source": {
+        "label": "Mouzykantskii et al. 2026",
+        "url": "https://arxiv.org/abs/2612.29369"
+      },
+      "note": "A red giant whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness. Mouzykantskii et al. 2026 find 1.55 +0.30/-0.29 M_sun."
+    },
+    "gaia-bh41-b": {
+      "hostId": "gaia-bh41",
+      "host": "gaia-bh41",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 4570685268486095744",
+        "Gaia DR3 4570685268486095744"
+      ],
+      "mass_solar": 0.79,
+      "mass_error_solar": 0.08,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "temperature_k": 6350,
+      "temperature_error_k": 90,
+      "metallicity_dex": -1.31,
+      "metallicity_kind": "[M/H]",
+      "metallicity_note": "[M/H] = -1.31 +0.40/-0.39",
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "note": "An F-type star near the main-sequence turnoff, probably from the halo or thick disk, whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh42-b": {
+      "hostId": "gaia-bh42",
+      "host": "gaia-bh42",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 4782697464239167232",
+        "Gaia DR3 4782697464239167232"
+      ],
+      "mass_solar": 0.58,
+      "mass_error_solar": 0.01,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "temperature_k": 5060,
+      "temperature_error_k": 50,
+      "metallicity_dex": -2.0,
+      "metallicity_kind": "[M/H]",
+      "metallicity_note": "[M/H] about -2.0, inferred from its low luminosity",
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "note": "A K dwarf of the halo whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness. No visual magnitude is adopted because a faint star 0.35 arcseconds away blends into Gaia's colours."
+    },
+    "gaia-bh43-b": {
+      "hostId": "gaia-bh43",
+      "host": "gaia-bh43",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 2283891946759932032",
+        "Gaia DR3 2283891946759932032"
+      ],
+      "mass_solar": 0.92,
+      "mass_error_solar": 0.06,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "temperature_k": 5440,
+      "temperature_error_k": 220,
+      "metallicity_dex": 0.04,
+      "metallicity_kind": "[M/H]",
+      "metallicity_note": "[M/H] = +0.04 ± 0.23",
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "note": "A G dwarf reddened by dust, whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh44-b": {
+      "hostId": "gaia-bh44",
+      "host": "gaia-bh44",
+      "type": "white_dwarf",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 3018133201765350528",
+        "Gaia DR3 3018133201765350528"
+      ],
+      "mass_solar": 0.66,
+      "mass_error_solar": 0.07,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "temperature_k": 6080,
+      "temperature_error_k": 120,
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "note": "A cool white dwarf whose motion reveals the unseen black hole. Mass and temperature come from a hydrogen-atmosphere fit to its photometry. Cooling age about 3 Gyr."
+    },
+    "gaia-bh45-b": {
+      "hostId": "gaia-bh45",
+      "host": "gaia-bh45",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 5717548807626661632",
+        "Gaia DR3 5717548807626661632"
+      ],
+      "mass_solar": 1.11,
+      "mass_error_solar": 0.1,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "temperature_k": 6340,
+      "temperature_error_k": 140,
+      "metallicity_dex": -0.21,
+      "metallicity_kind": "[M/H]",
+      "metallicity_note": "[M/H] = -0.21 +0.21/-0.27",
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "note": "An F-type main-sequence star whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh46-b": {
+      "hostId": "gaia-bh46",
+      "host": "gaia-bh46",
+      "type": "white_dwarf",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 3010351889256486656",
+        "Gaia DR3 3010351889256486656"
+      ],
+      "mass_solar": 0.5,
+      "mass_error_solar": 0.07,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "temperature_k": 10900,
+      "temperature_error_k": 2500,
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "note": "A blue white dwarf whose motion reveals the unseen black hole. Mass and temperature come from a hydrogen-atmosphere fit to its photometry. Cooling age about 0.5 Gyr."
+    },
+    "gaia-bh47-b": {
+      "hostId": "gaia-bh47",
+      "host": "gaia-bh47",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 5614271989676116352",
+        "Gaia DR3 5614271989676116352"
+      ],
+      "mass_solar": 0.77,
+      "mass_error_solar": 0.1,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "temperature_k": 4340,
+      "temperature_error_k": 480,
+      "atmosphere_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "note": "A K dwarf whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness. Uncertain dust in front of it widens the temperature range."
+    },
+    "gaia-bh49-b": {
+      "hostId": "gaia-bh49",
+      "host": "gaia-bh49",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 4360749599221880320",
+        "Gaia DR3 4360749599221880320"
+      ],
+      "mass_solar": 0.64,
+      "mass_error_solar": 0.07,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "note": "A K dwarf of the halo, on a retrograde orbit through the Milky Way, whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness."
+    },
+    "gaia-bh51-b": {
+      "hostId": "gaia-bh51",
+      "host": "gaia-bh51",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [
+        "Gaia DR4 1335844921954753024",
+        "Gaia DR3 1335844921954753024"
+      ],
+      "mass_solar": 0.83,
+      "mass_error_solar": 0.03,
+      "mass_source": {
+        "label": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "temperature_k": 5118,
+      "temperature_error_k": 162,
+      "metallicity_dex": -2.97,
+      "metallicity_note": "[Fe/H] = -2.97 +0.32/-0.31",
+      "atmosphere_source": {
+        "label": "Mouzykantskii et al. 2026",
+        "url": "https://arxiv.org/abs/2612.29369"
+      },
+      "note": "A very metal-poor red giant of the halo whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its colour and brightness. The long-period study finds [Fe/H] = -2.50 ± 0.34, consistent with the adopted value."
+    },
     "gaia-bh3-b": {
       "hostId": "gaia-bh3",
       "host": "gaia-bh3",
