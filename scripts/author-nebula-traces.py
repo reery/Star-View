@@ -385,6 +385,11 @@ ESO["sh2-308-delillo"] = {"ra": 103.5543, "dec": -23.9283, "width": 62.46, "cred
                           "fit": [[0.306253, -55.018666, 0.4856], [55.019346, 0.298066, 0.499181]],
                           "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/SH2-308.jpg", "page": "https://commons.wikimedia.org/wiki/File:SH2-308.jpg",
                           "sha256": "d5c755ad1e0ea7058d469ff411d56c2d90efa626be05efa9098ee031131a8ab3"}
+# Through an oxygen filter, its stars already removed. Fitted to 481 stars of Tycho-2 that left specks, to 1 arcsec.
+ESO["cta1-jackson"] = {"ra": 2.176, "dec": 72.886, "width": 200.08, "credit": "Sean Jackson, data provided by Hunting Horn",
+                       "fit": [[11.470165, 12.797008, 0.500079], [-12.797979, 11.471078, 0.418801]],
+                       "url": "https://cdn.astrobin.com/thumbs/BkU9kqbEPhX2_2560x0_esdlMP5Y.jpg", "page": "https://app.astrobin.com/i/wfszad",
+                       "sha256": "111402feb02f8df97ddda4b5439963d826a7e537b756ecda8231acdea7e2d3f4"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
@@ -607,6 +612,7 @@ NEBULAE = {
                  "stars": [[159.3627, -58.7333, 1.5], [159.3428, -58.623, 0.3], [159.3276, -58.6283, 0.25], [159.3089, -58.612, 0.15]]},
     "g292-0p1-8": {"field": 13, "lines": [[0.75, 0.04, 0], [0.08, 0.52, 0.36], [0.08, 0.42, 0.5]], "image": "chandra-g292", "pixels": 512, "photo_black": 45, "feather": 0.02, "warm": "light", "around_only": [[-0.3, 0], 5.5, 6.3], "stars": None},
     # Hydrogen and oxygen filters, with oxygen in blue. Its dust shines at 60 µm; at 12 µm, clouds in front hide it. Without the glare of Omicron1 Canis Majoris.
+    "cta-1": {"field": 190, "image": "cta1-jackson", "photo_black": 50, "gain": 2.6, "filaments": True, "around_only": [[12, 10], 68, 84], "stars": []},
     "dolphin-head-nebula": {"field": 62, "image": "sh2-308-delillo", "lines": [[0.9, 0, -0.25], [0.06, 0.2, 0.5], [0.08, 0.15, 0.62]], "photo_black": 45, "filaments": True, "warm": "iras",
                             "warm_holes": [[103.5331, -24.1842, 6]], "around_only": [[0, 0], 24, 29], "stars": [[103.5543, -23.9283, 1.8], [103.5331, -24.1842, 5.2]]},
     "skull-nebula": {"field": 7, "image": "eso2019a", "pixels": 512, "photo_black": 15, "feather": 0.02, "filaments": True, "warm": "light", "around_only": [[0, 0], 2.5, 3.2], "stars": [[11.7416, -11.8433, 0.17], [11.7504, -11.8798, 0.14], [11.7639, -11.8719, 0.12]]},

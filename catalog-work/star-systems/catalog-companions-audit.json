@@ -51226,7 +51226,7 @@
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
         "metallicity_dex": 0.3406,
-        "absolute_mag": -2.568858
+        "absolute_mag": -4.554777
       },
       "unresolvedPhotometry": {
         "magnitude_v": 4.68,
@@ -51235,15 +51235,22 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A++15+Mon",
         "sourceStarId": "hip-31978",
-        "sourceAbsoluteMagnitude": -2.568858,
-        "sourceDistancePc": 281.69014084,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=4.68 (2002A&A...384..180F). SIMBAD identity *  15 Mon; inverse SIMBAD compiled parallax distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B).",
+        "sourceAbsoluteMagnitude": -4.554777,
+        "sourceDistancePc": 702.999999988,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=4.68 (2002A&A...384..180F). SIMBAD identity *  15 Mon; associated-cluster distance (NGC 2264) distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B).",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "reviewedParallax": {
+        "parallaxMas": 1.422475,
+        "errorMas": 0.0101,
+        "source": "NGC 2264 distance 703 +/- 5 pc, Gaia EDR3 (Villafranca O-016; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M)",
+        "mscParallax": 1.2,
+        "mscCode": "dyn"
       },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 4.92,
-        "distancePc": 833.333333318,
+        "distancePc": 703.000052712,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "temperature_k": {
@@ -51298,11 +51305,50 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 1.422475,
+        "errorMas": 0.0101,
+        "source": "NGC 2264 distance 703 +/- 5 pc, Gaia EDR3 (Villafranca O-016; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M)",
+        "mscParallax": 1.2,
+        "mscCode": "dyn"
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 6.52,
-        "distancePc": 833.333333318,
+        "distancePc": 703.000052712,
         "method": "Individual V and adopted component distance; no extinction correction"
+      },
+      "reviewedLiterature": {
+        "expectedName": "15 Mon Ab",
+        "systemId": "msc-06410+0954",
+        "component": "Ab",
+        "fields": {
+          "spectral_type": {
+            "value": "B1:Vn",
+            "status": "measured",
+            "reference": "Ma\u00edz Apell\u00e1niz & Barb\u00e1 2020, 2020A&A...636A..28M",
+            "sourceUrl": "https://arxiv.org/abs/2002.12149",
+            "section": "Table 2, HST/STIS spectrum that separates Ab from Aa"
+          }
+        },
+        "note": "Spectral type from a Hubble spectrum that separates the star from Aa.",
+        "adopted": {
+          "spectral_type": {
+            "value": "B1:Vn",
+            "status": "measured",
+            "reference": "Ma\u00edz Apell\u00e1niz & Barb\u00e1 2020, 2020A&A...636A..28M",
+            "sourceUrl": "https://arxiv.org/abs/2002.12149",
+            "section": "Table 2, HST/STIS spectrum that separates Ab from Aa"
+          }
+        },
+        "retained": {}
+      },
+      "spectralSubtypes": {
+        "spectralType": "B1:Vn",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
       },
       "sourceSubtypes": [
         {
@@ -51341,10 +51387,17 @@
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
+      "reviewedParallax": {
+        "parallaxMas": 1.422475,
+        "errorMas": 0.0101,
+        "source": "NGC 2264 distance 703 +/- 5 pc, Gaia EDR3 (Villafranca O-016; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M)",
+        "mscParallax": 1.4,
+        "mscCode": "DR3"
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 7.9,
-        "distancePc": 714.285714272,
+        "distancePc": 703.000052712,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "simbad": {
@@ -162899,92 +162952,6 @@
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
     },
-    "hip-106886": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "O6.0V((f))+O9:V",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "absolute_mag": -3.867958
-      },
-      "unresolvedPhotometry": {
-        "magnitude_v": 5.62,
-        "error_mag": null,
-        "scope": "HD 206267 catalog source; unresolved component contributions",
-        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
-        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+206267",
-        "sourceStarId": "hip-106886",
-        "sourceAbsoluteMagnitude": -3.867958,
-        "sourceDistancePc": 789.935500016,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.62 (2002yCat.2237....0D). SIMBAD identity HD 206267; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
-        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
-      },
-      "spectralSubtypes": {
-        "spectralType": "O6.0V((f))",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Emission-line star",
-          "sourceStarId": "hip-106886",
-          "rule": "the component dominating the row's light",
-          "evidence": "other members at least 2 mag fainter or unseen"
-        },
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-106886",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-106886-0"
-        },
-        {
-          "label": "Variable star",
-          "sourceStarId": "hip-106886",
-          "rule": "the component dominating the row's light",
-          "evidence": "other members at least 2 mag fainter or unseen"
-        },
-        {
-          "label": "Young stellar object",
-          "sourceStarId": "hip-106886",
-          "rule": "the component dominating the row's light",
-          "evidence": "other members at least 2 mag fainter or unseen"
-        }
-      ]
-    },
-    "hip-106886-component-b": {
-      "membership": {
-        "source": "frozen SIMBAD composite spectral classification",
-        "mainId": null,
-        "originalSpectralType": "O6.0V((f))+O9:V",
-        "spectralBibcode": null
-      },
-      "withheldIntegratedFields": {
-        "absolute_mag": -3.867958
-      },
-      "spectralSubtypes": {
-        "spectralType": "O9:V",
-        "labels": [
-          "Main-sequence"
-        ],
-        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
-      },
-      "sourceSubtypes": [
-        {
-          "label": "Spectroscopic binary",
-          "sourceStarId": "hip-106886",
-          "rule": "pair label on both stars",
-          "evidence": "orbit spectroscopic-hip-106886-0"
-        }
-      ],
-      "systemLight": {
-        "mapStarId": "hip-106886",
-        "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
-      }
-    },
     "hip-108317": {
       "membership": {
         "source": "frozen SIMBAD composite spectral classification",
@@ -163140,6 +163107,276 @@
         "mapStarId": "hip-108317",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
       }
+    },
+    "hip-106886": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "O6.0V((f))+O9:V",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "absolute_mag": -4.165641
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 5.62,
+        "error_mag": null,
+        "scope": "HD 206267 catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+206267",
+        "sourceStarId": "hip-106886",
+        "sourceAbsoluteMagnitude": -4.165641,
+        "sourceDistancePc": 906.000000018,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.62 (2002yCat.2237....0D). SIMBAD identity HD 206267; associated-cluster distance (IC 1396) distance; absolute V uses no extinction correction.",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "reviewedLiterature": {
+        "expectedName": "HD 206267 A",
+        "systemId": "spectroscopic-hip-106886",
+        "component": "A",
+        "fields": {
+          "temperature_k": {
+            "value": 41000,
+            "uncertainty": 1500,
+            "status": "spectroscopic",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11"
+          },
+          "luminosity_solar": {
+            "value": 257000.0,
+            "uncertainty": 95000.0,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+            "sourceValue": "log L = 5.54 +/- 0.16"
+          },
+          "radius_solar": {
+            "value": 10.1,
+            "uncertainty": 2.0,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+            "sourceValue": "11.7 +/- 2.3 R_sun"
+          },
+          "apparent_mag": {
+            "value": 6.14,
+            "uncertainty": null,
+            "status": "decomposed-photometry",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "caveat": "Combined V 5.62 less the 25% of the third star HD 206267 Ab, split by the published brightness ratio of 4.75 +/- 1.79"
+          },
+          "absolute_mag": {
+            "value": -3.645641,
+            "uncertainty": null,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Component V 6.14 at the adopted 906 pc; no extinction correction"
+          }
+        },
+        "note": "Luminosity and radius are scaled from the paper's 1,052 pc to the 906 pc of the cluster IC 1396. A third O star, HD 206267 Ab, gives about a quarter of the system's light.",
+        "adopted": {
+          "temperature_k": {
+            "value": 41000,
+            "uncertainty": 1500,
+            "status": "spectroscopic",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11"
+          },
+          "luminosity_solar": {
+            "value": 257000.0,
+            "uncertainty": 95000.0,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+            "sourceValue": "log L = 5.54 +/- 0.16"
+          },
+          "radius_solar": {
+            "value": 10.1,
+            "uncertainty": 2.0,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+            "sourceValue": "11.7 +/- 2.3 R_sun"
+          },
+          "apparent_mag": {
+            "value": 6.14,
+            "uncertainty": null,
+            "status": "decomposed-photometry",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "caveat": "Combined V 5.62 less the 25% of the third star HD 206267 Ab, split by the published brightness ratio of 4.75 +/- 1.79"
+          },
+          "absolute_mag": {
+            "value": -3.645641,
+            "uncertainty": null,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Component V 6.14 at the adopted 906 pc; no extinction correction"
+          }
+        },
+        "retained": {}
+      },
+      "spectralSubtypes": {
+        "spectralType": "O6.0V((f))",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-106886",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-106886-0"
+        }
+      ]
+    },
+    "hip-106886-component-b": {
+      "membership": {
+        "source": "frozen SIMBAD composite spectral classification",
+        "mainId": null,
+        "originalSpectralType": "O6.0V((f))+O9:V",
+        "spectralBibcode": null
+      },
+      "withheldIntegratedFields": {
+        "absolute_mag": -4.165641
+      },
+      "reviewedLiterature": {
+        "expectedName": "HD 206267 B",
+        "systemId": "spectroscopic-hip-106886",
+        "component": "B",
+        "fields": {
+          "temperature_k": {
+            "value": 35500,
+            "uncertainty": 1500,
+            "status": "spectroscopic",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11"
+          },
+          "luminosity_solar": {
+            "value": 37200.0,
+            "uncertainty": 18000.0,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+            "sourceValue": "log L = 4.7 +/- 0.21"
+          },
+          "radius_solar": {
+            "value": 5.1,
+            "uncertainty": 1.3,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+            "sourceValue": "5.9 +/- 1.5 R_sun"
+          },
+          "apparent_mag": {
+            "value": 7.83,
+            "uncertainty": null,
+            "status": "decomposed-photometry",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "caveat": "Combined V 5.62 less the 25% of the third star HD 206267 Ab, split by the published brightness ratio of 4.75 +/- 1.79"
+          },
+          "absolute_mag": {
+            "value": -1.955641,
+            "uncertainty": null,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Component V 7.83 at the adopted 906 pc; no extinction correction"
+          }
+        },
+        "note": "Luminosity and radius are scaled from the paper's 1,052 pc to the 906 pc of the cluster IC 1396. A third O star, HD 206267 Ab, gives about a quarter of the system's light.",
+        "adopted": {
+          "temperature_k": {
+            "value": 35500,
+            "uncertainty": 1500,
+            "status": "spectroscopic",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11"
+          },
+          "luminosity_solar": {
+            "value": 37200.0,
+            "uncertainty": 18000.0,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+            "sourceValue": "log L = 4.7 +/- 0.21"
+          },
+          "radius_solar": {
+            "value": 5.1,
+            "uncertainty": 1.3,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Published value for 1,052 pc scaled to the adopted 906 pc",
+            "sourceValue": "5.9 +/- 1.5 R_sun"
+          },
+          "apparent_mag": {
+            "value": 7.83,
+            "uncertainty": null,
+            "status": "decomposed-photometry",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "caveat": "Combined V 5.62 less the 25% of the third star HD 206267 Ab, split by the published brightness ratio of 4.75 +/- 1.79"
+          },
+          "absolute_mag": {
+            "value": -1.955641,
+            "uncertainty": null,
+            "status": "derived",
+            "reference": "Raucq et al. 2018, 2018A&A...614A..60R",
+            "sourceUrl": "https://arxiv.org/abs/1803.00243",
+            "section": "Section 5.2.2 and Table 11, CMFGEN fit of the disentangled spectra at a distance modulus of 10.11",
+            "method": "Component V 7.83 at the adopted 906 pc; no extinction correction"
+          }
+        },
+        "retained": {}
+      },
+      "spectralSubtypes": {
+        "spectralType": "O9:V",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      },
+      "sourceSubtypes": [
+        {
+          "label": "Spectroscopic binary",
+          "sourceStarId": "hip-106886",
+          "rule": "pair label on both stars",
+          "evidence": "orbit spectroscopic-hip-106886-0"
+        }
+      ]
     },
     "hip-43392": {
       "membership": {
@@ -195982,6 +196219,383 @@
       "systemLight": {
         "mapStarId": "hip-88331",
         "policy": "Unresolved at the carrier's position; its measured system light includes this member's, so the map draws it once."
+      }
+    },
+    "hip-88469": {
+      "membership": {
+        "wds": "18039-2422",
+        "designation": "SNA  78",
+        "grade": "5",
+        "labels": [
+          "A",
+          "B"
+        ],
+        "implicitPair": true,
+        "catalogIds": [
+          "hip-88469"
+        ],
+        "reference": "LeB2017",
+        "decision": "detected-visual-pair",
+        "relevantCatalogIds": [
+          "hip-88469"
+        ]
+      },
+      "withheldIntegratedFields": {
+        "temperature_k": 44722.0,
+        "metallicity_dex": -0.3,
+        "absolute_mag": -4.486576,
+        "vx_kms": -0.059307,
+        "vy_kms": -8.794003,
+        "vz_kms": -8.528442
+      },
+      "unresolvedPhotometry": {
+        "magnitude_v": 5.97,
+        "error_mag": null,
+        "scope": "9 Sgr catalog source; unresolved component contributions",
+        "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
+        "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+++9+Sgr",
+        "sourceStarId": "hip-88469",
+        "sourceAbsoluteMagnitude": -4.486576,
+        "sourceDistancePc": 1233.999999942,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.97 (2002yCat.2237....0D). SIMBAD identity *   9 Sgr; associated-group distance (Lagoon Nebula) distance; absolute V uses no extinction correction. Shared exact-identity physical supplements (temperature_k: 2023A&A...676A.129H; metallicity_dex: 2023A&A...676A.129H).",
+        "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "reviewedSpectralClassification": {
+        "reviewedOn": "2026-12-29",
+        "source": "Fabry et al. 2021, 2021A&A...651A.119F",
+        "sourceUrl": "https://arxiv.org/abs/2105.09968",
+        "evidence": "Interferometric orbit and disentangled spectra of both stars: O3 V((f+)) and O5 V((f)).",
+        "components": {
+          "A": {
+            "spectral_type": "O3V((f+))"
+          },
+          "B": {
+            "spectral_type": "O5V((f))"
+          }
+        }
+      },
+      "reviewedLiterature": {
+        "expectedName": "9 Sgr A",
+        "systemId": "orb6-18039-2422-a-b",
+        "component": "A",
+        "fields": {
+          "temperature_k": {
+            "value": 46000,
+            "uncertainty": 1000,
+            "status": "spectroscopic",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra"
+          },
+          "luminosity_solar": {
+            "value": 425000.0,
+            "uncertainty": 78000.0,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+            "sourceValue": "log L = 5.68 +/- 0.08"
+          },
+          "radius_solar": {
+            "value": 10.2,
+            "uncertainty": 0.9,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+            "sourceValue": "10.8 +/- 1.0 R_sun"
+          },
+          "apparent_mag": {
+            "value": 6.49,
+            "uncertainty": null,
+            "status": "decomposed-photometry",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "caveat": "Combined V 5.97 split by the PIONIER H-band flux ratio of 0.62, which the paper also uses in the K band; stars this hot have nearly the same color"
+          },
+          "absolute_mag": {
+            "value": -3.966576,
+            "uncertainty": null,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Component V 6.49 at the adopted 1,234 pc; no extinction correction"
+          },
+          "mass_solar": {
+            "value": 53,
+            "uncertainty": null,
+            "status": "dynamical",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Section 3.3 and abstract, orbit with K1 = 36 and K2 = 49 km/s and i = 86.5 deg",
+            "scope": "Independent of the distance; the paper gives no error for the component masses"
+          },
+          "age_gyr": {
+            "value": 0.001,
+            "uncertainty": null,
+            "status": "model-derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Section 5, both stars about 1 Myr old on BEC evolutionary tracks"
+          }
+        },
+        "note": "The two stars circle each other every 8.9 years. Luminosity and radius are scaled from 1,310 pc, the distance from their orbit, to the 1,234 pc of the Lagoon Nebula's cluster.",
+        "adopted": {
+          "temperature_k": {
+            "value": 46000,
+            "uncertainty": 1000,
+            "status": "spectroscopic",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra"
+          },
+          "luminosity_solar": {
+            "value": 425000.0,
+            "uncertainty": 78000.0,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+            "sourceValue": "log L = 5.68 +/- 0.08"
+          },
+          "radius_solar": {
+            "value": 10.2,
+            "uncertainty": 0.9,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+            "sourceValue": "10.8 +/- 1.0 R_sun"
+          },
+          "apparent_mag": {
+            "value": 6.49,
+            "uncertainty": null,
+            "status": "decomposed-photometry",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "caveat": "Combined V 5.97 split by the PIONIER H-band flux ratio of 0.62, which the paper also uses in the K band; stars this hot have nearly the same color"
+          },
+          "absolute_mag": {
+            "value": -3.966576,
+            "uncertainty": null,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Component V 6.49 at the adopted 1,234 pc; no extinction correction"
+          },
+          "mass_solar": {
+            "value": 53,
+            "uncertainty": null,
+            "status": "dynamical",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Section 3.3 and abstract, orbit with K1 = 36 and K2 = 49 km/s and i = 86.5 deg",
+            "scope": "Independent of the distance; the paper gives no error for the component masses"
+          },
+          "age_gyr": {
+            "value": 0.001,
+            "uncertainty": null,
+            "status": "model-derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Section 5, both stars about 1 Myr old on BEC evolutionary tracks"
+          }
+        },
+        "retained": {}
+      },
+      "spectralSubtypes": {
+        "spectralType": "O3V((f+))",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      }
+    },
+    "orb6-18039-2422-a-b-b": {
+      "membership": {
+        "wds": "18039-2422",
+        "designation": "SNA  78",
+        "grade": "5",
+        "labels": [
+          "A",
+          "B"
+        ],
+        "implicitPair": true,
+        "catalogIds": [
+          "hip-88469"
+        ],
+        "reference": "LeB2017",
+        "decision": "detected-visual-pair",
+        "relevantCatalogIds": [
+          "hip-88469"
+        ]
+      },
+      "withheldIntegratedFields": {},
+      "reviewedSpectralClassification": {
+        "reviewedOn": "2026-12-29",
+        "source": "Fabry et al. 2021, 2021A&A...651A.119F",
+        "sourceUrl": "https://arxiv.org/abs/2105.09968",
+        "evidence": "Interferometric orbit and disentangled spectra of both stars: O3 V((f+)) and O5 V((f)).",
+        "components": {
+          "A": {
+            "spectral_type": "O3V((f+))"
+          },
+          "B": {
+            "spectral_type": "O5V((f))"
+          }
+        }
+      },
+      "reviewedLiterature": {
+        "expectedName": "9 Sgr B",
+        "systemId": "orb6-18039-2422-a-b",
+        "component": "B",
+        "fields": {
+          "temperature_k": {
+            "value": 42000,
+            "uncertainty": 1000,
+            "status": "spectroscopic",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra"
+          },
+          "luminosity_solar": {
+            "value": 199000.0,
+            "uncertainty": 37000.0,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+            "sourceValue": "log L = 5.35 +/- 0.08"
+          },
+          "radius_solar": {
+            "value": 8.4,
+            "uncertainty": 1.1,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+            "sourceValue": "8.9 +/- 1.2 R_sun"
+          },
+          "apparent_mag": {
+            "value": 7.01,
+            "uncertainty": null,
+            "status": "decomposed-photometry",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "caveat": "Combined V 5.97 split by the PIONIER H-band flux ratio of 0.62, which the paper also uses in the K band; stars this hot have nearly the same color"
+          },
+          "absolute_mag": {
+            "value": -3.446576,
+            "uncertainty": null,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Component V 7.01 at the adopted 1,234 pc; no extinction correction"
+          },
+          "mass_solar": {
+            "value": 39,
+            "uncertainty": null,
+            "status": "dynamical",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Section 3.3 and abstract, orbit with K1 = 36 and K2 = 49 km/s and i = 86.5 deg",
+            "scope": "Independent of the distance; the paper gives no error for the component masses"
+          },
+          "age_gyr": {
+            "value": 0.001,
+            "uncertainty": null,
+            "status": "model-derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Section 5, both stars about 1 Myr old on BEC evolutionary tracks"
+          }
+        },
+        "note": "The two stars circle each other every 8.9 years. Luminosity and radius are scaled from 1,310 pc, the distance from their orbit, to the 1,234 pc of the Lagoon Nebula's cluster.",
+        "adopted": {
+          "temperature_k": {
+            "value": 42000,
+            "uncertainty": 1000,
+            "status": "spectroscopic",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra"
+          },
+          "luminosity_solar": {
+            "value": 199000.0,
+            "uncertainty": 37000.0,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+            "sourceValue": "log L = 5.35 +/- 0.08"
+          },
+          "radius_solar": {
+            "value": 8.4,
+            "uncertainty": 1.1,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Published value for 1,310 pc scaled to the adopted 1,234 pc",
+            "sourceValue": "8.9 +/- 1.2 R_sun"
+          },
+          "apparent_mag": {
+            "value": 7.01,
+            "uncertainty": null,
+            "status": "decomposed-photometry",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "caveat": "Combined V 5.97 split by the PIONIER H-band flux ratio of 0.62, which the paper also uses in the K band; stars this hot have nearly the same color"
+          },
+          "absolute_mag": {
+            "value": -3.446576,
+            "uncertainty": null,
+            "status": "derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Table 4, FASTWIND fit of the disentangled spectra",
+            "method": "Component V 7.01 at the adopted 1,234 pc; no extinction correction"
+          },
+          "mass_solar": {
+            "value": 39,
+            "uncertainty": null,
+            "status": "dynamical",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Section 3.3 and abstract, orbit with K1 = 36 and K2 = 49 km/s and i = 86.5 deg",
+            "scope": "Independent of the distance; the paper gives no error for the component masses"
+          },
+          "age_gyr": {
+            "value": 0.001,
+            "uncertainty": null,
+            "status": "model-derived",
+            "reference": "Fabry et al. 2021, 2021A&A...651A.119F",
+            "sourceUrl": "https://arxiv.org/abs/2105.09968",
+            "section": "Section 5, both stars about 1 Myr old on BEC evolutionary tracks"
+          }
+        },
+        "retained": {}
+      },
+      "spectralSubtypes": {
+        "spectralType": "O5V((f))",
+        "labels": [
+          "Main-sequence"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
       }
     },
     "hd-166233a": {
@@ -343073,10 +343687,11 @@
         "hip-88469"
       ],
       "reference": "LeB2017",
-      "decision": "held-naked-eye-batch",
+      "decision": "authored-detected-pair",
       "relevantCatalogIds": [
         "hip-88469"
-      ]
+      ],
+      "systemId": "orb6-18039-2422-a-b"
     },
     {
       "wds": "18050-2935",
@@ -398238,7 +398853,7 @@
         "hip-31978"
       ],
       "label": "Be star",
-      "status": "unassigned; another member could be the source"
+      "status": "unassigned; 2 components fit the class"
     },
     {
       "system": "15 Mon",
@@ -398265,7 +398880,7 @@
         "hip-31978"
       ],
       "label": "Beta Cephei variable candidate",
-      "status": "unassigned; another member could be the source"
+      "status": "unassigned; 2 components fit the class"
     },
     {
       "system": "HZ CMa",
@@ -399198,6 +399813,33 @@
         "hip-108317"
       ],
       "label": "Emission-line star",
+      "status": "unassigned; no component dominates the light"
+    },
+    {
+      "system": "HD 206267",
+      "componentId": "hip-106886",
+      "sourceStarIds": [
+        "hip-106886"
+      ],
+      "label": "Emission-line star",
+      "status": "unassigned; no component dominates the light"
+    },
+    {
+      "system": "HD 206267",
+      "componentId": "hip-106886",
+      "sourceStarIds": [
+        "hip-106886"
+      ],
+      "label": "Variable star",
+      "status": "unassigned; no component dominates the light"
+    },
+    {
+      "system": "HD 206267",
+      "componentId": "hip-106886",
+      "sourceStarIds": [
+        "hip-106886"
+      ],
+      "label": "Young stellar object",
       "status": "unassigned; no component dominates the light"
     },
     {
@@ -400168,6 +400810,24 @@
         "hip-88331"
       ],
       "label": "Variable star",
+      "status": "unassigned; no component dominates the light"
+    },
+    {
+      "system": "9 Sgr",
+      "componentId": "hip-88469",
+      "sourceStarIds": [
+        "hip-88469"
+      ],
+      "label": "Emission-line star",
+      "status": "unassigned; no component dominates the light"
+    },
+    {
+      "system": "9 Sgr",
+      "componentId": "hip-88469",
+      "sourceStarIds": [
+        "hip-88469"
+      ],
+      "label": "Young stellar object",
       "status": "unassigned; no component dominates the light"
     },
     {
@@ -408829,15 +409489,6 @@
         "ownDistancePc": 221.729490015,
         "systemDistancePc": 166.666666661,
         "projectedSeparationAu": 18884
-      },
-      {
-        "id": "hip-31978",
-        "name": "15 Mon Aa",
-        "systemId": "msc-06410+0954",
-        "referenceId": "hip-31978-component-b",
-        "ownDistancePc": 833.333333318,
-        "systemDistancePc": 714.285714272,
-        "projectedSeparationAu": 2094
       },
       {
         "id": "msc-06573+5825-b",
@@ -427289,16 +427940,6 @@
       "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
     },
     {
-      "id": "hip-88469",
-      "name": "9 Sgr",
-      "simbadType": null,
-      "spectralType": "O4V((f))z",
-      "wdsIds": [
-        "WDS J18039-2422AB"
-      ],
-      "status": "Needs source review; a WDS identifier or spectral/astrometric flag alone does not establish physical component membership."
-    },
-    {
       "id": "hip-11060",
       "name": "i Per",
       "simbadType": null,
@@ -432410,12 +433051,12 @@
   ],
   "schemaVersion": 1,
   "reviewedOn": "2026-10-13",
-  "systems": 1929,
-  "components": 4533,
+  "systems": 1930,
+  "components": 4535,
   "selectedFieldCoverage": {
-    "individualApparentMagnitude": 2270,
-    "unresolvedSourcePhotometry": 1661,
-    "subtypes": 2854,
+    "individualApparentMagnitude": 2274,
+    "unresolvedSourcePhotometry": 1659,
+    "subtypes": 2856,
     "missingSubtypes": [
       "gj-105-c",
       "cns5-1723",
@@ -434714,14 +435355,14 @@
       "absolute_mag"
     ],
     "available": {
-      "spectral_type": 2740,
-      "temperature_k": 2541,
-      "mass_solar": 983,
-      "luminosity_solar": 1075,
-      "radius_solar": 1378,
+      "spectral_type": 2743,
+      "temperature_k": 2545,
+      "mass_solar": 985,
+      "luminosity_solar": 1079,
+      "radius_solar": 1382,
       "metallicity_dex": 718,
-      "age_gyr": 124,
-      "absolute_mag": 2270
+      "age_gyr": 126,
+      "absolute_mag": 2274
     },
     "withoutProperties": [
       "cns5-1615",
@@ -446057,7 +446698,6 @@
         "age_gyr"
       ],
       "msc-06410+0954-ab": [
-        "spectral_type",
         "temperature_k",
         "mass_solar",
         "luminosity_solar",
@@ -456335,24 +456975,6 @@
         "age_gyr",
         "absolute_mag"
       ],
-      "hip-106886": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
-      "hip-106886-component-b": [
-        "temperature_k",
-        "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
-        "metallicity_dex",
-        "age_gyr",
-        "absolute_mag"
-      ],
       "hip-108317": [
         "mass_solar",
         "metallicity_dex",
@@ -456367,6 +456989,16 @@
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
+      ],
+      "hip-106886": [
+        "mass_solar",
+        "metallicity_dex",
+        "age_gyr"
+      ],
+      "hip-106886-component-b": [
+        "mass_solar",
+        "metallicity_dex",
+        "age_gyr"
       ],
       "hip-43392": [
         "mass_solar",
@@ -460570,6 +461202,12 @@
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
+      ],
+      "hip-88469": [
+        "metallicity_dex"
+      ],
+      "orb6-18039-2422-a-b-b": [
+        "metallicity_dex"
       ],
       "hd-166233a": [
         "spectral_type",
@@ -469075,17 +469713,17 @@
     }
   },
   "sourcePreservation": {
-    "componentRecordsWithSources": 2695,
-    "sourceRecords": 3834,
+    "componentRecordsWithSources": 2696,
+    "sourceRecords": 3835,
     "missingIndividualFieldsWithSourceValues": {
       "temperature_k": 440,
       "mass_solar": 238,
       "luminosity_solar": 666,
       "radius_solar": 680,
-      "metallicity_dex": 522,
+      "metallicity_dex": 523,
       "age_gyr": 223,
-      "absolute_mag": 945,
-      "apparent_mag": 945,
+      "absolute_mag": 944,
+      "apparent_mag": 944,
       "spectral_type": 351,
       "vx_kms": 64,
       "vy_kms": 64,
@@ -469093,24 +469731,24 @@
     }
   },
   "coverage": {
-    "temperature_k": 2541,
-    "mass_solar": 983,
-    "luminosity_solar": 1075,
-    "radius_solar": 1378,
+    "temperature_k": 2545,
+    "mass_solar": 985,
+    "luminosity_solar": 1079,
+    "radius_solar": 1382,
     "metallicity_dex": 718,
-    "age_gyr": 124
+    "age_gyr": 126
   },
   "inputSha256": {
     "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-    "src/data/object-designations.json": "4c9e652e39dcc5db28f5fdbea7b1ad189c774b6dd89edfcf4a1c536f426e9704",
-    "src/data/object-stats.json": "2e0d6f37223acc6a249d2eddfeaaa2df7a2c3e1de0e1cfec2d4cc7699a476fa2",
+    "src/data/object-designations.json": "ea8a90acc5e09508654f0cf095b6fcddd3b4e4ed4242a7fed5ff6c00d37d69bc",
+    "src/data/object-stats.json": "6cb9c60f7501f6fce81d64314a8119d524c469a5812c2f7d86b0c6ea63f0f4de",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "8b9c99b1cd701b3eff08baf6556e021934d7895c72788b7224a31a77b9dd618b",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "1ecdebc8b4bc5bf9d5544cac2df56e2cd5ecd959ee3808d89183d8b42a28bffb",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "046dc0c5a269beb4d2307ad582d15d2c41a674c304d209eead8fc45bf402f13b",
     "src/data/catalogs/nearest-100/stars.csv": "dae99fa3d1c61791ec1c03d953deb15428062b3b3ca4c041b53c470f2427dac5",
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "bf8574ddeec5990b39b2e78b6523ae45516ee051eee979ddb9082b138834346f",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "8a3b0a5c4de50c9a98c2b6c0a88eaec4b66126df54d491c65a04ea826c8113d0",
     "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
@@ -469129,11 +469767,11 @@
     "catalog-work/star-systems/catalog-companions-reviewed.json": "3cd99f868e29d4c683634e5d7d608b90a66c6c860f0ed98b4ad4605bdc1397d7",
     "catalog-work/star-systems/adhara-b-simbad.txt": "4392455cb01b0101e38dd2404558b26d1913c10daf5dd0bcf42322508b4b4c81",
     "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b",
-    "src/data/compact-system-identities.json": "17876445123874197197f06eaea82d3e92a6397e0bd7463c1eb934f91958505f",
+    "src/data/compact-system-identities.json": "107c52679e5f12e2ce83e022b053e306e1028058431ab3cc9acbc0eb7ae0ce07",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
     "catalog-work/star-systems/reviewed-companion-withdrawals.json": "9d8a81d208d180ff911ec33d2e2876d0c13abe0d4a1f5e6ad35aabcef4f00721",
     "catalog-work/star-systems/reviewed-msc-labels.json": "8212e2f3faff4fbcd87809c06a1eab6b82740c5f7e90f4de46cb81c626b70288",
-    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "296526a10a000454a1fee8c96d9e9c22fe26e6206cc0af3e2d0c3f5bca4c6132",
+    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "51d93d52e00599dacf861323c94ee8ec082a67e77fc0401481c717c5e45a4f1e",
     "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "e4b743817fcb1ead4ed720f699267b356e94168b1237ce0d6c7db6a8c282d110",
     "catalog-work/star-systems/msc-parallax-gaia-nss-20261201.csv": "7e8a6364416f68bdbd897097ffe3de9edf6f243577110795182a18defee92083",
     "catalog-work/star-systems/msc-parallax-hipparcos-20261201.csv": "0a653234e20963190e0a5010428101d5327128824357f1bd91f644a956c440b7",
@@ -469153,7 +469791,7 @@
     "catalog-work/star-systems/orb6-20261009.txt": "dbca5302763cbb9d39ec71f016cd46905d8b58e97aeb30a19cf3346043125852",
     "catalog-work/star-systems/ordinary-binaries-simbad.csv": "15d6867d9fb08a27265f771a67cba8c879619ffdc2a654d3badee757d3a333da",
     "catalog-work/star-systems/ordinary-binaries-simbad.adql": "0369959ac428054150a68dac473067d040aaffb03ea6798141919f70f8778969",
-    "catalog-work/star-systems/ordinary-binaries-review.json": "911d2d4551bb611b19639472161d84deb34125f40b7dc42e7d5f1afd2af3f600",
+    "catalog-work/star-systems/ordinary-binaries-review.json": "9e9d8ed7d6d63335a115f755ba48681c845b23434f91c16b330403385518b3d1",
     "catalog-work/star-systems/sb9-20240621/Main.dta": "332c192f948082bbcd067f4933fa12f390049e3b79fcbe307189330143c41b52",
     "catalog-work/star-systems/sb9-20240621/Orbits.dta": "3c2b7817032b07f9511e3d9c2871c1c3c6a249f80aa43d7e90e3842f70188ef5",
     "catalog-work/star-systems/sb9-20240621/Alias.dta": "6b79ca197a62b48459b2d6cb5558ee8d62436cec58be46255e5af3d3f7f3c2d2",
@@ -469169,7 +469807,7 @@
     "catalog-work/nearby-admissions/admissions.json": "44e5350d0d3fc59306a4e414ac042155779c916fb16a9ba9d4d008c10e7ba963",
     "catalog-work/nearby-admissions/census-components.csv": "a83f437148487b1605a7cf07e93bac0818053f14110df89bdb9ebc4de22f9f8c",
     "catalog-work/nearby-admissions/imaged-pairs.csv": "a8e000e3358877b5dcd6542caad9cd6607e3765f3e23c57c7b2d6643df3e68c3",
-    "catalog-work/star-systems/reviewed-companion-literature.json": "ea7ff149c0f66beab629ecbbe02a9f8cd3b7d50df1a0629f885d676696411a07",
+    "catalog-work/star-systems/reviewed-companion-literature.json": "7507ee63c34d6222f2893d11bc924bf6eb2837e799e2e9bac2b8ffedf8fbf79f",
     "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe",
     "catalog-work/star-systems/literature-components/piccotti-2020-ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
     "catalog-work/star-systems/literature-components/piccotti-2020-table1.dat": "f5c73a9e5b438837432968eafafdc53b94abd9ccbfe7c633765234cd15a6f89c",
@@ -469251,7 +469889,7 @@
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/nearest-1000/individual-object-overrides.json": "7cebe87fc936f9f333170d86c73c9187829fe2e9aad16b2b4f28ef2b69c94c0e",
     "catalog-work/star-systems/reviewed-published-masses.json": "8e452433779eed910be250ccfeb97df9c3d2aebaf5f220d627b89cc9a0c31608",
-    "catalog-work/star-systems/reviewed-component-fill.json": "600ddef9f02e2f8baa699c0b180df966b1fdc4e031e055da2f36e1cc7bd050ef",
+    "catalog-work/star-systems/reviewed-component-fill.json": "5ad0be1883dd0c1bce5c384a46dce637e797de552850497f9bfedb0324619d50",
     "catalog-work/component-fill/source-manifest.json": "53550b3c9087a4355d356ddf05490bbe90d2f1e9110f7c858dd67da9ea9125d7",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -469320,7 +469958,7 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "9d07d76544b8e9cf2d08e57c7967b4d8d91874d7ee29fd8736fc1986408747dd",
+    "src/data/stellar-orbits.json": "77e4587a4de6a87db938edbc3f613853a809c8a2ebe7c304a98f32122ffb2453",
     "catalog-work/star-systems/system-distance-gaia-dr3-20261218.csv": "1d0ae27e173790129661413e37a99a0a3c8b34210d5f2a6845e5cd88fb0fa1ab",
     "catalog-work/gaia-dr4/adopted-system-distances-20261218.json": "a39f7ca8354536e08247d13d7da43fa45dcae593bf942c3ade3f2ac8174ad211"
   }

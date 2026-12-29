@@ -31,7 +31,7 @@ import { renderSelectedStarPreview } from './selected-star-preview'
 import { COMPARISON_DETAIL_TOGGLES, initializeStarComparison } from './star-comparison'
 import { radialVelocitySource, specValues, type SpecValue } from './spec-values'
 import type { GraphOrbits } from './graphs'
-import { clusterOrbit, isRetrograde, tripAhead } from './galactic-orbit'
+import { clusterOrbit, isRetrograde, tripAhead, tripBehind } from './galactic-orbit'
 import { GALACTIC_CENTER_ID, GALACTIC_CENTER_SYSTEM_ID } from './galactic-center-layer'
 import { starInfoAvailable } from './star-info-availability'
 import { hdTrialFailed } from './hd-guard'
@@ -3795,15 +3795,16 @@ function showGraphOrbits(orbits: GraphOrbits | null, frame = false): void {
   // The widest orbits reach far beyond; framing them would leave the galaxy tiny.
   drawGalacticOrbits(frame ? 20000 : undefined)
 }
-/** The selected cluster's three trips, over the trips ahead of each cluster from Graphs in its colors. */
+/** The selected cluster's three trips, over the trips ahead of each cluster from Graphs in its colors, and fainter its way since today. */
 function drawGalacticOrbits(frameRadiusPc?: number): void {
   const star = starById(orbitClusterId)
   const { clusters = [], highlighted = new Set<string>(), years = 0, trips = 1 } = graphOrbits ?? {}
   viewer?.setGalacticOrbits([
     // Highlighted orbits come last, on top of the faint ones.
-    ...clusters.filter(({ id }) => id !== star?.id).sort((a, b) => Number(highlighted.has(a.id)) - Number(highlighted.has(b.id))).map((cluster) => {
-      const path = tripAhead(cluster, years, trips)
-      return { path, color: isRetrograde(path) ? 0xfad64d : 0x4d73f2, dot: 2.5, ...highlighted.size && (highlighted.has(cluster.id) ? { width: 2, dot: 3.5 } : { strength: 0.25 }) }
+    ...clusters.filter(({ id }) => id !== star?.id).sort((a, b) => Number(highlighted.has(a.id)) - Number(highlighted.has(b.id))).flatMap((cluster) => {
+      const path = tripAhead(cluster, years, trips), color = isRetrograde(path) ? 0xfad64d : 0x4d73f2
+      const { width = 1, dot = 2.5, strength = 1 } = !highlighted.size ? {} : highlighted.has(cluster.id) ? { width: 2, dot: 3.5 } : { strength: 0.25 }
+      return [...years ? [{ path: tripBehind(cluster, years, trips), color, width, strength: strength * 0.35 }] : [], { path, color, width, dot, strength }]
     }),
     ...star ? [{ path: clusterOrbit(star).path }] : [],
   ], frameRadiusPc)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clusterOrbit, galacticOrbit, isRetrograde, tripAhead } from './galactic-orbit'
+import { clusterOrbit, galacticOrbit, isRetrograde, tripAhead, tripBehind } from './galactic-orbit'
 import type { Star } from './catalog-model'
 import clusterObjects from './data/overlays/star-clusters/objects.json'
 
@@ -71,6 +71,17 @@ describe('galactic orbits', () => {
       // A short step in time moves the cluster by a plausible speed.
       const [x, y, z] = tripAhead(star, 1e6)
       expect(Math.hypot(x! - now[0]!, y! - now[1]!, z! - now[2]!) / 1.0227, star.id).toBeLessThan(600)
+    }
+  })
+
+  it('leads back to today, at most as many trips as asked', () => {
+    for (const star of clusters.filter(({ vx_kms }) => vx_kms !== null)) {
+      expect(tripBehind(star).length, star.id).toBe(0)
+      const today = tripAhead(star).subarray(0, 3), soon = tripBehind(star, 2e7, 3), later = tripBehind(star, 1e9, 0.2)
+      expect([...soon.subarray(0, 3)], star.id).toEqual([...tripAhead(star, 2e7).subarray(0, 3)])
+      expect([...later.subarray(0, 3)], star.id).toEqual([...tripAhead(star, 1e9).subarray(0, 3)])
+      expect([...soon.subarray(-3)], star.id).toEqual([...today])
+      expect(later.length, star.id).toBeLessThan(tripBehind(star, 1e9, 3).length)
     }
   })
 

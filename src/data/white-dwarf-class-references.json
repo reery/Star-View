@@ -37,6 +37,39 @@
         }
       }
     },
+    "mixed:10900": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            74459.3,
+            20901700
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            1676.8,
+            10959.1
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            14106.3,
+            26022600
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.000166817,
+            0.0468266
+          ]
+        }
+      }
+    },
     "mixed:110000": {
       "benchmark": false,
       "metrics": {
@@ -318,6 +351,39 @@
           "range": [
             0.0000152643,
             0.0028747
+          ]
+        }
+      }
+    },
+    "mixed:6080": {
+      "benchmark": false,
+      "metrics": {
+        "gravity": {
+          "value": null,
+          "range": [
+            110583,
+            20972500
+          ]
+        },
+        "escapeKms": {
+          "value": null,
+          "range": [
+            1851.07,
+            10968.4
+          ]
+        },
+        "density": {
+          "value": null,
+          "range": [
+            25530.9,
+            26154900
+          ]
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": [
+            0.0000160963,
+            0.00305273
           ]
         }
       }

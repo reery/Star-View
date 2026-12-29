@@ -14083,10 +14083,10 @@
           ],
           "primary": "Aa",
           "secondary": "Ab",
-          "semiMajorAxisAu": 79.66666667,
+          "semiMajorAxisAu": 67.20680504,
           "axisDerivation": {
             "angularAxisArcsec": 0.0956,
-            "parallaxMas": 1.2,
+            "parallaxMas": 1.422475,
             "parallaxStarId": "hip-31978"
           },
           "id": "msc-06410+0954-0"
@@ -29503,6 +29503,42 @@
       ]
     },
     {
+      "systemId": "spectroscopic-hip-108317",
+      "name": "VV Cep",
+      "orbits": [
+        {
+          "periodYears": 20.34,
+          "eccentricity": 0.5,
+          "inclinationDeg": 90.65,
+          "nodeDeg": 310.6,
+          "argumentDeg": 122.0,
+          "periastronEpoch": 1951.2,
+          "epochKind": "Besselian year",
+          "grade": 5.0,
+          "reference": "Frd1960",
+          "catalog": "ORB6",
+          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
+          "nodeAmbiguous": false,
+          "argumentComponent": "B",
+          "primaryIds": [
+            "hip-108317"
+          ],
+          "secondaryIds": [
+            "hip-108317-component-b"
+          ],
+          "primary": "A",
+          "secondary": "B",
+          "semiMajorAxisAu": 33.4894847,
+          "axisDerivation": {
+            "angularAxisArcsec": 0.0336,
+            "parallaxMas": 1.0033,
+            "parallaxStarId": "hip-108317"
+          },
+          "id": "spectroscopic-hip-108317-0"
+        }
+      ]
+    },
+    {
       "systemId": "spectroscopic-hip-106886",
       "name": "HD 206267",
       "orbits": [
@@ -29541,42 +29577,6 @@
           "secondary": "B",
           "axisDerivation": null,
           "id": "spectroscopic-hip-106886-0"
-        }
-      ]
-    },
-    {
-      "systemId": "spectroscopic-hip-108317",
-      "name": "VV Cep",
-      "orbits": [
-        {
-          "periodYears": 20.34,
-          "eccentricity": 0.5,
-          "inclinationDeg": 90.65,
-          "nodeDeg": 310.6,
-          "argumentDeg": 122.0,
-          "periastronEpoch": 1951.2,
-          "epochKind": "Besselian year",
-          "grade": 5.0,
-          "reference": "Frd1960",
-          "catalog": "ORB6",
-          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
-          "nodeAmbiguous": false,
-          "argumentComponent": "B",
-          "primaryIds": [
-            "hip-108317"
-          ],
-          "secondaryIds": [
-            "hip-108317-component-b"
-          ],
-          "primary": "A",
-          "secondary": "B",
-          "semiMajorAxisAu": 33.4894847,
-          "axisDerivation": {
-            "angularAxisArcsec": 0.0336,
-            "parallaxMas": 1.0033,
-            "parallaxStarId": "hip-108317"
-          },
-          "id": "spectroscopic-hip-108317-0"
         }
       ]
     },
@@ -37713,6 +37713,42 @@
             "parallaxStarId": "hip-88331"
           },
           "id": "orb6-18024+2050-a-b-0"
+        }
+      ]
+    },
+    {
+      "systemId": "orb6-18039-2422-a-b",
+      "name": "9 Sgr",
+      "orbits": [
+        {
+          "periodYears": 9.063381245722109,
+          "eccentricity": 0.6508,
+          "inclinationDeg": 86.64,
+          "nodeDeg": 67.21,
+          "argumentDeg": 210.4,
+          "periastronEpoch": 46613.0,
+          "epochKind": "JD \u2212 2400000",
+          "grade": 5.0,
+          "reference": "LeB2017",
+          "catalog": "ORB6",
+          "sourceUrl": "https://www.astro.gsu.edu/wds/orb6/orb6orbits.html",
+          "nodeAmbiguous": true,
+          "argumentComponent": "B",
+          "primaryIds": [
+            "hip-88469"
+          ],
+          "secondaryIds": [
+            "orb6-18039-2422-a-b-b"
+          ],
+          "primary": "A",
+          "secondary": "B",
+          "semiMajorAxisAu": 18.59353378,
+          "axisDerivation": {
+            "angularAxisArcsec": 0.01478,
+            "parallaxMas": 0.7949,
+            "parallaxStarId": "hip-88469"
+          },
+          "id": "orb6-18039-2422-a-b-0"
         }
       ]
     },

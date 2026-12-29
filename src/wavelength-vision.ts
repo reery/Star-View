@@ -350,6 +350,7 @@ const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = 
   'veil-nebula': { 'x-ray': 22.5, ultraviolet: 23 },
   'ic-443': { 'x-ray': 24 },
   'simeis-147': { 'x-ray': 26 },
+  'cta-1': { 'x-ray': 26 },
   // ROSAT and eROSITA show all of Puppis A, hot gas fills W44, jets heat W50, and a pulsar's wind shines in 3C 58. Display estimates only.
   'puppis-a': { 'x-ray': 22.5 },
   w44: { 'x-ray': 24 },

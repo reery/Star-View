@@ -16327,11 +16327,13 @@
         "bibcode": "2002A&A...384..180F"
       },
       "adoptedDistance": {
-        "method": "inverse SIMBAD compiled parallax",
-        "distancePc": 281.69014084507046,
-        "parallaxSignalToNoise": 7.1,
-        "source": "2007A&A...474..653V",
-        "sourceId": "*  15 Mon"
+        "method": "associated-cluster distance (NGC 2264)",
+        "distancePc": 703.0,
+        "lowerPc": 698.0,
+        "upperPc": 708.0,
+        "source": "Maíz Apellániz et al. 2022",
+        "sourceId": "2022A&A...657A.131M",
+        "note": "15 Monocerotis (S Monocerotis) is the brightest star of NGC 2264 and takes the Gaia EDR3 distance of that cluster, Villafranca O-016, which the Cone Nebula uses. The star is a multiple system whose own parallaxes disagree: Hipparcos 2007 3.55 +/- 0.50 mas (282 pc) and a dynamical 1.2 mas from the orbit of Aa and Ab (833 pc). Component B, 3 arcsec away, has a Gaia DR3 parallax of 1.402 +/- 0.098 mas (RUWE 1.27), which agrees with the cluster"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -109784,12 +109786,13 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 1218.3662,
-        "lowerPc": 1110.2452,
-        "upperPc": 1318.6848,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "4066022591147527552"
+        "method": "associated-group distance (Lagoon Nebula)",
+        "distancePc": 1234.0,
+        "lowerPc": 1218.0,
+        "upperPc": 1250.0,
+        "source": "Maíz Apellániz et al. 2022",
+        "sourceId": "2022A&A...657A.131M",
+        "note": "9 Sagittarii is the main ionizing star of the Lagoon Nebula and a member of its cluster NGC 6530, and takes the distance of their group, Villafranca O-018 (Gaia EDR3), which the nebula uses. Its own Gaia DR4 parallax, 0.7949 +/- 0.0173 mas (acceleration solution, bias-corrected; 1258 +/- 27 pc), agrees within its error but placed the star 24 pc behind the gas it lights. It is an O3 V + O5 V binary (Fabry et al. 2021, 2021A&A...651A.119F), whose orbit gives 1310 +/- 60 pc"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -109829,7 +109832,7 @@
           "parallax_mas": "0.8001",
           "parallax_error_mas": "0.0728",
           "astrometry_ref": "SIMBAD TAP snapshot 2026-11-03; parallax 2020yCat.1350....0G; proper motion 2020yCat.1350....0G",
-          "distance_pc": 1218.3661999427743
+          "distance_pc": 1233.9999999424765
         }
       }
     },
@@ -325036,12 +325039,13 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 789.9355,
-        "lowerPc": 677.54236,
-        "upperPc": 961.8305,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "2178396937123250432"
+        "method": "associated-cluster distance (IC 1396)",
+        "distancePc": 906.0,
+        "lowerPc": 905.0,
+        "upperPc": 907.0,
+        "source": "Hunt & Reffert 2023",
+        "sourceId": "2023A&A...673A.114H",
+        "note": "HD 206267 is the central star of the cluster Trumpler 37 in IC 1396 and takes the Gaia DR3 median distance of its 693 members, which the Elephant's Trunk Nebula uses; the range is statistical only. The star's own Gaia DR3 parallax, 1.3604 +/- 0.2188 mas, has a RUWE of 5.07 and placed it 116 pc in front of the gas it lights. The nearby B stars HIP 106884 and HIP 106890, 20 and 12 arcsec away, have clean Gaia EDR3 parallaxes of 1.125 +/- 0.023 and 1.135 +/- 0.022 mas (about 885 pc)"
       },
       "radialVelocity": {
         "status": "simbad-compiled",

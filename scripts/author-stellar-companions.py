@@ -1041,10 +1041,10 @@ def build():
             review['decision'] = 'covered-reviewed-system'
         elif pair['wds'] in exclusions:
             review.update(decision='withheld-reviewed-exclusion', evidence=exclusions[pair['wds']])
-        elif pair['decision'] == 'detected-visual-pair' and batch_naked_eye & set(review['relevantCatalogIds']) and not (groups and all(
+        elif pair['decision'] == 'detected-visual-pair' and batch_naked_eye & set(review['relevantCatalogIds']) and pair['wds'] not in ordinary_review['componentClassifications'] and not (groups and all(
                 individual_source(pair_source(pair['wds'], label, next(iter(groups.values()))[0]), label) for label in pair['labels'])):
             # Most of these components have no individual SIMBAD object (2026-11-20 snapshot), so a split
-            # would mostly blank a bright star's card. Held until every component has an individual source.
+            # would mostly blank a bright star's card. Held until every component has an individual source or a reviewed classification.
             review['decision'] = 'held-naked-eye-batch'
         elif pair['decision'] == 'detected-visual-pair':
             if not groups:

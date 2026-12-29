@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-28",
+  "reviewedAt": "2026-12-29",
   "articles": {
     "pleiades-nebula": {
       "name": "Pleiades Nebula",
@@ -6165,6 +6165,65 @@
           "source": {
             "title": "ESA/Hubble: Blowing cosmic bubbles",
             "url": "https://esahubble.org/images/potw1716a/"
+          }
+        }
+      ]
+    },
+    "cta-1": {
+      "name": "CTA 1",
+      "source": {
+        "title": "Fesen et al. (2024) · Deep optical emission-line images of Galactic supernova remnants",
+        "url": "https://arxiv.org/abs/2403.00317"
+      },
+      "introduction": "is the broken shell of an exploded star, about 3,600 light-years away in Cepheus. It is more than three times as wide as the full Moon in the sky, yet so faint that only long exposures show it. In 2008 it gave up its secret: a pulsar that flashes in gamma rays, the first of its kind. It is also known as SNR G119.5+10.2.",
+      "image": {
+        "file": "cta-1.avif",
+        "width": 600,
+        "height": 451,
+        "alt": "Tangled blue and red threads of gas form a wide bowl, brightest at the bottom and open at the top, on a dark sky full of small stars.",
+        "caption": "Michael Haller · Hydrogen and oxygen filters · 2026",
+        "credit": "Michael Haller, CC BY 4.0. Processed from Spacetime Pictures Dataset SP_0061; original astronomical data by Bogdan Vuk. Hydrogen in red and oxygen in blue. Cropped, resized to 600 × 451 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "AstroBin: CTA1 Supernova Remnant in Cepheus",
+          "url": "https://app.astrobin.com/i/zsmc7u"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Too faint to print",
+          "text": "When astronomers put together an atlas of the visible light of 24 supernova remnants, CTA 1 was the only one judged too faint to reproduce in print. Today’s deep images show a web of tangled threads. Most of their light comes from oxygen, with hydrogen glowing closely beside it. The brightest threads curve along the southern edge."
+        },
+        {
+          "id": "2",
+          "title": "First on Caltech’s list",
+          "text": "The name is an entry in a list: CTA 1 was the first source in the first catalog of radio sources from Caltech, the California Institute of Technology. Faint wisps on a sky survey photograph lay in the same place as the radio waves, which led to the idea that a star had exploded here."
+        },
+        {
+          "id": "3",
+          "title": "The shell with a missing side",
+          "text": "In radio waves CTA 1 is a bright arc rather than a ring. Toward the north and northwest the blast wave ran into much thinner gas and broke out, so the shell fades there. Hydrogen gas around the remnant continues the missing curve, and its speed gives the distance.",
+          "source": {
+            "title": "Do et al. (2024) · New radio observations of CTA 1",
+            "url": "https://arxiv.org/abs/2412.14766"
+          }
+        },
+        {
+          "id": "4",
+          "title": "The pulsar that radio telescopes missed",
+          "text": "X-ray images had long hinted at a neutron star inside CTA 1, but no one could find its pulses. Within months of its launch in 2008, the Fermi space telescope did, in gamma rays. PSR J0007+7303 sweeps its beam across Earth about three times a second. Its radio beam probably never points our way.",
+          "source": {
+            "title": "NASA: Fermi telescope discovers first gamma-ray-only pulsar (2008)",
+            "url": "https://www.nasa.gov/universe/nasas-fermi-telescope-discovers-first-gamma-ray-only-pulsar/"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A natural particle accelerator",
+          "text": "The pulsar blows a cloud of fast particles into the remnant. Gamma rays with more than 100 trillion electronvolts, tens of trillions of times the energy of visible light, arrive from there. To make them, the cloud must drive electrons to energies far beyond those of any accelerator on Earth.",
+          "source": {
+            "title": "Gagnon et al. (2026) · Chandra observations of the pulsar wind nebula within CTA 1",
+            "url": "https://arxiv.org/abs/2605.21278"
           }
         }
       ]

@@ -73,7 +73,7 @@ describe('pulsar articles', () => {
       expect(info!.introduction.source?.url).toMatch(/^https:\/\//)
       expect(info!.sections.every((section) => section.source?.url.startsWith('https://'))).toBe(true)
     }
-    for (const pulsar of ['psr-j0437m4715', 'psr-j0453p1559', 'psr-j1537p1155', 'psr-j1614m2230', 'psr-j2222m0137', 'gaia-bh1', 'gaia-bh2', 'gaia-bh3', 'gaia-bh4', 'gaia-bh15', 'gaia-bh21', 'gaia-bh26', 'gaia-bh27', 'gaia-ns1', 'cygnus-x-1', 'a0535p26']) {
+    for (const pulsar of ['psr-j0437m4715', 'psr-j0453p1559', 'psr-j1537p1155', 'psr-j1614m2230', 'psr-j2222m0137', 'gaia-bh1', 'gaia-bh2', 'gaia-bh3', 'gaia-bh4', 'gaia-bh15', 'gaia-bh21', 'gaia-bh26', 'gaia-bh27', 'gaia-bh44', 'gaia-bh51', 'gaia-ns1', 'cygnus-x-1', 'a0535p26']) {
       expect(starInfoForId(pulsar)).toBeDefined()
       expect(starInfoForId(`${pulsar}-b`)).toBe(starInfoForId(pulsar))
     }
@@ -122,7 +122,7 @@ describe('nebula articles', () => {
 
   it('resolve every local image with its dimensions and credit', () => {
     const illustrated = Object.keys(nebulaDefinitions.articles).filter((id) => 'image' in nebulaDefinitions.articles[id as keyof typeof nebulaDefinitions.articles])
-    expect(illustrated).toHaveLength(161)
+    expect(illustrated).toHaveLength(162)
     for (const id of illustrated) {
       const image = starInfoForId(id)?.image
       expect(image?.src, id).toContain(`${id}`)

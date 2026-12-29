@@ -9,6 +9,13 @@
       "source_url": "https://doi.org/10.3847/1538-4357/abbb2b",
       "note": "Distance of the center of its host galaxy, 62.44 ± 0.94 kpc; its own depth within the galaxy is unmeasured."
     },
+    "J0007+7303": {
+      "distance_pc": 1090,
+      "distance_method": "Supernova remnant distance",
+      "source_label": "Do et al. 2024",
+      "source_url": "https://arxiv.org/abs/2412.14766",
+      "note": "Distance of its supernova remnant CTA 1, 1.09 ± 0.2 kpc, from the velocity of the hydrogen shell around it and the Galactic rotation curve of Reid et al. 2019. ATNF's limits of 1.1 to 1.7 kpc are the earlier 1.4 ± 0.3 kpc of Pineault et al. 1993, with an older curve."
+    },
     "J0205+6449": {
       "distance_pc": 2000,
       "distance_method": "Supernova remnant distance",
