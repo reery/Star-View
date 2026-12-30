@@ -126182,6 +126182,105 @@
         "source_label": "McLeod et al. (2015)",
         "source_url": "https://doi.org/10.1093/mnras/stv680"
       }
+    },
+    {
+      "type": "dark_nebula",
+      "id": "w28-molecular-cloud",
+      "name": "W28 Molecular Cloud",
+      "designations": [
+        "W28 Molecular Cloud",
+        "W28F"
+      ],
+      "spectral_type": null,
+      "constellation": "Sagittarius",
+      "x_pc": 1887.1699,
+      "y_pc": 220.2524,
+      "z_pc": -8.8772,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Part of the W28, whose simulated gas draws it. Distance of the supernova remnant W28, whose shock wave is running into it. The gas between 0 and 12 km/s holds about 20,000 solar masses for a distance of 2 kpc. Angular size: a circle as large as the 12 × 24 arcminutes measured in carbon monoxide (Aharonian et al. 2008).",
+      "raw_astrometry": null,
+      "dark_nebula": {
+        "catalog": "Aharonian et al. (2008)",
+        "galactic_longitude_deg": 6.6569,
+        "galactic_latitude_deg": -0.2677,
+        "angular_diameter_arcmin": 17,
+        "opacity_class": null,
+        "distance_pc": 1900,
+        "distance_range_pc": [
+          1600,
+          2200
+        ],
+        "distance_source": "Velázquez et al. (2002)",
+        "distance_url": "https://doi.org/10.1086/342936",
+        "parent_cloud_id": null,
+        "host_nebula": {
+          "id": "w28",
+          "name": "W28"
+        },
+        "geometry": null,
+        "position_source": "Center of the gamma-ray source HESS J1801-233, around which its carbon monoxide was measured; Aharonian et al. 2008",
+        "source_label": "Aharonian et al. (2008)",
+        "source_url": "https://arxiv.org/abs/0801.3555"
+      }
+    },
+    {
+      "type": "dark_nebula",
+      "id": "rcw-103-molecular-cloud",
+      "name": "RCW 103 Molecular Cloud",
+      "designations": [
+        "RCW 103 Molecular Cloud"
+      ],
+      "spectral_type": null,
+      "constellation": "Norma",
+      "x_pc": 2745.8994,
+      "y_pc": -1438.5741,
+      "z_pc": -23.265,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Part of the RCW 103, whose simulated gas draws it. Distance of the supernova remnant RCW 103, whose blast wave is running into it. Its gas comes toward us at 48 km/s relative to the local standard of rest; its motion across the sky is not known. All molecular gas along the shell adds up to about 7,200 solar masses for a distance of 3.5 kpc (Inoue et al. 2026). Angular size: the bright cloud beside the southern shell, measured on their ALMA map of carbon monoxide, which ends there.",
+      "raw_astrometry": null,
+      "dark_nebula": {
+        "catalog": "Inoue et al. (2026)",
+        "galactic_longitude_deg": 332.35,
+        "galactic_latitude_deg": -0.43,
+        "angular_diameter_arcmin": 4,
+        "opacity_class": null,
+        "distance_pc": 3100,
+        "distance_range_pc": [
+          2800,
+          3400
+        ],
+        "distance_source": "Reynoso et al. (2004)",
+        "distance_url": "https://arxiv.org/abs/astro-ph/0310100",
+        "parent_cloud_id": null,
+        "host_nebula": {
+          "id": "rcw-103",
+          "name": "RCW 103"
+        },
+        "geometry": null,
+        "position_source": "Middle of the bright cloud on the ALMA map of carbon monoxide; Inoue et al. 2026",
+        "source_label": "Inoue et al. (2026)",
+        "source_url": "https://arxiv.org/abs/2608.24187"
+      }
     }
   ]
 }

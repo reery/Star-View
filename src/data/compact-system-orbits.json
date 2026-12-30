@@ -5239,6 +5239,39 @@
           "axisDerivation": null
         }
       ]
+    },
+    {
+      "systemId": "hd-194649-system",
+      "name": "HD 194649",
+      "orbits": [
+        {
+          "id": "hd-194649-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-194649-a"
+          ],
+          "secondaryIds": [
+            "hd-194649-b"
+          ],
+          "periodYears": 0.00928936,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Mahy et al. 2013",
+          "sourceUrl": "https://arxiv.org/abs/1301.0500",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Double-lined spectroscopic orbit: period 3.39294 \u00b1 0.00139 d, circular, mass ratio 2.52 \u00b1 0.13. The stars have at least 4.9 \u00b1 0.4 and 1.9 \u00b1 0.1 solar masses. The inclination is only estimated, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
     }
   ]
 }

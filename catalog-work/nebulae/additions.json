@@ -2691,6 +2691,83 @@
         "hot_gas_source": null,
         "drawn_as": "Simulated filaments in the blue-green of oxygen and the red of hydrogen"
       }
+    },
+    {
+      "id": "sadr-region", "name": "Sadr Region", "type": "hii_region",
+      "designations": ["IC 1318", "Sh 2-108", "Gamma Cygni Nebula"],
+      "ra_deg": 305.603393, "dec_deg": 40.228451, "position_source": "Gaia DR4 position of ALS 19666 (GSC 03156-00657), the star that lights the gas, 3 arcmin from the center in Sharpless (1959)",
+      "distance": {"parallax_mas": 0.6107, "error_mas": 0.0056, "star": "ALS 19666 (GSC 03156-00657), the star that lights the gas", "reference": "gaia-dr4"},
+      "angular_size_arcmin": [180, 180],
+      "illuminating_stars": "ALS 19666 (O8 II), reddened by the dust in front of it. Sadr itself stands far in front of the gas. Other hot stars in it: HD 194279, HD 229196 and HD 194649",
+      "illuminating_star_links": [{"catalog": "notable-distant-stars", "id": "als-19666", "name": "ALS 19666"}, {"catalog": "notable-distant-stars", "id": "hd-194279", "name": "HD 194279"}, {"catalog": "notable-distant-stars", "id": "hd-229196", "name": "HD 229196"}, {"catalog": "notable-distant-stars", "id": "hd-194649-a", "name": "HD 194649"}],
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "Glowing gas on the near side of Cygnus X, split by the dark lane LDN 889. It only seems to surround the bright star Sadr, which is about three times closer to us.",
+      "source_label": "Sharpless (1959), A Catalogue of H II Regions", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
+      "model_note": "Sky extent from Sharpless (1959), Sh 2-108. Up close, the gas is simulated: a hollow cloud around the star ALS 19666, with the dark lane LDN 889 on its near side. It lies in the near part of the larger Cygnus X model and shares its colors. Its broad light as seen from the Sun follows a photograph by Giuseppe Donatiello (CC0), and its warm dust WISE 12 μm maps. The dark clouds are placed by hand where the photograph shows them. The young stars mark the cluster NGC 6910. All depths, hollows, threads and clumps are illustrative."
+    },
+    {
+      "id": "gamma-cygni-remnant", "name": "Gamma Cygni Supernova Remnant", "type": "supernova_remnant",
+      "designations": ["G78.2+2.1", "SNR G078.2+02.1", "DR 4"],
+      "ra_deg": 305.208333, "dec_deg": 40.433333, "position_source": "Green (2025), A catalogue of Galactic supernova remnants: G78.2+2.1",
+      "distance": {"pc": 1637, "error_pc": 200, "source": "Distance of the Sadr Region, as cold hydrogen absorbs the radio waves of both alike; Leahy et al. 2013, MNRAS 436, 968. The error is estimated. Earlier values: 1.7–2.6 kpc for the same nebula before Gaia, 0.98 kpc from the dimming of stars. Its pulsar PSR J2021+4026 takes the same distance"},
+      "angular_size_arcmin": [60, 60],
+      "illuminating_stars": "The supernova’s blast wave",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "shell", "palette": "soft_xray", "brightness": 0.45,
+      "notes": "The shell of a star that exploded 6,800 to 10,000 years ago inside the gas of the Sadr Region. It is twice as wide as the full Moon in the sky, but bright only in radio waves, X-rays and gamma rays.",
+      "source_label": "Leahy et al. (2013)", "source_url": "https://arxiv.org/abs/1307.3151",
+      "model_note": "A shell 60 arcminutes across (Green 2025; about 29 pc at 1.64 kpc), drawn in false color because hardly any of it shows in visible light. The gas is simulated: crumpled sheets on joined shells. Where they are bright as seen from the Sun follows maps of the Canadian Galactic Plane Survey at 408 and 1420 MHz (Taylor et al. 2003), from which the glow of the hot gas around the remnant is taken off. Its colors, its depth and all threads are illustrative.",
+      "remnant": {
+        "age_yr": [6800, 10000],
+        "age_source": "From the temperature of its hot gas and its size, for a distance of 1.7–2.6 kpc; Leahy et al. 2013, MNRAS 436, 968",
+        "neutron_star": {"id": "psr-j2021p4026", "name": "PSR J2021+4026"},
+        "hot_gas_kev": 0.9,
+        "hot_gas_source": "Middle of the measured range of 0.6–1.2 keV; Leahy et al. 2013, MNRAS 436, 968",
+        "drawn_as": "Shock shell in false color"
+      }
+    },
+    {
+      "id": "w28", "name": "W28", "type": "supernova_remnant",
+      "designations": ["SNR G006.4-00.1", "G6.4-0.1"],
+      "ra_deg": 270.125, "dec_deg": -23.433333, "position_source": "Green (2025), A catalogue of Galactic supernova remnants: G6.4−0.1",
+      "distance": {"pc": 1900, "error_pc": 300, "source": "Velocity of the cold hydrogen around it; Velázquez et al. 2002, AJ 124, 2145. It lies in front of the star CD-23 13777, at 2.98 kpc"},
+      "angular_size_arcmin": [48, 48],
+      "illuminating_stars": "The supernova’s blast wave",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "shell", "palette": "ionized_gas",
+      "notes": "An old supernova remnant in Sagittarius that is running into a massive molecular cloud. Fast particles from it make the cloud shine in gamma rays. Its shell glows in radio waves and its middle in X-rays, a so-called mixed-morphology remnant.",
+      "source_label": "Dubner et al. (2000)", "source_url": "https://doi.org/10.1086/301583",
+      "model_note": "A shell 48 arcminutes across (Green 2025; about 27 pc at 1.9 kpc). The gas is simulated: crumpled sheets on joined shells. Where they are bright as seen from the Sun follows a composite of visible light (Winkler, CTIO), radio waves (Dubner, VLA) and X-rays (ROSAT), and its warm dust WISE 12 μm maps. The arc west of it, which may belong to it (Chi et al. 2026), is left out. Its colors, its depth and all threads are illustrative.",
+      "remnant": {
+        "age_yr": [33000, 42000],
+        "age_source": "From its size, its speed and the hydrogen around it; Velázquez et al. 2002, AJ 124, 2145, and Rho & Borkowski 2002, ApJ 575, 201. Chi et al. 2026 (https://arxiv.org/abs/2603.19886) find only about 8,000 years, if the hot arc west of it belongs to it",
+        "neutron_star": null,
+        "hot_gas_kev": 0.7,
+        "hot_gas_source": "Typical of most of the remnant; the gas in its middle has since cooled to about 0.2 keV; Chi et al. 2026, https://arxiv.org/abs/2603.19886",
+        "drawn_as": "Simulated sheets in the red of hydrogen"
+      }
+    },
+    {
+      "id": "rcw-103", "name": "RCW 103", "type": "supernova_remnant",
+      "designations": ["SNR G332.4-00.4", "G332.4-0.4"],
+      "ra_deg": 244.3875, "dec_deg": -51.033333, "position_source": "Green (2025), A catalogue of Galactic supernova remnants: G332.4−0.4",
+      "distance": {"pc": 3100, "error_pc": 300, "source": "Radio waves absorbed by cold hydrogen in front of it, 3.1 kpc; Reynoso et al. 2004, PASA 21, 82. Reddened red-clump stars agree with 3.0 ± 0.3 kpc, whose error is used; Shan et al. 2019"},
+      "angular_size_arcmin": [10, 10],
+      "illuminating_stars": "The supernova’s blast wave",
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "shell", "palette": "ionized_gas", "brightness": 0.3,
+      "notes": "A young, almost round supernova remnant in Norma. At its center sits 1E 161348-5055, a magnetar whose X-rays rise and fall every 6.67 hours. In the south its blast wave runs into a cold molecular cloud.",
+      "source_label": "Braun et al. (2019)", "source_url": "https://arxiv.org/abs/1909.01923",
+      "model_note": "A shell 10 arcminutes across (Green 2025; about 9 pc at 3.1 kpc). The gas is simulated: crumpled sheets on joined shells. Where they are bright as seen from the Sun follows Chandra’s X-rays (NASA/CXC/University of Amsterdam/N. Rea et al.). The dark lumps in the south stand for the molecular cloud it has struck. Its colors, its depth and all threads are illustrative.",
+      "remnant": {
+        "age_yr": [2000, 4400],
+        "age_source": "About 2,000 years from the motion of its visible filaments (Carter et al. 1997, PASP 109, 990); 4,400 years as an upper limit from the speed of its shock (Braun et al. 2019, https://arxiv.org/abs/1909.01923)",
+        "neutron_star": {"id": "1e-161348m5055", "name": "1E 161348-5055"},
+        "hot_gas_kev": 0.6,
+        "hot_gas_source": "The hotter of two components, debris of the star; the gas behind the blast wave has about 0.2 keV; Braun et al. 2019, https://arxiv.org/abs/1909.01923",
+        "drawn_as": "Simulated blast wave and debris in false color"
+      }
     }
   ]
 }

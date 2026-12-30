@@ -9,7 +9,7 @@
     "naked-eye-stars",
     "notable-distant-stars"
   ],
-  "uniqueObjects": 15875,
+  "uniqueObjects": 15887,
   "classes": [
     {
       "spectral": "A0.5V",
@@ -4060,7 +4060,7 @@
       "letter": "B",
       "subtype": 0,
       "stage": "III",
-      "count": 3,
+      "count": 4,
       "metrics": {
         "mass": {
           "value": 19.5,
@@ -5007,7 +5007,7 @@
       "letter": "B",
       "subtype": 2,
       "stage": "I",
-      "count": 2,
+      "count": 4,
       "metrics": {
         "mass": {
           "value": 13.7,
@@ -22781,6 +22781,40 @@
       }
     },
     {
+      "spectral": "M3.5Ia",
+      "letter": "M",
+      "subtype": 3.5,
+      "stage": "I",
+      "count": 1,
+      "metrics": {
+        "mass": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "gravity": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "escapeKms": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "density": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": null,
+          "count": 0
+        }
+      }
+    },
+    {
       "spectral": "M3.5III",
       "letter": "M",
       "subtype": 3.5,
@@ -23018,6 +23052,40 @@
       "letter": "M",
       "subtype": 3.8,
       "stage": "V",
+      "count": 1,
+      "metrics": {
+        "mass": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "gravity": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "escapeKms": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "density": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": null,
+          "count": 0
+        }
+      }
+    },
+    {
+      "spectral": "M3Ia",
+      "letter": "M",
+      "subtype": 3,
+      "stage": "I",
       "count": 1,
       "metrics": {
         "mass": {
@@ -25698,7 +25766,7 @@
       "letter": "O",
       "subtype": 5.5,
       "stage": "V",
-      "count": 3,
+      "count": 4,
       "metrics": {
         "mass": {
           "value": 28.85,
@@ -25972,6 +26040,40 @@
       "letter": "O",
       "subtype": 6,
       "stage": "I",
+      "count": 1,
+      "metrics": {
+        "mass": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "gravity": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "escapeKms": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "density": {
+          "value": null,
+          "range": null,
+          "count": 0
+        },
+        "luminosityPerMass": {
+          "value": null,
+          "range": null,
+          "count": 0
+        }
+      }
+    },
+    {
+      "spectral": "O6II",
+      "letter": "O",
+      "subtype": 6,
+      "stage": "II",
       "count": 1,
       "metrics": {
         "mass": {
@@ -26524,7 +26626,7 @@
       "letter": "O",
       "subtype": 8,
       "stage": "II",
-      "count": 1,
+      "count": 2,
       "metrics": {
         "mass": {
           "value": null,
@@ -27316,7 +27418,7 @@
       "letter": "O",
       "subtype": 9,
       "stage": "I",
-      "count": 1,
+      "count": 2,
       "metrics": {
         "mass": {
           "value": null,
@@ -27553,10 +27655,10 @@
       "label": "B-type supergiant",
       "low": 227.544,
       "high": 851138,
-      "count": 9,
-      "median": 83226.2,
-      "p10": 393.569,
-      "p90": 658228
+      "count": 10,
+      "median": 118113,
+      "p10": 414.322,
+      "p90": 634114
     },
     {
       "key": "BII",
@@ -27833,10 +27935,10 @@
       "label": "M-type supergiant",
       "low": 15756.5,
       "high": 290000,
-      "count": 13,
-      "median": 75898.6,
-      "p10": 21849.1,
-      "p90": 274119
+      "count": 16,
+      "median": 96068.5,
+      "p10": 23621.3,
+      "p90": 256297
     },
     {
       "key": "MII",
@@ -27892,11 +27994,11 @@
       "key": "OII",
       "label": "O-type bright giant",
       "low": 150447,
-      "high": 400000,
-      "count": 2,
-      "median": 275224,
-      "p10": 175403,
-      "p90": 375045
+      "high": 796000,
+      "count": 3,
+      "median": 400000,
+      "p10": 200358,
+      "p90": 716800
     },
     {
       "key": "OIII",

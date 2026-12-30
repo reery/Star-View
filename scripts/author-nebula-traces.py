@@ -21,6 +21,7 @@ import numpy as np
 from astropy import units
 from astropy.coordinates import SkyCoord
 from astropy.io import fits
+from astropy.wcs import WCS
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -390,6 +391,21 @@ ESO["cta1-jackson"] = {"ra": 2.176, "dec": 72.886, "width": 200.08, "credit": "S
                        "fit": [[11.470165, 12.797008, 0.500079], [-12.797979, 11.471078, 0.418801]],
                        "url": "https://cdn.astrobin.com/thumbs/BkU9kqbEPhX2_2560x0_esdlMP5Y.jpg", "page": "https://app.astrobin.com/i/wfszad",
                        "sha256": "111402feb02f8df97ddda4b5439963d826a7e537b756ecda8231acdea7e2d3f4"}
+# Fitted to 171 stars of Gaia DR3 within some three degrees of Sadr, to 9 arcsec, two pixels. Only good there: the lens bends the edges.
+ESO["cygnus-donatiello"] = {"ra": 305.3, "dec": 40.0, "width": 834.1, "credit": "Giuseppe Donatiello", "license": "CC0",
+                            "fit": [[-4.132625, -0.024276, 0.681337], [0.023374, -4.111133, 0.549274]],
+                            "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Inside_Cygnus_%28Giuseppe_Donatiello%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Inside_Cygnus_(Giuseppe_Donatiello).jpg",
+                            "sha256": "c139180a8feaab92c4fe3389cee8d833552d6fa7522d90df45554afaa8e16915"}
+# Visible light in gray, radio waves in orange and X-rays in blue. Fitted to 63 stars of Gaia DR3, to 1.4 arcsec, under a pixel.
+ESO["w28-keohane"] = {"ra": 270.1, "dec": -23.4, "width": 54.03, "credit": "ROSAT X-ray: NASA/ROSAT; Optical: NOAO/CTIO/P.F. Winkler et al.; Radio: NSF/NRAO/VLA/G. Dubner et al.", "license": "public domain",
+                      "fit": [[-63.668981, 0.315772, 0.582315], [-0.066023, -63.566765, 0.45459]],
+                      "url": "https://chandra.si.edu/photo/2008/w28/w28_rosat_optical_radio.jpg", "page": "https://chandra.si.edu/photo/2008/w28/more.html",
+                      "sha256": "8fd5a1ffdb430534b81de302b65146c6c2a66692259c8b18e3d28226589cc9ea"}
+# Fitted to 278 stars of Gaia DR3 in the visible-light picture of the same frame, to 0.33 arcsec, then moved by 3 arcsec so that the neutron star lies on its measured place.
+ESO["chandra-rcw103"] = {"ra": 244.37, "dec": -51.03, "width": 23.87, "credit": "NASA/CXC/University of Amsterdam/N. Rea et al.", "license": "public domain",
+                         "fit": [[-143.992239, 0.229203, 0.553749], [-0.253786, -144.302691, 0.472442]],
+                         "url": "https://chandra.si.edu/photo/2016/rcw103/rcw103_xray.tif", "page": "https://chandra.si.edu/photo/2016/rcw103/more.html",
+                         "sha256": "43a56fd71d0ee569947c9396651221bec5bbf32e108cdb681df086de859f1b29"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
@@ -405,6 +421,9 @@ EROSITA = {"id": "erosita/dr1/rate/024", "label": "eROSITA all-sky survey, data 
 # Its softest X-rays, from 0.2 to 0.6 keV.
 EROSITA_SOFT = {**EROSITA, "id": "erosita/dr1/rate/021"}
 THOR = {"id": "CDS/P/THOR/continuum/1440", "label": "THOR 1.4 GHz map, Wang et al. (2020)"}
+# Two radio maps, from the Canadian Astronomy Data Centre. Fast electrons shine ever brighter toward long waves, hot gas does not, so what the
+# short waves predict for hot gas (a spectral index of -2.1 in brightness temperature) is taken off the long ones: the remnant stays, the H II region goes.
+CGPS = {"files": ["CGPS_MO2_408_MHz_image", "CGPS_MO2_1420_MHz_I_image"], "label": "Canadian Galactic Plane Survey at 408 and 1420 MHz, Taylor et al. (2003)"}
 LOFAR = {"id": "astron.nl/P/lotss_dr3_high", "label": "LOFAR Two-metre Sky Survey at 144 MHz, data release 3 (ASTRON)"}
 # field: arcmin across. black: percentile of the field that is empty sky.
 # photo_black: the same for the photograph alone, where the nebula fills it.
@@ -484,6 +503,8 @@ NEBULAE = {
     # The Cygnus Rift hides most of its visible light, so radio waves show where the gas glows. Without Sh 2-106.
     "cygnus-x": {"field": 480, "map": PLANCK, "black": 34, "power": 1.5, "gain": 1.4, "tint": [2.9, 0.78, 0.98], "warm_black": 10, "around_only": [[0, 5], 165, 225],
                  "stars": [[306.862, 37.38, 22]]},
+    # Without Sadr, which stands far in front. glare keeps the light of countless faint stars from graying the hydrogen's red.
+    "sadr-region": {"field": 250, "image": "cygnus-donatiello", "photo_black": 42, "glare": [0.3, 0.38], "grain": 2.5, "gain": 1.5, "around_only": [[-14, -2], 58, 114], "stars": [[305.5571, 40.2567, 9]]},
     "crescent-nebula": {"field": 34, "image": "noao-04494", "photo_black": 76, "filaments": True, "around_only": [[-0.3, -0.4], 8.6, 11], "stars": []},
     "thors-helmet": {"field": 22, "image": "noao-ic468", "photo_black": 25, "filaments": True, "surroundings": True, "around_only": [[0, 0], 8, 10.5], "stars": [[109.7725, -13.2598, 1]]},
     # around_only also cuts other gas out of a photograph. Without the glare of Eta Geminorum.
@@ -557,6 +578,11 @@ NEBULAE = {
     # Soft X-rays leave out the Vela Junior remnant behind it. Without Puppis A, which is drawn on its own.
     "vela-supernova-remnant": {"field": 800, "map": EROSITA_SOFT, "black": 66, "power": 0.92, "gain": 1.35, "grain": 4, "tint": [1.6, 1.7, 2.2], "around_only": [[10, -35], 300, 350], "warm": "light", "stars": [[125.54, -43.0, 34]], "fill": 40},
     "w44": {"field": 56, "map": THOR, "black": 72, "power": 0.7, "gain": 1.4, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 17, 21], "warm": "light"},
+    # Radio waves show its shell and visible light its middle, so a picture of both sets where it is bright. Without the Trifid's corner.
+    "w28": {"field": 64, "image": "w28-keohane", "photo_black": 40, "power": 1.5, "gain": 1.7, "filaments": True, "around_only": [[1, 1], 20, 25], "warm": "light", "stars": []},
+    # An X-ray picture without stars, whose only spot is the neutron star.
+    "rcw-103": {"field": 16, "lines": [[0.8, 0.05, 0.03], [0.1, 0.5, 0.35], [0.1, 0.42, 0.62]], "image": "chandra-rcw103", "pixels": 512, "photo_black": 45, "feather": 0.02, "warm": "light", "around_only": [[-0.5, 0.1], 5.6, 6.6], "stars": None},
+    "gamma-cygni-remnant": {"field": 96, "map": CGPS, "black": 45, "power": 1, "gain": 1.4, "tint": [1.6, 1.7, 2.2], "around_only": [[-2, 0], 33, 40], "warm": "light"},
     "w50": {"field": 220, "map": LOFAR, "black": 78, "power": 0.7, "gain": 1.8, "tint": [1.6, 1.7, 2.2], "around_only": [[-2, 3], 60, 74], "warm": "light"},
     "3c-58": {"field": 14, "map": LOFAR, "black": 60, "power": 0.8, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 5, 6.5], "warm": "light"},
     "sn-1987a": {"field": 0.15, "warm": "light", "image": "heic0704a", "photo_black": 60, "power": 0.6, "glare": [0.6, 0.72], "filaments": True,
@@ -956,14 +982,35 @@ def warm_dust(directory, name, nebula, field, instrument):
     return np.clip((warm - low) / (high - low), 0, 1)
 
 
+def without_hot_gas(directory, nebula, field, size):
+    """The radio light of fast electrons alone, as [row toward north, column toward increasing longitude]."""
+    center = SkyCoord(nebula["ra_deg"], nebula["dec_deg"], unit="deg").galactic
+    steps = ((np.arange(size) + 0.5) / size - 0.5) * field / 60
+    longitude, latitude = np.meshgrid(center.l.deg + steps / math.cos(center.b.rad), center.b.deg + steps)
+    maps = []
+    for file in CGPS["files"]:
+        path = directory / f"{file}.fits"
+        download(path, f"https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/data/pub/CGPS/{file}.fits")
+        with fits.open(path) as images:
+            data = np.nan_to_num(np.squeeze(images[0].data).astype(float))
+            column, row = (np.round(axis).astype(int) for axis in WCS(images[0].header).celestial.wcs_world2pix(longitude, latitude, 0))
+        maps.append(data[row.clip(0, data.shape[0] - 1), column.clip(0, data.shape[1] - 1)])
+    long, short = maps
+    # The short waves are three times as sharp.
+    return wide_blur(long, size / field) - (1420 / 408) ** 2.1 * wide_blur(short, 1.6 * size / field)
+
+
 def hydrogen(directory, name, nebula, field, size):
     """The glow of hydrogen alone, from a survey without stars: for nebulae too wide and faint for a photograph."""
     settings = NEBULAE[name]
-    path = directory / f"{name}.hydrogen.{field}.fits"
-    download(path, HIPS + "?" + urllib.parse.urlencode({
-        "hips": settings.get("map", HALPHA)["id"], "width": size, "height": size, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
-        "ra": nebula["ra_deg"], "dec": nebula["dec_deg"], "format": "fits"}))
-    data = np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1]
+    if settings.get("map") is CGPS:
+        data = without_hot_gas(directory, nebula, field, size)
+    else:
+        path = directory / f"{name}.hydrogen.{field}.fits"
+        download(path, HIPS + "?" + urllib.parse.urlencode({
+            "hips": settings.get("map", HALPHA)["id"], "width": size, "height": size, "fov": field / 60, "projection": "TAN", "coordsys": "galactic",
+            "ra": nebula["ra_deg"], "dec": nebula["dec_deg"], "format": "fits"}))
+        data = np.nan_to_num(np.squeeze(fits.getdata(path)).astype(float))[:, ::-1]
     if "counts" in settings:
         # Single X-ray photons instead of a glow, or they set the scale.
         data = wide_blur(data, settings["counts"])

@@ -32,7 +32,7 @@ describe('molecular-cloud overlay data', () => {
     const all = clouds.filter((object) => object.type === 'dark_nebula')
     expect(all).toHaveLength(manifest.counts.dark_nebula)
     const nebulae = all.filter((object) => !object.dark_nebula!.host_nebula)
-    expect(all.length - nebulae.length).toBe(2)
+    expect(all.length - nebulae.length).toBe(4)
     expect(nebulae.length).toBeGreaterThan(500)
     for (const nebula of nebulae) {
       const details = nebula.dark_nebula!
@@ -49,8 +49,8 @@ describe('molecular-cloud overlay data', () => {
     expect(byId('fest-1-445').dark_nebula).toMatchObject({ parent_cloud_id: 'corona-australis-molecular-cloud', distance_pc: 147 })
   })
 
-  it('places the Horsehead and the Pillars of Creation inside the nebulae that draw them', () => {
-    for (const [id, host, distance] of [['horsehead-nebula', 'sh-2-277', 403], ['pillars-of-creation', 'eagle-nebula', 1697]] as const) {
+  it('places the Horsehead, the Pillars of Creation and the clouds of W28 and RCW 103 inside the nebulae that draw them', () => {
+    for (const [id, host, distance] of [['horsehead-nebula', 'sh-2-277', 403], ['pillars-of-creation', 'eagle-nebula', 1697], ['w28-molecular-cloud', 'w28', 1900], ['rcw-103-molecular-cloud', 'rcw-103', 3100]] as const) {
       const details = byId(id).dark_nebula!
       expect(details).toMatchObject({ host_nebula: { id: host }, parent_cloud_id: null, geometry: null })
       expect(Math.abs(details.distance_pc - distance)).toBeLessThan(3)

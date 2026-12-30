@@ -24,6 +24,30 @@
       "distance_note": "Gaia EDR3 distance of NGC 6611, the cluster that lights them, 1697 +31/−30 pc.",
       "position_source": "Center of the three pillars and their base as measured on ESA/Hubble heic1501a",
       "source_label": "McLeod et al. (2015)", "source_url": "https://doi.org/10.1093/mnras/stv680"
+    },
+    {
+      "key": "w28-molecular-cloud",
+      "designations": ["W28 Molecular Cloud", "W28F"],
+      "constellation": "Sagittarius",
+      "host_nebula": { "id": "w28", "name": "W28" },
+      "l": 6.6569, "b": -0.2677, "angular_diameter_arcmin": 17,
+      "distance_pc": 1900, "distance_range_pc": [1600, 2200],
+      "distance_source": "Velázquez et al. (2002)", "distance_url": "https://doi.org/10.1086/342936",
+      "distance_note": "Distance of the supernova remnant W28, whose shock wave is running into it. The gas between 0 and 12 km/s holds about 20,000 solar masses for a distance of 2 kpc. Angular size: a circle as large as the 12 × 24 arcminutes measured in carbon monoxide (Aharonian et al. 2008).",
+      "position_source": "Center of the gamma-ray source HESS J1801-233, around which its carbon monoxide was measured; Aharonian et al. 2008",
+      "source_label": "Aharonian et al. (2008)", "source_url": "https://arxiv.org/abs/0801.3555"
+    },
+    {
+      "key": "rcw-103-molecular-cloud",
+      "designations": ["RCW 103 Molecular Cloud"],
+      "constellation": "Norma",
+      "host_nebula": { "id": "rcw-103", "name": "RCW 103" },
+      "l": 332.35, "b": -0.43, "angular_diameter_arcmin": 4,
+      "distance_pc": 3100, "distance_range_pc": [2800, 3400],
+      "distance_source": "Reynoso et al. (2004)", "distance_url": "https://arxiv.org/abs/astro-ph/0310100",
+      "distance_note": "Distance of the supernova remnant RCW 103, whose blast wave is running into it. Its gas comes toward us at 48 km/s relative to the local standard of rest; its motion across the sky is not known. All molecular gas along the shell adds up to about 7,200 solar masses for a distance of 3.5 kpc (Inoue et al. 2026). Angular size: the bright cloud beside the southern shell, measured on their ALMA map of carbon monoxide, which ends there.",
+      "position_source": "Middle of the bright cloud on the ALMA map of carbon monoxide; Inoue et al. 2026",
+      "source_label": "Inoue et al. (2026)", "source_url": "https://arxiv.org/abs/2608.24187"
     }
   ]
 }

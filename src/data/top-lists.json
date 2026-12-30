@@ -765,6 +765,17 @@
      }
     },
     {
+     "name": "WR 142",
+     "value": 905000.0,
+     "distance_pc": 1646.0,
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "wr-142",
+      "designation": null
+     }
+    },
+    {
      "name": "Zeta1 Sco",
      "value": 851000.0,
      "distance_pc": 1618.0,
@@ -773,6 +784,17 @@
       "catalog": "western-constellation-stars",
       "id": "hip-82671",
       "designation": "HIP 82671"
+     }
+    },
+    {
+     "name": "HD 229196",
+     "value": 796000.0,
+     "distance_pc": 1637.0,
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "hd-229196",
+      "designation": "HIP 100542"
      }
     },
     {
@@ -817,28 +839,6 @@
       "catalog": "notable-distant-stars",
       "id": "hd-15629",
       "designation": "HIP 11891"
-     }
-    },
-    {
-     "name": "Naos",
-     "value": 447000.0,
-     "distance_pc": 332.2,
-     "constellation": "Puppis",
-     "object": {
-      "catalog": "western-constellation-stars",
-      "id": "hip-39429",
-      "designation": "HIP 39429"
-     }
-    },
-    {
-     "name": "BD+60 2522",
-     "value": 436000.0,
-     "distance_pc": 2601.0,
-     "constellation": "Cassiopeia",
-     "object": {
-      "catalog": "notable-distant-stars",
-      "id": "bd-p60-2522",
-      "designation": null
      }
     }
    ]
@@ -1097,7 +1097,11 @@
      "value": 200000,
      "distance_pc": 1656,
      "constellation": "Cygnus",
-     "object": null
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "wr-142",
+      "designation": null
+     }
     },
     {
      "name": "WR 93b",
@@ -3049,7 +3053,11 @@
      "name": "WR 142",
      "distance_pc": 1738,
      "constellation": "Cygnus",
-     "object": null,
+     "object": {
+      "catalog": "notable-distant-stars",
+      "id": "wr-142",
+      "designation": null
+     },
      "fields": [
       "WO2",
       "Wolf–Rayet star",
@@ -4945,13 +4953,13 @@
        }
       },
       {
-       "name": "HD 152408",
-       "distance_pc": 1654.0,
-       "constellation": "Scorpius",
+       "name": "WR 142",
+       "distance_pc": 1646.0,
+       "constellation": "Cygnus",
        "object": {
-        "catalog": "naked-eye-stars",
-        "id": "hip-82775",
-        "designation": "HIP 82775"
+        "catalog": "notable-distant-stars",
+        "id": "wr-142",
+        "designation": null
        }
       }
      ]
@@ -7070,6 +7078,17 @@
        }
       },
       {
+       "name": "Sadr Region",
+       "value": 85.76,
+       "distance_pc": 1637.0,
+       "constellation": "Cygnus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "sadr-region",
+        "designation": null
+       }
+      },
+      {
        "name": "Lobster Nebula",
        "value": 42.99,
        "distance_pc": 1642.0,
@@ -8524,6 +8543,17 @@
        }
       },
       {
+       "name": "Gamma Cygni Supernova Remnant",
+       "value": 28.57,
+       "distance_pc": 1637.0,
+       "constellation": "Cygnus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "gamma-cygni-remnant",
+        "designation": null
+       }
+      },
+      {
        "name": "Jellyfish Nebula",
        "value": 22.27,
        "distance_pc": 1701.0,
@@ -8531,6 +8561,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "ic-443",
+        "designation": null
+       }
+      },
+      {
+       "name": "W28",
+       "value": 26.53,
+       "distance_pc": 1900.0,
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "nebulae",
+        "id": "w28",
         "designation": null
        }
       },
@@ -8597,6 +8638,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "w44",
+        "designation": null
+       }
+      },
+      {
+       "name": "RCW 103",
+       "value": 9.018,
+       "distance_pc": 3100.0,
+       "constellation": "Norma",
+       "object": {
+        "catalog": "nebulae",
+        "id": "rcw-103",
         "designation": null
        }
       },
@@ -13088,6 +13140,22 @@
      }
     },
     {
+     "name": "PSR J2021+4026",
+     "distance_pc": 1637.0,
+     "fields": [
+      "0.2653",
+      "77,000",
+      "3.8 × 10¹²",
+      "Radio-quiet"
+     ],
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "psr-j2021p4026",
+      "designation": null
+     }
+    },
+    {
      "name": "PSR J0945-4833",
      "distance_pc": 1650.0,
      "fields": [
@@ -14319,22 +14387,6 @@
      "distance_modelled": true
     },
     {
-     "name": "PSR J2021+4026",
-     "distance_pc": 2150.0,
-     "fields": [
-      "0.2653",
-      "77,000",
-      "3.8 × 10¹²",
-      "Radio-quiet"
-     ],
-     "constellation": "Cygnus",
-     "object": {
-      "catalog": "compact-remnants",
-      "id": "psr-j2021p4026",
-      "designation": null
-     }
-    },
-    {
      "name": "PSR J1413-6205",
      "distance_pc": 2150.0,
      "fields": [
@@ -15343,6 +15395,22 @@
       "designation": null
      },
      "distance_modelled": true
+    },
+    {
+     "name": "1E 161348-5055",
+     "distance_pc": 3100.0,
+     "fields": [
+      "2.403e+04",
+      "",
+      "",
+      "Magnetar"
+     ],
+     "constellation": "Norma",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "1e-161348m5055",
+      "designation": null
+     }
     },
     {
      "name": "PSR J0941-5244",

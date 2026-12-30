@@ -35,6 +35,12 @@
   "source": "G292.0+01.8",
   "uncertain": false
  },
+ "gamma-cygni-remnant": {
+  "flux": 320.0,
+  "names": "DR4, gamma Cygni SNR",
+  "source": "G078.2+02.1",
+  "uncertain": false
+ },
  "hoinga": {
   "flux": 27.0,
   "names": "Hoinga",
@@ -57,6 +63,12 @@
   "flux": 130.0,
   "names": "Puppis A, MSH 08-44",
   "source": "G260.4-03.4",
+  "uncertain": false
+ },
+ "rcw-103": {
+  "flux": 28.0,
+  "names": "RCW 103",
+  "source": "G332.4-00.4",
   "uncertain": false
  },
  "rcw-86": {
@@ -99,6 +111,12 @@
   "flux": 1750.0,
   "names": "Vela (XYZ)",
   "source": "G263.9-03.3",
+  "uncertain": false
+ },
+ "w28": {
+  "flux": 310.0,
+  "names": "W28",
+  "source": "G006.4-00.1",
   "uncertain": false
  },
  "w44": {
