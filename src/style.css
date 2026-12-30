@@ -2467,7 +2467,8 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 #top-lists-detail > .top-lists-detail-heading { padding-right: 104px; }
 #top-lists-highlight { right: 43px; }
 .top-lists-card .constellations-detail { container: top-lists / inline-size; }
-.top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; scroll-padding-top: 84px; }
+/* Without this, iOS lets a wide table be pulled away from its left edge. */
+.top-lists-card .constellations-detail > .card-scroll-content { overflow-x: auto; overscroll-behavior-x: none; scroll-padding-top: 84px; }
 .top-list { width: 100%; min-width: 420px; table-layout: fixed; border-collapse: collapse; font-size: 12px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 /* The section title and column titles stay on top until the next section pushes them away. A collapsed border would scroll off, so a shadow draws the line. */
 /* Pinned titles start 1px above the scrolling area, so no row shows over them when a phone scrolls by fractions of a pixel. */

@@ -6654,6 +6654,424 @@
       "magnitude_v_note": "Johnson V 6.861 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
       "note": "Wolf–Rayet star that blew and lights the Dolphin Head Nebula. Its wind leaves at 1,700 km/s. Its light varies with a period of 3.77 days; a close companion, perhaps a neutron star, has been proposed, but dense streams in its rotating wind explain the changes better (Barclay et al. 2024, https://arxiv.org/abs/2310.15986). Spectral type from Hamann et al. 2019, https://arxiv.org/abs/1904.04687."
     },
+    "als-19666": {
+      "id": "als-19666",
+      "type": "star",
+      "name": "ALS 19666",
+      "designations": [
+        "GSC 03156-00657",
+        "Gaia DR4 2067518164478235648",
+        "Gaia DR3 2067518164478235648",
+        "2MASS J20222481+4013425"
+      ],
+      "spectral_type": "O8II",
+      "constellation": "Cygnus",
+      "distance_pc": 1637.45,
+      "distance_note": "1637.45 pc, from the star's own Gaia DR4 parallax of 0.5590 ± 0.0056 mas (single-star solution) after the release's bias correction. Gaia DR3 gave 0.5870 ± 0.0151 mas",
+      "astrometry": {
+        "ra_deg": 305.603393447543,
+        "dec_deg": 40.228451230208336,
+        "epoch": 2017.5,
+        "parallax_mas": 0.559,
+        "parallax_error_mas": 0.0056,
+        "pm_ra_cosdec_masyr": -4.1737,
+        "pm_ra_error_masyr": 0.0029,
+        "pm_dec_masyr": -5.4575,
+        "pm_dec_error_masyr": 0.0031,
+        "radial_velocity_kms": -31.3,
+        "radial_velocity_error_kms": 3.0,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; velocity of HD 194279, another hot star of the same region, as an approximation, because ALS 19666 has no published one"
+      },
+      "atmosphere_source": {
+        "label": "Berlanas et al. 2018",
+        "url": "https://arxiv.org/abs/1711.06945"
+      },
+      "magnitude_v": 12.115,
+      "magnitude_v_note": "Johnson V 12.115 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Hot star that probably lights the Sadr Region (Kaur et al. 2020, https://arxiv.org/abs/2004.10500). Dust in front of it dims and reddens its light, and it stands 3 arcmin from the far brighter foreground star Sadr. Spectral type from Berlanas et al. 2018, https://arxiv.org/abs/1711.06945."
+    },
+    "hd-194279": {
+      "id": "hd-194279",
+      "type": "star",
+      "name": "HD 194279",
+      "designations": [
+        "V2118 Cyg",
+        "HIP 100548",
+        "BD+40 4150",
+        "SAO 49563",
+        "Gaia DR4 2067567642501401984",
+        "Gaia DR3 2067567642501401984",
+        "2MASS J20231818+4045327"
+      ],
+      "spectral_type": "B2Ia",
+      "constellation": "Cygnus",
+      "distance_pc": 1637.45,
+      "distance_note": "1637.45 pc, the distance of the Sadr Region. The star's own Gaia DR4 parallax is 0.5470 ± 0.0075 mas (single-star solution), 1672 pc after the release's bias correction",
+      "astrometry": {
+        "ra_deg": 305.8256645619913,
+        "dec_deg": 40.75902841558711,
+        "epoch": 2017.5,
+        "parallax_mas": 0.547,
+        "parallax_error_mas": 0.0075,
+        "pm_ra_cosdec_masyr": -3.423,
+        "pm_ra_error_masyr": 0.0039,
+        "pm_dec_masyr": -5.4766,
+        "pm_dec_error_masyr": 0.0041,
+        "radial_velocity_kms": -31.3,
+        "radial_velocity_error_kms": 3.0,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G"
+      },
+      "atmosphere_source": {
+        "label": "Crowther et al. 2006",
+        "url": "https://arxiv.org/abs/astro-ph/0509436"
+      },
+      "temperature_k": 19000,
+      "temperature_note": "19,000 K from its spectrum; de Burgos et al. 2024 (https://arxiv.org/abs/2312.00241) find 19,400 +600/−400 K",
+      "luminosity_solar": 435000.0,
+      "luminosity_note": "435,000 L_sun, scaled from log L = 5.37 at a distance modulus of 10.4 to the adopted distance, Crowther et al. 2006, https://arxiv.org/abs/astro-ph/0509436",
+      "radius_solar": 60.9,
+      "radius_note": "Radius 60.9 R_sun, scaled from 44.7 R_sun in the same way:",
+      "magnitude_v": 7.052,
+      "magnitude_v_note": "Johnson V 7.052 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Blue supergiant, the brightest star of the young cluster NGC 6910 in the Sadr Region. Its wind shows in its spectral lines, as in P Cygni. Spectral type from Crowther et al. 2006, https://arxiv.org/abs/astro-ph/0509436."
+    },
+    "hd-229196": {
+      "id": "hd-229196",
+      "type": "star",
+      "name": "HD 229196",
+      "designations": [
+        "V2245 Cyg",
+        "HIP 100542",
+        "BD+40 4147",
+        "SAO 49559",
+        "Gaia DR4 2067571937468635264",
+        "Gaia DR3 2067571937468635264",
+        "2MASS J20231078+4052298"
+      ],
+      "spectral_type": "O6II(f)",
+      "constellation": "Cygnus",
+      "distance_pc": 1637.45,
+      "distance_note": "1637.45 pc, the distance of the Sadr Region. The star's own Gaia DR4 parallax is 0.5627 ± 0.0170 mas (orbit solution), 1629 pc after the release's bias correction",
+      "astrometry": {
+        "ra_deg": 305.7949065470002,
+        "dec_deg": 40.87493406050129,
+        "epoch": 2017.5,
+        "parallax_mas": 0.5627,
+        "parallax_error_mas": 0.017,
+        "pm_ra_cosdec_masyr": -4.2751,
+        "pm_ra_error_masyr": 0.0081,
+        "pm_dec_masyr": -4.7873,
+        "pm_dec_error_masyr": 0.0092,
+        "radial_velocity_kms": -38.0,
+        "radial_velocity_error_kms": 4.6,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G"
+      },
+      "atmosphere_source": {
+        "label": "Holgado et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A%26A...613A..65H"
+      },
+      "temperature_k": 36800,
+      "temperature_note": "36,800 K from a fit of its optical spectrum",
+      "luminosity_solar": 796000.0,
+      "luminosity_note": "796,000 L_sun, derived from its extinction-corrected V of 4.53 (Maíz Apellániz & Barbá 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M), that temperature, the bolometric correction of Martins et al. 2005 and the adopted distance, for all the light of the pair",
+      "radius_solar": 21.9,
+      "radius_note": "Radius from that luminosity and the temperature of",
+      "magnitude_v": 8.503,
+      "magnitude_v_note": "Johnson V 8.503 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Hottest known star of the young cluster NGC 6910 in the Sadr Region. Gaia DR4 sees it wobble around an unseen companion every 753 ± 5 days, on an orbit with an eccentricity of 0.61 ± 0.06. A single spectrum of 2011 gave a radial velocity of −19 ± 1 km/s (Holgado et al. 2018), as one may expect from the orbit. Spectral type from Sota et al. 2011, https://ui.adsabs.harvard.edu/abs/2011ApJS..193...24S."
+    },
+    "rw-cygni": {
+      "id": "rw-cygni",
+      "type": "star",
+      "name": "RW Cygni",
+      "designations": [
+        "RW Cyg",
+        "HIP 101023",
+        "BD+39 4208",
+        "Gaia DR4 2067323928874639872",
+        "Gaia DR3 2067323928874639872",
+        "2MASS J20285059+3958543"
+      ],
+      "spectral_type": "M3-M4Ia-Iab",
+      "constellation": "Cygnus",
+      "distance_pc": 1660,
+      "distance_note": "1660 pc, the distance of Cygnus X. The star's own Gaia DR4 parallax is 0.5081 ± 0.0178 mas (single-star solution), 1791 pc after the release's bias correction, but the seething surface of such a star shifts its light",
+      "astrometry": {
+        "ra_deg": 307.2107720228229,
+        "dec_deg": 39.98175579821589,
+        "epoch": 2017.5,
+        "parallax_mas": 0.5081,
+        "parallax_error_mas": 0.0178,
+        "pm_ra_cosdec_masyr": -3.3322,
+        "pm_ra_error_masyr": 0.009,
+        "pm_dec_masyr": -5.6475,
+        "pm_dec_error_masyr": 0.0102,
+        "radial_velocity_kms": -14.89,
+        "radial_velocity_error_kms": 0.43,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; mean of the measured spectra"
+      },
+      "atmosphere_source": {
+        "label": "Messineo & Brown 2019",
+        "url": "https://ui.adsabs.harvard.edu/abs/2019AJ....158...20M"
+      },
+      "temperature_k": 3605,
+      "temperature_note": "3,605 ± 170 K from its spectral type",
+      "luminosity_solar": 103000.0,
+      "luminosity_note": "103,000 L_sun from its infrared light, scaled from 2016 pc to the adopted distance, Messineo & Brown 2019, https://ui.adsabs.harvard.edu/abs/2019AJ....158...20M",
+      "radius_solar": 823.0,
+      "radius_note": "Radius 823 R_sun, scaled from 1000 R_sun at 2016 pc to the adopted distance:",
+      "magnitude_v": 8.91,
+      "magnitude_v_note": "Johnson V 8.910 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc); the star varies",
+      "note": "Red supergiant of the association Cygnus OB9. Its brightness and spectral type vary irregularly. Spectral type from Keenan & McNeil 1989, https://ui.adsabs.harvard.edu/abs/1989ApJS...71..245K."
+    },
+    "ky-cygni": {
+      "id": "ky-cygni",
+      "type": "star",
+      "name": "KY Cygni",
+      "designations": [
+        "KY Cyg",
+        "Gaia DR4 2058131491974019968",
+        "Gaia DR3 2058131491974019968",
+        "2MASS J20255805+3821076"
+      ],
+      "spectral_type": "M3Ia",
+      "constellation": "Cygnus",
+      "distance_pc": 1660,
+      "distance_note": "1660 pc, the distance of Cygnus X. The star's own Gaia DR4 parallax is 0.5812 ± 0.0226 mas (single-star solution), 1585 pc after the release's bias correction, but the seething surface of such a star shifts its light",
+      "astrometry": {
+        "ra_deg": 306.4918261529248,
+        "dec_deg": 38.35210178912689,
+        "epoch": 2017.5,
+        "parallax_mas": 0.5812,
+        "parallax_error_mas": 0.0226,
+        "pm_ra_cosdec_masyr": -3.467,
+        "pm_ra_error_masyr": 0.0111,
+        "pm_dec_masyr": -5.7047,
+        "pm_dec_error_masyr": 0.0119,
+        "radial_velocity_kms": -17.43,
+        "radial_velocity_error_kms": 0.31,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; mean of the measured spectra"
+      },
+      "atmosphere_source": {
+        "label": "Messineo & Brown 2019",
+        "url": "https://ui.adsabs.harvard.edu/abs/2019AJ....158...20M"
+      },
+      "temperature_k": 3550,
+      "temperature_note": "3,550 ± 170 K from its spectral type",
+      "luminosity_solar": 156000.0,
+      "luminosity_note": "156,000 L_sun from its infrared light, scaled from 1068 pc to the adopted distance, Messineo & Brown 2019, https://ui.adsabs.harvard.edu/abs/2019AJ....158...20M",
+      "radius_solar": 1040.0,
+      "radius_note": "Radius 1,040 R_sun, scaled from 672 R_sun at 1068 pc to the adopted distance:",
+      "magnitude_v": 10.727,
+      "magnitude_v_note": "Johnson V 10.727 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc); the star varies",
+      "note": "Red supergiant behind thick dust. A model of its visible light once gave it 2,850 solar radii, more than any star can have. Spectral type as listed by SIMBAD, https://ui.adsabs.harvard.edu/abs/1966IAUS...24..345S."
+    },
+    "bc-cygni": {
+      "id": "bc-cygni",
+      "type": "star",
+      "name": "BC Cygni",
+      "designations": [
+        "BC Cyg",
+        "HIP 100404",
+        "BD+37 3903",
+        "Gaia DR4 2060971294293250944",
+        "Gaia DR3 2060971294293250944",
+        "2MASS J20213855+3731589"
+      ],
+      "spectral_type": "M3.5Ia",
+      "constellation": "Cygnus",
+      "distance_pc": 1646,
+      "distance_note": "1646 pc, the distance of its cluster Berkeley 87 from the Gaia DR4 parallax of its member WR 142. The star's own parallax fell from 0.576 ± 0.050 mas in Gaia DR3 to 0.403 ± 0.017 mas in DR4, as the seething surface of such a star shifts its light, and is not used",
+      "astrometry": {
+        "ra_deg": 305.4105935089977,
+        "dec_deg": 37.53300418452768,
+        "epoch": 2017.5,
+        "parallax_mas": 0.4028,
+        "parallax_error_mas": 0.0167,
+        "pm_ra_cosdec_masyr": -3.6431,
+        "pm_ra_error_masyr": 0.0085,
+        "pm_dec_masyr": -6.2314,
+        "pm_dec_error_masyr": 0.0096,
+        "radial_velocity_kms": -21.2,
+        "radial_velocity_error_kms": 0.45,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; mean of the measured spectra"
+      },
+      "atmosphere_source": {
+        "label": "Messineo & Brown 2019",
+        "url": "https://ui.adsabs.harvard.edu/abs/2019AJ....158...20M"
+      },
+      "temperature_k": 3605,
+      "temperature_note": "3,605 ± 170 K from its spectral type",
+      "luminosity_solar": 165000.0,
+      "luminosity_note": "165,000 L_sun from its infrared light, scaled from 1297 pc to the adopted distance, Messineo & Brown 2019, https://ui.adsabs.harvard.edu/abs/2019AJ....158...20M",
+      "radius_solar": 1040.0,
+      "radius_note": "Radius 1,040 R_sun, scaled from 820 R_sun at 1297 pc to the adopted distance:",
+      "magnitude_v": 9.492,
+      "magnitude_v_note": "Johnson V 9.492 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc); the star varies",
+      "note": "Red supergiant in the young cluster Berkeley 87. Its brightness rises and falls in about 720 days. Spectral type as listed by SIMBAD, https://ui.adsabs.harvard.edu/abs/1977ApJ...218..181F."
+    },
+    "wr-142": {
+      "id": "wr-142",
+      "type": "star",
+      "name": "WR 142",
+      "designations": [
+        "Sand 5",
+        "St 3",
+        "Gaia DR4 2057966393428544128",
+        "Gaia DR3 2057966393428544128",
+        "2MASS J20214434+3722306"
+      ],
+      "spectral_type": "WO2",
+      "constellation": "Cygnus",
+      "distance_pc": 1646,
+      "distance_note": "1646 pc, from the star's own Gaia DR4 parallax of 0.5544 ± 0.0058 mas (single-star solution) after the release's bias correction. Gaia DR3 gave 0.5961 ± 0.0128 mas",
+      "astrometry": {
+        "ra_deg": 305.43474509470224,
+        "dec_deg": 37.375120510941706,
+        "epoch": 2017.5,
+        "parallax_mas": 0.5544,
+        "parallax_error_mas": 0.0058,
+        "pm_ra_cosdec_masyr": -3.4398,
+        "pm_ra_error_masyr": 0.0028,
+        "pm_dec_masyr": -6.2913,
+        "pm_dec_error_masyr": 0.0032,
+        "radial_velocity_kms": -21.2,
+        "radial_velocity_error_kms": 0.45,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; velocity of BC Cygni, a member of the same cluster, as an approximation, because the lines of WR 142 form in its wind"
+      },
+      "atmosphere_source": {
+        "label": "Sander et al. 2019",
+        "url": "https://arxiv.org/abs/1807.04293"
+      },
+      "temperature_k": 200000,
+      "temperature_note": "200,000 K at the base of the wind, from its spectrum",
+      "luminosity_solar": 905000.0,
+      "luminosity_note": "905,000 L_sun, scaled from log L = 5.96 at a distance modulus of 11.09 to the adopted distance, Sander et al. 2019, https://arxiv.org/abs/1807.04293",
+      "radius_solar": 0.8,
+      "radius_note": "Radius 0.80 R_sun at the base of the wind:",
+      "mass_solar": 28.6,
+      "mass_note": "28.6 +2.1/−1.8 M_sun from the mass-luminosity relation of helium-burning stars (Langer 1989)",
+      "magnitude_v": 12.969,
+      "magnitude_v_note": "Johnson V 12.969 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "One of the hottest stars known and one of only a few oxygen-rich Wolf–Rayet stars in the Milky Way, in the young cluster Berkeley 87. Its wind leaves at about 5,000 km/s. Spectral type from Sander et al. 2019, https://arxiv.org/abs/1807.04293."
+    },
+    "mwc-349a": {
+      "id": "mwc-349a",
+      "type": "star",
+      "name": "MWC 349A",
+      "designations": [
+        "V1478 Cyg",
+        "Gaia DR4 2067727788940487424",
+        "Gaia DR3 2067727788940487424",
+        "2MASS J20324553+4039366"
+      ],
+      "spectral_type": "B[e]",
+      "constellation": "Cygnus",
+      "distance_pc": 1660,
+      "distance_note": "1660 pc, the distance of Cygnus X. The star's own Gaia DR4 parallax is 0.5740 ± 0.0384 mas (single-star solution), 1601 pc after the release's bias correction, but its RUWE of 2.5 shows a poor fit, as a disk hides the star",
+      "astrometry": {
+        "ra_deg": 308.18968484413745,
+        "dec_deg": 40.660159601717,
+        "epoch": 2017.5,
+        "parallax_mas": 0.574,
+        "parallax_error_mas": 0.0384,
+        "pm_ra_cosdec_masyr": -3.2161,
+        "pm_ra_error_masyr": 0.0192,
+        "pm_dec_masyr": -4.3163,
+        "pm_dec_error_masyr": 0.0219,
+        "radial_velocity_kms": -9.0,
+        "radial_velocity_error_kms": 1.0,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "From the masers in its disk, https://arxiv.org/abs/1711.06734"
+      },
+      "atmosphere_source": {
+        "label": "Kraus et al. 2020",
+        "url": "https://arxiv.org/abs/2002.07780"
+      },
+      "magnitude_v": 13.52,
+      "magnitude_v_note": "Johnson V 13.520 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Massive star behind a disk seen edge on, whose hydrogen shines as a natural maser and laser. One of the brightest stars in the sky in radio waves. Estimates of its mass range from 10 to 38 solar masses, so none is adopted. Its neighbor MWC 349B, 2.4 arcsec away, moves too differently to be bound to it. Classified as an evolved B[e] star by Kraus et al. 2020, https://arxiv.org/abs/2002.07780."
+    },
+    "mwc-349b": {
+      "id": "mwc-349b",
+      "type": "star",
+      "name": "MWC 349B",
+      "designations": [
+        "Gaia DR4 2067727788948060544",
+        "Gaia DR3 2067727788948060544"
+      ],
+      "spectral_type": "B0III",
+      "constellation": "Cygnus",
+      "distance_pc": 1660,
+      "distance_note": "1660 pc, the distance of Cygnus X. The star's own Gaia DR4 parallax is 0.5364 ± 0.0083 mas (single-star solution), 1690 pc after the release's bias correction",
+      "astrometry": {
+        "ra_deg": 308.1887162198256,
+        "dec_deg": 40.660371144733915,
+        "epoch": 2017.5,
+        "parallax_mas": 0.5364,
+        "parallax_error_mas": 0.0083,
+        "pm_ra_cosdec_masyr": -2.9159,
+        "pm_ra_error_masyr": 0.004,
+        "pm_dec_masyr": -4.3062,
+        "pm_dec_error_masyr": 0.0052,
+        "radial_velocity_kms": 27.2,
+        "radial_velocity_error_kms": 1.5,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Keck spectrum, https://arxiv.org/abs/1711.06734"
+      },
+      "atmosphere_source": {
+        "label": "Cohen et al. 1985",
+        "url": "https://ui.adsabs.harvard.edu/abs/1985ApJ...292..249C"
+      },
+      "magnitude_v": 14.206,
+      "magnitude_v_note": "Johnson V 14.206 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Hot giant that stands 2.4 arcsec from MWC 349A by chance. Its radial velocity differs by about 35 km/s, too much for a bound pair, and it may be a runaway from Cygnus OB2 (https://arxiv.org/abs/1711.06734). Spectral type from Cohen et al. 1985, https://ui.adsabs.harvard.edu/abs/1985ApJ...292..249C."
+    },
+    "bd-p40-4210": {
+      "id": "bd-p40-4210",
+      "type": "star",
+      "name": "BD+40 4210",
+      "designations": [
+        "Gaia DR4 2067734012352626816",
+        "Gaia DR3 2067734012352626816",
+        "2MASS J20310464+4030568"
+      ],
+      "spectral_type": "B2Ia",
+      "constellation": "Cygnus",
+      "distance_pc": 1660,
+      "distance_note": "1660 pc, the distance of Cygnus X. The star's own Gaia DR4 parallax is 0.5577 ± 0.0077 mas (single-star solution), 1644 pc after the release's bias correction",
+      "astrometry": {
+        "ra_deg": 307.7693934365877,
+        "dec_deg": 40.51578978498864,
+        "epoch": 2017.5,
+        "parallax_mas": 0.5577,
+        "parallax_error_mas": 0.0077,
+        "pm_ra_cosdec_masyr": -3.2537,
+        "pm_ra_error_masyr": 0.0042,
+        "pm_dec_masyr": -4.5453,
+        "pm_dec_error_masyr": 0.0041,
+        "radial_velocity_kms": -6.65,
+        "radial_velocity_error_kms": 2.04,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; mean of the measured spectra"
+      },
+      "atmosphere_source": {
+        "label": "LAMOST abundances of B stars, 2022",
+        "url": "https://ui.adsabs.harvard.edu/abs/2022ApJ...937..110L"
+      },
+      "temperature_k": 20000,
+      "temperature_note": "20,000 K from a fit of its LAMOST spectrum",
+      "magnitude_v": 10.489,
+      "magnitude_v_note": "Johnson V 10.489 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+      "note": "Blue supergiant, one of the most luminous stars around Cygnus OB2 and perhaps a luminous blue variable, though no outburst is known (Comerón & Pasquali 2012, https://ui.adsabs.harvard.edu/abs/2012A%26A...543A.101C). Spectral type from Berlanas et al. 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...620A..56B."
+    },
     "wr-140-a": {
       "constellation": "Cygnus",
       "distance_pc": 1518,
@@ -11514,6 +11932,74 @@
         "url": "https://arxiv.org/abs/1701.06826"
       },
       "note": "Close companion of HD 92206 Ca, with at least 10.9 solar masses. Spectral type from Sota et al. 2014 as adopted by Mayer et al. 2017, https://arxiv.org/abs/1701.06826."
+    },
+    "hd-194649-a": {
+      "constellation": "Cygnus",
+      "distance_pc": 1637.45,
+      "distance_note": "1637.45 pc, the distance of the Sadr Region. The star's own Gaia DR4 parallax is 0.5743 ± 0.0075 mas, which agrees. It comes from a special solution for crowded places, for which the release gives no bias correction. Gaia DR3's 1.43 ± 0.38 mas was spoiled by a third star 0.4 arcsec away",
+      "astrometry": {
+        "ra_deg": 306.3421841905951,
+        "dec_deg": 40.216979431126866,
+        "epoch": 2017.5,
+        "parallax_mas": 0.5743,
+        "parallax_error_mas": 0.0075,
+        "pm_ra_cosdec_masyr": -2.9013,
+        "pm_ra_error_masyr": 0.004,
+        "pm_dec_masyr": -4.4341,
+        "pm_dec_error_masyr": 0.0039,
+        "radial_velocity_kms": -13.8,
+        "radial_velocity_error_kms": 2.1,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Mahy et al. 2013, https://arxiv.org/abs/1301.0500; shared systemic velocity approximation from the primary's lines"
+      },
+      "id": "hd-194649-a",
+      "component": "A",
+      "type": "star",
+      "name": "HD 194649 A",
+      "designations": [
+        "HD 194649",
+        "BD+39 4177",
+        "Gaia DR4 2067482735288329856",
+        "Gaia DR3 2067482735288329856",
+        "2MASS J20252212+4013011"
+      ],
+      "spectral_type": "O5.5V((f))",
+      "atmosphere_source": {
+        "label": "Maíz Apellániz et al. 2021",
+        "url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...646A..11M"
+      },
+      "note": "Hot star in the Sadr Region that circles a cooler one in 3.4 days. Its spectrum is 4.7 times as bright as its companion's. Spectral type from Maíz Apellániz et al. 2021, https://ui.adsabs.harvard.edu/abs/2021A%26A...646A..11M."
+    },
+    "hd-194649-b": {
+      "constellation": "Cygnus",
+      "distance_pc": 1637.45,
+      "distance_note": "1637.45 pc, the distance of the Sadr Region. The star's own Gaia DR4 parallax is 0.5743 ± 0.0075 mas, which agrees. It comes from a special solution for crowded places, for which the release gives no bias correction. Gaia DR3's 1.43 ± 0.38 mas was spoiled by a third star 0.4 arcsec away",
+      "astrometry": {
+        "ra_deg": 306.3421841905951,
+        "dec_deg": 40.216979431126866,
+        "epoch": 2017.5,
+        "parallax_mas": 0.5743,
+        "parallax_error_mas": 0.0075,
+        "pm_ra_cosdec_masyr": -2.9013,
+        "pm_ra_error_masyr": 0.004,
+        "pm_dec_masyr": -4.4341,
+        "pm_dec_error_masyr": 0.0039,
+        "radial_velocity_kms": -13.8,
+        "radial_velocity_error_kms": 2.1,
+        "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+        "radial_velocity_ref": "Mahy et al. 2013, https://arxiv.org/abs/1301.0500; shared systemic velocity approximation from the primary's lines"
+      },
+      "id": "hd-194649-b",
+      "component": "B",
+      "type": "star",
+      "name": "HD 194649 B",
+      "designations": [],
+      "spectral_type": "O7Vz",
+      "atmosphere_source": {
+        "label": "Maíz Apellániz et al. 2021",
+        "url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...646A..11M"
+      },
+      "note": "Close companion of HD 194649 A. Spectral type from Maíz Apellániz et al. 2021, https://ui.adsabs.harvard.edu/abs/2021A%26A...646A..11M."
     },
     "s5-hvs1": {
       "id": "s5-hvs1",

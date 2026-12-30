@@ -10787,6 +10787,143 @@
           "drawn_as": "Simulated filaments in the blue-green of oxygen and the red of hydrogen"
         }
       }
+    },
+    {
+      "type": "hii_region",
+      "id": "sadr-region",
+      "name": "Sadr Region",
+      "spectral_type": null,
+      "constellation": "Cygnus",
+      "x_pc": 336.208951,
+      "y_pc": 1601.736918,
+      "z_pc": 52.061376,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "Glowing gas on the near side of Cygnus X, split by the dark lane LDN 889. It only seems to surround the bright star Sadr, which is about three times closer to us.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["IC 1318", "Sh 2-108", "Gamma Cygni Nebula"],
+        "ra_deg": 305.603393,
+        "dec_deg": 40.228451,
+        "distance_pc": 1637.47,
+        "distance_error_pc": 15.02,
+        "distance_source": "Bias-corrected Gaia DR4 parallax of ALS 19666 (GSC 03156-00657), the star that lights the gas (0.6107 ± 0.0056 mas); Gaia Collaboration 2026, arXiv:2612.06191",
+        "position_source": "Gaia DR4 position of ALS 19666 (GSC 03156-00657), the star that lights the gas, 3 arcmin from the center in Sharpless (1959)",
+        "angular_size_arcmin": [180, 180],
+        "illuminating_stars": "ALS 19666 (O8 II), reddened by the dust in front of it. Sadr itself stands far in front of the gas. Other hot stars in it: HD 194279, HD 229196 and HD 194649",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "als-19666",
+            "name": "ALS 19666"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-194279",
+            "name": "HD 194279"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-229196",
+            "name": "HD 229196"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-194649-a",
+            "name": "HD 194649"
+          }
+        ],
+        "shape": {
+          "kind": "ellipsoid",
+          "semi_axes_pc": [42.878661, 42.878661, 42.878661],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#f2d4da", "#d98898", "#9c3a52"],
+          "exaggerated": ["#ff8fb8", "#ff4f7a", "#d1203c"]
+        },
+        "surface_brightness_mag_arcsec2": 23.23,
+        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 311.3 R above the diffuse background at 6 arcmin resolution",
+        "surface_brightness_estimated": false,
+        "puff_count": 216,
+        "seed": 5372,
+        "source_label": "Sharpless (1959), A Catalogue of H II Regions",
+        "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
+        "model_note": "Sky extent from Sharpless (1959), Sh 2-108. Up close, the gas is simulated: a hollow cloud around the star ALS 19666, with the dark lane LDN 889 on its near side. It lies in the near part of the larger Cygnus X model and shares its colors. Its broad light as seen from the Sun follows a photograph by Giuseppe Donatiello (CC0), and its warm dust WISE 12 μm maps. The dark clouds are placed by hand where the photograph shows them. The young stars mark the cluster NGC 6910. All depths, hollows, threads and clumps are illustrative."
+      }
+    },
+    {
+      "type": "supernova_remnant",
+      "id": "gamma-cygni-remnant",
+      "name": "Gamma Cygni Supernova Remnant",
+      "spectral_type": null,
+      "constellation": "Cygnus",
+      "x_pc": 336.115825,
+      "y_pc": 1600.904611,
+      "z_pc": 62.446613,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The shell of a star that exploded 6,800 to 10,000 years ago inside the gas of the Sadr Region. It is twice as wide as the full Moon in the sky, but bright only in radio waves, X-rays and gamma rays.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["G78.2+2.1", "SNR G078.2+02.1", "DR 4"],
+        "ra_deg": 305.208333,
+        "dec_deg": 40.433333,
+        "distance_pc": 1637,
+        "distance_error_pc": 200,
+        "distance_source": "Distance of the Sadr Region, as cold hydrogen absorbs the radio waves of both alike; Leahy et al. 2013, MNRAS 436, 968. The error is estimated. Earlier values: 1.7–2.6 kpc for the same nebula before Gaia, 0.98 kpc from the dimming of stars. Its pulsar PSR J2021+4026 takes the same distance",
+        "position_source": "Green (2025), A catalogue of Galactic supernova remnants: G78.2+2.1",
+        "angular_size_arcmin": [60, 60],
+        "illuminating_stars": "The supernova’s blast wave",
+        "shape": {
+          "kind": "shell",
+          "semi_axes_pc": [14.285883, 14.285883, 14.285883],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#d4d8ff", "#a4acf0", "#7880d0"],
+          "exaggerated": ["#c0c8ff", "#7c86ff", "#5a48ff"]
+        },
+        "surface_brightness_mag_arcsec2": 25.82,
+        "surface_brightness_source": "Hand-authored visual estimate, calibrated against the measurements",
+        "surface_brightness_estimated": true,
+        "puff_count": 72,
+        "seed": 4234,
+        "source_label": "Leahy et al. (2013)",
+        "source_url": "https://arxiv.org/abs/1307.3151",
+        "model_note": "A shell 60 arcminutes across (Green 2025; about 29 pc at 1.64 kpc), drawn in false color because hardly any of it shows in visible light. The gas is simulated: crumpled sheets on joined shells. Where they are bright as seen from the Sun follows maps of the Canadian Galactic Plane Survey at 408 and 1420 MHz (Taylor et al. 2003), from which the glow of the hot gas around the remnant is taken off. Its colors, its depth and all threads are illustrative.",
+        "remnant": {
+          "age_yr": [6800, 10000],
+          "age_source": "From the temperature of its hot gas and its size, for a distance of 1.7–2.6 kpc; Leahy et al. 2013, MNRAS 436, 968",
+          "neutron_star": {
+            "id": "psr-j2021p4026",
+            "name": "PSR J2021+4026"
+          },
+          "hot_gas_kev": 0.9,
+          "hot_gas_source": "Middle of the measured range of 0.6–1.2 keV; Leahy et al. 2013, MNRAS 436, 968",
+          "drawn_as": "Shock shell in false color"
+        }
+      }
     }
   ]
 }

@@ -351,9 +351,10 @@ const NEBULA_BANDS: Record<string, Partial<Record<WavelengthBandId, number>>> = 
   'ic-443': { 'x-ray': 24 },
   'simeis-147': { 'x-ray': 26 },
   'cta-1': { 'x-ray': 26 },
-  // ROSAT and eROSITA show all of Puppis A, hot gas fills W44, jets heat W50, and a pulsar's wind shines in 3C 58. Display estimates only.
+  // ROSAT and eROSITA show all of Puppis A, hot gas fills W44 and the Gamma Cygni remnant, jets heat W50, and a pulsar's wind shines in 3C 58. Display estimates only.
   'puppis-a': { 'x-ray': 22.5 },
   w44: { 'x-ray': 24 },
+  'gamma-cygni-remnant': { 'x-ray': 24.5 },
   w50: { 'x-ray': 26 },
   '3c-58': { 'x-ray': 24 },
   'msh-15-52': { 'x-ray': 22.5 },

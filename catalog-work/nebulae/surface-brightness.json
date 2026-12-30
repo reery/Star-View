@@ -1765,6 +1765,24 @@
       "basis": {
         "halpha_peak_excess_rayleigh": 2.91
       }
+    },
+    "sadr-region": {
+      "mag_arcsec2": 23.23,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 311.3 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 311.28
+      }
+    },
+    "gamma-cygni-remnant": {
+      "mag_arcsec2": 25.82,
+      "estimated": true,
+      "source": "Hand-authored visual estimate, calibrated against the measurements",
+      "url": null,
+      "basis": {
+        "retired_brightness": 0.45
+      }
     }
   }
 }

@@ -223,6 +223,15 @@ NEBULAE = {
                             [[-14, -10, -50, 4], [2, -50, -62, 9], [19, -90, -52, 5]], [[-22, 98, -58, 4], [-34, 66, -62, 10], [-26, 30, -58, 5]],
                             [[-50, 60, 50, 10], [-85, 0, 55, 22], [-95, -70, 45, 16]], [[48, 30, -56, 5], [82, 28, -60, 11], [122, 46, -40, 7]]],
                  "stars": [[-12, 43, [0, 1, 2, 4], 0.4, 0], [5, -56, [3], 0.3, 0], [-65, -65, [5], 0.3, 5]]},
+    # The near side of Cygnus X, in its colors, so that the two look like one cloud: a hollow around ALS 19666, a smaller one in the southern wing and one in
+    # the west. The largest of the clouds is LDN 889 before the two wings of the butterfly. The clouds follow the photograph; all depths are estimated.
+    "sadr-region": {"field": 250, "center": [-14, -2], "half": 116, "seed": 23, "plain": True, "ragged": 0.3, "threads": 0.8, "dull": 0.85, "back": 0.9, "raise": 3, "veil": 0.1,
+                    "carved": True, "detail": 80, "contrast": 1.3, "round": 88, "top": 99.99, "flat": 0.8, "bare": 0.12,
+                    "fray": [0.8, 5], "opaque": 2.5, "torn": 0.5, "colors": [[1.6, 0.95, 1.15], [2.1, 0.66, 0.82], [2.15, 0.56, 0.68]],
+                    "bubbles": [[-14, -2, 1, 88, 0, 14], [-6, 6, 18, 48, 55, 0], [-66, 20, 11, 32, 50, 2], [-10, -66, 17, 42, 55, 4], [46, 4, 14, 38, 50, 6]],
+                    "clouds": [[[-10, -26, -44, 4], [-30, -8, -52, 7], [-46, 14, -54, 8], [-48, 42, -50, 9], [-62, 68, -40, 7]], [[-30, -8, -52, 5], [-52, -24, -48, 7], [-78, -36, -40, 9]],
+                               [[18, 16, -46, 4], [30, 34, -46, 7], [44, 44, -40, 7]]],
+                    "stars": [[0, 0, [0, 1, 3, 4], 0.4, 0], [-66, 20, [2], 0.3, 2]]},
     # The Flame is a bubble inside the Orion B cloud, around stars that its dark lanes hide. IC 434 is the edge of that cloud, which Sigma Orionis
     # lights from outside; gas streams off it toward the star (Bally et al. 2018), and the Horsehead stands before that glow. The edge, the lanes and the
     # Horsehead follow the photograph; all depths are estimated.
@@ -654,6 +663,10 @@ NEBULAE = {
     # estimated.
     "w44": {"field": 56, "center": [0, 0], "half": 21.5, "seed": 21, "raise": 14, "detail": 56, "fine": 1.1, "sheet": 0.8, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.65, 0.95, 1.7], [2.1, 0.85, 0.6]],
             "shocks": [[3, 1, 0, 11.5], [-4.5, -1.5, 0, 11], [7, 4, 0, 8.5], [0, -4, 0, 10]], "layers": [[1.02, 0.05], [0.94, 0.07], [0.84, 0.1], [0.68, 0.12]]},
+    # A round shell with bright arcs in the southeast and northwest, inside the gas of the Sadr Region. It follows two radio maps, from which that gas is
+    # taken off; the folds and all depths are simulated.
+    "gamma-cygni-remnant": {"field": 96, "center": [-2, 0], "half": 40, "seed": 21, "raise": 14, "detail": 64, "fine": 1.3, "sheet": 0.7, "top": 99.98, "thin": 0.25, "plain": True, "colors": [[0.65, 0.95, 1.7], [2.1, 0.85, 0.6]],
+                            "shocks": [[-2, 1, 0, 29], [6, -10, 0, 21], [-14, 2, 0, 18]], "layers": [[1.02, 0.04], [0.95, 0.05], [0.87, 0.07], [0.74, 0.09]]},
     # A shell that the jets of SS 433 have drawn out into two trunks. The axis of the jets lies almost in the plane of the sky (Blundell & Bowler 2004). It follows the
     # LOFAR map; the folds are simulated.
     "w50": {"field": 220, "size": 240, "center": [-2, 2], "half": 82, "seed": 14, "raise": 14, "detail": 90, "fine": 1.4, "sheet": 0.8, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.6, 1.0, 1.7], [1.9, 0.9, 0.9]],
@@ -1097,6 +1110,8 @@ HD = {
     "soul-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "omega-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "north-america-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "sadr-region": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "cygnus-x": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "tarantula-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "g292-0p1-8": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "msh-15-52": {"size": 384, "waves": 240, "steps": 256, "wisps": 0.45},

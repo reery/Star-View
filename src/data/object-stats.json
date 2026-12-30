@@ -6416,6 +6416,15 @@
       ],
       "planetHosts": []
     },
+    "als-19666": {
+      "subtypes": [
+        "Bright giant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "andromeda-galaxy": {
       "subtypes": [],
       "known_planets": null,
@@ -6672,6 +6681,17 @@
         "Barnard's star"
       ]
     },
+    "bc-cygni": {
+      "subtypes": [
+        "Semiregular variable",
+        "Supergiant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "BC Cyg: SRC",
+      "planetHosts": []
+    },
     "bd-13-4923-a": {
       "subtypes": [
         "Main-sequence"
@@ -6739,6 +6759,15 @@
     "bd-p33-1025-a": {
       "subtypes": [
         "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "bd-p40-4210": {
+      "subtypes": [
+        "Supergiant"
       ],
       "known_planets": null,
       "simbadId": null,
@@ -85833,6 +85862,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "gamma-cygni-remnant": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "gcirs-7": {
       "subtypes": [
         "Supergiant"
@@ -87671,6 +87707,16 @@
       ],
       "planetHosts": []
     },
+    "hd-194279": {
+      "subtypes": [
+        "Supergiant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V2118 Cyg: ACYG:",
+      "planetHosts": []
+    },
     "hd-194433a": {
       "subtypes": [
         "Subgiant"
@@ -87682,6 +87728,24 @@
         "**",
         "PM*"
       ],
+      "planetHosts": []
+    },
+    "hd-194649-a": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "hd-194649-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "hd-194943a": {
@@ -88210,6 +88274,16 @@
         "**",
         "PM*"
       ],
+      "planetHosts": []
+    },
+    "hd-229196": {
+      "subtypes": [
+        "Bright giant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V2245 Cyg: LPB:",
       "planetHosts": []
     },
     "hd-23629": {
@@ -217915,6 +217989,17 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "ky-cygni": {
+      "subtypes": [
+        "Irregular variable",
+        "Supergiant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "KY Cyg: LC",
+      "planetHosts": []
+    },
     "l-159-126": {
       "subtypes": [],
       "known_planets": 0,
@@ -222054,6 +222139,23 @@
     },
     "musca-cloud": {
       "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "mwc-349a": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V1478 Cyg: SDOR",
+      "planetHosts": []
+    },
+    "mwc-349b": {
+      "subtypes": [
+        "Giant"
+      ],
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
@@ -227840,6 +227942,17 @@
       ],
       "planetHosts": []
     },
+    "rw-cygni": {
+      "subtypes": [
+        "Semiregular variable",
+        "Supergiant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "RW Cyg: SRC",
+      "planetHosts": []
+    },
     "rx-j0630-9-0011": {
       "subtypes": [
         "Variable star"
@@ -227965,6 +228078,13 @@
       "planetHosts": []
     },
     "s55": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "sadr-region": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -229640,6 +229760,15 @@
     },
     "wr-140-b": {
       "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "wr-142": {
+      "subtypes": [
+        "Wolf–Rayet"
+      ],
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],

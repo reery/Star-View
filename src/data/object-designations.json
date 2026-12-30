@@ -27,15 +27,15 @@
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/provenance.json": "8332a86f6a9f691256d12ae512e2c11cdf2482583e19ac4138f93f9cc472bedb",
     "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "8a3b0a5c4de50c9a98c2b6c0a88eaec4b66126df54d491c65a04ea826c8113d0",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "3c7277943906c813872bd214a790f06cea6ead09bba11ddae3f9c3845867e487",
     "src/data/catalogs/western-constellation-stars/provenance.json": "c9663b198860e2d9be3299ec4fdf4529cd4955eba2d525ba676be2228c35972b",
     "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
-    "src/data/overlays/compact-remnants/objects.json": "4c89bdda7afd1ad5c493f1010896418eb13ec90e274630062164d39728926e40",
+    "src/data/overlays/compact-remnants/objects.json": "52864b5fe9742a0b900fdf85660027b92475354412300a477a8cb19d5cbe5507",
     "src/data/overlays/galaxies/objects.json": "e5ed7bf4a519d7141e2cf2aea5c0288d22f5d0a51f235f4705ef700ac56b0396",
     "src/data/overlays/molecular-clouds/objects.json": "f69f6ceaf929d414792a42518a29d427cf6dbd91ba7c4d03157e3ad5638f44e9",
-    "src/data/overlays/nebulae/objects.json": "718163d8482cd5d27d697424a9878e631895982495977ef549fa2c7a732b9449",
+    "src/data/overlays/nebulae/objects.json": "51376bb61f3bbe8b3694f5d4005d7b131d64b58dfcce092afed2b9f2679083a3",
     "src/data/overlays/star-clusters/objects.json": "244abd04734d27e722d74ec07e2eef978cc143028399faad67eb9ff87907ccc2",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "src/data/stellar-companions.json": "e539e0266efb612beb820849232a7fa8a3426daa349356389acb6783d3e26a01"
@@ -4550,6 +4550,18 @@
       ],
       "simbadId": "* alf Cen B"
     },
+    "als-19666": {
+      "name": "ALS 19666",
+      "designations": [
+        "2MASS J20222481+4013425",
+        "Gaia DR3 2067518164478235648",
+        "Gaia DR4 2067518164478235648",
+        "GSC 03156-00657"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "andromeda-galaxy": {
       "name": "Andromeda Galaxy",
       "designations": [
@@ -4984,6 +4996,20 @@
       ],
       "simbadId": "NAME Barnard's star"
     },
+    "bc-cygni": {
+      "name": "BC Cygni",
+      "designations": [
+        "HIP 100404",
+        "2MASS J20213855+3731589",
+        "BC Cyg",
+        "BD+37 3903",
+        "Gaia DR3 2060971294293250944",
+        "Gaia DR4 2060971294293250944"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "bd-13-4923-a": {
       "name": "BD-13 4923 A",
       "designations": [
@@ -5069,6 +5095,17 @@
         "2MASS J05224400+3326266",
         "Gaia DR3 181174781544714880",
         "Gaia DR4 181174781544714880"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "bd-p40-4210": {
+      "name": "BD+40 4210",
+      "designations": [
+        "2MASS J20310464+4030568",
+        "Gaia DR3 2067734012352626816",
+        "Gaia DR4 2067734012352626816"
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
@@ -152302,6 +152339,17 @@
         "src/data/catalogs/western-constellation-stars/stars.csv"
       ]
     },
+    "gamma-cygni-remnant": {
+      "name": "Gamma Cygni Supernova Remnant",
+      "designations": [
+        "DR 4",
+        "G78.2+2.1",
+        "SNR G078.2+02.1"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
+    },
     "gcirs-7": {
       "name": "GCIRS 7",
       "designations": [
@@ -155374,6 +155422,21 @@
       ],
       "simbadId": "NAME HD 193702AB"
     },
+    "hd-194279": {
+      "name": "HD 194279",
+      "designations": [
+        "HIP 100548",
+        "2MASS J20231818+4045327",
+        "BD+40 4150",
+        "Gaia DR3 2067567642501401984",
+        "Gaia DR4 2067567642501401984",
+        "SAO 49563",
+        "V2118 Cyg"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "hd-194433a": {
       "name": "GJ 9695 A",
       "designations": [
@@ -155393,6 +155456,26 @@
       ],
       "sourceName": "HD 194433A",
       "simbadId": "HD 194433A"
+    },
+    "hd-194649-a": {
+      "name": "HD 194649 A",
+      "designations": [
+        "HD 194649",
+        "2MASS J20252212+4013011",
+        "BD+39 4177",
+        "Gaia DR3 2067482735288329856",
+        "Gaia DR4 2067482735288329856"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-194649-b": {
+      "name": "HD 194649 B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-194943a": {
       "name": "Rho Cap A",
@@ -156321,6 +156404,21 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "HD 224782A"
+    },
+    "hd-229196": {
+      "name": "HD 229196",
+      "designations": [
+        "HIP 100542",
+        "2MASS J20231078+4052298",
+        "BD+40 4147",
+        "Gaia DR3 2067571937468635264",
+        "Gaia DR4 2067571937468635264",
+        "SAO 49559",
+        "V2245 Cyg"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-23629": {
       "name": "24 Tau",
@@ -485354,6 +485452,18 @@
         "src/data/overlays/nebulae/objects.json"
       ]
     },
+    "ky-cygni": {
+      "name": "KY Cygni",
+      "designations": [
+        "2MASS J20255805+3821076",
+        "Gaia DR3 2058131491974019968",
+        "Gaia DR4 2058131491974019968",
+        "KY Cyg"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "l-159-126": {
       "name": "L 159-126",
       "designations": [
@@ -492222,6 +492332,28 @@
       ],
       "sources": [
         "src/data/overlays/molecular-clouds/objects.json"
+      ]
+    },
+    "mwc-349a": {
+      "name": "MWC 349A",
+      "designations": [
+        "2MASS J20324553+4039366",
+        "Gaia DR3 2067727788940487424",
+        "Gaia DR4 2067727788940487424",
+        "V1478 Cyg"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "mwc-349b": {
+      "name": "MWC 349B",
+      "designations": [
+        "Gaia DR3 2067727788948060544",
+        "Gaia DR4 2067727788948060544"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
     "mwp-1": {
@@ -500386,6 +500518,20 @@
       ],
       "simbadId": "NGC  1977"
     },
+    "rw-cygni": {
+      "name": "RW Cygni",
+      "designations": [
+        "HIP 101023",
+        "2MASS J20285059+3958543",
+        "BD+39 4208",
+        "Gaia DR3 2067323928874639872",
+        "Gaia DR4 2067323928874639872",
+        "RW Cyg"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "rx-j0630-9-0011": {
       "name": "RX J0630.9-0011",
       "designations": [
@@ -500569,6 +500715,17 @@
       ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "sadr-region": {
+      "name": "Sadr Region",
+      "designations": [
+        "Gamma Cygni Nebula",
+        "IC 1318",
+        "Sh 2-108"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
       ]
     },
     "sagittarius-dwarf-galaxy": {
@@ -503463,6 +503620,19 @@
     "wr-140-b": {
       "name": "WR 140 B",
       "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "wr-142": {
+      "name": "WR 142",
+      "designations": [
+        "2MASS J20214434+3722306",
+        "Gaia DR3 2057966393428544128",
+        "Gaia DR4 2057966393428544128",
+        "Sand 5",
+        "St 3"
+      ],
       "sources": [
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]

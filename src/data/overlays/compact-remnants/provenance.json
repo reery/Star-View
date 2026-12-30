@@ -2564,6 +2564,13 @@
         "source_url": "https://doi.org/10.3847/1538-4357/abbb2b",
         "note": "Distance of the center of its host galaxy, 62.44 ± 0.94 kpc; its own depth within the galaxy is unmeasured."
       },
+      "J2021+4026": {
+        "distance_pc": 1637,
+        "distance_method": "Supernova remnant distance",
+        "source_label": "Leahy et al. 2013",
+        "source_url": "https://arxiv.org/abs/1307.3151",
+        "note": "Distance of its supernova remnant G78.2+2.1, which cold hydrogen places at the distance of the Sadr Region, and that is 1637 ± 15 pc from the Gaia DR4 parallax of its star ALS 19666. ATNF's 2.15 kpc is the middle of the 1.7 to 2.6 kpc that the same paper used for that nebula before Gaia."
+      },
       "J0007+7303": {
         "distance_pc": 1090,
         "distance_method": "Supernova remnant distance",

@@ -12,7 +12,7 @@ Credits, captions and licenses are stored with each article in `nebula-info.json
 
 Visible light comes first. Six images use other wavelengths because the nebula is hidden or far more striking there: W40 (Spitzer infrared), IC 348 (Webb near-infrared), NGC 2071 (Euclid near-infrared), and W49A (UKIDSS near-infrared), W51 and Cygnus X (Spitzer infrared), which dust hides in visible light. The Heart Nebula is shown through narrowband filters. The Tarantula Nebula’s Hubble mosaic adds the near-infrared I band to ground-based [O III] and hydrogen-alpha images. Supernova remnants that are faint or invisible in visible light are shown in X-rays or radio waves, alone or in false-color composites: SN 1006, RX J1713.7-3946, Tycho’s and Kepler’s remnants, G1.9+0.3 and 3C 58 in X-rays, W44 in gamma rays, X-rays, infrared and radio, and the Manatee Nebula (W50) in radio waves over infrared. Narrowband filter images are labeled in their captions. Where no published image exists, the image is a cutout from the Digitized Sky Survey.
 
-## Published images (131)
+## Published images (133)
 
 | File | Credit | Pixels (source → delivered) | Bytes | Source | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -206,6 +206,8 @@ Acknowledgement: The Digitized Sky Surveys were produced at the Space Telescope 
 | `ngc-3324.avif` | ESO | 6663 × 6663 → crop 3997 × 3997 → 600 × 600 | 42,085 | [ESO: The star formation region NGC 3324 (eso1207a)](https://www.eso.org/public/images/eso1207a/) | CC BY 4.0 |
 | `dolphin-head-nebula.avif` | Jim DeLillo | 4096 × 4096 → crop 3200 × 3000 → 600 × 562 | 44,671 | [Wikimedia Commons: SH2-308](https://commons.wikimedia.org/wiki/File:SH2-308.jpg) | CC BY-SA 4.0 |
 | `cta-1.avif` | Michael Haller; processed from Spacetime Pictures Dataset SP_0061, original astronomical data by Bogdan Vuk | 2560 × 1939 rendition → crop 2316 × 1740 → 600 × 451 | 33,575 | [AstroBin: CTA1 Supernova Remnant in Cepheus](https://app.astrobin.com/i/zsmc7u) | CC BY 4.0 |
+| `sadr-region.avif` | Ram Samudrala | 8283 × 5606 → crop 5177 × 3883 → 600 × 450 | 41,632 | [Wikimedia Commons: Butterfly nebula](https://commons.wikimedia.org/wiki/File:Butterfly_nebula.jpg) | CC BY 4.0 |
+| `gamma-cygni-remnant.avif` | Canadian Galactic Plane Survey (Taylor et al. 2003), via CADC | 408 and 1420 MHz maps, 100-arcmin field → 600 × 600, false color | 4,606 | [CADC: CGPS](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cgps/) | none stated |
 | `gum-nebula.avif` | D. Finkbeiner (2003), via NASA LAMBDA | 44-degree projection, 600 × 600, false colour | 16,697 | [NASA LAMBDA: Finkbeiner H-alpha map](https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_get.html) | none stated |
 
 ## No image (10)

@@ -482,6 +482,12 @@
       "scope": "From the mass-luminosity relation of helium-burning stars that the paper uses (Gräfener et al. 2011), at the star's Gaia DR4 distance.",
       "matches": []
     },
+    "sander-2019": {
+      "reference": "Sander et al. 2019, A&A 621, A92",
+      "source_url": "https://arxiv.org/abs/1807.04293",
+      "scope": "From its luminosity, with the mass-luminosity relation of helium-burning stars (Langer 1989)",
+      "matches": []
+    },
     "el-badry-2026-openorbit": {
       "reference": "El-Badry et al. 2026 (OpenOrbit)",
       "source_url": "https://arxiv.org/abs/2612.30798",
@@ -831,6 +837,9 @@
     },
     "ez-canis-majoris": {
       "source": "hamann-2019"
+    },
+    "wr-142": {
+      "source": "sander-2019"
     }
   },
   "measuredSources": {

@@ -86,6 +86,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   'barnards-loop': [460, 65, 0],
   'gum-nebula': [1050, 0, 0],
   'cygnus-x': [165, 0, 5],
+  'sadr-region': [88, -14, -2],
   'sh-2-27': [330, 5, 5],
   'spica-nebula': [480, -10, 0],
   'sh-2-7': [165, 5, 25],
@@ -160,6 +161,7 @@ const frames: Record<string, readonly [number, number, number]> = {
   'puppis-a': [27, -1, 1],
   'vela-supernova-remnant': [285, 10, -25],
   w44: [17.5, 0, 0],
+  'gamma-cygni-remnant': [33, -2, 0],
   w50: [68, -2, 2],
   '3c-58': [5.3, 0.4, 0],
   'rcw-86': [24, 2, -1],
@@ -268,11 +270,11 @@ export const VIEW_DISTANCE = 4.3
 
 // Clusters that lie beside the nebula's catalogued center: NGC 2244, HD 164492, NGC 6530, Trumpler 14 and 16, NGC 6618,
 // R136, the young stars in LDN 935, Cygnus OB2, NGC 2024, NGC 6611, Westerlund 2, W51 Main, the W40 cluster and the central cluster of W49A (offsets toward north and increasing longitude, arcmin).
-// The last nine: IC 1590, NGC 7380, the clusters of Sh 2-252, NGC 1893, Collinder 249, Canis Major R1, the cluster around BD+46 3474, Cepheus OB3b and the cluster around HD 92206.
+// NGC 6910 lies in the Sadr Region. The last nine: IC 1590, NGC 7380, the clusters of Sh 2-252, NGC 1893, Collinder 249, Canis Major R1, the cluster around BD+46 3474, Cepheus OB3b and the cluster around HD 92206.
 const CLUSTER_OFFSETS: Record<string, readonly [number, number]> = {
   'rosette-nebula': [-2.9, -11.4], 'trifid-nebula': [2, -5.2], 'lagoon-nebula': [-6, 5], 'carina-nebula': [2, -5],
   'omega-nebula': [3.4, -2.34], 'tarantula-nebula': [0.7, 0.8], 'north-america-nebula': [5, -35],
-  'cygnus-x': [-12, 43], 'sh-2-277': [-8.3, -5.9], 'eagle-nebula': [1.6, -1.5],
+  'cygnus-x': [-12, 43], 'sadr-region': [11.2, 31.9], 'sh-2-277': [-8.3, -5.9], 'eagle-nebula': [1.6, -1.5],
   'rcw-49': [-0.2, -2.5], w51: [1.8, 11.4], 'sh-2-64': [-0.7, -1], w49a: [0.4, 0.05],
   'cone-nebula': [-2, 7], 'elephants-trunk-nebula': [0.5, -0.8], 'cats-paw-nebula': [-0.5, -2], 'lobster-nebula': [0, 0], 'ngc-3603-nebula': [-0.6, 1.5],
   'pacman-nebula': [3.8, 3.3], 'wizard-nebula': [4.2, -3.5], 'monkey-head-nebula': [0, -4], 'tadpole-nebula': [3, -1.4], 'running-chicken-nebula': [-11, 15],
@@ -568,9 +570,11 @@ const UNUSED_MS = 60_000
 const FADE_MS = 700
 /** With the memory full, nebulae replace others only once the same ones have been on screen this long. Turning around would otherwise load them over and over. */
 const SETTLE_MS = 400
-/** Pixels across a cube, per finer cell, from which one nebula gets those, and below which it gives them back at once. */
+/** Pixels across a cube, per finer cell, from which the nebula one is closest to gets those, and below which it gives them back at once. */
 const HD_FROM = 1.5
 const HD_UNTIL = 1.2
+/** These lie inside each other, so one in finer cells would stand out from the other. They take them together. */
+const HD_TOGETHER = ['cygnus-x', 'sadr-region']
 
 /** Gives each volume the cells its size on screen needs, the selected one and then the largest first, as far as the memory reaches. */
 export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => void) {
@@ -609,8 +613,8 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
 
   function release(volume: VolumeMesh, fades = false): void {
     const { gas, coarser } = held.get(volume)!
-    if (coarser === HD) endHdTrial()
     held.delete(volume)
+    if (coarser === HD && !hdActive()) endHdTrial()
     volume.setGas(distant?.of(volume.id) ?? null, fades ? () => gas.dispose() : undefined)
     if (!fades) gas.dispose()
   }
@@ -660,7 +664,7 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
     get complete() { return complete },
     /** Whether finer cells are loading or shown. */
     hdActive,
-    /** Lets the nebula one is closest to take its finer cells. */
+    /** Lets the nebula one is closest to take its finer cells, and its neighbor in `HD_TOGETHER`. */
     setHd(enabled: boolean): void {
       hd = enabled
       failed.clear()
@@ -683,15 +687,16 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
       const wanted = new Map<VolumeMesh, Coarser>()
       let left = MOST_BYTES
       const order = [...seen].sort((a, b) => weight(b) - weight(a))
-      const finest = hd && !saving ? order.find(({ volume, pixels }) => hasHdVolume(volume.id) && !failed.has(volume)
-        && pixels > gasFile(volume.id, true).size * (held.get(volume)?.coarser === HD ? HD_UNTIL : HD_FROM))?.volume : undefined
-      if (loading?.coarser === HD && loading.volume !== finest) {
+      const fine = hd && !saving ? order.filter(({ volume }) => hasHdVolume(volume.id) && !failed.has(volume)) : []
+      const closest = fine.find(({ volume, pixels }) => pixels > gasFile(volume.id, true).size * (held.get(volume)?.coarser === HD ? HD_UNTIL : HD_FROM))?.volume
+      const finest = new Set(fine.map(({ volume }) => volume).filter((volume) => volume === closest || (!!closest && HD_TOGETHER.includes(closest.id) && HD_TOGETHER.includes(volume.id))))
+      if (loading?.coarser === HD && !finest.has(loading.volume)) {
         loading.events.abort()
         loading = undefined
         endHdTrial()
       }
       for (const { volume, pixels } of order) {
-        if (volume === finest) {
+        if (finest.has(volume)) {
           // On top of the memory for the others.
           wanted.set(volume, HD)
           continue
@@ -823,7 +828,7 @@ const remnantMaps: Record<string, readonly [WavelengthBandId, string]> = {
   'vela-supernova-remnant': ['x-ray', 'the eROSITA X-ray map'],
   'rcw-86': ['x-ray', 'the eROSITA X-ray map'], 'rx-j1713-3946': ['x-ray', 'the eROSITA X-ray map'],
   hoinga: ['x-ray', 'the eROSITA X-ray map'], 'monogem-ring': ['x-ray', 'the eROSITA X-ray map'], 'g1-9p0-3': ['x-ray', 'a Chandra image'], 'msh-15-52': ['x-ray', 'a Chandra image'], 'g292-0p1-8': ['x-ray', 'a Chandra image'],
-  w44: ['radio', 'the THOR radio map at 1.4 GHz'], w50: ['radio', 'the LOFAR radio map at 144 MHz'], '3c-58': ['radio', 'the LOFAR radio map at 144 MHz'],
+  w44: ['radio', 'the THOR radio map at 1.4 GHz'], w50: ['radio', 'the LOFAR radio map at 144 MHz'], 'gamma-cygni-remnant': ['radio', 'the radio maps of the Canadian Galactic Plane Survey'], '3c-58': ['radio', 'the LOFAR radio map at 144 MHz'],
 }
 
 /** Its pulsar's fast particles light the Crab, not a blast wave. */
@@ -867,13 +872,13 @@ function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
 const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID, 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula']
 /** Too small or too bright for either map, or lost before brighter clouds; their dust follows their light. */
 const dustLikeLight = ['gum-nebula', 'southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
-  'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58',
+  'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'gamma-cygni-remnant', 'w50', '3c-58',
   'rcw-86', 'rx-j1713-3946', 'hoinga', 'monogem-ring', 'g1-9p0-3', 'msh-15-52', 'g292-0p1-8', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
   'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'skull-nebula', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
   'vdb-4', 'vdb-7', 'vdb-25', 'vdb-151', 'vdbh-7']
 
 /** Their images only set the broad light, not the colors. */
-const ownColors = ['ngc-1360', 'sh-2-216', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'owl-nebula', 'vdb-152', 'vdb-1', 'vdb-16', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150',
+const ownColors = ['sadr-region', 'ngc-1360', 'sh-2-216', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'owl-nebula', 'vdb-152', 'vdb-1', 'vdb-16', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150',
   'vdb-50', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
   'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-138', 'vdb-151', 'vdbh-7']
 

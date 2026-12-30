@@ -4,7 +4,7 @@
   "label": "Notable distant stars",
   "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, massive binaries, the stars that light nebulae with their companions, hypervelocity stars leaving the Milky Way and solar twin candidates, plus the Sun.",
   "epoch": 2000,
-  "objectCount": 379,
+  "objectCount": 391,
   "sources": [
     {
       "name": "ATNF Pulsar Catalogue v2.9.0; host pulsar positions and system astrometry",
@@ -159,6 +159,10 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2014A%26A...562A..71B"
     },
     {
+      "name": "Berlanas et al. 2018",
+      "url": "https://arxiv.org/abs/1711.06945"
+    },
+    {
       "name": "Bhat et al. 2008",
       "url": "https://arxiv.org/abs/0804.0956"
     },
@@ -191,8 +195,16 @@
       "url": "https://arxiv.org/abs/1202.3991"
     },
     {
+      "name": "Cohen et al. 1985",
+      "url": "https://ui.adsabs.harvard.edu/abs/1985ApJ...292..249C"
+    },
+    {
       "name": "Crawford et al. 2013",
       "url": "https://arxiv.org/abs/1308.4956"
+    },
+    {
+      "name": "Crowther et al. 2006",
+      "url": "https://arxiv.org/abs/astro-ph/0509436"
     },
     {
       "name": "Crowther et al. 2010",
@@ -339,6 +351,10 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2008ApJ...686..310H"
     },
     {
+      "name": "Holgado et al. 2018",
+      "url": "https://ui.adsabs.harvard.edu/abs/2018A%26A...613A..65H"
+    },
+    {
       "name": "Holgado et al. 2020",
       "url": "https://ui.adsabs.harvard.edu/abs/2020A%26A...638A.157H"
     },
@@ -365,6 +381,14 @@
     {
       "name": "Koposov et al. 2020",
       "url": "https://arxiv.org/abs/1907.11725"
+    },
+    {
+      "name": "Kraus et al. 2020",
+      "url": "https://arxiv.org/abs/2002.07780"
+    },
+    {
+      "name": "LAMOST abundances of B stars, 2022",
+      "url": "https://ui.adsabs.harvard.edu/abs/2022ApJ...937..110L"
     },
     {
       "name": "Levesque et al. 2009",
@@ -411,12 +435,20 @@
       "url": "https://arxiv.org/abs/1609.08521"
     },
     {
+      "name": "Maíz Apellániz et al. 2021",
+      "url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...646A..11M"
+    },
+    {
       "name": "Meléndez et al. 2012, A&A 543, A29",
       "url": "https://arxiv.org/abs/1204.2766"
     },
     {
       "name": "Men'shchikov et al. 2002",
       "url": "https://arxiv.org/abs/astro-ph/0206189"
+    },
+    {
+      "name": "Messineo & Brown 2019",
+      "url": "https://ui.adsabs.harvard.edu/abs/2019AJ....158...20M"
     },
     {
       "name": "Mikolajewska et al. 2022",
@@ -531,6 +563,10 @@
       "url": "https://arxiv.org/abs/2204.13075"
     },
     {
+      "name": "Sander et al. 2019",
+      "url": "https://arxiv.org/abs/1807.04293"
+    },
+    {
       "name": "Sanjurjo-Ferrín et al. 2026",
       "url": "https://arxiv.org/abs/2606.09579"
     },
@@ -636,5 +672,5 @@
     }
   ],
   "cutoffPolicy": "Explicitly reviewed members of notable systems only; no magnitude or distance cutoff. Luminous companions of compact objects are included with whichever individual values are published. Single stars that survived a historical supernova are included at their own Gaia distance. The S-stars that weigh Sagittarius A* share its position; GCIRS 7 is placed at its distance. Extreme giants, the most massive known stars and massive binaries are placed at the distance of their adopted values. Stars that light a nebula or belong to the cluster inside it take the distance of that nebula and keep their own Gaia DR4 astrometry. Hypervelocity stars are placed at their spectroscopic distances. Solar twin candidates are placed at their own Gaia parallax distances. Sun is included only as the map origin.",
-  "snapshot": "J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed 2026-12-29."
+  "snapshot": "J2000 map positions from the compact-remnant overlay, and from Gaia DR3 for supernova survivors; measurements reviewed 2026-12-30."
 }
