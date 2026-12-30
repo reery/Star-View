@@ -569,6 +569,8 @@ const OWN_CELLS_FROM = 52
 const RETRY_MS = 3000
 /** Cells that a nebula has not needed for this long are given back. */
 const UNUSED_MS = 60_000
+/** The same for a nebula still on screen, which has become too small for them. Turning around does not bring that back. */
+const SHRUNK_MS = 5000
 /** New cells fade in over the old ones this long. */
 const FADE_MS = 700
 /** With the memory full, nebulae replace others only once the same ones have been on screen this long. Turning around would otherwise load them over and over. */
@@ -593,6 +595,9 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
   let needed: ReadonlyMap<VolumeMesh, Coarser> = new Map()
   let settling: ReturnType<typeof setTimeout> | undefined
   let releasing: ReturnType<typeof setTimeout> | undefined
+  let releasingAt = Infinity
+  /** Whether the last update asked for fewer cells to save time, which says nothing about sizes. */
+  let sparing = false
   let complete = false
   let hd = false
   /** Their finer cells could not be loaded. */
@@ -622,26 +627,30 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
     if (!fades) gas.dispose()
   }
 
-  const unused = ({ unusedSince = Infinity }: { unusedSince?: number }) => performance.now() - unusedSince >= UNUSED_MS
+  /** When a nebula's cells count as unused. */
+  const unusedAt = (volume: VolumeMesh) => (held.get(volume)?.unusedSince ?? Infinity) + (!sparing && shown.includes(volume) ? SHRUNK_MS : UNUSED_MS)
+  const unused = (volume: VolumeMesh) => performance.now() >= unusedAt(volume)
 
   /** Notes which nebulae hold more cells than they need, and later gives those back. The map may stand still by then. */
   function noteUnused(wanted: ReadonlyMap<VolumeMesh, Coarser>): void {
-    let any = false
+    let next = Infinity
     for (const [volume, entry] of held) {
       if ((wanted.get(volume) ?? Infinity) <= entry.coarser) entry.unusedSince = undefined
       else {
         entry.unusedSince ??= performance.now()
-        any = true
+        // Those that still need some cells and are due load fewer with the next frame, without a timer.
+        if (!wanted.has(volume) || !unused(volume)) next = Math.min(next, unusedAt(volume))
       }
     }
-    if (!any || releasing) return
+    if (next >= releasingAt) return
+    clearTimeout(releasing)
+    releasingAt = next
     releasing = setTimeout(() => {
-      releasing = undefined
-      for (const [volume, entry] of [...held]) if (unused(entry) && !needed.has(volume)) release(volume, shown.includes(volume))
-      // Those that still need some cells load fewer with the next frame.
+      releasingAt = Infinity
+      for (const volume of [...held.keys()]) if (unused(volume) && !needed.has(volume)) release(volume, shown.includes(volume))
       loaded()
       noteUnused(needed)
-    }, UNUSED_MS)
+    }, Math.max(0, next - performance.now()))
   }
 
   const hdActive = () => loading?.coarser === HD || [...held.values()].some(({ coarser }) => coarser === HD)
@@ -650,7 +659,7 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
     if (hdActive()) endHdTrial()
     clearTimeout(settling)
     clearTimeout(releasing)
-    releasing = undefined
+    releasingAt = Infinity
     events.abort()
     loading?.events.abort()
     loading = undefined
@@ -680,6 +689,7 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
         shown = seen.map(({ volume }) => volume)
         shownSince = performance.now()
       }
+      sparing = saving
       complete = !seen.length
       if (complete) {
         noteUnused(needed = new Map())
@@ -720,7 +730,7 @@ export function createGasKeeper(volumes: readonly VolumeMesh[], loaded: () => vo
       noteUnused(needed = wanted)
       const next = [...wanted].find(([volume, coarser]) => {
         const entry = held.get(volume), has = entry?.coarser
-        return has === undefined || has > coarser || (has === HD && coarser !== HD) || (has < coarser && unused(entry!))
+        return has === undefined || has > coarser || (has === HD && coarser !== HD) || (has < coarser && unused(volume))
       })
       const fading = seen.some(({ volume }) => volume.fading() > 0)
       if (fading) loaded()
