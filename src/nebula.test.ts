@@ -55,8 +55,8 @@ describe('nebula overlay data', () => {
       ['pleiades-nebula', 'reflection_nebula'],
       ['orion-nebula', 'hii_region'],
     ])
-    expect(nebulae).toHaveLength(174)
-    expect(manifest.counts).toEqual({ reflection_nebula: 65, hii_region: 56, planetary_nebula: 29, supernova_remnant: 24 })
+    expect(nebulae).toHaveLength(176)
+    expect(manifest.counts).toEqual({ reflection_nebula: 65, hii_region: 56, planetary_nebula: 29, supernova_remnant: 26 })
     expect(byId('sh-2-216').type).toBe('planetary_nebula')
   })
 
@@ -86,7 +86,7 @@ describe('nebula overlay data', () => {
       'pacman-nebula', 'wizard-nebula', 'monkey-head-nebula', 'tadpole-nebula', 'running-chicken-nebula', 'seagull-nebula', 'cocoon-nebula', 'cave-nebula', 'skull-nebula', 'ngc-1491', 'ngc-3324', 'sadr-region',
       'southern-crab-nebula', 'sher-25-nebula', 'orion-nebula', 'crab-nebula', 'rcw-86', 'rx-j1713-3946', 'sn-1006', 'pa-30', 'tychos-supernova-remnant',
       'keplers-supernova-remnant', 'cassiopeia-a', 'sn-1987a', 'lagoon-nebula', 'trifid-nebula', 'eagle-nebula', 'omega-nebula',
-      'rosette-nebula', 'carina-nebula', 'north-america-nebula', 'veil-nebula', 'tarantula-nebula', 'simeis-147', 'ic-443', 'puppis-a', 'w44', 'gamma-cygni-remnant',
+      'rosette-nebula', 'carina-nebula', 'north-america-nebula', 'veil-nebula', 'tarantula-nebula', 'simeis-147', 'ic-443', 'puppis-a', 'w44', 'gamma-cygni-remnant', 'w28', 'rcw-103',
       'g1-9p0-3', 'w50', '3c-58', 'msh-15-52', 'g292-0p1-8', 'cta-1', 'w49a', 'w51', 'cygnus-x', 'rcw-49', 'heart-nebula', 'soul-nebula', 'sh-2-106']
     for (const nebula of nebulae.filter((candidate) => !showcases.includes(candidate.id))) {
       const { distance_pc, distance_error_pc, angular_size_arcmin } = nebula.nebula!
@@ -223,7 +223,7 @@ describe('simulated nebulae', () => {
       expect(nebulaPuffSource(star, sun).cluster!.centers.every(Number.isFinite), id).toBe(true)
     }
     // Xi Persei lights the California Nebula from outside, the scattered stars of Orion Barnard’s Loop, and single stars, pairs or a cluster drawn on its own the others.
-    for (const id of ['monogem-ring', 'hoinga', 'gamma-cygni-remnant', 'g1-9p0-3', 'msh-15-52', 'g292-0p1-8', 'cta-1', 'helix-nebula', 'dumbbell-nebula', 'ring-nebula', 'cats-eye-nebula', 'pleiades-nebula', 'ic-4604', 'ic-4606', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'ic-443', 'simeis-147', 'california-nebula', 'barnards-loop', 'gum-nebula', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35', 'ic-59', 'ic-63', 'sh-2-9', 'sh-2-174', 'flaming-star-nebula', 'crescent-nebula', 'thors-helmet', 'sh-2-126', 'southern-crab-nebula', 'sher-25-nebula', 'homunculus-nebula', 'm1-67', 'pistol-nebula', 'hinds-variable-nebula', 'ic-4592', 'ic-4591', 'ic-4812', 'ngc-6726', 'ic-4605', 'ic-4601', 'ic-4603', 'vdb-27', 'vdb-111', 'vdb-127', 'ic-1287', 'medusa-nebula', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'cassiopeia-a', 'ngc-1333', 'ngc-2023', 'ngc-2071', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula', 'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'ic-348', 'tychos-supernova-remnant', 'keplers-supernova-remnant', 'sn-1006', 'sn-1987a', 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58', 'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'ngc-1360', 'vdb-152', 'vdb-141', 'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'ic-432', 'ic-435', 'ic-426', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150', 'lbn-472', 'vdb-50', 'vdb-38', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184', 'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-129', 'vdb-134', 'vdb-138', 'vdb-151', 'vdb-156', 'vdbh-7', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'ngc-1491', 'dolphin-head-nebula', 'bubble-nebula', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'skull-nebula']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
+    for (const id of ['monogem-ring', 'hoinga', 'gamma-cygni-remnant', 'w28', 'rcw-103', 'g1-9p0-3', 'msh-15-52', 'g292-0p1-8', 'cta-1', 'helix-nebula', 'dumbbell-nebula', 'ring-nebula', 'cats-eye-nebula', 'pleiades-nebula', 'ic-4604', 'ic-4606', 'iris-nebula', 'witch-head-nebula', 'messier-78', 'running-man-nebula', 'veil-nebula', 'ic-443', 'simeis-147', 'california-nebula', 'barnards-loop', 'gum-nebula', 'sh-2-27', 'spica-nebula', 'sh-2-7', 'sh-2-1', 'abell-35', 'ic-59', 'ic-63', 'sh-2-9', 'sh-2-174', 'flaming-star-nebula', 'crescent-nebula', 'thors-helmet', 'sh-2-126', 'southern-crab-nebula', 'sher-25-nebula', 'homunculus-nebula', 'm1-67', 'pistol-nebula', 'hinds-variable-nebula', 'ic-4592', 'ic-4591', 'ic-4812', 'ngc-6726', 'ic-4605', 'ic-4601', 'ic-4603', 'vdb-27', 'vdb-111', 'vdb-127', 'ic-1287', 'medusa-nebula', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'cassiopeia-a', 'ngc-1333', 'ngc-2023', 'ngc-2071', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula', 'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'ic-348', 'tychos-supernova-remnant', 'keplers-supernova-remnant', 'sn-1006', 'sn-1987a', 'puppis-a', 'vela-supernova-remnant', 'w44', 'w50', '3c-58', 'rcw-86', 'rx-j1713-3946', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'ngc-1360', 'vdb-152', 'vdb-141', 'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'ic-432', 'ic-435', 'ic-426', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-149', 'vdb-150', 'lbn-472', 'vdb-50', 'vdb-38', 'vdb-49', 'vdb-26', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184', 'vdb-4', 'vdb-7', 'vdb-9', 'vdb-18', 'vdb-25', 'vdb-101', 'vdb-109', 'vdb-129', 'vdb-134', 'vdb-138', 'vdb-151', 'vdb-156', 'vdbh-7', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'ngc-1491', 'dolphin-head-nebula', 'bubble-nebula', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'skull-nebula']) expect(nebulaPuffSource(byId(id), sun).cluster, id).toBeUndefined()
   })
 })
 
@@ -267,7 +267,7 @@ describe('nebula puff volumes', () => {
     const remnants = nebulae.filter((nebula) => nebula.type === 'supernova_remnant')
     expect(remnants.map(({ id }) => id)).toEqual(['vela-supernova-remnant', 'monogem-ring', 'hoinga', 'crab-nebula', 'rcw-86', 'rx-j1713-3946', 'sn-1006', 'pa-30',
       'tychos-supernova-remnant', 'keplers-supernova-remnant', 'cassiopeia-a', 'sn-1987a', 'veil-nebula', 'simeis-147', 'ic-443', 'puppis-a', 'w44', 'g1-9p0-3',
-      'w50', '3c-58', 'msh-15-52', 'g292-0p1-8', 'cta-1', 'gamma-cygni-remnant'])
+      'w50', '3c-58', 'msh-15-52', 'g292-0p1-8', 'cta-1', 'gamma-cygni-remnant', 'w28', 'rcw-103'])
     for (const { id, nebula } of remnants) {
       for (const star of [nebula!.remnant!.neutron_star, nebula!.remnant!.black_hole]) if (star) expect(compact.get(star.id), id).toBe(star.name)
     }

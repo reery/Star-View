@@ -6345,6 +6345,140 @@
           }
         }
       ]
+    },
+    "w28": {
+      "name": "W28",
+      "source": {
+        "title": "Chi et al. (2026) · A complete X-ray view of W28 with Einstein Probe",
+        "url": "https://arxiv.org/abs/2603.19886"
+      },
+      "introduction": "is what remains of a star that exploded in Sagittarius, about 6,200 light-years away. In the sky it lies right beside the Trifid Nebula and is more than one and a half times as wide as the full Moon. Its blast wave has crashed into a huge cold cloud, which now shines in gamma rays. It is also known as G6.4−0.1.",
+      "image": {
+        "file": "w28.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A broken orange ring around pale gray and blue gas in a field of stars, with the bright Trifid Nebula in the upper left corner.",
+        "caption": "NASA/ROSAT, NOAO/CTIO/P.F. Winkler et al. and NSF/NRAO/VLA/G. Dubner et al. · visible light, radio and X-rays",
+        "credit": "ROSAT X-ray: NASA/ROSAT; Optical: NOAO/CTIO/P.F. Winkler et al.; Radio: NSF/NRAO/VLA/G. Dubner et al. Composite of visible light (gray), radio waves (orange) and X-rays (blue), published by the Chandra X-ray Center in 2008. North is up, and the field is 54 arcminutes wide. Resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Chandra X-ray Center: More Images of W28",
+          "url": "https://chandra.si.edu/photo/2008/w28/more.html"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A cloud lit up by cosmic rays",
+          "text": "Between 2004 and 2006 the H.E.S.S. telescopes in Namibia found very energetic gamma rays beside the remnant, exactly where cold clouds of gas lie. Cold gas cannot make such light by itself. The best explanation is that W28 sped up particles close to the speed of light, and that these cosmic rays now strike the clouds. There must be 10 to 30 times as many of them there as around the Sun.",
+          "source": {
+            "title": "Aharonian et al. (2008) · Gamma rays from molecular clouds in the W28 field",
+            "url": "https://arxiv.org/abs/0801.3555"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Cold shell, hot heart",
+          "text": "Most remnants shine brightest at their rim. W28 does so only in radio waves, while its X-rays come from the middle. Gas there was once about 8 million degrees hot and has cooled to around 2 million, probably because it touched small, dense clouds that the blast wave had swept past. By the clock of its atoms, that took only some 3,000 years.",
+          "source": {
+            "title": "Chi et al. (2026) · A complete X-ray view of W28 with Einstein Probe",
+            "url": "https://arxiv.org/abs/2603.19886"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Old, or just worn out?",
+          "text": "W28 long passed for 33,000 to 42,000 years old. In 2026 the Einstein Probe satellite showed a much hotter arc far to the west of it. If the arc belongs to W28, the remnant is larger than anyone thought and the star exploded only about 8,000 years ago.",
+          "source": {
+            "title": "Chi et al. (2026) · A complete X-ray view of W28 with Einstein Probe",
+            "url": "https://arxiv.org/abs/2603.19886"
+          }
+        },
+        {
+          "id": "4",
+          "title": "The missing neutron star",
+          "text": "A massive star should leave a neutron star or a black hole behind, but none has been found here. The pulsar PSR B1758−23 at the edge of W28 was once thought to be the one. Then its radio waves gave it away: they are so smeared out by gas along the way that it must lie far behind the remnant.",
+          "source": {
+            "title": "Pannuti et al. (2017) · Optical and X-ray observations of W28",
+            "url": "https://arxiv.org/abs/1703.08141"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A star shines through it",
+          "text": "The light of the hot star CD-23 13777 crosses the whole remnant on its way to us. Gas in the shell has left its marks in it: on one side it comes toward us, on the other it rushes away. So the blast wave still runs at 150 kilometers per second or more.",
+          "source": {
+            "title": "Ritchey (2020) · High-velocity interstellar absorption associated with W28",
+            "url": "https://arxiv.org/abs/2005.09818"
+          }
+        }
+      ]
+    },
+    "rcw-103": {
+      "name": "RCW 103",
+      "source": {
+        "title": "Braun et al. (2019) · Progenitor and explosion properties of RCW 103",
+        "url": "https://arxiv.org/abs/1909.01923"
+      },
+      "introduction": "is the almost round wreck of a star that exploded between 2,000 and 4,400 years ago, about 10,000 light-years away in Norma. At its center sits a neutron star that baffled astronomers for decades: 1E 161348-5055, which seems to turn only once in 6.67 hours. The remnant is about 29 light-years across and is also known as G332.4−0.4.",
+      "image": {
+        "file": "rcw-103.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "A mottled, slightly flattened ball of orange, red and blue gas with a bright blue dot at its center, among many small stars.",
+        "caption": "X-ray: NASA/CXC/University of Amsterdam/N. Rea et al.; Optical: DSS · 2016",
+        "credit": "X-ray: NASA/CXC/University of Amsterdam/N. Rea et al.; Optical: DSS. Chandra X-rays in false color (low energies red, medium green, high blue) over a visible-light image, released in 2016. Cropped, resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Chandra X-ray Observatory: RCW 103 (2016)",
+          "url": "https://chandra.si.edu/photo/2016/rcw103/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The slowest spinner",
+          "text": "Even the slowest magnetars once known, neutron stars with extremely strong magnetic fields, turn every ten seconds or so. The one in the middle of RCW 103 seems to need 6.67 hours, as its X-rays show. A burst in June 2016 gave it away as a magnetar. Debris that fell back after the explosion may have slowed it down.",
+          "source": {
+            "title": "NuSTAR (2016) · Young magnetar likely the slowest pulsar ever detected",
+            "url": "https://nustar.caltech.edu/news/nustar160908"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A blast wave in reverse",
+          "text": "The Chandra telescope watched knots in the shell from 1999 to 2016. At first most of them flew outward at around 1,000 kilometers per second. After 2010 some moved back toward the center, up to twice as fast. The blast wave has probably hit dense gas and bounced off it.",
+          "source": {
+            "title": "Suzuki et al. (2023) · Global deceleration and inward movements in RCW 103",
+            "url": "https://arxiv.org/abs/2310.04177"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Into the wall",
+          "text": "In the south, where the shell looks flattened and shines brightest, the blast wave runs into a cold molecular cloud. The cold gas around the shell drifts outward at some 7.5 kilometers per second, as if the star’s wind or its explosion had blown a bubble into it.",
+          "source": {
+            "title": "Inoue et al. (2026) · Molecular and atomic gas associated with RCW 103",
+            "url": "https://arxiv.org/abs/2608.24187"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A small star with a strong magnet",
+          "text": "One theory needs very massive stars to make magnetars, with at least 35 times the mass of the Sun. But the nitrogen around RCW 103, shed by the star before it exploded, points to one that began with only 10 to 12 times the mass of the Sun.",
+          "source": {
+            "title": "Narita et al. (2023) · Progenitor constraint for the magnetar-hosting remnant RCW 103",
+            "url": "https://arxiv.org/abs/2304.11819"
+          }
+        },
+        {
+          "id": "5",
+          "title": "The wrong pulsar next door",
+          "text": "A young pulsar, PSR J1617−5055, turns every 69 milliseconds just 7 arcminutes north of the center. It is young too, so it was considered as the leftover of this explosion. But it would have had to race away improbably fast, and the round remnant shows no sign of that. The two probably just share the same patch of sky.",
+          "source": {
+            "title": "Kaspi et al. (1998) · The 69 ms radio pulsar near the supernova remnant RCW 103",
+            "url": "https://arxiv.org/abs/astro-ph/9806328"
+          }
+        }
+      ]
     }
   }
 }

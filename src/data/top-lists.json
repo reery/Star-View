@@ -8565,6 +8565,17 @@
        }
       },
       {
+       "name": "W28",
+       "value": 26.53,
+       "distance_pc": 1900.0,
+       "constellation": "Sagittarius",
+       "object": {
+        "catalog": "nebulae",
+        "id": "w28",
+        "designation": null
+       }
+      },
+      {
        "name": "Crab Nebula",
        "value": 3.869,
        "distance_pc": 1900.0,
@@ -8627,6 +8638,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "w44",
+        "designation": null
+       }
+      },
+      {
+       "name": "RCW 103",
+       "value": 9.018,
+       "distance_pc": 3100.0,
+       "constellation": "Norma",
+       "object": {
+        "catalog": "nebulae",
+        "id": "rcw-103",
         "designation": null
        }
       },
@@ -15373,6 +15395,22 @@
       "designation": null
      },
      "distance_modelled": true
+    },
+    {
+     "name": "1E 161348-5055",
+     "distance_pc": 3100.0,
+     "fields": [
+      "2.403e+04",
+      "",
+      "",
+      "Magnetar"
+     ],
+     "constellation": "Norma",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "1e-161348m5055",
+      "designation": null
+     }
     },
     {
      "name": "PSR J0941-5244",

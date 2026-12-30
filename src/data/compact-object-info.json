@@ -3849,6 +3849,80 @@
           }
         }
       ]
+    },
+    "cd-m23-13777": {
+      "name": "CD-23 13777",
+      "source": {
+        "title": "Ritchey (2020) · High-velocity interstellar absorption associated with W28",
+        "url": "https://arxiv.org/abs/2005.09818"
+      },
+      "introduction": "is a hot blue supergiant about 9,700 light-years away in Sagittarius. By chance it stands behind the supernova remnant W28, and its light has told astronomers how fast the remnant is still growing.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A spotlight behind the wreck",
+          "text": "Every gas cloud between a star and Earth takes a few colors out of its light. In this star’s light, calcium and sodium show gas flying toward us at 153 kilometers per second and away from us at 130, both measured against W28. That is the near and the far side of the expanding shell. Of 15 hot stars examined around W28, only this one shows it.",
+          "source": {
+            "title": "Ritchey (2020) · High-velocity interstellar absorption associated with W28",
+            "url": "https://arxiv.org/abs/2005.09818"
+          }
+        },
+        {
+          "id": "2",
+          "title": "How far can W28 be?",
+          "text": "The distance of a supernova remnant is hard to measure, and estimates for W28 once reached 12,000 light-years. But a remnant cannot leave its mark on the light of a star in front of it. As Gaia places CD-23 13777 at about 9,700 light-years, W28 must be closer than that.",
+          "source": {
+            "title": "Green (2025) · G6.4−0.1 in the Catalogue of Galactic Supernova Remnants",
+            "url": "https://www.mrao.cam.ac.uk/surveys/snrs/snrs.G6.4-0.1.html"
+          }
+        }
+      ]
+    },
+    "1e-161348m5055": {
+      "name": "1E 161348-5055",
+      "source": {
+        "title": "Rea et al. (2016) · Magnetar-like activity from the central compact object in RCW 103",
+        "url": "https://arxiv.org/abs/1607.04107"
+      },
+      "introduction": "is a neutron star about 10,000 light-years away in Norma, in the middle of the supernova remnant RCW 103. Its X-rays rise and fall once in 6.67 hours. If that is its rotation, it turns thousands of times slower than any normal pulsar.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Ten milliseconds that solved a riddle",
+          "text": "On 22 June 2016 the Swift satellite caught an X-ray burst from here that lasted about ten milliseconds. Such bursts are the signature of magnetars, neutron stars with extremely strong magnetic fields. Its steady glow had flared up as well: 20 minutes before the burst its X-rays were about a hundred times brighter than two years earlier.",
+          "source": {
+            "title": "D’Aì et al. (2016) · Evidence for the magnetar nature of 1E 161348–5055",
+            "url": "https://arxiv.org/abs/1607.04264"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Who pulled the brakes?",
+          "text": "Magnetism alone can slow a neutron star to one turn in 30 to 50 seconds at most, not in hours. The favored idea: soon after the supernova, gas fell back toward the star. Its spinning magnetic field flung the gas away again and lost its momentum in doing so.",
+          "source": {
+            "title": "Rea et al. (2016) · Magnetar-like activity from the central compact object in RCW 103",
+            "url": "https://arxiv.org/abs/1607.04107"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Or is it only wobbling?",
+          "text": "In 2026 a study of old X-ray data proposed a different answer. The star would turn every 1.01 seconds, and the 6.67 hours would come from a slow wobble of its slightly deformed body. The signal is weak and awaits confirmation.",
+          "source": {
+            "title": "Makishima et al. (2026) · Evidence for 1.01 s pulsations of the central object in RCW 103",
+            "url": "https://arxiv.org/abs/2601.11917"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A faint spark in infrared",
+          "text": "In 2002 the Hubble Space Telescope saw nothing here in infrared light. Two weeks after the burst of 2016 it found a faint dot. Its brightness rules out a companion star that feeds gas to the neutron star, another early explanation for the 6.67 hours.",
+          "source": {
+            "title": "Tendulkar et al. (2017) · Near-infrared counterpart of the central source in RCW 103",
+            "url": "https://arxiv.org/abs/1610.02268"
+          }
+        }
+      ]
     }
   }
 }

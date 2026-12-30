@@ -2519,5 +2519,39 @@
     "notes": "The star’s changing velocity suggests an unseen companion with a period of about a month or less, and its calcium could have come from the supernova. Many studies see RCW 86 as the remnant of a Type Ia supernova, which would leave no neutron star, so the link is unproven. The G star has about 0.9 M_sun and 5,100 ± 200 K (Gvaramadze et al. 2017). Plotted at the 2500 pc distance of RCW 86.",
     "position_source": "Chandra, https://arxiv.org/abs/1206.6614",
     "subtypes": []
+  },
+  {
+    "type": "pulsar",
+    "id": "1e-161348m5055",
+    "name": "1E 161348-5055",
+    "ra_deg": 244.400958,
+    "dec_deg": -51.040167,
+    "distance_pc": 3100,
+    "constellation": "Norma",
+    "mass_solar": null,
+    "mass_error_solar": null,
+    "orbital_period_days": null,
+    "orbital_period_error_days": null,
+    "companion": null,
+    "confidence": "confirmed",
+    "detection_method": "X-ray source at the center of supernova remnant RCW 103; X-ray pulses every 6.67 hours and a magnetar burst in 2016",
+    "distance_method": "Supernova remnant distance from H I absorption",
+    "distance_source": "Reynoso et al. 2004, https://arxiv.org/abs/astro-ph/0310100",
+    "source_label": "Rea et al. 2016",
+    "source_url": "https://arxiv.org/abs/1607.04107",
+    "rotation_period_s": 24030.42,
+    "rotation_period_error_s": 0.02,
+    "pulsar_classes": [
+      "Magnetar"
+    ],
+    "associations": [
+      "Supernova remnant: RCW 103",
+      "X-ray source: 2E 1613.5-5053",
+      "Infrared counterpart"
+    ],
+    "notes": "Plotted at the 3.1 kpc distance of RCW 103 (Reynoso et al. 2004). Period 24,030.42 ± 0.02 s, phase-connected from 2002 to 2011; its change is not measured, only bounded below 7 × 10⁻¹⁰ s/s (Esposito et al. 2011, https://arxiv.org/abs/1107.3770; Rea et al. 2016), so no characteristic age, field or spin-down power follows. A proposal of 2026 reads the 6.67 hours as a slow wobble and finds weak pulses every 1.01 s instead (https://arxiv.org/abs/2601.11917); it awaits confirmation and is not adopted. Its X-ray luminosity ranges from about 3 × 10³³ to 3 × 10³⁵ erg/s at 3.3 kpc (Esposito et al. 2019, https://arxiv.org/abs/1904.05424). In infrared light it had AB magnitudes 26.3 (F110W) and 24.2 (F160W) after its burst of 2016 (Tendulkar et al. 2017, https://arxiv.org/abs/1610.02268). Motion: Chandra positions shifted by 0.585 ± 0.025 arcsec between 1999 and 2016, about 500 km/s across the sky, but the authors warn that this may be a pointing error, and two positions from June 2010 differ by about half as much (Suzuki et al. 2023, https://arxiv.org/abs/2310.04177). No speed is adopted, and no radial velocity is known.",
+    "position_source": "Chandra; De Luca et al. 2008, https://arxiv.org/abs/0803.2885",
+    "subtypes": [],
+    "outside_radius": "1E 161348-5055, the magnetar at the center of RCW 103 with a period of 6.67 hours"
   }
 ]

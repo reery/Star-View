@@ -202,7 +202,7 @@ function withHosted(manifest, payload) {
   const objects = [...payload.objects.filter((object) => !object.dark_nebula?.host_nebula), ...hosted]
   const counts = { molecular_cloud: 0, dark_nebula: 0 }
   for (const object of objects) counts[object.type] += 1
-  const sentence = ` ${hosted.length} more dark clouds, the Horsehead Nebula and the Pillars of Creation, lie farther out and are drawn by the simulated gas of the nebula they stand in.`
+  const sentence = ` ${hosted.length} more dark clouds, the Horsehead Nebula, the Pillars of Creation and the clouds that W28 and RCW 103 have struck, lie farther out and are drawn by the simulated gas of the nebula they stand in.`
   return {
     manifest: `${JSON.stringify({ ...manifest, description: manifest.description.replace(sentence, '') + sentence, objectCount: objects.length, counts }, null, 2)}\n`,
     payload: `${JSON.stringify({ ...payload, objects }, null, 2)}\n`,

@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-26",
+  "reviewedAt": "2026-12-30",
   "articles": {
     "ldn-57": {
       "name": "Barnard 68",
@@ -573,6 +573,62 @@
           "source": {
             "title": "ESO: The Pillars of Creation revealed in 3D (eso1518)",
             "url": "https://www.eso.org/public/news/eso1518/"
+          }
+        }
+      ]
+    },
+    "w28-molecular-cloud": {
+      "name": "W28 Molecular Cloud",
+      "source": {
+        "title": "Aharonian et al. (2008) · Gamma rays from molecular clouds in the W28 field",
+        "url": "https://arxiv.org/abs/0801.3555"
+      },
+      "introduction": "is a cold cloud of gas and dust about 6,200 light-years away in Sagittarius that was in the way of an exploding star. The blast wave of the supernova remnant W28 is plowing into it, and it glows in gamma rays. It holds about 20,000 times the mass of the Sun.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Target practice for cosmic rays",
+          "text": "The gamma rays carry hundreds of billions of times the energy of visible light. They probably arise when cosmic rays from W28 hit the nuclei of atoms in the cloud, which makes the cloud a detector for particles that never reach us. About 2,000 solar masses of its gas have already been struck by the shock itself.",
+          "source": {
+            "title": "Aharonian et al. (2008) · Gamma rays from molecular clouds in the W28 field",
+            "url": "https://arxiv.org/abs/0801.3555"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Natural masers mark the crash",
+          "text": "Where the blast wave meets the cloud, hydroxyl molecules send out narrow, intense radio beams. Such masers are nature’s version of a laser, and this kind lights up only where a shock runs through dense gas. They sit in a thin line along the front, like flares marking an accident.",
+          "source": {
+            "title": "An ACA map of a molecular cloud interacting with supernova remnant W28 (2026)",
+            "url": "https://arxiv.org/abs/2606.27822"
+          }
+        }
+      ]
+    },
+    "rcw-103-molecular-cloud": {
+      "name": "RCW 103 Molecular Cloud",
+      "source": {
+        "title": "Inoue et al. (2026) · Molecular and atomic gas associated with RCW 103",
+        "url": "https://arxiv.org/abs/2608.24187"
+      },
+      "introduction": "is a cold cloud of gas and dust about 10,000 light-years away in Norma. The blast wave of the supernova remnant RCW 103 is breaking against its edge.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A dent in the shell",
+          "text": "The ALMA telescopes in Chile mapped carbon monoxide here and found a small clump exactly where the X-ray shell of the remnant is dented. The cold gas along the shell adds up to some 7,000 times the mass of the Sun.",
+          "source": {
+            "title": "Inoue et al. (2026) · Molecular and atomic gas associated with RCW 103",
+            "url": "https://arxiv.org/abs/2608.24187"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Chemistry of a crash",
+          "text": "Behind the shock front, the molecule HCO⁺ becomes scarce compared with carbon monoxide. The passing shock seems to have changed the chemistry of the gas.",
+          "source": {
+            "title": "Paron et al. (2006) · Atomic and molecular study of the surroundings of RCW 103",
+            "url": "https://arxiv.org/abs/astro-ph/0603611"
           }
         }
       ]

@@ -396,6 +396,16 @@ ESO["cygnus-donatiello"] = {"ra": 305.3, "dec": 40.0, "width": 834.1, "credit": 
                             "fit": [[-4.132625, -0.024276, 0.681337], [0.023374, -4.111133, 0.549274]],
                             "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Inside_Cygnus_%28Giuseppe_Donatiello%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Inside_Cygnus_(Giuseppe_Donatiello).jpg",
                             "sha256": "c139180a8feaab92c4fe3389cee8d833552d6fa7522d90df45554afaa8e16915"}
+# Visible light in gray, radio waves in orange and X-rays in blue. Fitted to 63 stars of Gaia DR3, to 1.4 arcsec, under a pixel.
+ESO["w28-keohane"] = {"ra": 270.1, "dec": -23.4, "width": 54.03, "credit": "ROSAT X-ray: NASA/ROSAT; Optical: NOAO/CTIO/P.F. Winkler et al.; Radio: NSF/NRAO/VLA/G. Dubner et al.", "license": "public domain",
+                      "fit": [[-63.668981, 0.315772, 0.582315], [-0.066023, -63.566765, 0.45459]],
+                      "url": "https://chandra.si.edu/photo/2008/w28/w28_rosat_optical_radio.jpg", "page": "https://chandra.si.edu/photo/2008/w28/more.html",
+                      "sha256": "8fd5a1ffdb430534b81de302b65146c6c2a66692259c8b18e3d28226589cc9ea"}
+# Fitted to 278 stars of Gaia DR3 in the visible-light picture of the same frame, to 0.33 arcsec, then moved by 3 arcsec so that the neutron star lies on its measured place.
+ESO["chandra-rcw103"] = {"ra": 244.37, "dec": -51.03, "width": 23.87, "credit": "NASA/CXC/University of Amsterdam/N. Rea et al.", "license": "public domain",
+                         "fit": [[-143.992239, 0.229203, 0.553749], [-0.253786, -144.302691, 0.472442]],
+                         "url": "https://chandra.si.edu/photo/2016/rcw103/rcw103_xray.tif", "page": "https://chandra.si.edu/photo/2016/rcw103/more.html",
+                         "sha256": "43a56fd71d0ee569947c9396651221bec5bbf32e108cdb681df086de859f1b29"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
@@ -568,6 +578,10 @@ NEBULAE = {
     # Soft X-rays leave out the Vela Junior remnant behind it. Without Puppis A, which is drawn on its own.
     "vela-supernova-remnant": {"field": 800, "map": EROSITA_SOFT, "black": 66, "power": 0.92, "gain": 1.35, "grain": 4, "tint": [1.6, 1.7, 2.2], "around_only": [[10, -35], 300, 350], "warm": "light", "stars": [[125.54, -43.0, 34]], "fill": 40},
     "w44": {"field": 56, "map": THOR, "black": 72, "power": 0.7, "gain": 1.4, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 17, 21], "warm": "light"},
+    # Radio waves show its shell and visible light its middle, so a picture of both sets where it is bright. Without the Trifid's corner.
+    "w28": {"field": 64, "image": "w28-keohane", "photo_black": 40, "power": 1.5, "gain": 1.7, "filaments": True, "around_only": [[1, 1], 20, 25], "warm": "light", "stars": []},
+    # An X-ray picture without stars, whose only spot is the neutron star.
+    "rcw-103": {"field": 16, "lines": [[0.8, 0.05, 0.03], [0.1, 0.5, 0.35], [0.1, 0.42, 0.62]], "image": "chandra-rcw103", "pixels": 512, "photo_black": 45, "feather": 0.02, "warm": "light", "around_only": [[-0.5, 0.1], 5.6, 6.6], "stars": None},
     "gamma-cygni-remnant": {"field": 96, "map": CGPS, "black": 45, "power": 1, "gain": 1.4, "tint": [1.6, 1.7, 2.2], "around_only": [[-2, 0], 33, 40], "warm": "light"},
     "w50": {"field": 220, "map": LOFAR, "black": 78, "power": 0.7, "gain": 1.8, "tint": [1.6, 1.7, 2.2], "around_only": [[-2, 3], 60, 74], "warm": "light"},
     "3c-58": {"field": 14, "map": LOFAR, "black": 60, "power": 0.8, "tint": [1.6, 1.7, 2.2], "around_only": [[0, 0], 5, 6.5], "warm": "light"},

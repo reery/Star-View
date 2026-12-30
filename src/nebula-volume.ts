@@ -162,6 +162,8 @@ const frames: Record<string, readonly [number, number, number]> = {
   'vela-supernova-remnant': [285, 10, -25],
   w44: [17.5, 0, 0],
   'gamma-cygni-remnant': [33, -2, 0],
+  w28: [25, 1, 1],
+  'rcw-103': [5.6, -0.6, -0.1],
   w50: [68, -2, 2],
   '3c-58': [5.3, 0.4, 0],
   'rcw-86': [24, 2, -1],
@@ -516,6 +518,7 @@ const inventedColors: Record<string, string> = {
   'crab-nebula': 'ionized oxygen in red, sulfur in green and neutral oxygen in blue',
   'pistol-nebula': 'near-infrared light, with glowing hydrogen in magenta',
   'msh-15-52': 'X-rays, from low energies in red to high ones in blue',
+  'rcw-103': 'X-rays, from low energies in red to high ones in blue',
   'g292-0p1-8': 'X-rays, from low energies in red to high ones in blue',
   [DOLPHIN_ID]: 'ionized oxygen in blue and hydrogen in red',
   'ngc-3324': 'light from orange to near-infrared, with short waves in blue and long ones in red (Roman Space Telescope)',
@@ -827,7 +830,7 @@ const remnantMaps: Record<string, readonly [WavelengthBandId, string]> = {
   'sn-1006': ['x-ray', 'the eROSITA X-ray map'], 'puppis-a': ['x-ray', 'the eROSITA X-ray map'],
   'vela-supernova-remnant': ['x-ray', 'the eROSITA X-ray map'],
   'rcw-86': ['x-ray', 'the eROSITA X-ray map'], 'rx-j1713-3946': ['x-ray', 'the eROSITA X-ray map'],
-  hoinga: ['x-ray', 'the eROSITA X-ray map'], 'monogem-ring': ['x-ray', 'the eROSITA X-ray map'], 'g1-9p0-3': ['x-ray', 'a Chandra image'], 'msh-15-52': ['x-ray', 'a Chandra image'], 'g292-0p1-8': ['x-ray', 'a Chandra image'],
+  hoinga: ['x-ray', 'the eROSITA X-ray map'], 'monogem-ring': ['x-ray', 'the eROSITA X-ray map'], 'g1-9p0-3': ['x-ray', 'a Chandra image'], 'msh-15-52': ['x-ray', 'a Chandra image'], 'g292-0p1-8': ['x-ray', 'a Chandra image'], 'rcw-103': ['x-ray', 'a Chandra image'],
   w44: ['radio', 'the THOR radio map at 1.4 GHz'], w50: ['radio', 'the LOFAR radio map at 144 MHz'], 'gamma-cygni-remnant': ['radio', 'the radio maps of the Canadian Galactic Plane Survey'], '3c-58': ['radio', 'the LOFAR radio map at 144 MHz'],
 }
 
@@ -872,7 +875,7 @@ function remnantNote(star: Star, band: WavelengthBandId): string | undefined {
 const herschelDust = ['sh-2-106', 'rcw-49', 'w49a', M1_67_ID, 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula']
 /** Too small or too bright for either map, or lost before brighter clouds; their dust follows their light. */
 const dustLikeLight = ['gum-nebula', 'southern-crab-nebula', 'sher-25-nebula', 'pistol-nebula', 'hinds-variable-nebula', 'ngc-6726', 'vdb-27', 'ic-1287', 'butterfly-nebula', 'ant-nebula', 'ngc-2392', 'twin-jet-nebula', 'hourglass-nebula', 'egg-nebula', 'red-rectangle-nebula',
-  'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'gamma-cygni-remnant', 'w50', '3c-58',
+  'calabash-nebula', 'stingray-nebula', 'toby-jug-nebula', 'sn-1006', SN_1987A_ID, 'puppis-a', 'vela-supernova-remnant', 'w44', 'gamma-cygni-remnant', 'w28', 'rcw-103', 'w50', '3c-58',
   'rcw-86', 'rx-j1713-3946', 'hoinga', 'monogem-ring', 'g1-9p0-3', 'msh-15-52', 'g292-0p1-8', 'pa-30', 'v838-monocerotis-light-echo', 'wr-104-pinwheel', 'vdb-152', 'vdb-141',
   'abell-31', 'abell-7', 'sh-2-216', 'mwp-1', 'sh-2-68', 'abell-36', 'puwe-1', 'wede-1', 'pfp-1', 'iswe-1', 'lotr-5', 'tk-1', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula', 'skull-nebula', 'vdb-1', 'vdb-16', 'vdb-24', 'vdb-31', 'vdb-37', 'vdb-50', 'vdb-29', 'vdb-42', 'ic-420', 'ced-184',
   'vdb-4', 'vdb-7', 'vdb-25', 'vdb-151', 'vdbh-7']

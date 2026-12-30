@@ -12,7 +12,7 @@ Credits, captions and licenses are stored with each article in `nebula-info.json
 
 Visible light comes first. Six images use other wavelengths because the nebula is hidden or far more striking there: W40 (Spitzer infrared), IC 348 (Webb near-infrared), NGC 2071 (Euclid near-infrared), and W49A (UKIDSS near-infrared), W51 and Cygnus X (Spitzer infrared), which dust hides in visible light. The Heart Nebula is shown through narrowband filters. The Tarantula Nebula’s Hubble mosaic adds the near-infrared I band to ground-based [O III] and hydrogen-alpha images. Supernova remnants that are faint or invisible in visible light are shown in X-rays or radio waves, alone or in false-color composites: SN 1006, RX J1713.7-3946, Tycho’s and Kepler’s remnants, G1.9+0.3 and 3C 58 in X-rays, W44 in gamma rays, X-rays, infrared and radio, and the Manatee Nebula (W50) in radio waves over infrared. Narrowband filter images are labeled in their captions. Where no published image exists, the image is a cutout from the Digitized Sky Survey.
 
-## Published images (133)
+## Published images (135)
 
 | File | Credit | Pixels (source → delivered) | Bytes | Source | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -208,6 +208,8 @@ Acknowledgement: The Digitized Sky Surveys were produced at the Space Telescope 
 | `cta-1.avif` | Michael Haller; processed from Spacetime Pictures Dataset SP_0061, original astronomical data by Bogdan Vuk | 2560 × 1939 rendition → crop 2316 × 1740 → 600 × 451 | 33,575 | [AstroBin: CTA1 Supernova Remnant in Cepheus](https://app.astrobin.com/i/zsmc7u) | CC BY 4.0 |
 | `sadr-region.avif` | Ram Samudrala | 8283 × 5606 → crop 5177 × 3883 → 600 × 450 | 41,632 | [Wikimedia Commons: Butterfly nebula](https://commons.wikimedia.org/wiki/File:Butterfly_nebula.jpg) | CC BY 4.0 |
 | `gamma-cygni-remnant.avif` | Canadian Galactic Plane Survey (Taylor et al. 2003), via CADC | 408 and 1420 MHz maps, 100-arcmin field → 600 × 600, false color | 4,606 | [CADC: CGPS](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cgps/) | none stated |
+| `w28.avif` | ROSAT X-ray: NASA/ROSAT; Optical: NOAO/CTIO/P.F. Winkler et al.; Radio: NSF/NRAO/VLA/G. Dubner et al. | 3600 × 3600 → 600 × 600 | 43,520 | [Chandra: More Images of W28](https://chandra.si.edu/photo/2008/w28/more.html) | public domain (NASA) |
+| `rcw-103.avif` | X-ray: NASA/CXC/University of Amsterdam/N. Rea et al.; Optical: DSS | 3600 × 3600 → crop 2160 × 2160 → 600 × 600 | 45,565 | [Chandra X-ray Observatory: RCW 103 (2016)](https://chandra.si.edu/photo/2016/rcw103/) | public domain (NASA) |
 | `gum-nebula.avif` | D. Finkbeiner (2003), via NASA LAMBDA | 44-degree projection, 600 × 600, false colour | 16,697 | [NASA LAMBDA: Finkbeiner H-alpha map](https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_get.html) | none stated |
 
 ## No image (10)

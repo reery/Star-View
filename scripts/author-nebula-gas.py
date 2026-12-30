@@ -73,6 +73,7 @@ OXYGEN, HYDROGEN, SULFUR = (0.10, 1.0, 1.9), (1.9, 1.05, 0.18), (2.3, 0.22, 0.45
 # plain: the photograph steers only how bright the gas is, which keeps its own colors.
 # shocks: spheres (north, longitude, depth, radius) whose joined surface is a blast wave; layers: its crumpled sheets, each with a scale and how
 # deep its ripples are; sheet: their thickness in cells. Threads appear where a sheet is seen edge on.
+# struck: a cold cloud before such a wave, its density and lumps along a line (north, longitude, depth, radius).
 # size: cells along each side, where fine shapes need more. firm: how many of the first clouds keep their shape instead of fraying.
 # slab: how far the gas reaches in depth to either side, for a nebula much flatter than its cube. Stray specks beyond would keep the box open and cost memory.
 # wall: the edge of a cloud that a star outside lights, as points along it (north, longitude), its depth, how far it reaches in depth, how thick
@@ -663,6 +664,16 @@ NEBULAE = {
     # estimated.
     "w44": {"field": 56, "center": [0, 0], "half": 21.5, "seed": 21, "raise": 14, "detail": 56, "fine": 1.1, "sheet": 0.8, "top": 99.98, "thin": 0.3, "plain": True, "colors": [[0.65, 0.95, 1.7], [2.1, 0.85, 0.6]],
             "shocks": [[3, 1, 0, 11.5], [-4.5, -1.5, 0, 11], [7, 4, 0, 8.5], [0, -4, 0, 10]], "layers": [[1.02, 0.05], [0.94, 0.07], [0.84, 0.1], [0.68, 0.12]]},
+    # A shell that has run into a molecular cloud on its bright side, around a middle filled with glowing gas (Dubner et al. 2000; Rho & Borkowski 2002). Where it
+    # shines follows a picture in visible light, radio waves and X-rays; the folds and all depths are simulated.
+    "w28": {"field": 64, "center": [1, 1], "half": 28, "seed": 7, "raise": 14, "detail": 90, "fine": 1.3, "sheet": 0.7, "top": 99.98, "thin": 0.35, "plain": True, "colors": [[0.75, 0.5, 0.8], [2.3, 0.46, 0.38]],
+            "shocks": [[6, 0, 0, 16], [-6, 2, 0, 15], [1, 6, 0, 14]], "layers": [[1.02, 0.03], [0.94, 0.05], [0.82, 0.08], [0.55, 0.16]],
+            "struck": [0.6, [-3, 20, -2, 3], [-8, 18, -3, 4.2], [-13, 14, -3, 4.6], [-17, 8, -1, 3.8], [-19, 2, 0, 2.6]]},
+    # A young, nearly round blast wave, bright and flat where it has hit a cloud in the south (Paron et al. 2006), around the debris of the star (Braun et al. 2019).
+    # It follows Chandra; the folds and all depths are simulated. 144 cells are enough for its size and take 40% of the usual memory.
+    "rcw-103": {"field": 16, "size": 144, "center": [-0.6, -0.2], "half": 6.6, "seed": 7, "raise": 14, "detail": 72, "hues": 60, "fine": 1.4, "sheet": 0.7, "top": 99.98, "thin": 0.35, "colors": [[0.7, 1.0, 1.7], [2.1, 0.7, 0.45]],
+                "shocks": [[-0.5, 0.1, 0, 4.5], [-0.1, 0.8, 0.3, 4.1], [-0.6, -0.7, -0.3, 4.2]], "layers": [[1.02, 0.03], [0.94, 0.05], [0.84, 0.08], [0.66, 0.12], [0.45, 0.16]],
+                "struck": [0.6, [-3.6, -4.2, 0, 1.1], [-4.4, -3.2, 0.3, 1.0], [-4.9, -2.0, 0.2, 0.9], [-5.2, -0.8, 0, 0.7]]},
     # A round shell with bright arcs in the southeast and northwest, inside the gas of the Sadr Region. It follows two radio maps, from which that gas is
     # taken off; the folds and all depths are simulated.
     "gamma-cygni-remnant": {"field": 96, "center": [-2, 0], "half": 40, "seed": 21, "raise": 14, "detail": 64, "fine": 1.3, "sheet": 0.7, "top": 99.98, "thin": 0.25, "plain": True, "colors": [[0.65, 0.95, 1.7], [2.1, 0.85, 0.6]],
@@ -1112,6 +1123,8 @@ HD = {
     "north-america-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "sadr-region": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "cygnus-x": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "w28": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
+    "rcw-103": {"size": 288, "waves": 144, "steps": 192, "wisps": 0.45},
     "tarantula-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "g292-0p1-8": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "msh-15-52": {"size": 384, "waves": 240, "steps": 256, "wisps": 0.45},
@@ -1384,7 +1397,13 @@ def simulate(settings):
             oxygen = oxygen + smoothstep(-0.7, 0.8, -0.6 * patches + 0.7 * field(3.2, 2, 10)) * bright * np.exp(-((away - 2 * thin) / thin) ** 2)
         edge = 1 - smoothstep(0.88, 1.0, np.sqrt(x * x + y * y + z * z) / half)
         light = sum(line[..., None] * np.array(color, np.float32) for line, color in zip((oxygen, hydrogen), settings["colors"]))
-        return light.astype(np.float32), (settings["thin"] * hydrogen * edge).astype(np.float32), edge, 0
+        dust = settings["thin"] * hydrogen
+        if "struck" in settings:
+            # A cold cloud that the blast wave has run into, in lumps along a line and frayed by the same turbulence.
+            opaque, *lumps = settings["struck"]
+            nearest = np.min([np.sqrt(sum(part * part for part in local(*lump[:3]))) / lump[3] for lump in lumps], axis=0)
+            dust = dust + opaque * (1 - smoothstep(0.4, 1.3, nearest * (1 + 0.35 * np.tanh(stirred(field(3.2, 3, 40)))))) * np.exp(0.6 * turbulence)
+        return light.astype(np.float32), (dust * edge).astype(np.float32), edge, 0
     shell, hollow, outline, firm = 0, 1, 0, 0
     veil = settings.get("veil", 0.02)
     for north, east, inner, outer, opening, *depth in settings["bubbles"]:
