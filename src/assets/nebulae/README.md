@@ -12,7 +12,7 @@ Credits, captions and licenses are stored with each article in `nebula-info.json
 
 Visible light comes first. Six images use other wavelengths because the nebula is hidden or far more striking there: W40 (Spitzer infrared), IC 348 (Webb near-infrared), NGC 2071 (Euclid near-infrared), and W49A (UKIDSS near-infrared), W51 and Cygnus X (Spitzer infrared), which dust hides in visible light. The Heart Nebula is shown through narrowband filters. The Tarantula Nebula’s Hubble mosaic adds the near-infrared I band to ground-based [O III] and hydrogen-alpha images. Supernova remnants that are faint or invisible in visible light are shown in X-rays or radio waves, alone or in false-color composites: SN 1006, RX J1713.7-3946, Tycho’s and Kepler’s remnants, G1.9+0.3 and 3C 58 in X-rays, W44 in gamma rays, X-rays, infrared and radio, and the Manatee Nebula (W50) in radio waves over infrared. Narrowband filter images are labeled in their captions. Where no published image exists, the image is a cutout from the Digitized Sky Survey.
 
-## Published images (136)
+## Published images (137)
 
 | File | Credit | Pixels (source → delivered) | Bytes | Source | License |
 | --- | --- | --- | ---: | --- | --- |
@@ -212,6 +212,7 @@ Acknowledgement: The Digitized Sky Surveys were produced at the Space Telescope 
 | `rcw-103.avif` | X-ray: NASA/CXC/University of Amsterdam/N. Rea et al.; Optical: DSS | 3600 × 3600 → crop 2160 × 2160 → 600 × 600 | 45,565 | [Chandra X-ray Observatory: RCW 103 (2016)](https://chandra.si.edu/photo/2016/rcw103/) | public domain (NASA) |
 | `ngc-6188.avif` | Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA; R. Colombari and M. Zamani (NSF NOIRLab) | 4000 × 2480 rendition → crop 2857 × 2143 → 600 × 450 | 46,893 | [NOIRLab: Dueling Dust Dragons (Close-up)](https://noirlab.edu/public/images/iotw2528a/) | CC BY 4.0 |
 | `ngc-7822.avif` | Ram Samudrala | 4561 × 3447 → crop 4561 × 3420 → 600 × 450 | 45,579 | [Wikimedia Commons: NGC 7822](https://commons.wikimedia.org/wiki/File:Ngc7822_153x420%2B52x360%2B155x420%2B52x360%2B168x420%2B80x360_4556m_76h.jpg) | CC BY 4.0 |
+| `ngc-3576.avif` | ESO, Digitized Sky Survey 2 and Joe DePasquale | 4000 × 3961 rendition → crop 3000 × 3000 → 600 × 600 | 46,271 | [ESO: Wide Field Imager view of NGC 3582](https://www.eso.org/public/images/eso1113a/) | CC BY 4.0 |
 | `gum-nebula.avif` | D. Finkbeiner (2003), via NASA LAMBDA | 44-degree projection, 600 × 600, false colour | 16,697 | [NASA LAMBDA: Finkbeiner H-alpha map](https://lambda.gsfc.nasa.gov/product/foreground/fg_halpha_get.html) | none stated |
 
 ## No image (10)

@@ -6239,6 +6239,39 @@
           "axisDerivation": null
         }
       ]
+    },
+    {
+      "systemId": "em-carinae-system",
+      "name": "EM Carinae",
+      "orbits": [
+        {
+          "id": "em-carinae-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "em-carinae-a"
+          ],
+          "secondaryIds": [
+            "em-carinae-b"
+          ],
+          "periodYears": 0.00934779,
+          "semiMajorAxisAu": 0.1569,
+          "eccentricity": 0.012,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Claret et al. 2021",
+          "sourceUrl": "https://arxiv.org/abs/2107.10765",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Eclipsing orbit: period 3.414281 \u00b1 0.000005 d, eccentricity 0.0120 \u00b1 0.0005 (Andersen & Clausen 1989). The oval turns by 0.080 \u00b1 0.002\u00b0 per lap, once around in some 42 years. The axis follows from Kepler\u2019s third law with the two measured masses. The orientation on the sky is not known.",
+          "axisDerivation": null
+        }
+      ]
     }
   ]
 }

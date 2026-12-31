@@ -193,8 +193,8 @@ describe('Nearby galaxies', () => {
       'ic-342', 'ngc-2403', 'black-eye-galaxy', 'messier-94', 'messier-83', 'pinwheel-galaxy', 'whale-galaxy', 'whirlpool-galaxy', 'ngc-5195', 'messier-106',
       'fireworks-galaxy', 'sunflower-galaxy', 'ngc-6744', 'sombrero-galaxy', 'messier-74', 'ngc-891', 'messier-66', 'messier-65', 'ngc-3628', 'needle-galaxy',
       'messier-58', 'messier-61', 'messier-88', 'messier-90', 'messier-91', 'messier-95', 'messier-96', 'messier-98', 'messier-99', 'messier-108', 'messier-109',
-      'ngc-4945', 'circinus-galaxy', 'ngc-1313', 'ngc-247', 'ngc-7793', 'ngc-4449', 'ngc-4214', 'ngc-4236', 'ngc-4244', 'ngc-3109', 'sextans-a', 'sextans-b', 'pegasus-dwarf', 'antennae-galaxies',
-      'messier-49', 'messier-59', 'messier-60', 'messier-85', 'messier-89', 'messier-105', 'spindle-galaxy'])
+      'ngc-4945', 'circinus-galaxy', 'ngc-1313', 'ngc-247', 'ngc-7793', 'ngc-4449', 'ngc-4214', 'ngc-4236', 'ngc-4244', 'ngc-3109', 'sextans-a', 'sextans-b', 'pegasus-dwarf', 'ngc-1365', 'ngc-1300', 'ngc-1532', 'ngc-1097', 'ngc-1433', 'ngc-1427a', 'antennae-galaxies',
+      'messier-49', 'messier-59', 'messier-60', 'messier-85', 'messier-84', 'messier-86', 'messier-87', 'messier-89', 'messier-105', 'ngc-1399', 'ngc-1404', 'ngc-1380', 'ngc-1316', 'ngc-1395', 'spindle-galaxy'])
     // Sagittarius A* lies just below the plane toward l = 0°; Andromeda at l = 121.2°, b = −21.6°.
     const center = galaxy('milky-way')
     expect(Math.hypot(center.x_pc, center.y_pc, center.z_pc)).toBeCloseTo(8277, 0)
@@ -206,15 +206,20 @@ describe('Nearby galaxies', () => {
   it('distinguishes integrated light, enclosed mass and central black holes', () => {
     const nearby = galaxies.slice(21)
     expect(nearby.every((star) => star.absolute_mag === null)).toBe(true)
-    // Measurements of NGC 3109's light contradict each other.
-    expect(nearby.filter((star) => !Number.isFinite(star.galaxy!.population?.absolute_v)).map((star) => star.id)).toEqual(['ngc-3109'])
+    // Measurements of NGC 3109's light contradict each other; NGC 1427A has none in RC3.
+    expect(nearby.filter((star) => !Number.isFinite(star.galaxy!.population?.absolute_v)).map((star) => star.id)).toEqual(['ngc-3109', 'ngc-1427a'])
     expect(nearby.filter((star) => star.galaxy!.half_light_diameter).map((star) => star.id))
       .toEqual(['wlm', 'leo-a', 'leo-t', 'segue-1', 'reticulum-ii'])
     expect(galaxy('leo-t').galaxy!.total_mass?.scope).toContain('half-light')
     expect(galaxy('messier-81').galaxy!.black_hole_mass?.value_solar).toBe(47_800_000)
     expect(galaxy('messier-81').galaxy!.total_mass).toBeUndefined()
+    expect(galaxy('messier-87').galaxy!.galaxy_group?.name).toBe('Virgo Cluster')
+    // Catalogs list Messier 61 only as a possible member of the Virgo Cluster.
+    expect(galaxy('messier-61').galaxy!.galaxy_group?.name).toBe('M61 Group')
+    expect(galaxy('milky-way').galaxy!.galaxy_group?.name).toBe('Local Group')
+    expect(galaxy('sextans-a').galaxy!.galaxy_group).toBeUndefined()
     expect(galaxy('centaurus-a').galaxy!.radial_velocity_error_kms).toBeNull()
-    expect(galaxies.filter((star) => star.galaxy!.nova_rate)).toHaveLength(13)
+    expect(galaxies.filter((star) => star.galaxy!.nova_rate)).toHaveLength(15)
     expect(galaxy('andromeda-galaxy').galaxy!.nova_rate).toMatchObject({ per_year: 40, lower_error: 4, upper_error: 5 })
     expect(galaxy('milky-way').galaxy!.nova_rate?.per_year).toEqual([26, 48])
   })
@@ -376,7 +381,7 @@ describe('Nearby galaxies', () => {
       try {
         stars!.setVisible([true])
         stars!.setBand(band)
-        // Every dwarf of a kind shares one program, so all galaxies compile two.
+        // Every dwarf of a kind shares one program: smooth, with clouds, with dust lanes or with the jet of Messier 87.
         const { fragmentShader, uniforms } = (glow!.mesh as Mesh<BufferGeometry, ShaderMaterial>).material
         return { stars: stars!.mesh.visible, fragmentShader, uniforms }
       } finally {
@@ -385,12 +390,13 @@ describe('Nearby galaxies', () => {
       }
     }
     const dwarfs = galaxies.filter(({ galaxy: details }) => details!.spheroid).map(({ id }) => id)
-    expect(dwarfs).toHaveLength(26)
-    expect(new Set(dwarfs.map((id) => shown(id, 'visible').fragmentShader)).size).toBe(2)
+    expect(dwarfs).toHaveLength(34)
+    expect(new Set(dwarfs.map((id) => shown(id, 'visible').fragmentShader)).size).toBe(4)
     for (const band of ['ultraviolet', 'visible', 'near-infrared'] as const) expect(shown('draco-dwarf-galaxy', band).stars, band).toBe(true)
     for (const band of ['far-infrared', 'radio', 'x-ray', 'gamma'] as const) expect(shown('draco-dwarf-galaxy', band).stars, band).toBe(false)
-    // Only Messier 110 and NGC 185 hold dust and gas, and only Sagittarius shines in gamma rays.
-    expect(dwarfs.filter((id) => 'cloudPlace' in shown(id, 'visible').uniforms)).toEqual(['messier-110', 'ngc-185'])
+    // Only these hold dust, and only Sagittarius glows in gamma rays as a whole.
+    expect(dwarfs.filter((id) => 'cloudPlace' in shown(id, 'visible').uniforms)).toEqual(['messier-110', 'ngc-185', 'messier-84', 'ngc-1380', 'ngc-1316'])
+    expect(dwarfs.filter((id) => 'jetAxis' in shown(id, 'visible').uniforms)).toEqual(['messier-87'])
     expect(dwarfs.filter((id) => (shown(id, 'gamma').uniforms.diffuse!.value as Vector3).y > 0)).toEqual(['sagittarius-dwarf-galaxy'])
   })
 

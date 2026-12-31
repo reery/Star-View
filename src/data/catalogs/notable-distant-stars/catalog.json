@@ -4,7 +4,7 @@
   "label": "Notable distant stars",
   "description": "Reviewed stars beyond the nearby catalogs that belong to notable systems: measured stellar companions of pulsars, the luminous stars of dormant black-hole and neutron-star systems, stars that survived historical supernovae, stars around the Galactic Center black hole, extreme giants, the most massive known stars, massive binaries, the stars that light nebulae with their companions, hypervelocity stars leaving the Milky Way and solar twin candidates, plus the Sun.",
   "epoch": 2000,
-  "objectCount": 437,
+  "objectCount": 442,
   "sources": [
     {
       "name": "ATNF Pulsar Catalogue v2.9.0; host pulsar positions and system astrometry",
@@ -451,6 +451,10 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2020A%26A...638A.157H"
     },
     {
+      "name": "Holgado et al. 2025",
+      "url": "https://arxiv.org/abs/2508.05233"
+    },
+    {
       "name": "Jenkins et al. 2015, AJ 150, 56",
       "url": "https://arxiv.org/abs/1507.06723"
     },
@@ -765,6 +769,10 @@
     {
       "name": "Thomas et al. 2021",
       "url": "https://arxiv.org/abs/2101.10563"
+    },
+    {
+      "name": "Torres et al. 2010",
+      "url": "https://arxiv.org/abs/0908.2624"
     },
     {
       "name": "Trigueros Páez et al. 2021",

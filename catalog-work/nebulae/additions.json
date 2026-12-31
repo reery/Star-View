@@ -2796,6 +2796,20 @@
       "notes": "A huge glowing bubble in Cepheus, shaped like a question mark. The young cluster Berkeley 59 blew it and is eroding dark pillars inside it.",
       "source_label": "Sharpless (1959), Sh 2-171", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
       "model_note": "Sky extent from Sharpless (1959), 180 arcmin, about 53 pc at 1.01 kpc. Up close, the gas is simulated: a bubble around the O stars of Berkeley 59 with three hollows, and dark clouds before it, as the near side of the shell moves toward us (Gahm et al. 2022). Its broad light and colors as seen from the Sun follow a photograph by Carsten Frenzl (CC BY 2.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its invented colors follow a picture by Darko7411 (CC BY-SA 4.0). Its warm dust follows WISE 12 μm maps. The dark clouds are placed by hand where the photograph shows them. Depth, the young stars and all threads and clumps are illustrative."
+    },
+    {
+      "id": "ngc-3576", "name": "NGC 3576", "type": "hii_region",
+      "designations": ["Statue of Liberty Nebula", "RCW 57A", "Gum 38a", "NGC 3579", "NGC 3581", "NGC 3582", "NGC 3584", "NGC 3586"],
+      "ra_deg": 168.05, "dec_deg": -61.2736, "position_source": "SIMBAD position of NGC 3582, the middle one of the six NGC entries that are parts of this nebula",
+      "distance": {"pc": 2480, "error_pc": 110, "source": "Gaia EDR3 parallax of its star HD 97484 (EM Carinae), 2480 +110/−100 pc; Méndez-Delgado et al. 2022, MNRAS 510, 4436. The Gaia DR4 parallaxes of 14 hot stars that move with it agree, 2474 pc on average with a scatter of 64 pc"},
+      "angular_size_arcmin": [24, 15],
+      "illuminating_stars": "A young cluster hidden in the dust, with the O stars HD 97484 (EM Carinae) and HD 97319 and the hot stars HD 97499 and CPD-60 2641",
+      "illuminating_star_links": [{"catalog": "notable-distant-stars", "id": "em-carinae-a", "name": "HD 97484"}, {"catalog": "notable-distant-stars", "id": "hd-97319", "name": "HD 97319"}, {"catalog": "notable-distant-stars", "id": "hd-97499", "name": "HD 97499"}, {"catalog": "notable-distant-stars", "id": "cpd-m60-2641", "name": "CPD-60 2641"}],
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A bright stellar nursery in Carina whose gas looks like the Statue of Liberty. Hidden young stars light it from inside, and huge loops of gas rise above it.",
+      "source_label": "ESO, eso1113a", "source_url": "https://www.eso.org/public/images/eso1113a/",
+      "model_note": "Sky extent estimated from the linked image, about 17 by 11 pc at 2.48 kpc. Up close, the gas is simulated: a bright hollow around the hidden cluster in a dark, dusty ridge, and above it a large bubble whose thin walls make the loops, as in the two-sided bubble that Eswaraiah et al. (2017) describe. Its broad light and colors as seen from the Sun follow a photograph by ESO, the Digitized Sky Survey 2 and Joe DePasquale (CC BY 4.0). Its invented colors follow a picture by Cappellettiariel (CC BY-SA 4.0). Its warm dust follows WISE 12 μm maps. The dark clouds are placed by hand where the photograph shows them. Depth, the young stars and all threads and clumps are illustrative."
     }
   ]
 }

@@ -31,6 +31,13 @@
       "galaxy": {
         "morphology": "SB(rs)bc",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 266.416816625,
         "dec_deg": -29.007824972,
         "distance_pc": 8277,
@@ -128,6 +135,13 @@
       "galaxy": {
         "morphology": "SB(s)m",
         "classification": "Barred Magellanic spiral galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 80.89416667,
         "dec_deg": -69.75611111,
         "distance_pc": 49590,
@@ -236,6 +250,13 @@
       "galaxy": {
         "morphology": "SB(s)m pec",
         "classification": "Barred dwarf irregular galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 13.18666667,
         "dec_deg": -72.82861111,
         "distance_pc": 62440,
@@ -335,6 +356,13 @@
       "galaxy": {
         "morphology": "SA(s)b",
         "classification": "Spiral galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 10.68479292,
         "dec_deg": 41.269065,
         "distance_pc": 761000,
@@ -434,6 +462,13 @@
       "galaxy": {
         "morphology": "SA(s)cd",
         "classification": "Spiral galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 23.46204167,
         "dec_deg": 30.66022222,
         "distance_pc": 840000,
@@ -532,6 +567,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 284.0951655,
         "dec_deg": -30.5498868,
         "distance_pc": 26303,
@@ -624,6 +666,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 39.9708333,
         "dec_deg": -34.5069444,
         "distance_pc": 142561,
@@ -726,6 +775,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 15.0183,
         "dec_deg": -33.7186,
         "distance_pc": 83946,
@@ -830,6 +886,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 260.064917,
         "dec_deg": 57.9196,
         "distance_pc": 81546,
@@ -934,6 +997,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 227.242,
         "dec_deg": 67.2221,
         "distance_pc": 70146,
@@ -1036,6 +1106,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 100.4065,
         "dec_deg": -50.9593,
         "distance_pc": 105584,
@@ -1138,6 +1215,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 153.268,
         "dec_deg": -1.62,
         "distance_pc": 85901,
@@ -1242,6 +1326,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 152.1146,
         "dec_deg": 12.3059,
         "distance_pc": 258226,
@@ -1346,6 +1437,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 168.3627,
         "dec_deg": 22.1529,
         "distance_pc": 208930,
@@ -1450,6 +1548,13 @@
       "galaxy": {
         "morphology": "cE2",
         "classification": "Compact elliptical galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 10.674125,
         "dec_deg": 40.86511111,
         "distance_pc": 772681,
@@ -1542,6 +1647,13 @@
       "galaxy": {
         "morphology": "dE5 pec",
         "classification": "Dwarf elliptical galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 10.09375,
         "dec_deg": 41.68638889,
         "distance_pc": 835603,
@@ -1633,6 +1745,13 @@
       "galaxy": {
         "morphology": "dE3",
         "classification": "Dwarf elliptical galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 9.741666667,
         "dec_deg": 48.33611111,
         "distance_pc": 648634,
@@ -1725,6 +1844,13 @@
       "galaxy": {
         "morphology": "dE5",
         "classification": "Dwarf elliptical galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 8.298333333,
         "dec_deg": 48.50777778,
         "distance_pc": 734514,
@@ -1816,6 +1942,13 @@
       "galaxy": {
         "morphology": "dIrr/dSph",
         "classification": "Transition dwarf galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 27.775,
         "dec_deg": -44.445,
         "distance_pc": 409261,
@@ -1910,6 +2043,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 143.8079,
         "dec_deg": -36.6991,
         "distance_pc": 124165,
@@ -2003,6 +2143,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Dwarf spheroidal galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 177.31,
         "dec_deg": -18.413,
         "distance_pc": 116574,
@@ -2097,6 +2244,13 @@
       "galaxy": {
         "morphology": "IB",
         "classification": "Barred dwarf irregular galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 296.2358333,
         "dec_deg": -14.78916667,
         "distance_pc": 570164,
@@ -2186,6 +2340,13 @@
       "galaxy": {
         "morphology": "IB",
         "classification": "Dwarf starburst galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 5.102083333,
         "dec_deg": 59.29166667,
         "distance_pc": 769130,
@@ -2273,6 +2434,13 @@
       "galaxy": {
         "morphology": "Im",
         "classification": "Dwarf irregular galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 16.1991667,
         "dec_deg": 2.117777778,
         "distance_pc": 731139,
@@ -2363,6 +2531,13 @@
       "galaxy": {
         "morphology": "IBm",
         "classification": "Dwarf irregular galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 0.4925,
         "dec_deg": -15.46083333,
         "distance_pc": 989464,
@@ -2454,6 +2629,13 @@
       "galaxy": {
         "morphology": "dIrr",
         "classification": "Dwarf irregular galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 149.8604167,
         "dec_deg": 30.74638889,
         "distance_pc": 797995,
@@ -2543,6 +2725,13 @@
       "galaxy": {
         "morphology": "dIrr/dSph",
         "classification": "Transition dwarf galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 143.7225,
         "dec_deg": 17.05138889,
         "distance_pc": 413048,
@@ -2646,6 +2835,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Ultra-faint dwarf galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 151.7504,
         "dec_deg": 16.0756,
         "distance_pc": 22909,
@@ -2749,6 +2945,13 @@
       "galaxy": {
         "morphology": "dSph",
         "classification": "Ultra-faint dwarf galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 53.9493,
         "dec_deg": -54.0466,
         "distance_pc": 31623,
@@ -3026,6 +3229,13 @@
       "galaxy": {
         "morphology": "IB",
         "classification": "Dwarf starburst galaxy",
+        "galaxy_group": {
+          "name": "IC 342 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 67.70458333333333,
         "dec_deg": 64.84805555555555,
         "distance_pc": 3191538,
@@ -3114,6 +3324,13 @@
       "galaxy": {
         "morphology": "Sab",
         "classification": "Grand-design spiral galaxy",
+        "galaxy_group": {
+          "name": "M81 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 148.8883,
         "dec_deg": 69.065278,
         "distance_pc": 3614099,
@@ -3220,6 +3437,13 @@
       "galaxy": {
         "morphology": "I0",
         "classification": "Starburst galaxy",
+        "galaxy_group": {
+          "name": "M81 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 148.97458,
         "dec_deg": 69.6825,
         "distance_pc": 3614099,
@@ -3306,6 +3530,13 @@
       "galaxy": {
         "morphology": "E pec",
         "classification": "Active peculiar elliptical galaxy",
+        "galaxy_group": {
+          "name": "Centaurus A Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 201.3704167,
         "dec_deg": -43.0167,
         "distance_pc": 3681290,
@@ -3499,6 +3730,13 @@
       "galaxy": {
         "morphology": "SAB(rs)cd",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "IC 342 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 56.70374999999999,
         "dec_deg": 68.09583333333333,
         "distance_pc": 3450000,
@@ -3576,6 +3814,13 @@
       "galaxy": {
         "morphology": "SAB(s)cd",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "NGC 2403 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 114.214,
         "dec_deg": 65.5994,
         "distance_pc": 3191538,
@@ -3762,6 +4007,13 @@
       "galaxy": {
         "morphology": "(R)SA(r)ab",
         "classification": "Spiral galaxy",
+        "galaxy_group": {
+          "name": "M94 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 192.723,
         "dec_deg": 41.1194,
         "distance_pc": 4405549,
@@ -3858,6 +4110,13 @@
       "galaxy": {
         "morphology": "SAB(s)c",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "M83 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 204.2504167,
         "dec_deg": -29.8678,
         "distance_pc": 4897788,
@@ -3955,6 +4214,13 @@
       "galaxy": {
         "morphology": "SAB(rs)cd",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "M101 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 210.8033333,
         "dec_deg": 54.35055556,
         "distance_pc": 6950243,
@@ -4051,6 +4317,13 @@
       "galaxy": {
         "morphology": "SB(s)d",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "NGC 4631 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 190.533333,
         "dec_deg": 32.541389,
         "distance_pc": 7345139,
@@ -4139,6 +4412,13 @@
       "galaxy": {
         "morphology": "SA(s)bc pec",
         "classification": "Grand-design spiral galaxy",
+        "galaxy_group": {
+          "name": "M51 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 202.469625,
         "dec_deg": 47.195167,
         "distance_pc": 7585776,
@@ -4237,6 +4517,13 @@
       "galaxy": {
         "morphology": "I0 pec",
         "classification": "Peculiar galaxy",
+        "galaxy_group": {
+          "name": "M51 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 202.4946,
         "dec_deg": 47.2681,
         "distance_pc": 7590000,
@@ -4323,6 +4610,13 @@
       "galaxy": {
         "morphology": "SAB(s)bc",
         "classification": "Active intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "M106 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 184.739583,
         "dec_deg": 47.303889,
         "distance_pc": 7576000,
@@ -4419,6 +4713,13 @@
       "galaxy": {
         "morphology": "SAB(rs)cd",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "NGC 6946 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 308.712917,
         "dec_deg": 60.154167,
         "distance_pc": 7726806,
@@ -4506,6 +4807,13 @@
       "galaxy": {
         "morphology": "SA(rs)bc",
         "classification": "Flocculent spiral galaxy",
+        "galaxy_group": {
+          "name": "M63 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 198.955417,
         "dec_deg": 42.029167,
         "distance_pc": 9036495,
@@ -4591,6 +4899,13 @@
       "galaxy": {
         "morphology": "SAB(r)bc",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "NGC 6744 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 287.44125,
         "dec_deg": -63.857778,
         "distance_pc": 9506048,
@@ -4677,6 +4992,13 @@
       "galaxy": {
         "morphology": "SA(s)a",
         "classification": "Spiral galaxy",
+        "galaxy_group": {
+          "name": "M104 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 189.99625,
         "dec_deg": -11.62305,
         "distance_pc": 9549926,
@@ -4946,6 +5268,13 @@
       "galaxy": {
         "morphology": "SAB(s)b",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "Leo Triplet",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 170.0625,
         "dec_deg": 12.991389,
         "distance_pc": 11117317,
@@ -5032,6 +5361,13 @@
       "galaxy": {
         "morphology": "SAB(rs)a",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "Leo Triplet",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 169.733,
         "dec_deg": 13.092,
         "distance_pc": 11120000,
@@ -5117,6 +5453,13 @@
       "galaxy": {
         "morphology": "Sb pec",
         "classification": "Peculiar spiral galaxy",
+        "galaxy_group": {
+          "name": "Leo Triplet",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 170.071,
         "dec_deg": 13.59,
         "distance_pc": 11120000,
@@ -5203,6 +5546,13 @@
       "galaxy": {
         "morphology": "SA(s)b",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "NGC 4565 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 189.086625,
         "dec_deg": 25.987583,
         "distance_pc": 11803206,
@@ -5289,6 +5639,13 @@
       "galaxy": {
         "morphology": "SAB(rs)b",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 189.431342,
         "dec_deg": 11.818194,
         "distance_pc": 20100000,
@@ -5375,6 +5732,13 @@
       "galaxy": {
         "morphology": "SAB(rs)bc",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "M61 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 185.478836,
         "dec_deg": 4.473786,
         "distance_pc": 16990000,
@@ -5461,6 +5825,13 @@
       "galaxy": {
         "morphology": "SA(rs)b",
         "classification": "Spiral galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 187.996538,
         "dec_deg": 14.420271,
         "distance_pc": 16500000,
@@ -5548,6 +5919,13 @@
       "galaxy": {
         "morphology": "SAB(rs)ab",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 189.207533,
         "dec_deg": 13.162943,
         "distance_pc": 15760000,
@@ -5634,6 +6012,13 @@
       "galaxy": {
         "morphology": "SB(rs)b",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 188.860228,
         "dec_deg": 14.496372,
         "distance_pc": 16220000,
@@ -5720,6 +6105,13 @@
       "galaxy": {
         "morphology": "SB(r)b",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "M96 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 160.990417,
         "dec_deg": 11.703611,
         "distance_pc": 9954054,
@@ -5806,6 +6198,13 @@
       "galaxy": {
         "morphology": "SAB(rs)ab",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "M96 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 161.69083333333333,
         "dec_deg": 11.819722222222222,
         "distance_pc": 11430000,
@@ -5892,6 +6291,13 @@
       "galaxy": {
         "morphology": "SAB(s)ab",
         "classification": "Intermediate spiral galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 183.451242,
         "dec_deg": 14.900526,
         "distance_pc": 14930000,
@@ -5979,6 +6385,13 @@
       "galaxy": {
         "morphology": "SA(s)c",
         "classification": "Spiral galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 184.706809,
         "dec_deg": 14.416494,
         "distance_pc": 13100000,
@@ -6152,6 +6565,13 @@
       "galaxy": {
         "morphology": "SB(rs)bc",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "M109 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 179.399852,
         "dec_deg": 53.374711,
         "distance_pc": 25200000,
@@ -6237,6 +6657,13 @@
       "galaxy": {
         "morphology": "SB(s)cd",
         "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "Centaurus A Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 196.35875,
         "dec_deg": -49.471111111,
         "distance_pc": 3467369,
@@ -6663,6 +7090,13 @@
       "galaxy": {
         "morphology": "IBm",
         "classification": "Magellanic irregular galaxy",
+        "galaxy_group": {
+          "name": "M94 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 187.04666666666665,
         "dec_deg": 44.09444444444445,
         "distance_pc": 4265795,
@@ -7245,6 +7679,13 @@
       "galaxy": {
         "morphology": "dIrr/dSph",
         "classification": "Transition dwarf galaxy",
+        "galaxy_group": {
+          "name": "Local Group",
+          "source": {
+            "label": "McConnachie (2012), galaxies in and around the Local Group",
+            "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+          }
+        },
         "ra_deg": 352.15125,
         "dec_deg": 14.74305556,
         "distance_pc": 887156,
@@ -7302,6 +7743,548 @@
     },
     {
       "type": "galaxy",
+      "id": "ngc-1365",
+      "name": "NGC 1365",
+      "designations": [
+        "Great Barred Spiral Galaxy",
+        "Fornax Propeller Galaxy",
+        "ESO 358-17",
+        "PGC 13179"
+      ],
+      "spectral_type": null,
+      "constellation": "Fornax",
+      "x_pc": -5796861.2,
+      "y_pc": -9261122.1,
+      "z_pc": -15372950.8,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A huge bar with one bold arm sweeping from each end.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)b",
+        "classification": "Barred spiral galaxy",
+        "galaxy_group": {
+          "name": "Fornax Cluster",
+          "source": {
+            "label": "Ferguson (1989), Fornax Cluster Catalog",
+            "url": "https://doi.org/10.1086/115152"
+          }
+        },
+        "ra_deg": 53.40152,
+        "dec_deg": -36.1404,
+        "distance_pc": 18860000,
+        "distance_error_pc": 490000,
+        "distance_method": "Cepheid variables",
+        "distance_source": {
+          "label": "Riess et al. (2022)",
+          "url": "https://doi.org/10.3847/2041-8213/ac5c5b"
+        },
+        "diameter_pc": 61460.0,
+        "angular_size_deg": [
+          0.1867,
+          0.1033
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1638.0,
+        "radial_velocity_error_kms": 3.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 30720.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 30.7,
+          "inclination_deg": 55.4
+        },
+        "population": {
+          "absolute_v": -21.8,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.63,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 237.96°, b = -54.60°) at the Riess et al. (2022) distance",
+        "model_note": "A huge bar with one bold arm sweeping from each end. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 30.7°, inclined 55.4°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1300",
+      "name": "NGC 1300",
+      "designations": [
+        "ESO 547-31",
+        "UGCA 66",
+        "PGC 12412"
+      ],
+      "spectral_type": null,
+      "constellation": "Eridanus",
+      "x_pc": -9549125.9,
+      "y_pc": -5112578.5,
+      "z_pc": -15597943.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A textbook barred spiral with a long, straight bar.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)bc",
+        "classification": "Barred spiral galaxy",
+        "ra_deg": 49.92081,
+        "dec_deg": -19.41111,
+        "distance_pc": 18990000,
+        "distance_error_pc": 2850000,
+        "distance_method": "Its speed, in a model of the motions of nearby galaxies",
+        "distance_source": {
+          "label": "Anand et al. (2021), distances to PHANGS galaxies",
+          "url": "https://doi.org/10.1093/mnras/staa3668"
+        },
+        "diameter_pc": 34240.0,
+        "angular_size_deg": [
+          0.1033,
+          0.0683
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1577.0,
+        "radial_velocity_error_kms": 4.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 17120.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "black_hole_mass": {
+          "value_solar": 66000000.0,
+          "lower_error_solar": 32000000.0,
+          "upper_error_solar": 63000000.0,
+          "scope": "Central black hole from the gas that orbits it, 95% uncertainties",
+          "source": {
+            "label": "Atkinson et al. (2005)",
+            "url": "https://arxiv.org/abs/astro-ph/0502573"
+          }
+        },
+        "disk": {
+          "position_angle_deg": 106.1,
+          "inclination_deg": 31.8
+        },
+        "population": {
+          "absolute_v": -21.04,
+          "error_v": 0.34,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 10.43,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 208.16°, b = -55.22°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
+        "model_note": "A textbook barred spiral with a long, straight bar. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 106.1°, inclined 31.8°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1532",
+      "name": "NGC 1532",
+      "designations": [
+        "Haley’s Coronet",
+        "ESO 359-27",
+        "PGC 14638"
+      ],
+      "spectral_type": null,
+      "constellation": "Eridanus",
+      "x_pc": -7906426.2,
+      "y_pc": -10556535.1,
+      "z_pc": -13939300.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A steeply tilted spiral, disturbed by its small companion NGC 1531.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)b pec",
+        "classification": "Interacting barred spiral galaxy",
+        "galaxy_group": {
+          "name": "NGC 1532 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
+        "ra_deg": 63.01806,
+        "dec_deg": -32.8741,
+        "distance_pc": 19190000,
+        "distance_error_pc": 3530000,
+        "distance_method": "Rotation speed (Tully–Fisher relation)",
+        "distance_source": {
+          "label": "Tully et al. (2023), Cosmicflows-4",
+          "url": "https://doi.org/10.3847/1538-4357/ac94d8"
+        },
+        "diameter_pc": 70340.0,
+        "angular_size_deg": [
+          0.21,
+          0.055
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1037.0,
+        "radial_velocity_error_kms": 10.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 35170.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 33,
+          "inclination_deg": 79
+        },
+        "population": {
+          "absolute_v": -21.61,
+          "error_v": 0.41,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.85,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 233.17°, b = -46.58°) at the Tully et al. (2023), Cosmicflows-4 distance",
+        "model_note": "A steeply tilted spiral, disturbed by its small companion NGC 1531. The disk follows infrared survey images, seen from above, at position angle 33°, inclined 79°. Seen from the side, its pattern along the line of sight is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1097",
+      "name": "NGC 1097",
+      "designations": [
+        "Caldwell 67",
+        "Arp 77",
+        "ESO 416-20",
+        "PGC 10488"
+      ],
+      "spectral_type": null,
+      "constellation": "Fornax",
+      "x_pc": -3967135.2,
+      "y_pc": -4241475.5,
+      "z_pc": -12275509.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A barred spiral with a brilliant ring of newborn stars around its center.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SB(s)b",
+        "classification": "Active barred spiral galaxy",
+        "galaxy_group": {
+          "name": "NGC 1097 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
+        "ra_deg": 41.57896,
+        "dec_deg": -30.27467,
+        "distance_pc": 13580000,
+        "distance_error_pc": 2040000,
+        "distance_method": "Its speed, in a model of the motions of nearby galaxies",
+        "distance_source": {
+          "label": "Anand et al. (2021), distances to PHANGS galaxies",
+          "url": "https://doi.org/10.1093/mnras/staa3668"
+        },
+        "diameter_pc": 36740.0,
+        "angular_size_deg": [
+          0.155,
+          0.105
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1271.0,
+        "radial_velocity_error_kms": 3.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 18370.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "black_hole_mass": {
+          "value_solar": 140000000.0,
+          "lower_error_solar": 32000000.0,
+          "upper_error_solar": 27000000.0,
+          "scope": "Central black hole from the motions of cold gas",
+          "source": {
+            "label": "Onishi et al. (2015)",
+            "url": "https://arxiv.org/abs/1506.05917"
+          }
+        },
+        "disk": {
+          "position_angle_deg": 126.5,
+          "inclination_deg": 48.6
+        },
+        "population": {
+          "absolute_v": -21.26,
+          "error_v": 0.33,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.48,
+          "error": 0.07,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 226.91°, b = -64.68°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
+        "model_note": "A barred spiral with a brilliant ring of newborn stars around its center. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 126.5°, inclined 48.6°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1433",
+      "name": "NGC 1433",
+      "designations": [
+        "ESO 249-14",
+        "PGC 13586"
+      ],
+      "spectral_type": null,
+      "constellation": "Horologium",
+      "x_pc": -2885549.7,
+      "y_pc": -11312672.6,
+      "z_pc": -14518055.7,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A strong bar inside an oval ring of young stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "(R’)SB(r)ab",
+        "classification": "Active barred spiral galaxy",
+        "ra_deg": 55.50619,
+        "dec_deg": -47.22194,
+        "distance_pc": 18630000,
+        "distance_error_pc": 1860000,
+        "distance_method": "Brightness of its planetary nebulae",
+        "distance_source": {
+          "label": "Anand et al. (2021), distances to PHANGS galaxies",
+          "url": "https://doi.org/10.1093/mnras/staa3668"
+        },
+        "diameter_pc": 35210.0,
+        "angular_size_deg": [
+          0.1083,
+          0.0983
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1075.0,
+        "radial_velocity_error_kms": 3.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 17610.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 24.3,
+          "inclination_deg": 28.6
+        },
+        "population": {
+          "absolute_v": -21.47,
+          "error_v": 0.22,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.91,
+          "error": 0.04,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 255.69°, b = -51.20°) at the Anand et al. (2021), distances to PHANGS galaxies distance",
+        "model_note": "A strong bar inside an oval ring of young stars. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 24.3°, inclined 28.6°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1427a",
+      "name": "NGC 1427A",
+      "designations": [
+        "ESO 358-49",
+        "PGC 13500"
+      ],
+      "spectral_type": null,
+      "constellation": "Eridanus",
+      "x_pc": -6283962.4,
+      "y_pc": -9674643.9,
+      "z_pc": -15472655.9,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A blue, arrow-shaped galaxy speeding through the Fornax Cluster.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "IB(s)m",
+        "classification": "Barred irregular galaxy",
+        "galaxy_group": {
+          "name": "Fornax Cluster",
+          "source": {
+            "label": "Ferguson (1989), Fornax Cluster Catalog",
+            "url": "https://doi.org/10.1086/115152"
+          }
+        },
+        "ra_deg": 55.03875,
+        "dec_deg": -35.62444,
+        "distance_pc": 19300000,
+        "distance_error_pc": 700000,
+        "distance_method": "That of the Fornax Cluster, to which it belongs",
+        "distance_source": {
+          "label": "Anand et al. (2024)",
+          "url": "https://arxiv.org/abs/2405.03743"
+        },
+        "diameter_pc": 12900.0,
+        "angular_size_deg": [
+          0.0383,
+          0.025
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 2029.0,
+        "radial_velocity_error_kms": 4.0,
+        "radial_velocity_source": {
+          "label": "Koribalski et al. (2004)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2004AJ....128...16K/abstract"
+        },
+        "model_radius_pc": 6460.0,
+        "palette": {
+          "real": "#e5eaff",
+          "exaggerated": "#a5beff"
+        },
+        "disk": {
+          "position_angle_deg": 76,
+          "inclination_deg": 51
+        },
+        "position_source": "NED J2000 center (l = 237.00°, b = -53.29°) at the Anand et al. (2024) distance",
+        "model_note": "A blue, arrow-shaped galaxy speeding through the Fornax Cluster. The disk follows ultraviolet and infrared survey images, seen from above, at position angle 76°, inclined 51°. Its thickness and finest detail are illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
       "id": "antennae-galaxies",
       "name": "Antennae Galaxies",
       "designations": [
@@ -7335,6 +8318,13 @@
       "galaxy": {
         "morphology": "SB(s)m pec + SA(s)m pec",
         "classification": "Merging peculiar galaxies",
+        "galaxy_group": {
+          "name": "NGC 4038 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 180.4725,
         "dec_deg": -18.877,
         "distance_pc": 20920000,
@@ -7422,6 +8412,13 @@
       "galaxy": {
         "morphology": "E2",
         "classification": "Giant elliptical galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 187.444841,
         "dec_deg": 8.000476,
         "distance_pc": 16700000,
@@ -7450,8 +8447,8 @@
         },
         "model_radius_pc": 28020.0,
         "palette": {
-          "real": "#fff0e0",
-          "exaggerated": "#ffd49e"
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
         },
         "nova_rate": {
           "per_year": 189,
@@ -7524,6 +8521,13 @@
       "galaxy": {
         "morphology": "E5",
         "classification": "Elliptical galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 190.509397,
         "dec_deg": 11.646952,
         "distance_pc": 14900000,
@@ -7552,8 +8556,8 @@
         },
         "model_radius_pc": 11700.0,
         "palette": {
-          "real": "#fff0e0",
-          "exaggerated": "#ffd49e"
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
         },
         "population": {
           "absolute_v": -21.32,
@@ -7616,6 +8620,13 @@
       "galaxy": {
         "morphology": "E2",
         "classification": "Giant elliptical galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 190.916645,
         "dec_deg": 11.552612,
         "distance_pc": 16500000,
@@ -7644,8 +8655,8 @@
         },
         "model_radius_pc": 18290.0,
         "palette": {
-          "real": "#fff0e0",
-          "exaggerated": "#ffd49e"
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
         },
         "black_hole_mass": {
           "value_solar": 4500000000.0,
@@ -7718,6 +8729,13 @@
       "galaxy": {
         "morphology": "SA0+(s) pec",
         "classification": "Lenticular galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 186.35022,
         "dec_deg": 18.19108,
         "distance_pc": 17900000,
@@ -7746,8 +8764,8 @@
         },
         "model_radius_pc": 18480.0,
         "palette": {
-          "real": "#fff0e0",
-          "exaggerated": "#ffd49e"
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
         },
         "population": {
           "absolute_v": -22.23,
@@ -7781,6 +8799,350 @@
     },
     {
       "type": "galaxy",
+      "id": "messier-84",
+      "name": "Messier 84",
+      "designations": [
+        "M84",
+        "NGC 4374",
+        "3C 272.1",
+        "UGC 7494",
+        "PGC 40455"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 706530.0,
+      "y_pc": -4899955.7,
+      "z_pc": 17825298.0,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A round elliptical with two dark lanes of dust across its bright center.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E1",
+        "classification": "Giant elliptical galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
+        "ra_deg": 186.265747,
+        "dec_deg": 12.88696,
+        "distance_pc": 18500000,
+        "distance_error_pc": 600000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Blakeslee et al. (2009)",
+          "url": "https://doi.org/10.1088/0004-637X/694/1/556"
+        },
+        "diameter_pc": 34970.0,
+        "angular_size_deg": [
+          0.1083,
+          0.0933
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1017.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "Cappellari et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.413..813C/abstract"
+        },
+        "model_radius_pc": 17490.0,
+        "palette": {
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
+        },
+        "black_hole_mass": {
+          "value_solar": 850000000.0,
+          "lower_error_solar": 80000000.0,
+          "upper_error_solar": 90000000.0,
+          "scope": "Central black hole from the gas that orbits it",
+          "source": {
+            "label": "Walsh, Barth & Sarzi (2010)",
+            "url": "https://arxiv.org/abs/1008.0005"
+          }
+        },
+        "nova_rate": {
+          "per_year": 95,
+          "lower_error": 14,
+          "upper_error": 15,
+          "scope": "From 19 novae found in 14 months",
+          "source": {
+            "label": "Curtin et al. (2015)",
+            "url": "https://doi.org/10.1088/0004-637X/811/1/34"
+          }
+        },
+        "population": {
+          "absolute_v": -22.33,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.11,
+          "error": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 4896.3,
+          "ellipticity": 0.13,
+          "position_angle_deg": 123.0,
+          "surface_brightness_v": 19.53,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 278.20°, b = 74.48°) at the Blakeslee et al. (2009) distance",
+        "model_note": "A smooth spheroid of old stars, 4,896 pc in half-light radius along its long axis at position angle 123°, with a 0.87 axis ratio. The dust lanes follow a Hubble image; their depth is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-86",
+      "name": "Messier 86",
+      "designations": [
+        "M86",
+        "NGC 4406",
+        "UGC 7532",
+        "PGC 40653"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 748691.8,
+      "y_pc": -4682878.3,
+      "z_pc": 17260362.4,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "An elongated elliptical that races through the Virgo Cluster toward us.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E3",
+        "classification": "Giant elliptical galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
+        "ra_deg": 186.549225,
+        "dec_deg": 12.94597,
+        "distance_pc": 17900000,
+        "distance_error_pc": 600000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Blakeslee et al. (2009)",
+          "url": "https://doi.org/10.1088/0004-637X/694/1/556"
+        },
+        "diameter_pc": 46330.0,
+        "angular_size_deg": [
+          0.1483,
+          0.0967
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": -224.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "Cappellari et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.413..813C/abstract"
+        },
+        "model_radius_pc": 33700.0,
+        "palette": {
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
+        },
+        "population": {
+          "absolute_v": -22.44,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.9,
+          "error": 0.05,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 11234.4,
+          "ellipticity": 0.35,
+          "position_angle_deg": 125.0,
+          "surface_brightness_v": 20.9,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 279.08°, b = 74.64°) at the Blakeslee et al. (2009) distance",
+        "model_note": "A smooth spheroid of old stars, 11,234 pc in half-light radius along its long axis at position angle 125°, with a 0.65 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "messier-87",
+      "name": "Messier 87",
+      "designations": [
+        "M87",
+        "NGC 4486",
+        "Virgo A",
+        "3C 274",
+        "Arp 152",
+        "UGC 7654",
+        "PGC 41361"
+      ],
+      "spectral_type": null,
+      "constellation": "Virgo",
+      "x_pc": 1063458.0,
+      "y_pc": -4336887.6,
+      "z_pc": 16091937.8,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The giant at the heart of the Virgo Cluster, whose black hole drives a bright jet.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E+0-1 pec",
+        "classification": "Active giant elliptical galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
+        "ra_deg": 187.705933,
+        "dec_deg": 12.3911,
+        "distance_pc": 16700000,
+        "distance_error_pc": 600000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Blakeslee et al. (2009)",
+          "url": "https://doi.org/10.1088/0004-637X/694/1/556"
+        },
+        "diameter_pc": 40310.0,
+        "angular_size_deg": [
+          0.1383,
+          0.11
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1284.0,
+        "radial_velocity_error_kms": 5.0,
+        "radial_velocity_source": {
+          "label": "Cappellari et al. (2011)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2011MNRAS.413..813C/abstract"
+        },
+        "model_radius_pc": 25850.0,
+        "palette": {
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
+        },
+        "black_hole_mass": {
+          "value_solar": 6500000000.0,
+          "lower_error_solar": 730000000.0,
+          "upper_error_solar": 730000000.0,
+          "scope": "Central black hole from the size of the ring around its shadow",
+          "source": {
+            "label": "Event Horizon Telescope Collaboration (2019)",
+            "url": "https://arxiv.org/abs/1906.11243"
+          }
+        },
+        "nova_rate": {
+          "per_year": [
+            154,
+            352
+          ],
+          "lower_error": null,
+          "upper_error": null,
+          "scope": "Surveys disagree: 154 from the ground, 352 from Hubble images, which show fainter and faster novae",
+          "source": {
+            "label": "Curtin et al. (2015); Shara et al. (2023)",
+            "url": "https://arxiv.org/abs/2308.15599"
+          }
+        },
+        "population": {
+          "absolute_v": -22.54,
+          "error_v": 0.09,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.63,
+          "error": 0.04,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 8618.1,
+          "ellipticity": 0.21,
+          "position_angle_deg": 153.0,
+          "surface_brightness_v": 20.45,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 283.78°, b = 74.49°) at the Blakeslee et al. (2009) distance",
+        "model_note": "A smooth spheroid of old stars, 8,618 pc in half-light radius along its long axis at position angle 153°, with a 0.79 axis ratio. The jet follows its measured knots and points within about 17° of the direction to the Sun, so it is longer than it looks from there."
+      }
+    },
+    {
+      "type": "galaxy",
       "id": "messier-89",
       "name": "Messier 89",
       "designations": [
@@ -7810,6 +9172,13 @@
       "galaxy": {
         "morphology": "E0",
         "classification": "Elliptical galaxy",
+        "galaxy_group": {
+          "name": "Virgo Cluster",
+          "source": {
+            "label": "Kim et al. (2014), Extended Virgo Cluster Catalog",
+            "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+          }
+        },
         "ra_deg": 188.915863,
         "dec_deg": 12.556342,
         "distance_pc": 16000000,
@@ -7838,8 +9207,8 @@
         },
         "model_radius_pc": 11870.0,
         "palette": {
-          "real": "#fff0e0",
-          "exaggerated": "#ffd49e"
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
         },
         "population": {
           "absolute_v": -21.38,
@@ -7902,6 +9271,13 @@
       "galaxy": {
         "morphology": "E1",
         "classification": "Elliptical galaxy",
+        "galaxy_group": {
+          "name": "M96 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 161.956667,
         "dec_deg": 12.581667,
         "distance_pc": 11070000,
@@ -7930,8 +9306,8 @@
         },
         "model_radius_pc": 8690.0,
         "palette": {
-          "real": "#fff0e0",
-          "exaggerated": "#ffd49e"
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
         },
         "population": {
           "absolute_v": -21.01,
@@ -7965,6 +9341,523 @@
     },
     {
       "type": "galaxy",
+      "id": "ngc-1399",
+      "name": "NGC 1399",
+      "designations": [
+        "ESO 358-45",
+        "PGC 13418"
+      ],
+      "spectral_type": null,
+      "constellation": "Fornax",
+      "x_pc": -6523943.1,
+      "y_pc": -9937952.7,
+      "z_pc": -16145518.4,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The giant at the center of the Fornax Cluster.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E1 pec",
+        "classification": "Giant elliptical galaxy",
+        "galaxy_group": {
+          "name": "Fornax Cluster",
+          "source": {
+            "label": "Ferguson (1989), Fornax Cluster Catalog",
+            "url": "https://doi.org/10.1086/115152"
+          }
+        },
+        "ra_deg": 54.621181,
+        "dec_deg": -35.450741,
+        "distance_pc": 20050000,
+        "distance_error_pc": 630000,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Anand et al. (2024)",
+          "url": "https://arxiv.org/abs/2405.03743"
+        },
+        "diameter_pc": 40240.0,
+        "angular_size_deg": [
+          0.115,
+          0.1083
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1447.0,
+        "radial_velocity_error_kms": 12.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 20120.0,
+        "palette": {
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
+        },
+        "black_hole_mass": {
+          "value_solar": 510000000.0,
+          "lower_error_solar": 70000000.0,
+          "upper_error_solar": 70000000.0,
+          "scope": "Central black hole from stellar motions",
+          "source": {
+            "label": "Gebhardt et al. (2007)",
+            "url": "https://arxiv.org/abs/0709.0585"
+          }
+        },
+        "population": {
+          "absolute_v": -21.95,
+          "error_v": 0.12,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.59,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 4072.0,
+          "ellipticity": 0.07,
+          "position_angle_deg": 150.0,
+          "surface_brightness_v": 19.59,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 236.72°, b = -53.64°) at the Anand et al. (2024) distance",
+        "model_note": "A smooth spheroid of old stars, 4,072 pc in half-light radius along its long axis at position angle 150°, with a 0.93 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1404",
+      "name": "NGC 1404",
+      "designations": [
+        "ESO 358-46",
+        "PGC 13433"
+      ],
+      "spectral_type": null,
+      "constellation": "Eridanus",
+      "x_pc": -6070528.6,
+      "y_pc": -9331822.4,
+      "z_pc": -15074925.3,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "An elliptical that loses its gas as it falls toward NGC 1399.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E1",
+        "classification": "Elliptical galaxy",
+        "galaxy_group": {
+          "name": "Fornax Cluster",
+          "source": {
+            "label": "Ferguson (1989), Fornax Cluster Catalog",
+            "url": "https://doi.org/10.1086/115152"
+          }
+        },
+        "ra_deg": 54.71632,
+        "dec_deg": -35.594391,
+        "distance_pc": 18740000,
+        "distance_error_pc": 580000,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Anand et al. (2024)",
+          "url": "https://arxiv.org/abs/2405.03743"
+        },
+        "diameter_pc": 17990.0,
+        "angular_size_deg": [
+          0.055,
+          0.05
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1929.0,
+        "radial_velocity_error_kms": 14.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 8990.0,
+        "palette": {
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
+        },
+        "population": {
+          "absolute_v": -21.39,
+          "error_v": 0.15,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 10,
+          "error": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 2293.3,
+          "ellipticity": 0.11,
+          "position_angle_deg": 163.0,
+          "surface_brightness_v": 18.85,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 236.96°, b = -53.55°) at the Anand et al. (2024) distance",
+        "model_note": "A smooth spheroid of old stars, 2,293 pc in half-light radius along its long axis at position angle 163°, with a 0.89 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1380",
+      "name": "NGC 1380",
+      "designations": [
+        "ESO 358-28",
+        "PGC 13318"
+      ],
+      "spectral_type": null,
+      "constellation": "Fornax",
+      "x_pc": -6257980.7,
+      "y_pc": -9252143.8,
+      "z_pc": -15407024.8,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A disk of old stars without arms, seen nearly from the side.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "SA0",
+        "classification": "Lenticular galaxy",
+        "galaxy_group": {
+          "name": "Fornax Cluster",
+          "source": {
+            "label": "Ferguson (1989), Fornax Cluster Catalog",
+            "url": "https://doi.org/10.1086/115152"
+          }
+        },
+        "ra_deg": 54.11496,
+        "dec_deg": -34.976299,
+        "distance_pc": 19030000,
+        "distance_error_pc": 580000,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Anand et al. (2024)",
+          "url": "https://arxiv.org/abs/2405.03743"
+        },
+        "diameter_pc": 26570.0,
+        "angular_size_deg": [
+          0.08,
+          0.0383
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1841.0,
+        "radial_velocity_error_kms": 15.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 15820.0,
+        "palette": {
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
+        },
+        "black_hole_mass": {
+          "value_solar": 147000000.0,
+          "lower_error_solar": 59000000.0,
+          "upper_error_solar": 59000000.0,
+          "scope": "Central black hole from the motions of cold gas",
+          "source": {
+            "label": "Kabasares et al. (2022)",
+            "url": "https://arxiv.org/abs/2206.09043"
+          }
+        },
+        "population": {
+          "absolute_v": -21.51,
+          "error_v": 0.12,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.93,
+          "error": 0.1,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 5273.9,
+          "ellipticity": 0.52,
+          "position_angle_deg": 7.0,
+          "surface_brightness_v": 19.87,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 235.93°, b = -54.06°) at the Anand et al. (2024) distance",
+        "model_note": "A smooth spheroid of old stars, 5,274 pc in half-light radius along its long axis at position angle 7°, with a 0.48 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1316",
+      "name": "Fornax A",
+      "designations": [
+        "NGC 1316",
+        "Arp 154",
+        "ESO 357-22",
+        "PGC 12651"
+      ],
+      "spectral_type": null,
+      "constellation": "Fornax",
+      "x_pc": -5087609.9,
+      "y_pc": -8870082.3,
+      "z_pc": -15560921.1,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A giant built by mergers, with torn lanes of dust and vast radio lobes.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "(R’)SAB(s)0",
+        "classification": "Active lenticular galaxy",
+        "galaxy_group": {
+          "name": "Fornax Cluster",
+          "source": {
+            "label": "Ferguson (1989), Fornax Cluster Catalog",
+            "url": "https://doi.org/10.1086/115152"
+          }
+        },
+        "ra_deg": 50.674122,
+        "dec_deg": -37.208199,
+        "distance_pc": 18620000,
+        "distance_error_pc": 860000,
+        "distance_method": "Tip of the red giant branch",
+        "distance_source": {
+          "label": "Tully et al. (2023), Cosmicflows-4",
+          "url": "https://doi.org/10.3847/1538-4357/ac94d8"
+        },
+        "diameter_pc": 65000.0,
+        "angular_size_deg": [
+          0.2,
+          0.1417
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1793.0,
+        "radial_velocity_error_kms": 12.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 32500.0,
+        "palette": {
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
+        },
+        "black_hole_mass": {
+          "value_solar": 130000000.0,
+          "lower_error_solar": 40000000.0,
+          "upper_error_solar": 40000000.0,
+          "scope": "Central black hole from stellar motions",
+          "source": {
+            "label": "Nowak et al. (2008)",
+            "url": "https://arxiv.org/abs/0809.0696"
+          }
+        },
+        "population": {
+          "absolute_v": -22.88,
+          "error_v": 0.13,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 8.53,
+          "error": 0.08,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 8663.1,
+          "ellipticity": 0.29,
+          "position_angle_deg": 47.0,
+          "surface_brightness_v": 20.01,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 240.16°, b = -56.69°) at the Tully et al. (2023), Cosmicflows-4 distance",
+        "model_note": "A smooth spheroid of old stars, 8,663 pc in half-light radius along its long axis at position angle 47°, with a 0.71 axis ratio. The dust follows a Hubble image; its depth is illustrative."
+      }
+    },
+    {
+      "type": "galaxy",
+      "id": "ngc-1395",
+      "name": "NGC 1395",
+      "designations": [
+        "ESO 482-19",
+        "PGC 13419"
+      ],
+      "spectral_type": null,
+      "constellation": "Eridanus",
+      "x_pc": -12067946.1,
+      "y_pc": -8836273.6,
+      "z_pc": -19227442.5,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "The brightest galaxy of its group in Eridanus, inside faint shells of stars.",
+      "raw_astrometry": null,
+      "galaxy": {
+        "morphology": "E2",
+        "classification": "Giant elliptical galaxy",
+        "galaxy_group": {
+          "name": "Eridanus Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
+        "ra_deg": 54.624119,
+        "dec_deg": -23.027691,
+        "distance_pc": 24360000,
+        "distance_error_pc": 1800000,
+        "distance_method": "Surface brightness fluctuations",
+        "distance_source": {
+          "label": "Tully et al. (2023), Cosmicflows-4",
+          "url": "https://doi.org/10.3847/1538-4357/ac94d8"
+        },
+        "diameter_pc": 41790.0,
+        "angular_size_deg": [
+          0.0983,
+          0.075
+        ],
+        "size_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3, D25 isophote",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "star_count": null,
+        "star_count_source": null,
+        "radial_velocity_kms": 1699.0,
+        "radial_velocity_error_kms": 19.0,
+        "radial_velocity_source": {
+          "label": "de Vaucouleurs et al. (1991), RC3",
+          "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+        },
+        "model_radius_pc": 20900.0,
+        "palette": {
+          "real": "#ffebd4",
+          "exaggerated": "#ffc98a"
+        },
+        "population": {
+          "absolute_v": -22.41,
+          "error_v": 0.17,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude at the adopted distance, corrected for Milky Way dust (Schlafly & Finkbeiner 2011)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "apparent_v": {
+          "value": 9.59,
+          "error": 0.06,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3, total V magnitude",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "spheroid": {
+          "half_light_radius_pc": 6597.4,
+          "ellipticity": 0.24,
+          "position_angle_deg": 93.0,
+          "surface_brightness_v": 19.96,
+          "source": {
+            "label": "de Vaucouleurs et al. (1991), RC3; position angle from the 2MASS Extended Source Catalog (Skrutskie et al. 2006)",
+            "url": "https://ui.adsabs.harvard.edu/abs/1991rc3..book.....D/abstract"
+          }
+        },
+        "position_source": "NED J2000 center (l = 216.21°, b = -52.12°) at the Tully et al. (2023), Cosmicflows-4 distance",
+        "model_note": "A smooth spheroid of old stars, 6,597 pc in half-light radius along its long axis at position angle 93°, with a 0.76 axis ratio."
+      }
+    },
+    {
+      "type": "galaxy",
       "id": "spindle-galaxy",
       "name": "Spindle Galaxy",
       "designations": [
@@ -7994,6 +9887,13 @@
       "galaxy": {
         "morphology": "S0−",
         "classification": "Lenticular galaxy",
+        "galaxy_group": {
+          "name": "NGC 3115 Group",
+          "source": {
+            "label": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s",
+            "url": "https://doi.org/10.3847/1538-4357/aa76db"
+          }
+        },
         "ra_deg": 151.30825,
         "dec_deg": -7.718583,
         "distance_pc": 10200000,

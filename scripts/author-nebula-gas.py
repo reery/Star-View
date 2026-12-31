@@ -934,6 +934,17 @@ NEBULAE = {
                             [[-14, -36, -46, 2], [-19, -42, -44, 2.4]], [[13, 37, -44, 2], [9, 31, -46, 2.4]], [[-5, 38, -44, 2], [-9, 31, -46, 2.2]],
                             [[-47, -12, -40, 3], [-53, -21, -40, 5], [-51, -29, -38, 4]], [[-58, -1, -38, 3], [-66, 8, -36, 3.6], [-74, 20, -34, 3.4]]],
                  "stars": [[-0.7, 5.8, None, 0.4, 0]]},
+    # A dusty ridge with a bright hollow around its hidden cluster, and north of it two joined bubbles, whose thin walls seen edge on are the loops. They are one half
+    # of a two-sided bubble (Eswaraiah et al. 2017). It follows the photograph; all depths are estimated.
+    "ngc-3576": {"field": 44, "steps": 128, "center": [2.5, -1], "half": 16, "seed": 31, "ragged": 0.16, "threads": 0.8, "dull": 0.88, "back": 1, "raise": 4, "veil": 0.12,
+                 "carved": True, "bare": 0.4, "thin": 0.8, "detail": 130, "contrast": 1.4, "fine": 1.5, "flare": [4, 1.6], "round": 13, "top": 99.99, "flat": 0.85, "fray": [0.35, 6], "opaque": [4, 4, 0.9, 3, 2.4], "torn": 0.4,
+                 "colors": [[1.65, 0.8, 0.95], [2.0, 0.6, 0.6], [2.25, 0.42, 0.38]],
+                 "bubbles": [[-2, -1.5, 1, 10, 0, 3], [9.6, -0.2, 5, 6.8, 0, 2], [7.7, -4, 4.4, 6, 0, -2], [-1.2, -0.6, 1.5, 4.2, 60, 0]],
+                 "husks": [[6.4, 6, 0.055, 60, 30, 4, 9.6, -0.2, 2], [5, 5.4, 0.055, 50, -60, 4, 7.7, -4, -2]],
+                 "clouds": [[[10, -3.4, -4.6, 0.25], [8.6, -2.6, -4.6, 0.4], [7.4, -1.9, -4.4, 0.35]], [[6.6, -3.6, -4.8, 0.55], [6.2, -3.1, -4.8, 0.4]],
+                            [[2.4, 2.4, -4, 0.7], [2.6, 5, -3.6, 1], [1.6, 7.6, -3, 1.5], [0.6, 11, -2, 2]], [[1.4, -1.6, -4, 0.35], [0.4, -2.4, -4, 0.45], [-1.4, -3, -4, 0.4]],
+                            [[-3.4, 0.4, -4, 0.35], [-4.6, -0.4, -4, 0.5], [-5.8, -2, -4, 0.7], [-6.6, -5, -3.6, 0.9]]],
+                 "stars": [[-1, -0.6, None, 0.4, 0], [9.6, -4.9, [1, 2], 0.35, 0]]},
     # A cavity around HD 150136 and HD 150135, open toward us, and the edge of the cold cloud RCW 108 beside it, whose skin glows. The dark clouds are
     # the two dragons; they follow the photograph. All depths are estimated.
     "ngc-6188": {"field": 100, "steps": 128, "center": [-2, 0], "half": 46, "seed": 53, "ragged": 0.2, "threads": 0.9, "dull": 0.88, "back": 1, "raise": 5, "veil": 0.08,
@@ -1138,6 +1149,7 @@ HD = {
     "cave-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "ngc-3324": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "ngc-7822": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "ngc-3576": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "ngc-6188": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "ngc-1491": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "cta-1": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},

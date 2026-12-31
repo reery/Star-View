@@ -27,15 +27,15 @@
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
     "src/data/catalogs/nearest-5000/provenance.json": "5149f823b018cc703d213a02dbb1572fa3e2f3dc95e55ab901fd49e965279c76",
     "src/data/catalogs/nearest-5000/stars.csv": "162770212c7b0bd2df3a6c783ea722bfdc4dde46f2979f29d47b06cfb0affcaa",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "18ec1fe1f22288b7756854474de88871a5a7f2ad5bdeb2fc719eff87eaa16798",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "2a99284085a7843e358e55238c72f46e406eb74b689554dae6729be81ad68cc3",
     "src/data/catalogs/western-constellation-stars/provenance.json": "8d86c8d57e64cda3423df615531e3e8b4516536bc82dce8e86c775bee6c3d581",
     "src/data/catalogs/western-constellation-stars/stars.csv": "d3e3f766fdaa6e8d7565a233a5c2f2320aa964d9b2c58d6c90b1e3f6cc21743c",
     "src/data/legacy-star-ids.json": "1b3022e79a02fac18f035fd4323dc43c582730ec66b4dd5baa85a1d0873362a3",
     "src/data/overlays/bubbles/objects.json": "1fb673285045e35cb4caafa2a672d6d0ad2bc6c3218badd4861cb582a8429926",
     "src/data/overlays/compact-remnants/objects.json": "6718efe332b4dc376851531b3c7ec47ffcb60e313c2cf9371f74232e005fbb07",
-    "src/data/overlays/galaxies/objects.json": "826d66f5baf779ea826646964212157ef10296d8f35e8f9f436d5c93ef87afa2",
+    "src/data/overlays/galaxies/objects.json": "83d07ce1b1e0bdd4990fb3f2a8f785ee2507c93bc85dff78245c122b5fb0eff6",
     "src/data/overlays/molecular-clouds/objects.json": "2a14abb33c4b0cd05239e29421a6335a56c3999f54feb38498de6aa0aeaf17b1",
-    "src/data/overlays/nebulae/objects.json": "98490e12ea80056fa4ef8356a1dbea0a07aa3df1d3b47dd56aee1f800e3c8a0e",
+    "src/data/overlays/nebulae/objects.json": "8badc7d69cbfa56aa4e740c561f529912080fa56366e36dc7552697a4224aa08",
     "src/data/overlays/star-clusters/objects.json": "d9174ad5632c87cd6a41dd89323207b644d609322825935b4d7b2c67dfda3f12",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "src/data/stellar-companions.json": "89bbddcc974b06284349480991b399f3c8a99d175c58cadc5921bb4f1232dbcb"
@@ -147450,6 +147450,17 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "cpd-m60-2641": {
+      "name": "CPD-60 2641",
+      "designations": [
+        "2MASS J11120844-6116319",
+        "Gaia DR3 5337230415667902720",
+        "Gaia DR4 5337230415667902720"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
     "crab-nebula": {
       "name": "Crab Nebula",
       "designations": [
@@ -148531,6 +148542,30 @@
         "src/data/overlays/nebulae/objects.json"
       ],
       "simbadId": "IC 1396"
+    },
+    "em-carinae-a": {
+      "name": "EM Carinae A",
+      "designations": [
+        "HD 97484",
+        "2MASS J11120450-6105429",
+        "ALS 2232",
+        "CD-60 3419",
+        "CPD-60 2638",
+        "EM Car",
+        "Gaia DR3 5337239658437912960",
+        "Gaia DR4 5337239658437912960",
+        "SAO 251312"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "em-carinae-b": {
+      "name": "EM Carinae B",
+      "designations": [],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "eos-cloud": {
       "name": "Eos Cloud",
@@ -159390,6 +159425,37 @@
         "src/data/catalogs/naked-eye-stars/stars.csv"
       ],
       "simbadId": "CD-70   756A"
+    },
+    "hd-97319": {
+      "name": "HD 97319",
+      "designations": [
+        "2MASS J11110615-6107045",
+        "ALS 2217",
+        "CD-60 3408",
+        "CPD-60 2606",
+        "Gaia DR3 5337249828921901312",
+        "Gaia DR4 5337249828921901312",
+        "NSV 5118",
+        "SAO 251304"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
+    },
+    "hd-97499": {
+      "name": "HD 97499",
+      "designations": [
+        "2MASS J11120995-6118441",
+        "ALS 2233",
+        "CD-60 3421",
+        "CPD-60 2643",
+        "Gaia DR3 5337230003351018752",
+        "Gaia DR4 5337230003363847424",
+        "SAO 251313"
+      ],
+      "sources": [
+        "src/data/catalogs/notable-distant-stars/stars.csv"
+      ]
     },
     "hd-98649": {
       "name": "HD 98649",
@@ -492580,6 +492646,19 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "messier-84": {
+      "name": "Messier 84",
+      "designations": [
+        "3C 272.1",
+        "M84",
+        "NGC 4374",
+        "PGC 40455",
+        "UGC 7494"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "messier-85": {
       "name": "Messier 85",
       "designations": [
@@ -492587,6 +492666,33 @@
         "NGC 4382",
         "PGC 40515",
         "UGC 7508"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-86": {
+      "name": "Messier 86",
+      "designations": [
+        "M86",
+        "NGC 4406",
+        "PGC 40653",
+        "UGC 7532"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "messier-87": {
+      "name": "Messier 87",
+      "designations": [
+        "3C 274",
+        "Arp 152",
+        "M87",
+        "NGC 4486",
+        "PGC 41361",
+        "UGC 7654",
+        "Virgo A"
       ],
       "sources": [
         "src/data/overlays/galaxies/objects.json"
@@ -492868,12 +492974,47 @@
         "src/data/overlays/galaxies/objects.json"
       ]
     },
+    "ngc-1097": {
+      "name": "NGC 1097",
+      "designations": [
+        "Arp 77",
+        "Caldwell 67",
+        "ESO 416-20",
+        "PGC 10488"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1300": {
+      "name": "NGC 1300",
+      "designations": [
+        "ESO 547-31",
+        "PGC 12412",
+        "UGCA 66"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "ngc-1313": {
       "name": "NGC 1313",
       "designations": [
         "ESO 82-11",
         "PGC 12286",
         "Topsy Turvy Galaxy"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1316": {
+      "name": "Fornax A",
+      "designations": [
+        "Arp 154",
+        "ESO 357-22",
+        "NGC 1316",
+        "PGC 12651"
       ],
       "sources": [
         "src/data/overlays/galaxies/objects.json"
@@ -492932,6 +493073,78 @@
         "src/data/catalogs/notable-distant-stars/stars.csv"
       ]
     },
+    "ngc-1365": {
+      "name": "NGC 1365",
+      "designations": [
+        "ESO 358-17",
+        "Fornax Propeller Galaxy",
+        "Great Barred Spiral Galaxy",
+        "PGC 13179"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1380": {
+      "name": "NGC 1380",
+      "designations": [
+        "ESO 358-28",
+        "PGC 13318"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1395": {
+      "name": "NGC 1395",
+      "designations": [
+        "ESO 482-19",
+        "PGC 13419"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1399": {
+      "name": "NGC 1399",
+      "designations": [
+        "ESO 358-45",
+        "PGC 13418"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1404": {
+      "name": "NGC 1404",
+      "designations": [
+        "ESO 358-46",
+        "PGC 13433"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1427a": {
+      "name": "NGC 1427A",
+      "designations": [
+        "ESO 358-49",
+        "PGC 13500"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
+    "ngc-1433": {
+      "name": "NGC 1433",
+      "designations": [
+        "ESO 249-14",
+        "PGC 13586"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
+      ]
+    },
     "ngc-147": {
       "name": "NGC 147",
       "designations": [
@@ -492953,6 +493166,17 @@
       ],
       "sources": [
         "src/data/overlays/nebulae/objects.json"
+      ]
+    },
+    "ngc-1532": {
+      "name": "NGC 1532",
+      "designations": [
+        "ESO 359-27",
+        "Haley’s Coronet",
+        "PGC 14638"
+      ],
+      "sources": [
+        "src/data/overlays/galaxies/objects.json"
       ]
     },
     "ngc-1569": {
@@ -493224,6 +493448,22 @@
         "src/data/overlays/star-clusters/objects.json"
       ],
       "simbadId": "NGC  3532"
+    },
+    "ngc-3576": {
+      "name": "NGC 3576",
+      "designations": [
+        "Gum 38a",
+        "NGC 3579",
+        "NGC 3581",
+        "NGC 3582",
+        "NGC 3584",
+        "NGC 3586",
+        "RCW 57A",
+        "Statue of Liberty Nebula"
+      ],
+      "sources": [
+        "src/data/overlays/nebulae/objects.json"
+      ]
     },
     "ngc-3603": {
       "name": "NGC 3603",

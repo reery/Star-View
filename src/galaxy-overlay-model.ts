@@ -35,11 +35,13 @@ function validDetails(value: unknown): value is GalaxyDetails {
   const population = details.population as Record<string, unknown> | undefined
   const apparent = details.apparent_v as Record<string, unknown> | undefined
   const disk = details.disk as Record<string, unknown> | undefined
+  const cluster = details.galaxy_group as Record<string, unknown> | undefined
   const velocity = details.radial_velocity_kms
   return ['morphology', 'classification', 'distance_method', 'position_source', 'model_note'].every((key) => text(details[key]))
     && finite(details.ra_deg) && (details.ra_deg as number) >= 0 && (details.ra_deg as number) < 360
     && finite(details.dec_deg) && Math.abs(details.dec_deg as number) <= 90
     && ['distance_pc', 'distance_error_pc', 'diameter_pc', 'model_radius_pc'].every((key) => positive(details[key]))
+    && (cluster === undefined || (text(cluster.name) && validSource(cluster.source)))
     && validSource(details.distance_source) && validSource(details.size_source)
     && (size === null || (Array.isArray(size) && size.length === 2 && size.every(positive) && size[0]! >= size[1]!))
     && (stars === null

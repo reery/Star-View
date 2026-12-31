@@ -426,6 +426,15 @@ ESO["ngc7822-darko"] = {"ra": 0.62, "dec": 66.607, "width": 218.44, "credit": "D
                         "fit": [[-15.728233, 0.554258, 0.493593], [-0.556921, -15.734854, 0.694261]],
                         "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/NGC_7822_Cosmic_Question_Mark_in_SHO.jpg", "page": "https://commons.wikimedia.org/wiki/File:NGC_7822_Cosmic_Question_Mark_in_SHO.jpg",
                         "sha256": "6e9bfff30b8e90d8091050e6c78d50cc5313bbfd99dfcd3e73e5735363e32549"}
+# Fitted to 211 stars of Gaia DR3, to 0.8 arcsec.
+ESO["eso1113a"] = {"ra": 168.05, "dec": -61.273, "width": 33.36, "credit": "ESO, Digitized Sky Survey 2 and Joe DePasquale",
+                   "fit": [[-103.047706, -0.171499, 0.438958], [0.163974, -103.044641, 0.595277]],
+                   "sha256": "ab4b54e80a3f6838392bc482d5c6fa3212b00c911950632ace2edd704a404fce"}
+# Sulfur in red, hydrogen in green and oxygen in blue. Fitted to 105 stars of Gaia DR3, to 1.2 arcsec, 1.4 pixels. Only its colors are used, for the card's invented ones.
+ESO["ngc3576-cappelletti"] = {"ra": 168.26, "dec": -61.24, "width": 54.63, "credit": "Cappellettiariel", "license": "CC BY-SA 4.0",
+                              "fit": [[-62.847067, 2.997996, 0.499254], [-2.980959, -62.865443, 0.349876]],
+                              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/NGC_3576_en_banda_estrecha.jpg", "page": "https://commons.wikimedia.org/wiki/File:NGC_3576_en_banda_estrecha.jpg",
+                              "sha256": "a96382379f770115b43e6bbfa2601df16d88fe51ea0ba0b1d3a692cb45c23867"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
@@ -654,6 +663,8 @@ NEBULAE = {
     "cave-nebula": {"field": 66, "image": "noao-sh2-155", "photo_black": 15, "filaments": True, "surroundings": True, "around_only": [[0, 0], 18, 30], "stars": [[343.9954, 62.4329, 2.2], [344.1751, 62.6235, 0.8], [344.2029, 62.7291, 0.9], [344.9699, 62.7804, 1.3], [344.7423, 62.6682, 0.9], [343.9341, 62.3067, 0.9]]},
     "ngc-1491": {"field": 44, "image": "noao-ngc1491", "photo_black": 45, "filaments": True, "surroundings": True, "blue_lines": [0, 0.25], "glare": [0.44, 0.42], "around_only": [[2, 1.5], 10.5, 15],
                  "stars": [[60.7968, 51.4714, 1.2], [61.103, 51.4825, 1], [60.7208, 51.5448, 1.2]]},
+    "ngc-3576": {"field": 44, "image": "eso1113a", "invented": "ngc3576-cappelletti", "photo_black": 40, "blue_lines": [0, 0.27], "glare": [0.33, 0.44], "filaments": True, "surroundings": True, "around_only": [[1.5, -3], 10.5, 15.5],
+                 "stars": [[168.0188, -61.0953, 0.4], [167.7756, -61.1179, 0.4], [168.0414, -61.3123, 0.3]]},
     "ngc-6188": {"field": 100, "image": "perez-ngc6188", "invented": "ngc6188-barba", "photo_black": 34, "glare": [0.5, 0.68], "filaments": True, "surroundings": True, "around_only": [[-3, 0], 32, 46],
                  "stars": [[250.3351, -48.7629, 2.2], [250.1858, -48.7562, 1.2]]},
     # Without HD 223274, HD 223128, HD 225216 and V398 Cephei, which stand in front.

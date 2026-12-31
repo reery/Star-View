@@ -4493,6 +4493,43 @@
           }
         }
       ]
+    },
+    "em-carinae-system": {
+      "name": "EM Carinae",
+      "source": {
+        "title": "Torres, Andersen & Giménez (2010) · Accurate masses and radii of normal stars",
+        "url": "https://arxiv.org/abs/0908.2624"
+      },
+      "introduction": "is a pair of massive blue stars in Carina, about 8,100 light-years away, that take turns eclipsing each other. Together they weigh as much as 44 Suns and shine almost 190,000 times as brightly as the Sun. They stand among the giant loops of NGC 3576, the Statue of Liberty Nebula. The pair is also known as HD 97484.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Weighed by their shadows",
+          "text": "The two circle each other every 3.4 days, so close that the gap between them is narrower than the bigger star. We see the orbit almost from the side, and each star covers the other once per lap. That gives their masses to within 2 percent. Hardly any star so heavy has been weighed so well.",
+          "source": {
+            "title": "Torres, Andersen & Giménez (2010) · Accurate masses and radii of normal stars",
+            "url": "https://arxiv.org/abs/0908.2624"
+          }
+        },
+        {
+          "id": "2",
+          "title": "An orbit that turns",
+          "text": "The orbit is very slightly oval, and the oval itself slowly swings around, once in about 42 years. The planet hunter TESS caught it after almost a full turn since the first careful measurements. How fast it swings shows how tightly matter is packed deep inside the stars, a place no telescope can see.",
+          "source": {
+            "title": "Claret et al. (2021) · Analysis of apsidal motion in eclipsing binaries using TESS data II",
+            "url": "https://arxiv.org/abs/2107.10765"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Leaders of a lost cluster",
+          "text": "The Chandra space telescope found hundreds of young stars scattered around EM Carinae, a cluster nobody had noticed before. The group sits in a hollow swept free of dust and filled with hot gas. At least one heavier member may already have exploded there and left the pulsar PSR J1112−6103 behind.",
+          "source": {
+            "title": "Townsley et al. (2011) · The integrated diffuse X-ray emission of the Carina Nebula compared to other massive star-forming regions",
+            "url": "https://arxiv.org/abs/1103.1606"
+          }
+        }
+      ]
     }
   }
 }
