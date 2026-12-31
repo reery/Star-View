@@ -1819,6 +1819,15 @@
       "basis": {
         "halpha_peak_excess_rayleigh": 124.55
       }
+    },
+    "ngc-3576": {
+      "mag_arcsec2": 21.56992188005324,
+      "estimated": false,
+      "source": "Finkbeiner (2003) H-alpha map: peak 1430.9 R above the diffuse background at 6 arcmin resolution",
+      "url": "https://ui.adsabs.harvard.edu/abs/2003ApJS..146..407F",
+      "basis": {
+        "halpha_peak_excess_rayleigh": 1430.93
+      }
     }
   }
 }

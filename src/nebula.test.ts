@@ -55,8 +55,8 @@ describe('nebula overlay data', () => {
       ['pleiades-nebula', 'reflection_nebula'],
       ['orion-nebula', 'hii_region'],
     ])
-    expect(nebulae).toHaveLength(178)
-    expect(manifest.counts).toEqual({ reflection_nebula: 65, hii_region: 58, planetary_nebula: 29, supernova_remnant: 26 })
+    expect(nebulae).toHaveLength(179)
+    expect(manifest.counts).toEqual({ reflection_nebula: 65, hii_region: 59, planetary_nebula: 29, supernova_remnant: 26 })
     expect(byId('sh-2-216').type).toBe('planetary_nebula')
   })
 
@@ -83,7 +83,7 @@ describe('nebula overlay data', () => {
     // Showcases, the remnants of supernovae with recorded dates, the most important far nebulae and landmark H II regions lie beyond the census.
     // vdB 138 moved past the limit when Gaia DR4 corrected its star's parallax.
     const showcases = [...stellarOutflows, 'vdb-138', 'cone-nebula', 'elephants-trunk-nebula', 'bubble-nebula', 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula', 'southern-ring-nebula', 'owl-nebula', 'little-dumbbell-nebula', 'saturn-nebula',
-      'pacman-nebula', 'wizard-nebula', 'monkey-head-nebula', 'tadpole-nebula', 'running-chicken-nebula', 'seagull-nebula', 'cocoon-nebula', 'cave-nebula', 'skull-nebula', 'ngc-1491', 'ngc-3324', 'ngc-6188', 'ngc-7822', 'sadr-region',
+      'pacman-nebula', 'wizard-nebula', 'monkey-head-nebula', 'tadpole-nebula', 'running-chicken-nebula', 'seagull-nebula', 'cocoon-nebula', 'cave-nebula', 'skull-nebula', 'ngc-1491', 'ngc-3324', 'ngc-6188', 'ngc-7822', 'ngc-3576', 'sadr-region',
       'southern-crab-nebula', 'sher-25-nebula', 'orion-nebula', 'crab-nebula', 'rcw-86', 'rx-j1713-3946', 'sn-1006', 'pa-30', 'tychos-supernova-remnant',
       'keplers-supernova-remnant', 'cassiopeia-a', 'sn-1987a', 'lagoon-nebula', 'trifid-nebula', 'eagle-nebula', 'omega-nebula',
       'rosette-nebula', 'carina-nebula', 'north-america-nebula', 'veil-nebula', 'tarantula-nebula', 'simeis-147', 'ic-443', 'puppis-a', 'w44', 'gamma-cygni-remnant', 'w28', 'rcw-103',
@@ -217,7 +217,7 @@ describe('simulated nebulae', () => {
   })
 
   it('gives H II regions of simulated gas young stars, but not those that lone or scattered stars light, or the Helix', () => {
-    for (const id of ['orion-nebula', 'lambda-orionis-nebula', 'carina-nebula', 'lagoon-nebula', 'trifid-nebula', 'omega-nebula', 'tarantula-nebula', 'north-america-nebula', 'rosette-nebula', 'heart-nebula', 'soul-nebula', 'cygnus-x', 'sadr-region', 'sh-2-277', 'eagle-nebula', 'sh-2-64', 'w51', 'rcw-49', 'sh-2-106', 'w49a', 'cone-nebula', 'elephants-trunk-nebula', 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula', 'pacman-nebula', 'wizard-nebula', 'monkey-head-nebula', 'tadpole-nebula', 'running-chicken-nebula', 'seagull-nebula', 'cocoon-nebula', 'cave-nebula', 'ngc-3324', 'ngc-6188', 'ngc-7822']) {
+    for (const id of ['orion-nebula', 'lambda-orionis-nebula', 'carina-nebula', 'lagoon-nebula', 'trifid-nebula', 'omega-nebula', 'tarantula-nebula', 'north-america-nebula', 'rosette-nebula', 'heart-nebula', 'soul-nebula', 'cygnus-x', 'sadr-region', 'sh-2-277', 'eagle-nebula', 'sh-2-64', 'w51', 'rcw-49', 'sh-2-106', 'w49a', 'cone-nebula', 'elephants-trunk-nebula', 'cats-paw-nebula', 'lobster-nebula', 'ngc-3603-nebula', 'pacman-nebula', 'wizard-nebula', 'monkey-head-nebula', 'tadpole-nebula', 'running-chicken-nebula', 'seagull-nebula', 'cocoon-nebula', 'cave-nebula', 'ngc-3324', 'ngc-6188', 'ngc-7822', 'ngc-3576']) {
       const star = byId(id)
       expect(hasNebulaVolume(id), id).toBe(true)
       expect(nebulaPuffSource(star, sun).cluster!.centers.every(Number.isFinite), id).toBe(true)

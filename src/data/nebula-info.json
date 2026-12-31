@@ -6614,6 +6614,87 @@
           }
         }
       ]
+    },
+    "ngc-3576": {
+      "name": "NGC 3576",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_3576",
+      "introduction": "is a bright stellar nursery in Carina, the Keel, about 8,100 light-years away. Its glowing gas and dark dust look like a famous figure in New York Harbor, so it is also called the Statue of Liberty Nebula. Others see a flying superhero or a weeping angel.",
+      "source": {
+        "title": "NASA APOD: NGC 3576: The Statue of Liberty Nebula",
+        "url": "https://apod.nasa.gov/apod/ap260720.html"
+      },
+      "image": {
+        "file": "ngc-3576.avif",
+        "width": 600,
+        "height": 600,
+        "alt": "Orange gas forms two huge, thin loops above a small, blazing white and pink core, with black dust clouds in front. Together they look like a standing figure among thousands of stars.",
+        "caption": "Wide Field Imager, MPG/ESO 2.2-metre telescope · red light and hydrogen, with infrared shown in blue · 2011",
+        "credit": "ESO, Digitized Sky Survey 2 and Joe DePasquale. Cropped, resized to 600 × 600 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "ESO: Wide Field Imager view of the star formation region NGC 3582",
+          "url": "https://www.eso.org/public/images/eso1113a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Loops like fire on the Sun",
+          "text": "John Herschel first saw this place in 1834, from South Africa. What stands out today are giant loops of gas that look like the arches above the Sun’s surface, only light-years across. Exploding stars probably blew them: the heaviest stars live fast and end as supernovae.",
+          "source": {
+            "title": "ESO: Celestial Fireworks from Dying Stars",
+            "url": "https://www.eso.org/public/news/eso1113/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Too bright for its stars",
+          "text": "The stars that light the bright core are buried in dust. Infrared telescopes find a cluster there, but not enough massive stars to explain how brightly the nebula glows. The Chandra space telescope looked through the dust with X-rays and saw many more young stars, and hot gas that their winds blow out of the cloud.",
+          "source": {
+            "title": "Chandra X-ray Observatory: NGC 3576: Massive Stars Revealed by Chandra",
+            "url": "https://chandra.si.edu/photo/2006/ngc3576/"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Giants in the making",
+          "text": "A long, dense ribbon of cold dust runs through the nebula. Inside it, astronomers found seven massive stars that are still growing. Four of them seem to have only just begun. By the end each may weigh 15 to 50 times as much as the Sun.",
+          "source": {
+            "title": "André et al. (2008) · First 450-micron dust continuum mapping of the massive star-forming region NGC 3576",
+            "url": "https://arxiv.org/abs/0809.3968"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A magnetic hourglass",
+          "text": "Hot gas pushes out of the ribbon on both sides and blows a double bubble. The magnetic field is pinched in the middle in just the same way, like an hourglass. It presses harder than the gas itself, so it probably helped to steer the bubble as it grew.",
+          "source": {
+            "title": "Eswaraiah et al. (2017) · Magnetic fields, filament and bipolar bubble in RCW 57A",
+            "url": "https://arxiv.org/abs/1710.01185"
+          }
+        },
+        {
+          "id": "5",
+          "title": "The older generation",
+          "text": "North of the hidden cluster lies a looser group of stars, probably several million years old. The pair EM Carinae and HD 97319 are its heaviest survivors. A young pulsar, PSR J1112−6103, stands close by. If it lies at the same distance, which is not certain, it is what remains of a star that was heavier still and has already exploded.",
+          "source": {
+            "title": "Townsley et al. (2011) · The integrated diffuse X-ray emission of the Carina Nebula compared to other massive star-forming regions",
+            "url": "https://arxiv.org/abs/1103.1606"
+          }
+        },
+        {
+          "id": "6",
+          "title": "The neighbor far behind",
+          "text": "Half a degree to the east, about the width of the full Moon, shines NGC 3603, one of the richest young star clusters in the Milky Way. The two look like a pair and share many photographs. In truth NGC 3603 lies more than twice as far away.",
+          "source": {
+            "title": "Townsley et al. (2011) · The integrated diffuse X-ray emission of the Carina Nebula compared to other massive star-forming regions",
+            "url": "https://arxiv.org/abs/1103.1606"
+          }
+        }
+      ]
     }
   }
 }

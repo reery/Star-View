@@ -2945,6 +2945,20 @@
           "label": "B"
         }
       ]
+    },
+    {
+      "id": "em-carinae-system",
+      "name": "EM Carinae",
+      "components": [
+        {
+          "starId": "em-carinae-a",
+          "label": "A"
+        },
+        {
+          "starId": "em-carinae-b",
+          "label": "B"
+        }
+      ]
     }
   ]
 }

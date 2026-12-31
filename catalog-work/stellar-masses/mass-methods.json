@@ -529,6 +529,12 @@
       "source_url": "https://arxiv.org/abs/2207.07675",
       "scope": "Mean of three estimates, from its spectral type, its spectrum and stellar-evolution models.",
       "matches": []
+    },
+    "holgado-2025": {
+      "reference": "Holgado et al. 2025, A&A 703, A175",
+      "source_url": "https://arxiv.org/abs/2508.05233",
+      "scope": "From the star's surface gravity in models of its spectrum and its radius, scaled to the distance used here. It could be off by a third.",
+      "matches": []
     }
   },
   "reviewed": {
@@ -909,6 +915,15 @@
     },
     "vfts-243-b": {
       "source": "shenar-2022"
+    },
+    "hd-97319": {
+      "source": "holgado-2025"
+    },
+    "em-carinae-a": {
+      "basis": "Eclipses and spectroscopic orbits of both stars, Andersen & Clausen 1989 as revised by Torres et al. 2010"
+    },
+    "em-carinae-b": {
+      "basis": "Eclipses and spectroscopic orbits of both stars, Andersen & Clausen 1989 as revised by Torres et al. 2010"
     }
   },
   "measuredSources": {

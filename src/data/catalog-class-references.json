@@ -9,7 +9,7 @@
     "naked-eye-stars",
     "notable-distant-stars"
   ],
-  "uniqueObjects": 15928,
+  "uniqueObjects": 15932,
   "classes": [
     {
       "spectral": "A0.5V",
@@ -26282,39 +26282,100 @@
       }
     },
     {
-      "spectral": "O7.5V",
+      "spectral": "O7.5IV",
       "letter": "O",
       "subtype": 7.5,
-      "stage": "V",
-      "count": 8,
+      "stage": "IV",
+      "count": 1,
       "metrics": {
         "mass": {
-          "value": 22.3,
+          "value": 18.6,
           "range": [
-            22.3,
-            22.3
+            18.6,
+            18.6
           ],
           "count": 1
         },
         "gravity": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 41.3937,
+          "range": [
+            41.3937,
+            41.3937
+          ],
+          "count": 1
         },
         "escapeKms": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 799.567,
+          "range": [
+            799.567,
+            799.567
+          ],
+          "count": 1
         },
         "density": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 0.0191732,
+          "range": [
+            0.0191732,
+            0.0191732
+          ],
+          "count": 1
         },
         "luminosityPerMass": {
-          "value": null,
-          "range": null,
-          "count": 0
+          "value": 9677.42,
+          "range": [
+            9677.42,
+            9677.42
+          ],
+          "count": 1
+        }
+      }
+    },
+    {
+      "spectral": "O7.5V",
+      "letter": "O",
+      "subtype": 7.5,
+      "stage": "V",
+      "count": 9,
+      "metrics": {
+        "mass": {
+          "value": 22.565,
+          "range": [
+            22.3,
+            22.83
+          ],
+          "count": 2
+        },
+        "gravity": {
+          "value": 71.6061,
+          "range": [
+            71.6061,
+            71.6061
+          ],
+          "count": 1
+        },
+        "escapeKms": {
+          "value": 965.177,
+          "range": [
+            965.177,
+            965.177
+          ],
+          "count": 1
+        },
+        "density": {
+          "value": 0.0393752,
+          "range": [
+            0.0393752,
+            0.0393752
+          ],
+          "count": 1
+        },
+        "luminosityPerMass": {
+          "value": 4599.21,
+          "range": [
+            4599.21,
+            4599.21
+          ],
+          "count": 1
         }
       }
     },
@@ -27748,11 +27809,11 @@
       "key": "BIV",
       "label": "B-type subgiant",
       "low": 43.0089,
-      "high": 31250.8,
-      "count": 95,
-      "median": 273.893,
-      "p10": 95.3478,
-      "p90": 2070.48
+      "high": 34100,
+      "count": 96,
+      "median": 274.689,
+      "p10": 96.3814,
+      "p90": 2351.41
     },
     {
       "key": "brown_dwarf:L",
@@ -28077,22 +28138,22 @@
     {
       "key": "OIV",
       "label": "O-type subgiant",
-      "low": 264000,
+      "low": 180000,
       "high": 264000,
-      "count": 1,
-      "median": 264000,
-      "p10": 264000,
-      "p90": 264000
+      "count": 2,
+      "median": 222000,
+      "p10": 188400,
+      "p90": 255600
     },
     {
       "key": "OV",
       "label": "O-type main-sequence star",
       "low": 37200,
       "high": 573000,
-      "count": 25,
-      "median": 177828,
-      "p10": 74020,
-      "p90": 409400
+      "count": 26,
+      "median": 176414,
+      "p10": 74050,
+      "p90": 405500
     },
     {
       "key": "sub_brown_dwarf:Y",

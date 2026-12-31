@@ -11175,6 +11175,80 @@
         "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
         "model_note": "Sky extent from Sharpless (1959), 180 arcmin, about 53 pc at 1.01 kpc. Up close, the gas is simulated: a bubble around the O stars of Berkeley 59 with three hollows, and dark clouds before it, as the near side of the shell moves toward us (Gahm et al. 2022). Its broad light and colors as seen from the Sun follow a photograph by Carsten Frenzl (CC BY 2.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its invented colors follow a picture by Darko7411 (CC BY-SA 4.0). Its warm dust follows WISE 12 μm maps. The dark clouds are placed by hand where the photograph shows them. Depth, the young stars and all threads and clumps are illustrative."
       }
+    },
+    {
+      "type": "hii_region",
+      "id": "ngc-3576",
+      "name": "NGC 3576",
+      "spectral_type": null,
+      "constellation": "Carina",
+      "x_pc": 900.655453,
+      "y_pc": -2310.496431,
+      "z_pc": -28.740162,
+      "vx_kms": null,
+      "vy_kms": null,
+      "vz_kms": null,
+      "temperature_k": null,
+      "mass_solar": null,
+      "luminosity_solar": null,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "absolute_mag": null,
+      "epoch": 2000,
+      "notes": "A bright stellar nursery in Carina whose gas looks like the Statue of Liberty. Hidden young stars light it from inside, and huge loops of gas rise above it.",
+      "raw_astrometry": null,
+      "nebula": {
+        "designations": ["Statue of Liberty Nebula", "RCW 57A", "Gum 38a", "NGC 3579", "NGC 3581", "NGC 3582", "NGC 3584", "NGC 3586"],
+        "ra_deg": 168.05,
+        "dec_deg": -61.2736,
+        "distance_pc": 2480,
+        "distance_error_pc": 110,
+        "distance_source": "Gaia EDR3 parallax of its star HD 97484 (EM Carinae), 2480 +110/−100 pc; Méndez-Delgado et al. 2022, MNRAS 510, 4436. The Gaia DR4 parallaxes of 14 hot stars that move with it agree, 2474 pc on average with a scatter of 64 pc",
+        "position_source": "SIMBAD position of NGC 3582, the middle one of the six NGC entries that are parts of this nebula",
+        "angular_size_arcmin": [24, 15],
+        "illuminating_stars": "A young cluster hidden in the dust, with the O stars HD 97484 (EM Carinae) and HD 97319 and the hot stars HD 97499 and CPD-60 2641",
+        "illuminating_star_links": [
+          {
+            "catalog": "notable-distant-stars",
+            "id": "em-carinae-a",
+            "name": "HD 97484"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-97319",
+            "name": "HD 97319"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "hd-97499",
+            "name": "HD 97499"
+          },
+          {
+            "catalog": "notable-distant-stars",
+            "id": "cpd-m60-2641",
+            "name": "CPD-60 2641"
+          }
+        ],
+        "shape": {
+          "kind": "ellipsoid",
+          "semi_axes_pc": [6.843845, 6.843845, 6.843845],
+          "position_angle_deg": 0,
+          "layer_offsets_pc": []
+        },
+        "palette": {
+          "real": ["#f2d4da", "#d98898", "#9c3a52"],
+          "exaggerated": ["#ff8fb8", "#ff4f7a", "#d1203c"]
+        },
+        "surface_brightness_mag_arcsec2": 21.56992188005324,
+        "surface_brightness_source": "Finkbeiner (2003) H-alpha map: peak 1430.9 R above the diffuse background at 6 arcmin resolution",
+        "surface_brightness_estimated": false,
+        "puff_count": 64,
+        "seed": 7139,
+        "source_label": "ESO, eso1113a",
+        "source_url": "https://www.eso.org/public/images/eso1113a/",
+        "model_note": "Sky extent estimated from the linked image, about 17 by 11 pc at 2.48 kpc. Up close, the gas is simulated: a bright hollow around the hidden cluster in a dark, dusty ridge, and above it a large bubble whose thin walls make the loops, as in the two-sided bubble that Eswaraiah et al. (2017) describe. Its broad light and colors as seen from the Sun follow a photograph by ESO, the Digitized Sky Survey 2 and Joe DePasquale (CC BY 4.0). Its invented colors follow a picture by Cappellettiariel (CC BY-SA 4.0). Its warm dust follows WISE 12 μm maps. The dark clouds are placed by hand where the photograph shows them. Depth, the young stars and all threads and clumps are illustrative."
+      }
     }
   ]
 }
