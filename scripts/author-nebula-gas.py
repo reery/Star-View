@@ -923,6 +923,31 @@ NEBULAE = {
                  "colors": [[1.5, 1.05, 0.95], [1.95, 0.7, 0.6], [2.2, 0.42, 0.36]], "bubbles": [[1, 4.5, 1, 11.5, 0, 3.5], [0, 1.3, 4.7, 9, 62, 0], [2, 6.5, 3.4, 8, 58, 0.5]],
                  "clouds": [[[6.5, -2, 0, 0.7], [4, -4.6, 0, 0.9], [0.5, -5.2, 0, 1], [-3, -4.8, 0, 0.8]], [[4.6, 9.5, -5, 1.2], [3.4, 7.6, -5.5, 1], [2, 5.4, -5.5, 0.6]], [[-2, 5, -5, 0.4], [-2.8, 3.6, -5, 0.4]]],
                  "stars": [[0, 0, None, 0.4, 0]]},
+    # A bubble some 28 pc in radius that the O stars of Berkeley 59 blew, with its hollows where the photograph and WISE show them. The dark clouds are pieces of its
+    # near side, which moves toward us (Gahm et al. 2022); they follow the photograph. All depths are estimated.
+    "ngc-7822": {"field": 250, "steps": 128, "center": [8, 6], "half": 108, "seed": 5, "ragged": 0.2, "threads": 0.8, "dull": 0.88, "back": 1, "raise": 5, "veil": 0.1,
+                 "carved": True, "bare": 0.16, "detail": 130, "contrast": 1.5, "fine": 1.4, "round": 90, "top": 99.99, "flat": 0.62, "fray": [0.35, 6], "opaque": [5, 5, 5, 5, 4, 4, 4, 4, 1.1, 1.1], "torn": 0.4,
+                 "colors": [[1.65, 0.78, 0.95], [2.0, 0.58, 0.64], [2.25, 0.4, 0.38]],
+                 "bubbles": [[16, 6, 1, 90, 0, 20], [42, 2, 27, 56, 62, 4], [40, 72, 13, 34, 50, 4], [-14, 13, 10, 34, 62, 2]],
+                 "clouds": [[[-1, 13, -46, 1.8], [-6, 12, -48, 2.4], [-11, 11, -46, 2]], [[12, 3, -48, 2], [6, 1, -50, 2.6], [0, -2, -50, 2.6], [-2, -9, -48, 2]],
+                            [[2, -13, -48, 1.8], [-1, -19, -50, 2.6], [-4, -25, -48, 2.8]], [[9, -26, -48, 2], [5, -31, -48, 2.2]], [[15, -48, -46, 2.6], [11, -56, -46, 3.4], [13, -63, -44, 2.8]],
+                            [[-14, -36, -46, 2], [-19, -42, -44, 2.4]], [[13, 37, -44, 2], [9, 31, -46, 2.4]], [[-5, 38, -44, 2], [-9, 31, -46, 2.2]],
+                            [[-47, -12, -40, 3], [-53, -21, -40, 5], [-51, -29, -38, 4]], [[-58, -1, -38, 3], [-66, 8, -36, 3.6], [-74, 20, -34, 3.4]]],
+                 "stars": [[-0.7, 5.8, None, 0.4, 0]]},
+    # A cavity around HD 150136 and HD 150135, open toward us, and the edge of the cold cloud RCW 108 beside it, whose skin glows. The dark clouds are
+    # the two dragons; they follow the photograph. All depths are estimated.
+    "ngc-6188": {"field": 100, "steps": 128, "center": [-2, 0], "half": 46, "seed": 53, "ragged": 0.2, "threads": 0.9, "dull": 0.88, "back": 1, "raise": 5, "veil": 0.08,
+                 "carved": True, "bare": 0.16, "detail": 120, "swept": 0.85, "contrast": 1.5, "fine": 1.4, "flare": [4, 5], "round": 38, "top": 99.99, "flat": 0.5, "fray": [0.35, 6], "opaque": [3.4, 3.6, 3.2, 3.4, 3, 3], "torn": 0.45,
+                 "colors": [[1.65, 0.78, 1.35], [2.0, 0.62, 0.82], [2.25, 0.42, 0.48]], "bubbles": [[0, -2, 1, 35, 0, 15], [-19, 1, 8, 18, 72, 2], [6, 25, 5, 14, 60, 5], [22, -8, 5, 16, 55, 10]],
+                 "wall": {"points": [[14, 14], [9, 10], [4, 8], [-1, 2.5], [-5.5, -4], [-9.5, -6], [-10.5, -8], [-14.5, -11], [-17.5, -14.5], [-18.5, -20], [-23, -23], [-28, -25], [-40, -33]],
+                          "depth": 0, "deep": 12, "thick": 4, "reach": 7, "cloud": 2.8, "stream": 0.5},
+                 "clouds": [[[-14.5, -13.5, -9, 1.6], [-13.5, -17, -11, 3], [-15, -22, -12, 3.6], [-13, -28, -12, 4], [-5, -29, -12, 3.2], [2, -28, -11, 2.2]],
+                            [[-3.5, -0.5, -7, 0.7], [0, 1.5, -9, 1.1], [4, 3, -10, 1.4], [7, 3.8, -10, 0.8]],
+                            [[4.5, 8, -8, 0.7], [8.5, 9, -9, 1], [12, 10, -10, 1.5], [16, 9, -11, 2.4], [19, 12, -12, 3.4], [24, 17, -12, 3.8], [31, 19, -11, 3.4]],
+                            [[16, 8, -11, 2.2], [18, 3, -11, 1.6], [16.5, -3, -10, 0.9]],
+                            [[-11, -8, -6, 1.1], [-9, -9.5, -8, 1.2], [-5, -8, -9, 0.8]],
+                            [[22, 24, -10, 1.8], [19, 19, -11, 2.2], [17, 13, -11, 1.8]]],
+                 "stars": [[-20.4, -3.1, None, 0.4, 0]]},
     # A blister: BD+50 886 has hollowed out the face of a cloud, whose bright front surrounds it to the south and west (Deharveng et al. 2000), and thinner gas
     # streams away to the east. It follows the photograph; all depths are estimated.
     "ngc-1491": {"field": 44, "center": [2, 1.5], "half": 17, "seed": 21, "ragged": 0.2, "threads": 0.9, "dull": 0.88, "back": 1, "raise": 5, "veil": 0.08,
@@ -1112,6 +1137,8 @@ HD = {
     "cocoon-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.4},
     "cave-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "ngc-3324": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "ngc-7822": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
+    "ngc-6188": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "ngc-1491": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.5},
     "cta-1": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},
     "dolphin-head-nebula": {"size": 384, "waves": SIZE, "steps": 256, "wisps": 0.45},

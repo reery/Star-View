@@ -112,8 +112,8 @@ describe('star-cluster overlay', () => {
     }
     // These have no member in a bundled catalog.
     expect(clusters.filter(({ cluster: details }) => !details!.notable_members.length).map(({ id }) => id))
-      .toEqual(['ngc-869', 'messier-67', 'trumpler-14', 'omega-centauri', '47-tucanae', 'messier-13', 'messier-22',
-        'messier-3', 'messier-5', 'messier-12', 'messier-14', 'messier-68', 'messier-92', 'messier-107', 'ngc-2808', 'ngc-3201', 'ngc-4833',
+      .toEqual(['ngc-869', 'messier-67', 'trumpler-14', '47-tucanae', 'messier-13', 'messier-22',
+        'messier-3', 'messier-5', 'messier-12', 'messier-14', 'messier-68', 'messier-92', 'messier-107', 'ngc-2808', 'ngc-4833',
         'ngc-6397', 'ngc-6752', 'messier-10', 'messier-30', 'messier-54', 'messier-71', 'messier-80', 'ngc-2419', 'palomar-5', 'westerlund-2', 'ngc-3603', 'arches-cluster', 'rsgc-1', 'rsgc-3'])
     for (const { cluster: details } of clusters) {
       for (const member of details!.notable_members) expect(catalogs[member.catalog]?.has(member.id), member.id).toBe(true)

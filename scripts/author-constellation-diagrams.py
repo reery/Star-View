@@ -160,7 +160,7 @@ body = [f'<path d="M{V[0]} {V[1]}L{D[0]} {D[1]}L{Al[0]} {Al[1]}Z" fill="{ACCENT}
 body += figure(sky, 'cygnus') + figure(sky, 'lyra')
 body += stars_of(sky, 'cygnus') + stars_of(sky, 'lyra') + [dot(Al, 0.76), dot(V, 0.0, '#dfe8ff'), dot(D, 1.25, '#f3f3ff')]
 body += [label(V, 'Vega · 25 ly', 18, -10), label(D, 'Deneb · 1,400 ly', 16, -14), label(Al, 'Altair · 17 ly', 16, 8),
-         label(sky(pos('cygnus', 'Albereo')), 'Albireo', 14, 22, color=MUTED, size=20)]
+         label(sky(pos('cygnus', 'Albireo')), 'Albireo', 14, 22, color=MUTED, size=20)]
 write('summer-triangle', 'The Summer Triangle',
       'Vega in Lyra, Deneb in Cygnus and Altair in Aquila form the Summer Triangle. Vega and Altair are nearby, while Deneb is about 1,400 light-years away. Positions are projected from catalogue coordinates, north up and east left.', body)
 

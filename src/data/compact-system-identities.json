@@ -15,6 +15,20 @@
       ]
     },
     {
+      "id": "4u-1543m475-system",
+      "name": "4U 1543-475",
+      "components": [
+        {
+          "starId": "4u-1543m475",
+          "label": "A"
+        },
+        {
+          "starId": "4u-1543m475-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "a0535p26-system",
       "name": "A0535+26",
       "components": [
@@ -421,6 +435,20 @@
       ]
     },
     {
+      "id": "gaia-bh31-system",
+      "name": "Gaia BH31",
+      "components": [
+        {
+          "starId": "gaia-bh31",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-bh31-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "gaia-bh32-system",
       "name": "Gaia BH32",
       "components": [
@@ -444,6 +472,20 @@
         },
         {
           "starId": "gaia-bh33-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-bh34-system",
+      "name": "Gaia BH34",
+      "components": [
+        {
+          "starId": "gaia-bh34",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-bh34-b",
           "label": "B"
         }
       ]
@@ -645,6 +687,20 @@
       ]
     },
     {
+      "id": "gaia-bh48-system",
+      "name": "Gaia BH48",
+      "components": [
+        {
+          "starId": "gaia-bh48",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-bh48-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "gaia-bh49-system",
       "name": "Gaia BH49",
       "components": [
@@ -673,6 +729,20 @@
       ]
     },
     {
+      "id": "gaia-bh50-system",
+      "name": "Gaia BH50",
+      "components": [
+        {
+          "starId": "gaia-bh50",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-bh50-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "gaia-bh51-system",
       "name": "Gaia BH51",
       "components": [
@@ -682,6 +752,20 @@
         },
         {
           "starId": "gaia-bh51-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gaia-bh52-system",
+      "name": "Gaia BH52",
+      "components": [
+        {
+          "starId": "gaia-bh52",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-bh52-b",
           "label": "B"
         }
       ]
@@ -743,6 +827,20 @@
       ]
     },
     {
+      "id": "gaia-dr4-4072369144058313216-system",
+      "name": "Gaia DR4 4072369144058313216",
+      "components": [
+        {
+          "starId": "gaia-dr4-4072369144058313216",
+          "label": "A"
+        },
+        {
+          "starId": "gaia-dr4-4072369144058313216-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "gaia-ns1-system",
       "name": "Gaia NS1",
       "components": [
@@ -771,6 +869,48 @@
       ]
     },
     {
+      "id": "gro-j1655m40-system",
+      "name": "GRO J1655-40",
+      "components": [
+        {
+          "starId": "gro-j1655m40",
+          "label": "A"
+        },
+        {
+          "starId": "gro-j1655m40-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "grs-1009m45-system",
+      "name": "GRS 1009-45",
+      "components": [
+        {
+          "starId": "grs-1009m45",
+          "label": "A"
+        },
+        {
+          "starId": "grs-1009m45-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "grs-1124m684-system",
+      "name": "GRS 1124-684",
+      "components": [
+        {
+          "starId": "grs-1124m684",
+          "label": "A"
+        },
+        {
+          "starId": "grs-1124m684-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "grs-1915p105-system",
       "name": "GRS 1915+105",
       "components": [
@@ -785,6 +925,20 @@
       ]
     },
     {
+      "id": "gs-1354m64-system",
+      "name": "GS 1354-64",
+      "components": [
+        {
+          "starId": "gs-1354m64",
+          "label": "A"
+        },
+        {
+          "starId": "gs-1354m64-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "gs-2000p25-system",
       "name": "GS 2000+25",
       "components": [
@@ -794,6 +948,62 @@
         },
         {
           "starId": "gs-2000p25-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "gx-339m4-system",
+      "name": "GX 339-4",
+      "components": [
+        {
+          "starId": "gx-339m4",
+          "label": "A"
+        },
+        {
+          "starId": "gx-339m4-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "h-1705m250-system",
+      "name": "H 1705-250",
+      "components": [
+        {
+          "starId": "h-1705m250",
+          "label": "A"
+        },
+        {
+          "starId": "h-1705m250-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "lmc-x-1-system",
+      "name": "LMC X-1",
+      "components": [
+        {
+          "starId": "lmc-x-1",
+          "label": "A"
+        },
+        {
+          "starId": "lmc-x-1-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "lmc-x-3-system",
+      "name": "LMC X-3",
+      "components": [
+        {
+          "starId": "lmc-x-3",
+          "label": "A"
+        },
+        {
+          "starId": "lmc-x-3-b",
           "label": "B"
         }
       ]
@@ -827,6 +1037,34 @@
       ]
     },
     {
+      "id": "m33-x-7-system",
+      "name": "M33 X-7",
+      "components": [
+        {
+          "starId": "m33-x-7",
+          "label": "A"
+        },
+        {
+          "starId": "m33-x-7-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "maxi-j1305m704-system",
+      "name": "MAXI J1305-704",
+      "components": [
+        {
+          "starId": "maxi-j1305m704",
+          "label": "A"
+        },
+        {
+          "starId": "maxi-j1305m704-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "maxi-j1820p070-system",
       "name": "MAXI J1820+070",
       "components": [
@@ -836,6 +1074,48 @@
         },
         {
           "starId": "maxi-j1820p070-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "ngc-3201-bh1-system",
+      "name": "NGC 3201 BH1",
+      "components": [
+        {
+          "starId": "ngc-3201-bh1",
+          "label": "A"
+        },
+        {
+          "starId": "ngc-3201-bh1-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "ngc-3201-bh2-system",
+      "name": "NGC 3201 BH2",
+      "components": [
+        {
+          "starId": "ngc-3201-bh2",
+          "label": "A"
+        },
+        {
+          "starId": "ngc-3201-bh2-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "omegacat-bh-2-system",
+      "name": "oMEGACat BH-2",
+      "components": [
+        {
+          "starId": "omegacat-bh-2",
+          "label": "A"
+        },
+        {
+          "starId": "omegacat-bh-2-b",
           "label": "B"
         }
       ]
@@ -1515,6 +1795,20 @@
       ]
     },
     {
+      "id": "swift-j1727m1613-system",
+      "name": "Swift J1727.8-1613",
+      "components": [
+        {
+          "starId": "swift-j1727m1613",
+          "label": "A"
+        },
+        {
+          "starId": "swift-j1727m1613-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "v404-cygni-system",
       "name": "V404 Cygni",
       "components": [
@@ -1533,6 +1827,20 @@
       ]
     },
     {
+      "id": "v4641-sagittarii-system",
+      "name": "V4641 Sagittarii",
+      "components": [
+        {
+          "starId": "v4641-sagittarii",
+          "label": "A"
+        },
+        {
+          "starId": "v4641-sagittarii-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
       "id": "vela-x-1-system",
       "name": "Vela X-1",
       "components": [
@@ -1542,6 +1850,20 @@
         },
         {
           "starId": "vela-x-1-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "vfts-243-system",
+      "name": "VFTS 243",
+      "components": [
+        {
+          "starId": "vfts-243",
+          "label": "A"
+        },
+        {
+          "starId": "vfts-243-b",
           "label": "B"
         }
       ]
@@ -1570,6 +1892,48 @@
         },
         {
           "starId": "xte-j1118p480-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "xte-j1550m564-system",
+      "name": "XTE J1550-564",
+      "components": [
+        {
+          "starId": "xte-j1550m564",
+          "label": "A"
+        },
+        {
+          "starId": "xte-j1550m564-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "xte-j1650m500-system",
+      "name": "XTE J1650-500",
+      "components": [
+        {
+          "starId": "xte-j1650m500",
+          "label": "A"
+        },
+        {
+          "starId": "xte-j1650m500-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "xte-j1859p226-system",
+      "name": "XTE J1859+226",
+      "components": [
+        {
+          "starId": "xte-j1859p226",
+          "label": "A"
+        },
+        {
+          "starId": "xte-j1859p226-b",
           "label": "B"
         }
       ]
@@ -2504,6 +2868,80 @@
         },
         {
           "starId": "hd-194649-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "hd-150135-system",
+      "name": "HD 150135",
+      "components": [
+        {
+          "starId": "hd-150135-aa",
+          "label": "Aa"
+        },
+        {
+          "starId": "hd-150135-ab",
+          "label": "Ab"
+        }
+      ]
+    },
+    {
+      "id": "hd-149834-system",
+      "name": "HD 149834",
+      "components": [
+        {
+          "starId": "hd-149834-a",
+          "label": "A"
+        },
+        {
+          "starId": "hd-149834-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "v747-cephei-system",
+      "name": "V747 Cephei",
+      "components": [
+        {
+          "starId": "v747-cephei-a",
+          "label": "A"
+        },
+        {
+          "starId": "v747-cephei-b",
+          "label": "B"
+        }
+      ]
+    },
+    {
+      "id": "bd-p66-1675-system",
+      "name": "BD+66 1675",
+      "components": [
+        {
+          "starId": "bd-p66-1675-a",
+          "label": "A"
+        },
+        {
+          "starId": "bd-p66-1675-b",
+          "label": "B"
+        },
+        {
+          "starId": "bd-p66-1675-c",
+          "label": "C"
+        }
+      ]
+    },
+    {
+      "id": "bd-p66-1674-system",
+      "name": "BD+66 1674",
+      "components": [
+        {
+          "starId": "bd-p66-1674-a",
+          "label": "A"
+        },
+        {
+          "starId": "bd-p66-1674-b",
           "label": "B"
         }
       ]

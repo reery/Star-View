@@ -972,21 +972,6 @@
    "ruwe": 0.9756781
   },
   {
-   "systemId": "msc-16413-4846",
-   "name": "HD 150136",
-   "anchorStarId": "msc-16413-4846-b",
-   "matchedStarIds": [
-    "msc-16413-4846-b"
-   ],
-   "dr4SourceId": "5940954177266933248",
-   "astrometryOrigin": "all_source_astrometry",
-   "parallaxMas": 0.8206,
-   "parallaxErrorMas": 0.0346,
-   "publishedParallaxMas": 0.7633,
-   "tentativeParallaxBiasMas": -0.0573,
-   "ruwe": 1.2195511
-  },
-  {
    "systemId": "msc-16419-1955",
    "name": "HD 150453",
    "anchorStarId": "msc-16419-1955-c",
@@ -1125,7 +1110,7 @@
   },
   {
    "systemId": "msc-19307+2758",
-   "name": "Albereo",
+   "name": "Albireo",
    "anchorStarId": "msc-19307+2758-b",
    "matchedStarIds": [
     "msc-19307+2758-b"
@@ -1519,6 +1504,11 @@
    "systemId": "orb6-16568-2309-a-b",
    "name": "24 Oph",
    "reason": "no clean Gaia DR4 parallax"
+  },
+  {
+   "systemId": "msc-16413-4846",
+   "name": "HD 150136",
+   "reason": "takes the distance of its cluster NGC 6193 since 2026-12-31 (reviewed-msc-parallaxes.json); component B's parallax, 0.8206 +/- 0.0346 mas, agrees within 1.4 sigma"
   }
  ]
 }

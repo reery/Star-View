@@ -2499,6 +2499,8 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
 .top-list[data-list="pulsars"] .top-list-field-2 { width: 132px; }
 .top-list[data-list="pulsars"] .top-list-field-3 { width: 136px; }
 .top-list[data-list="encounters"] { min-width: 620px; }
+.top-list[data-list="black-holes"] .top-list-field-0 { width: 88px; }
+.top-list[data-list="black-holes"] :is(th, td):nth-child(5) { text-align: center; }
 .top-list[data-list="encounters"] .top-list-field-0 { width: 144px; }
 .top-list[data-list="largest-in-sky"] { min-width: 540px; }
 .top-list[data-list="largest-in-sky"] .top-list-number:nth-child(4) { width: 156px; }
@@ -2555,7 +2557,7 @@ a.mass-metric-help, label .mass-metric-help { cursor: pointer; }
   .top-list:not(.top-list-ranked, .has-thumbnails) td { white-space: normal; }
   .top-list:not(.top-list-ranked, .has-thumbnails) :is(th, td):nth-child(2) { min-width: 94px; }
   .top-list:is([data-list="solar-type"], [data-list="solar-analogs"], [data-list="solar-twins"]) td:nth-child(n + 3) { white-space: nowrap; }
-  .top-list[data-list="black-holes"] th:nth-child(5) { min-width: 160px; }
+  .top-list[data-list="black-holes"] th:nth-child(6) { min-width: 160px; }
   .top-list[data-list="encounters"] th:nth-child(5) { min-width: 90px; }
 }
 /* In the narrow card, long names and classifications wrap onto a second line and the columns close up. */

@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-30",
+  "reviewedAt": "2026-12-31",
   "articles": {
     "psr-j0835m4510": {
       "name": "Vela Pulsar",
@@ -3920,6 +3920,576 @@
           "source": {
             "title": "Tendulkar et al. (2017) · Near-infrared counterpart of the central source in RCW 103",
             "url": "https://arxiv.org/abs/1610.02268"
+          }
+        }
+      ]
+    },
+    "hd-150135-system": {
+      "name": "HD 150135",
+      "source": {
+        "title": "Skinner et al. (2005) · Chandra X-ray observations of the young stellar cluster NGC 6193",
+        "url": "https://arxiv.org/abs/astro-ph/0504559"
+      },
+      "introduction": "is a pair of hot blue stars in Ara, about 3,700 light-years away. It stands 10 arcseconds from the even brighter HD 150136, in the middle of the young cluster NGC 6193. The two are the lamps of NGC 6188, the Fighting Dragons of Ara.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The calmer twin",
+          "text": "Through a telescope, HD 150135 and HD 150136 look much alike. In X-rays they do not: HD 150135 is four times fainter. Its X-rays were also steady while the Chandra space telescope watched for a day, whereas those of its neighbor slowly changed.",
+          "source": {
+            "title": "Skinner et al. (2005) · Chandra X-ray observations of the young stellar cluster NGC 6193",
+            "url": "https://arxiv.org/abs/astro-ph/0504559"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Two stars in one spectrum",
+          "text": "No telescope has yet split HD 150135. Its spectrum gives it away, as it holds the lines of two hot stars, one of type O6.5 and a cooler one of about O8.",
+          "source": {
+            "title": "Maíz Apellániz et al. (2020) · The Villafranca catalog of Galactic OB groups",
+            "url": "https://arxiv.org/abs/2009.05773"
+          }
+        }
+      ]
+    },
+    "hd-149834-system": {
+      "name": "HD 149834",
+      "source": {
+        "title": "Stassun et al. (2021) · A hybrid pulsator in an eclipsing binary in NGC 6193",
+        "url": "https://arxiv.org/abs/2102.06151"
+      },
+      "introduction": "is a mismatched pair of stars in Ara, about 3,700 light-years away: one has almost ten times the Sun’s mass, the other less than the Sun. The big one throbs in two rhythms at once. It belongs to the young cluster NGC 6193, whose light shapes NGC 6188, the Fighting Dragons of Ara.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Two rhythms in one star",
+          "text": "Some hot stars tremble quickly, like Beta Cephei, others slowly. HD 149834 A does both, which only stars in a narrow range of mass and age can do. It also belongs to an eclipsing pair in a cluster, which is rarer still: its size, mass and age can all be measured.",
+          "source": {
+            "title": "Stassun et al. (2021) · A hybrid pulsator in an eclipsing binary in NGC 6193",
+            "url": "https://arxiv.org/abs/2102.06151"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A small star in the furnace",
+          "text": "Every 4.6 days the small star passes in front of the big one and dims it by about 1.4 percent. It is only some five million years old and has not finished shrinking. The big star is so close that it heats the small one to roughly 13,000 °C, more than twice as hot as the Sun.",
+          "source": {
+            "title": "Stassun et al. (2021) · A hybrid pulsator in an eclipsing binary in NGC 6193",
+            "url": "https://arxiv.org/abs/2102.06151"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A flare where none belongs",
+          "text": "In 2004 the Chandra space telescope caught an X-ray flare from this pair. Flares come from magnetic fields, which hot stars seldom have. The big star also seems to carry spots that turn in and out of view, another sign of magnetism.",
+          "source": {
+            "title": "Stassun et al. (2021) · A hybrid pulsator in an eclipsing binary in NGC 6193",
+            "url": "https://arxiv.org/abs/2102.06151"
+          }
+        }
+      ]
+    },
+    "v747-cephei-system": {
+      "name": "V747 Cephei",
+      "source": {
+        "title": "Majaess et al. (2008) · The exciting star of the Berkeley 59/Cepheus OB4 complex",
+        "url": "https://arxiv.org/abs/0801.3749"
+      },
+      "introduction": "is a pair of hot stars in Cepheus, about 3,300 light-years away, also known as BD+66 1673. The brighter one is the hottest star of the young cluster Berkeley 59 and the main lamp of NGC 7822, the Question Mark Nebula. It shines about 280,000 times as brightly as the Sun.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Found by a small telescope",
+          "text": "Its secret came out by chance. In Nova Scotia, a robotic telescope with a mirror only 28 centimeters wide was watching pulsating stars and needed steady ones to compare them with. This star was not steady: it dimmed again and again, because another star passes in front of it. Spectra then showed how hot it is.",
+          "source": {
+            "title": "Majaess et al. (2008) · The exciting star of the Berkeley 59/Cepheus OB4 complex",
+            "url": "https://arxiv.org/abs/0801.3749"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Close calls every five days",
+          "text": "The two stars circle each other every 5.3 days on a stretched orbit. The big one has the mass of almost 30 Suns, its companion perhaps 10. As they swing past each other, one lights up the other, and the light of the pair flickers as if a star were quivering. Its light curve may be that of a heartbeat star, named after how such curves look.",
+          "source": {
+            "title": "Trigueros Páez et al. (2021) · MONOS II: Orbits of 35 spectroscopic binaries",
+            "url": "https://arxiv.org/abs/2106.08865"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Dimmed by dust",
+          "text": "Without the dust in between, V747 Cephei would shine at magnitude 4.8 and be visible to the naked eye. The dust takes away more than 99 percent of its light, so it needs a telescope.",
+          "source": {
+            "title": "Maíz Apellániz & Barbá (2018) · Optical-NIR dust extinction towards Galactic O stars",
+            "url": "https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M"
+          }
+        }
+      ]
+    },
+    "bd-p66-1675-system": {
+      "name": "BD+66 1675",
+      "source": {
+        "title": "Gahm et al. (2022) · Expanding shells around young clusters: S 171/Be 59",
+        "url": "https://arxiv.org/abs/2205.05372"
+      },
+      "introduction": "is a trio of hot stars in Cepheus, about 3,300 light-years away, that looks like a single star in any telescope. It stands in the heart of the young cluster Berkeley 59 and helps to light NGC 7822, the Question Mark Nebula.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Three stars in one spectrum",
+          "text": "The three were told apart by their light alone. Over 13 nights, the lines in the spectrum split and moved as the stars circled each other. Two of them are of the rare, hot type O. The faintest is a cooler B star. How exactly they orbit is still being worked out.",
+          "source": {
+            "title": "Gahm et al. (2022) · Expanding shells around young clusters: S 171/Be 59",
+            "url": "https://arxiv.org/abs/2205.05372"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Family resemblance",
+          "text": "Such company is normal here. At least five of the most massive stars of Berkeley 59 have a close partner, among them V747 Cephei and BD+66 1674.",
+          "source": {
+            "title": "Gahm et al. (2022) · Expanding shells around young clusters: S 171/Be 59",
+            "url": "https://arxiv.org/abs/2205.05372"
+          }
+        }
+      ]
+    },
+    "2mass-j00012663-p6723461": {
+      "name": "2MASS J00012663+6723461",
+      "source": {
+        "title": "Gahm et al. (2022) · Expanding shells around young clusters: S 171/Be 59",
+        "url": "https://arxiv.org/abs/2205.05372"
+      },
+      "introduction": "is a massive hot star that hides behind the dark clouds of NGC 7822, the Question Mark Nebula in Cepheus, about 3,300 light-years away. In infrared light it is one of the brightest stars of its cluster, Berkeley 59. In visible light it hardly shows.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "One part in 60,000",
+          "text": "The dust in front of this star lets through only about one part in 60,000 of its visible light. Infrared light passes far more easily and gave it away. Its spectrum then showed a star of type O9 with a close partner, circling every 9.5 days.",
+          "source": {
+            "title": "Gahm et al. (2022) · Expanding shells around young clusters: S 171/Be 59",
+            "url": "https://arxiv.org/abs/2205.05372"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A second lamp behind the curtain",
+          "text": "The brightest radio glow of NGC 7822 does not come from the middle of the cluster but from behind the dark clouds to its west. This hidden star and V747 Cephei, which both lie on that side, probably light the gas there.",
+          "source": {
+            "title": "Gahm et al. (2022) · Expanding shells around young clusters: S 171/Be 59",
+            "url": "https://arxiv.org/abs/2205.05372"
+          }
+        }
+      ]
+    },
+    "omegacat-bh-2-system": {
+      "name": "oMEGACat BH-2",
+      "source": {
+        "title": "Whitaker et al. 2026",
+        "url": "https://arxiv.org/abs/2606.18350"
+      },
+      "introduction": "is a likely black hole about 17,700 light-years away in Centaurus, the first left by a single star to be found in the globular cluster Omega Centauri. The unseen object, A, has about 4.5 solar masses; its companion, B, is an old star of about 0.8 solar masses that circles it roughly every 94 years. No black hole with a companion star was known to have a longer orbit when it was announced in July 2026.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Caught at the right moment",
+          "text": "Hubble and Webb images span 23 years, less than half of one orbit. But the star swept through its closest point in 2012, when it moved fastest, and that revealed the weight of its partner. An earlier study with fewer images had suggested a neutron star. X-ray and radio telescopes have found nothing at the spot."
+        },
+        {
+          "id": "2",
+          "title": "Not together for long",
+          "text": "The two were probably not born as a pair but met in the crowded cluster. Passing stars should tear them apart again in less than a billion years, a short time in a cluster about 12 billion years old. The black hole is also lighter than expected among stars so poor in heavy elements.",
+          "source": {
+            "title": "ESA/Hubble (2026): Hubble discovers first of star cluster’s missing black holes",
+            "url": "https://esahubble.org/news/heic2610/"
+          }
+        }
+      ]
+    },
+    "xte-j1650m500-system": {
+      "name": "XTE J1650-500",
+      "wikipedia": "https://en.wikipedia.org/wiki/XTE_J1650-500",
+      "introduction": "is a black hole about 8,500 light-years away in Ara, circled by a small orange star every 7.7 hours. It has between 4 and 7 times the Sun’s mass.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The record that was not",
+          "text": "In 2008 it was announced as the lightest black hole known, with only 3.8 times the Sun’s mass. The claim was later withdrawn, and 5 to 10 solar masses now seem more likely."
+        }
+      ]
+    },
+    "gro-j1655m40-system": {
+      "name": "GRO J1655-40",
+      "wikipedia": "https://en.wikipedia.org/wiki/GRO_J1655-40",
+      "introduction": "is a black hole about 10,400 light-years away in Scorpius that shoots out jets of matter. A star larger and hotter than the Sun circles it every 2.6 days and feeds it with gas from its surface.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A microquasar",
+          "text": "The Compton Gamma Ray Observatory discovered it on 27 July 1994. Like GRS 1915+105, it became one of the first known microquasars: a black hole of a few solar masses with radio jets like those of quasars, whose black holes are millions of times heavier."
+        }
+      ]
+    },
+    "swift-j1727m1613-system": {
+      "name": "Swift J1727.8-1613",
+      "source": {
+        "title": "Mata Sánchez et al. 2025",
+        "url": "https://arxiv.org/abs/2408.13310"
+      },
+      "introduction": "is a black hole about 12,000 light-years away in Ophiuchus that flared up in 2023 and stayed active for ten months. An orange dwarf circles it every 10.8 hours. It has more than 3 times the Sun’s mass; how much more is not known.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Kicked out at birth",
+          "text": "The system races through the Galaxy. Its motion suggests that the explosion that made the black hole gave it a kick of about 220 km per second, among the strongest known for black holes."
+        }
+      ]
+    },
+    "grs-1009m45-system": {
+      "name": "GRS 1009-45",
+      "source": {
+        "title": "Filippenko et al. 1999",
+        "url": "https://arxiv.org/abs/astro-ph/9904271"
+      },
+      "introduction": "is a black hole about 12,400 light-years away in Vela, revealed by a burst of X-rays in 1993. A cool dwarf star circles it every 6.8 hours. It has at least 4 times the Sun’s mass.",
+      "sections": []
+    },
+    "xte-j1550m564-system": {
+      "name": "XTE J1550-564",
+      "wikipedia": "https://en.wikipedia.org/wiki/XTE_J1550-564",
+      "introduction": "is a black hole about 14,300 light-years away in Norma that shoots out jets of matter. It has about 9 times the Sun’s mass, while the star that feeds it has only 0.3. The two circle each other every 37 hours.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Thirty to one",
+          "text": "The black hole is about 30 times as heavy as its companion, a very lopsided pair. The star is swollen all the same, almost twice as wide as the Sun.",
+          "source": {
+            "title": "Orosz et al. 2011",
+            "url": "https://arxiv.org/abs/1101.2499"
+          }
+        }
+      ]
+    },
+    "v4641-sagittarii-system": {
+      "name": "V4641 Sagittarii",
+      "wikipedia": "https://en.wikipedia.org/wiki/V4641_Sagittarii",
+      "introduction": "is a black hole about 15,300 light-years away in Sagittarius with an unusually hot companion, a blue-white giant about 3 times as heavy as the Sun. The two circle each other every 2.8 days. A violent X-ray outburst in 1999 gave the black hole away.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Mistaken identity",
+          "text": "When the star flared in 1978, it was taken for GM Sagittarii, a known variable star close by. Only in 1999 did astronomers notice that the flaring star was a different one. For a while it was thought to be the nearest black hole, just 1,600 light-years away."
+        }
+      ]
+    },
+    "grs-1124m684-system": {
+      "name": "GRS 1124-684",
+      "source": {
+        "title": "Wu et al. 2016",
+        "url": "https://arxiv.org/abs/1601.00616"
+      },
+      "introduction": "is a black hole about 16,100 light-years away in Musca, also known as Nova Muscae 1991. It has about 11 times the Sun’s mass and is circled by an orange dwarf every 10.4 hours.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "The nova of January 1991",
+          "text": "Two X-ray satellites, Granat and Ginga, caught its outburst on 9 January 1991. In such an X-ray nova, the disk of gas around the black hole, pulled from its companion, flares up from time to time.",
+          "source": {
+            "title": "Wikipedia: GRS 1124−683",
+            "url": "https://en.wikipedia.org/wiki/GRS_1124%E2%88%92683"
+          }
+        }
+      ]
+    },
+    "gx-339m4-system": {
+      "name": "GX 339-4",
+      "source": {
+        "title": "Heida et al. 2017",
+        "url": "https://arxiv.org/abs/1708.04667"
+      },
+      "introduction": "is a black hole somewhere between 26,000 and 39,000 light-years away in Ara that flares up every few years, more often than almost any other. An evolved orange star circles it every 42 hours.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Hard to weigh",
+          "text": "More than 20 outbursts have been seen since its discovery in the early 1970s. Its gas stays so bright that the companion star was not seen directly until 2016. The black hole has between 2.3 and 9.5 solar masses, so it could be one of the lightest known.",
+          "source": {
+            "title": "Heida et al. 2017",
+            "url": "https://arxiv.org/abs/1708.04667"
+          }
+        }
+      ]
+    },
+    "maxi-j1305m704-system": {
+      "name": "MAXI J1305-704",
+      "source": {
+        "title": "Mata Sánchez et al. 2021",
+        "url": "https://arxiv.org/abs/2104.07042"
+      },
+      "introduction": "is a black hole about 24,500 light-years away in Musca, circled by an orange star every 9.5 hours. It has about 9 times the Sun’s mass. We see the orbit almost from the side, and gas regularly blocks part of its X-rays.",
+      "sections": []
+    },
+    "4u-1543m475-system": {
+      "name": "4U 1543-475",
+      "source": {
+        "title": "Accreting stellar-mass black holes (2026 review)",
+        "url": "https://arxiv.org/abs/2606.19952"
+      },
+      "introduction": "is a black hole about 15,000 light-years away in Lupus, fed by a white star of the same kind as Sirius. It has about 9 times the Sun’s mass, and the two circle each other every 27 hours.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Measured by echoes",
+          "text": "X-rays from its outbursts bounced off dust clouds on the way to us and appeared as rings. From their size and delay, astronomers worked out in 2026 that the black hole is about 15,000 light-years away, much closer than the 24,500 long assumed.",
+          "source": {
+            "title": "Vaia et al. 2026",
+            "url": "https://arxiv.org/abs/2611.14643"
+          }
+        }
+      ]
+    },
+    "h-1705m250-system": {
+      "name": "H 1705-250",
+      "source": {
+        "title": "BlackCAT (Corral-Santana et al. 2016)",
+        "url": "https://www.astro.puc.cl/BlackCAT/transients.php"
+      },
+      "introduction": "is a black hole about 28,000 light-years away in Ophiuchus, also known as Nova Ophiuchi 1977 after the outburst that revealed it. It has between 5 and 8 times the Sun’s mass and is circled by a cool dwarf star every 12.5 hours.",
+      "sections": []
+    },
+    "xte-j1859p226-system": {
+      "name": "XTE J1859+226",
+      "source": {
+        "title": "Yanes-Rizo et al. 2022",
+        "url": "https://arxiv.org/abs/2209.10395"
+      },
+      "introduction": "is a black hole about 41,000 light-years away in Vulpecula. It has about 8 times the Sun’s mass and is circled by an orange dwarf every 6.6 hours.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Weighed twice",
+          "text": "Flickering X-rays during its outburst of 1999 also reveal the mass: matter close to a black hole circles at rates that depend on how heavy it is. That method gives 7.85 solar masses, in agreement with the motion of the star.",
+          "source": {
+            "title": "Motta et al. 2022",
+            "url": "https://arxiv.org/abs/2209.10376"
+          }
+        }
+      ]
+    },
+    "gs-1354m64-system": {
+      "name": "GS 1354-64",
+      "source": {
+        "title": "Casares et al. 2004",
+        "url": "https://arxiv.org/abs/astro-ph/0408331"
+      },
+      "introduction": "is a black hole perhaps 80,000 light-years away in Circinus. It has at least 7 times the Sun’s mass and is circled by a yellow giant every 2.5 days.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Near or far?",
+          "text": "The brightness of the giant star puts it about 80,000 light-years away. Gaia’s measurement of the same star suggests a small fraction of that, but the star is too faint for Gaia to settle the question. If it is that near, it may also be Centaurus X-2, an X-ray source that flared in 1967.",
+          "source": {
+            "title": "BlackCAT (Corral-Santana et al. 2016)",
+            "url": "https://www.astro.puc.cl/BlackCAT/transients.php"
+          }
+        }
+      ]
+    },
+    "gaia-bh31-system": {
+      "name": "Gaia BH31",
+      "source": {
+        "title": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "introduction": "is a black hole about 19,200 light-years away in Lyra, found in Gaia’s fourth data release in December 2026. The black hole, A, has about 12 solar masses; its companion, B, is a red giant that circles it every 1.7 years.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Megalosaurus",
+          "text": "Three teams found it independently, and one nicknamed it Megalosaurus. Each of its 61 Gaia spectra was too faint to show the star’s motion. Added up along the predicted orbit, they matched it.",
+          "source": {
+            "title": "Tenachi et al. 2026",
+            "url": "https://arxiv.org/abs/2612.33435"
+          }
+        }
+      ]
+    },
+    "gaia-bh34-system": {
+      "name": "Gaia BH34",
+      "source": {
+        "title": "El-Badry et al. 2026 (OpenOrbit)",
+        "url": "https://arxiv.org/abs/2612.30798"
+      },
+      "introduction": "is a black hole about 16,200 light-years away in Carina, confirmed by the heartbeat of its companion. The black hole, A, has about 13 solar masses; its companion, B, is a hot, pulsating star that circles it every 2.9 years.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star that keeps time",
+          "text": "The companion is a Delta Scuti star: it brightens and fades every 3.8 hours. As it moves around the black hole, its light has a longer or shorter way to us, and the pulses arrive late or early. That confirmed the orbit Gaia had seen on the sky. One team nicknamed the system Ankylosaurus.",
+          "source": {
+            "title": "Mouzykantskii et al. 2026",
+            "url": "https://arxiv.org/abs/2612.29369"
+          }
+        }
+      ]
+    },
+    "gaia-bh48-system": {
+      "name": "Gaia BH48",
+      "source": {
+        "title": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "introduction": "is a black hole about 13,300 light-years away in Corona Borealis, far above the disk of the Milky Way. The black hole, A, has about 12 solar masses; its companion, B, is an ancient star that circles it about every 26 years, one of the longest orbits known around a black hole.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Next visit: about 2046",
+          "text": "The star swept past the black hole in 2019, while Gaia was watching. Images from ground-based surveys spanning 23 years helped to pin down the rest of the orbit. The next close pass is expected around 2046."
+        }
+      ]
+    },
+    "gaia-bh50-system": {
+      "name": "Gaia BH50",
+      "source": {
+        "title": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "introduction": "is a likely black hole about 30,000 light-years away in Pegasus, about as far as Gaia BH51. The unseen object, A, has between about 18 and 78 solar masses; its companion, B, is an ancient red giant that circles it about every 6 years. The find still awaits confirmation from the star’s changing velocity.",
+      "sections": []
+    },
+    "gaia-bh52-system": {
+      "name": "Gaia BH52",
+      "source": {
+        "title": "El-Badry et al. 2026 (long-period black holes)",
+        "url": "https://arxiv.org/abs/2612.41239"
+      },
+      "introduction": "is a likely black hole about 12,300 light-years away in Sagittarius with a star on a very stretched orbit. The unseen object, A, has at least 6 solar masses and perhaps more than 40; its companion, B, is an old star that circles it every 4.5 years.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A date in 2029",
+          "text": "The star is next expected to sweep past the unseen object in late 2029. Its speed should then change quickly, which would show whether the orbit is right and how heavy the object is."
+        }
+      ]
+    },
+    "gaia-dr4-4072369144058313216-system": {
+      "name": "Gaia DR4 4072369144058313216",
+      "source": {
+        "title": "Tenachi et al. 2026",
+        "url": "https://arxiv.org/abs/2612.33435"
+      },
+      "introduction": "is a black hole about 5,000 light-years away in Sagittarius with a star that races around it in just four days. The black hole, A, has about 11 solar masses; its companion, B, is a star somewhat hotter than the Sun.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Pulled out of shape",
+          "text": "The star swings toward and away from us at up to 263 km per second. The black hole’s gravity stretches it, so its brightness rises and falls twice in each orbit. If the unseen object were a normal star of that mass, it would easily outshine its companion."
+        }
+      ]
+    },
+    "ngc-3201-bh1-system": {
+      "name": "NGC 3201 BH1",
+      "source": {
+        "title": "Giesers et al. 2019",
+        "url": "https://arxiv.org/abs/1909.04050"
+      },
+      "introduction": "is a black hole about 15,500 light-years away in Vela, inside the globular cluster NGC 3201. The black hole, A, has at least 4.5 solar masses; its companion, B, is an old star that circles it every 167 days.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "First of its kind",
+          "text": "In 2018 it became the first black hole in a globular cluster to be found from the motion of a star. The star’s speed swings by about 140 km per second, though nothing can be seen beside it.",
+          "source": {
+            "title": "Giesers et al. 2018",
+            "url": "https://arxiv.org/abs/1801.05642"
+          }
+        }
+      ]
+    },
+    "ngc-3201-bh2-system": {
+      "name": "NGC 3201 BH2",
+      "source": {
+        "title": "Giesers et al. 2019",
+        "url": "https://arxiv.org/abs/1909.04050"
+      },
+      "introduction": "is a black hole about 15,500 light-years away in Vela, inside the globular cluster NGC 3201. The black hole, A, has at least 7.7 solar masses; its companion, B, is a faint star that circles it every 2.2 days.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "Not quite asleep",
+          "text": "The star swings toward and away from us at about 300 km per second. Its light hints that some gas may be falling toward the black hole, yet no X-rays or radio waves have been found. A third star in the cluster may also circle a black hole.",
+          "source": {
+            "title": "Giesers et al. 2019",
+            "url": "https://arxiv.org/abs/1909.04050"
+          }
+        }
+      ]
+    },
+    "lmc-x-1-system": {
+      "name": "LMC X-1",
+      "wikipedia": "https://en.wikipedia.org/wiki/LMC_X-1",
+      "introduction": "is a black hole about 162,000 light-years away in the Large Magellanic Cloud, a neighbor galaxy of the Milky Way. It has about 11 times the Sun’s mass and feeds on the wind of a hot blue star 32 times as heavy as the Sun.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A nebula lit by a black hole",
+          "text": "LMC X-1 was the first X-ray source found in the Large Magellanic Cloud, by a sounding rocket launched on 29 October 1968. It is the only X-ray binary known to make the gas around it glow as a nebula."
+        },
+        {
+          "id": "2",
+          "title": "Trouble ahead",
+          "text": "The star already fills about nine tenths of the space where it can hold on to its own gas. As it grows, it will begin to spill gas onto the black hole, perhaps in a runaway.",
+          "source": {
+            "title": "Orosz et al. 2009",
+            "url": "https://arxiv.org/abs/0810.3447"
+          }
+        }
+      ]
+    },
+    "lmc-x-3-system": {
+      "name": "LMC X-3",
+      "wikipedia": "https://en.wikipedia.org/wiki/LMC_X-3",
+      "introduction": "is a black hole about 162,000 light-years away in the Large Magellanic Cloud. It has about 7 times the Sun’s mass and pulls gas from a blue star that circles it every 1.7 days.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "One of the first",
+          "text": "The Uhuru satellite found it in 1971. In 1983 Anne Cowley and colleagues measured how fast its star moves and showed that the unseen partner must be a black hole, one of the first identified beyond the Milky Way."
+        }
+      ]
+    },
+    "vfts-243-system": {
+      "name": "VFTS 243",
+      "source": {
+        "title": "Shenar et al. 2022",
+        "url": "https://arxiv.org/abs/2207.07675"
+      },
+      "introduction": "is a black hole about 162,000 light-years away in the Tarantula Nebula, a giant star-forming region of the Large Magellanic Cloud. The black hole, A, has about 10 solar masses; its companion, B, is a hot blue star of about 25 solar masses that circles it every 10.4 days.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A star that vanished quietly",
+          "text": "The orbit is almost a perfect circle. A supernova would have stretched it, so the star that became the black hole seems to have collapsed with little or no explosion."
+        },
+        {
+          "id": "2",
+          "title": "Dark from the start",
+          "text": "The pair gives off hardly any X-rays, so the black hole gives itself away only by the motion of its star. When it was announced in 2022, no other X-ray quiet black hole was known for certain outside the Milky Way."
+        }
+      ]
+    },
+    "m33-x-7-system": {
+      "name": "M33 X-7",
+      "wikipedia": "https://en.wikipedia.org/wiki/M33_X-7",
+      "introduction": "is a black hole about 2.7 million light-years away in the Triangulum Galaxy, the most distant one in Star View. It has about 11 times the Sun’s mass. Every 3.45 days, its huge blue companion star passes in front and blocks its X-rays.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A lighter pair than thought",
+          "text": "In 2007 the pair seemed gigantic: 15.65 solar masses for the black hole and 70 for the star. A new study of the star’s ultraviolet light in 2022 cut both, to about 11 and 38 solar masses.",
+          "source": {
+            "title": "Ramachandran et al. 2022",
+            "url": "https://arxiv.org/abs/2208.07773"
           }
         }
       ]

@@ -413,7 +413,7 @@
       "age_gyr": null,
       "absolute_mag": null,
       "epoch": 2000,
-      "notes": "The western half of the Double Cluster; NGC 884 lies 0.4° to the east at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022). Space velocity from the mean Gaia DR3 proper motion of the members (Hunt & Reffert 2023) and this radial velocity.",
+      "notes": "The western half of the Double Cluster; NGC 884 lies 0.4° to the east at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022). The two clusters are probably not bound to each other (Al et al. 2026). Space velocity from the mean Gaia DR3 proper motion of the members (Hunt & Reffert 2023) and this radial velocity.",
       "raw_astrometry": null,
       "cluster": {
         "ra_deg": 34.76550547,
@@ -447,11 +447,15 @@
         "mass_solar": 2402,
         "mass_error_solar": 419,
         "half_member_radius_pc": 2.97,
-        "core_radius_pc": null,
+        "core_radius_pc": 1.33,
         "tidal_radius_pc": 21.34,
         "structure_source": {
           "label": "Hunt & Reffert (2024), Gaia DR3 cluster masses and radii",
           "url": "https://doi.org/10.1051/0004-6361/202348662"
+        },
+        "core_radius_source": {
+          "label": "Al et al. (2026), King profile of Gaia DR3 stars",
+          "url": "https://doi.org/10.1093/mnras/stag2280"
         },
         "radial_velocity_kms": -47.4,
         "radial_velocity_error_kms": 2.9,
@@ -507,7 +511,7 @@
       "age_gyr": null,
       "absolute_mag": null,
       "epoch": 2000,
-      "notes": "The eastern half of the Double Cluster; NGC 869 lies 0.4° to the west at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022). Space velocity from the mean Gaia DR3 proper motion of the members (Hunt & Reffert 2023) and this radial velocity.",
+      "notes": "The eastern half of the Double Cluster; NGC 869 lies 0.4° to the west at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022). The two clusters are probably not bound to each other (Al et al. 2026). Space velocity from the mean Gaia DR3 proper motion of the members (Hunt & Reffert 2023) and this radial velocity.",
       "raw_astrometry": null,
       "cluster": {
         "ra_deg": 35.5193295,
@@ -541,11 +545,15 @@
         "mass_solar": 1656,
         "mass_error_solar": 337,
         "half_member_radius_pc": 2.61,
-        "core_radius_pc": null,
+        "core_radius_pc": 1.59,
         "tidal_radius_pc": 18.87,
         "structure_source": {
           "label": "Hunt & Reffert (2024), Gaia DR3 cluster masses and radii",
           "url": "https://doi.org/10.1051/0004-6361/202348662"
+        },
+        "core_radius_source": {
+          "label": "Al et al. (2026), King profile of Gaia DR3 stars",
+          "url": "https://doi.org/10.1093/mnras/stag2280"
         },
         "radial_velocity_kms": -47.4,
         "radial_velocity_error_kms": 2.9,
@@ -1044,7 +1052,13 @@
           "label": "Apparent magnitude at the adopted distance, less 0.37 mag of dust: Harris (1996, 2010 edition)",
           "url": "https://doi.org/10.1086/118116"
         },
-        "notable_members": [],
+        "notable_members": [
+          {
+            "catalog": "compact-remnants",
+            "id": "omegacat-bh-2",
+            "name": "oMEGACat BH-2"
+          }
+        ],
         "palette": {
           "real": "#fff0d8",
           "exaggerated": "#ffd69a"
@@ -2538,7 +2552,18 @@
           "label": "Apparent magnitude at the adopted distance, less 0.74 mag of dust: Harris (1996, 2010 edition)",
           "url": "https://doi.org/10.1086/118116"
         },
-        "notable_members": [],
+        "notable_members": [
+          {
+            "catalog": "compact-remnants",
+            "id": "ngc-3201-bh1",
+            "name": "NGC 3201 BH1"
+          },
+          {
+            "catalog": "compact-remnants",
+            "id": "ngc-3201-bh2",
+            "name": "NGC 3201 BH2"
+          }
+        ],
         "palette": {
           "real": "#fff0d8",
           "exaggerated": "#ffd69a"

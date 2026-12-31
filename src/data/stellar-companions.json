@@ -11440,6 +11440,26 @@
       ]
     },
     {
+      "id": "lp-804-27",
+      "name": "LP 804-27",
+      "sourceRef": "lp-804-27-reviewed-a-ba-bb",
+      "sourceUrl": "https://arxiv.org/abs/2612.27749",
+      "components": [
+        {
+          "starId": "cns5-3975",
+          "label": "A"
+        },
+        {
+          "starId": "lp-804-27-ba",
+          "label": "Ba"
+        },
+        {
+          "starId": "lp-804-27-bb",
+          "label": "Bb"
+        }
+      ]
+    },
+    {
       "id": "msc-00017+7337",
       "name": "HD 224890",
       "sourceRef": "catalog-companions-msc",
@@ -21200,7 +21220,7 @@
     },
     {
       "id": "msc-19307+2758",
-      "name": "Albereo",
+      "name": "Albireo",
       "sourceRef": "catalog-companions-msc",
       "sourceUrl": "https://www.ctio.noirlab.edu/~atokovin/stars/newmsc-20260619.tar.gz",
       "components": [
@@ -192796,6 +192816,444 @@
       ]
     },
     {
+      "temperature_k": 3488.0,
+      "mass_solar": 0.4773,
+      "luminosity_solar": 0.031767767,
+      "radius_solar": 0.4794,
+      "metallicity_dex": 0.51,
+      "age_gyr": null,
+      "absolute_mag": 10.551686,
+      "epoch": 2000.0,
+      "x_pc": 13.386239943,
+      "y_pc": -1.124006506,
+      "z_pc": 5.693701236,
+      "vx_kms": -0.58943,
+      "vy_kms": -9.313957,
+      "vz_kms": -12.566531,
+      "type": "star",
+      "id": "cns5-3975",
+      "name": "LP 804-27 A",
+      "spectral_type": "M3V",
+      "constellation": "Scorpius",
+      "metallicity_kind": "[Fe/H]",
+      "designations": [
+        "HIP 79431",
+        "2MASS J16124178-1852317",
+        "CNS5 3975",
+        "DENIS J161241.7-185232",
+        "EPIC 205204563",
+        "Gaia DR1 6245870737539431168",
+        "Gaia DR2 6245870673116518784",
+        "Gaia DR3 6245870673116518784",
+        "GALAH 150426000601318",
+        "GSC 06209-01322",
+        "HIC 79431",
+        "NAME-IAU Sharjah",
+        "NLTT 42226",
+        "PM J16126-1852",
+        "TIC 49324530",
+        "TYC 6209-1322-1",
+        "UCAC2 24615230",
+        "UCAC4 356-077962",
+        "LP 804-27",
+        "LP 804-27 A",
+        "HIP 79431 A"
+      ],
+      "notes": "Corrected CNS5 3975; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2025ApJS..276...47G). LP 804-27 A is the red dwarf, host of the planet HIP 79431 b. Its existing measurements are retained: the brown dwarfs are more than 9 magnitudes fainter in the near infrared. Adopted common system motion from LP 804-27 A: RV -4.727 km/s (Gaia DR4 6245870673116518784 (gaia_source radial_velocity); compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. One shared velocity for all three members, from A's Hipparcos-Gaia long-baseline proper motion. The brown dwarfs have no radial velocity of their own, and orbital motion is not modelled.",
+      "raw_astrometry": {
+        "ra_deg": 243.17425206530802,
+        "dec_deg": -18.876454482180023,
+        "epoch": 2016.0,
+        "parallax_mas": 68.5393,
+        "parallax_error_mas": 0.0267,
+        "pm_ra_cosdec_masyr": 35.088,
+        "pm_ra_error_masyr": 0.096,
+        "pm_dec_masyr": -212.877,
+        "pm_dec_error_masyr": 0.071,
+        "radial_velocity_kms": -4.727,
+        "radial_velocity_error_kms": 0.154,
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+        "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity); compiled-primary-proxy; shared systemic velocity approximation"
+      },
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": 1,
+      "apparent_mag": 11.371999702,
+      "catalog_sources": [
+        {
+          "catalog_id": "constellation-motion-before-20261019",
+          "scope": "Original component observations and adopted velocity before shared system propagation. Individual/source RVs include their original scope and may contain orbital motion; not the adopted common bulk velocity.",
+          "record": {
+            "temperature_k": 3488.0,
+            "mass_solar": 0.4773,
+            "luminosity_solar": 0.031767767,
+            "radius_solar": 0.4794,
+            "metallicity_dex": 0.51,
+            "age_gyr": null,
+            "absolute_mag": 10.551686,
+            "epoch": 2000.0,
+            "x_pc": 13.386239943,
+            "y_pc": -1.124006506,
+            "z_pc": 5.693701236,
+            "vx_kms": -0.541288,
+            "vy_kms": -9.314199,
+            "vz_kms": -12.679767,
+            "type": "star",
+            "id": "cns5-3975",
+            "name": "LP 804-27 A",
+            "spectral_type": "M3V",
+            "constellation": "Scorpius",
+            "metallicity_kind": "[Fe/H]",
+            "designations": [
+              "HIP 79431",
+              "2MASS J16124178-1852317",
+              "CNS5 3975",
+              "DENIS J161241.7-185232",
+              "EPIC 205204563",
+              "Gaia DR1 6245870737539431168",
+              "Gaia DR2 6245870673116518784",
+              "Gaia DR3 6245870673116518784",
+              "GALAH 150426000601318",
+              "GSC 06209-01322",
+              "HIC 79431",
+              "NAME-IAU Sharjah",
+              "NLTT 42226",
+              "PM J16126-1852",
+              "TIC 49324530",
+              "TYC 6209-1322-1",
+              "UCAC2 24615230",
+              "UCAC4 356-077962",
+              "LP 804-27",
+              "LP 804-27 A",
+              "HIP 79431 A"
+            ],
+            "notes": "Corrected CNS5 3975; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2025ApJS..276...47G). LP 804-27 A is the red dwarf, host of the planet HIP 79431 b. Its existing measurements are retained: the brown dwarfs are more than 9 magnitudes fainter in the near infrared.",
+            "raw_astrometry": {
+              "ra_deg": 243.17425206530802,
+              "dec_deg": -18.876454482180023,
+              "epoch": 2016.0,
+              "parallax_mas": 68.5393,
+              "parallax_error_mas": 0.0267,
+              "pm_ra_cosdec_masyr": 35.088,
+              "pm_ra_error_masyr": 0.096,
+              "pm_dec_masyr": -212.877,
+              "pm_dec_error_masyr": 0.071,
+              "radial_velocity_kms": -4.727,
+              "radial_velocity_error_kms": 0.154,
+              "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+              "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)"
+            },
+            "subtypes": [
+              "Main-sequence"
+            ],
+            "known_planets": 1,
+            "apparent_mag": 11.371999702
+          }
+        },
+        {
+          "catalog_id": "nearest-5000",
+          "record": {
+            "temperature_k": 3488.0,
+            "mass_solar": 0.4773,
+            "luminosity_solar": 0.031767767,
+            "radius_solar": 0.4794,
+            "metallicity_dex": 0.51,
+            "age_gyr": null,
+            "absolute_mag": 10.551686,
+            "epoch": 2000.0,
+            "x_pc": 13.386313693,
+            "y_pc": -1.124011375,
+            "z_pc": 5.693733924,
+            "vx_kms": -0.541288,
+            "vy_kms": -9.314199,
+            "vz_kms": -12.679767,
+            "type": "star",
+            "id": "cns5-3975",
+            "name": "LP 804-27",
+            "spectral_type": "M3V",
+            "constellation": "Scorpius",
+            "metallicity_kind": "[Fe/H]",
+            "designations": [
+              "HIP 79431",
+              "2MASS J16124178-1852317",
+              "CNS5 3975",
+              "DENIS J161241.7-185232",
+              "EPIC 205204563",
+              "Gaia DR1 6245870737539431168",
+              "Gaia DR2 6245870673116518784",
+              "Gaia DR3 6245870673116518784",
+              "GALAH 150426000601318",
+              "GSC 06209-01322",
+              "HIC 79431",
+              "NAME-IAU Sharjah",
+              "NLTT 42226",
+              "PM J16126-1852",
+              "TIC 49324530",
+              "TYC 6209-1322-1",
+              "UCAC2 24615230",
+              "UCAC4 356-077962",
+              "LP 804-27"
+            ],
+            "notes": "Corrected CNS5 3975; J2000 Sun-relative Galactic position. SIMBAD exact CNS5 identity. Full source space motion using exact-ID Gaia DR3 radial velocity fallback. Supplementary mass from Mann et al. 2019 absolute-Ks mass relation with 2MASS Ks (2019ApJ...871...63M); radius from Mann et al. 2015 absolute-Ks radius relation with 2MASS Ks (2015ApJ...804...64M). Shared exact-identity physical supplements (temperature_k: 2024A&A...691A..53S; metallicity_dex: 2025ApJS..276...47G).",
+            "raw_astrometry": {
+              "ra_deg": 243.17425206530802,
+              "dec_deg": -18.876454482180023,
+              "parallax_mas": 68.5393,
+              "parallax_error_mas": 0.0267,
+              "pm_ra_cosdec_masyr": 36.44735269088709,
+              "pm_ra_error_masyr": 0.03022957779467106,
+              "pm_dec_masyr": -214.02462739770093,
+              "pm_dec_error_masyr": 0.021538779139518738,
+              "radial_velocity_kms": -4.727,
+              "radial_velocity_error_kms": 0.154,
+              "epoch": 2016.0,
+              "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas)",
+              "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)"
+            },
+            "subtypes": [
+              "Main-sequence"
+            ],
+            "known_planets": 1,
+            "apparent_mag": 11.371999702
+          },
+          "scope": "Original LP 804-27 catalog source; component contributions are not separated here. Retained source measurements, not individual component measurements."
+        }
+      ]
+    },
+    {
+      "temperature_k": 900,
+      "mass_solar": null,
+      "luminosity_solar": 5.75e-06,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "metallicity_kind": null,
+      "absolute_mag": null,
+      "apparent_mag": null,
+      "vx_kms": -0.58943,
+      "vy_kms": -9.313957,
+      "vz_kms": -12.566531,
+      "raw_astrometry": {
+        "ra_deg": 243.17425206530802,
+        "dec_deg": -18.876454482180023,
+        "epoch": 2016.0,
+        "parallax_mas": 68.5393,
+        "parallax_error_mas": 0.0267,
+        "pm_ra_cosdec_masyr": 35.088,
+        "pm_ra_error_masyr": 0.096,
+        "pm_dec_masyr": -212.877,
+        "pm_dec_error_masyr": 0.071,
+        "radial_velocity_kms": -4.727,
+        "radial_velocity_error_kms": 0.154,
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline); shared primary astrometry approximation",
+        "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity); compiled-primary-proxy; shared systemic velocity approximation"
+      },
+      "spectral_type": "T6.5",
+      "known_planets": null,
+      "x_pc": 13.386239564,
+      "y_pc": -1.124005151,
+      "z_pc": 5.693702394,
+      "epoch": 2000.0,
+      "constellation": "Scorpius",
+      "id": "lp-804-27-ba",
+      "name": "LP 804-27 Ba",
+      "type": "brown_dwarf",
+      "designations": [
+        "HIP 79431 Ba"
+      ],
+      "subtypes": [
+        "T-type"
+      ],
+      "notes": " LP 804-27 Ba is the brighter of two brown dwarfs 0.07 arcsec (about 1 au in projection) apart. In September 2026 it lay 1.97 arcsec from A at position angle 113.5 degrees, a projected 29 au. Drawn at A's position and distance. Reviewed individual literature: Spectral type and luminosity are estimated from its infrared brightness; temperature and mass are model values. The orbit around A gives only a rough mass for both brown dwarfs together, 178 +67/-68 Jupiter masses. Adopted common system motion from LP 804-27 A: RV -4.727 km/s (Gaia DR4 6245870673116518784 (gaia_source radial_velocity); compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. One shared velocity for all three members, from A's Hipparcos-Gaia long-baseline proper motion. The brown dwarfs have no radial velocity of their own, and orbital motion is not modelled. Shown at the system distance of LP 804-27 A (14.59 pc); its own parallax gives 14.59 pc.",
+      "stellar_observations": {
+        "modelled_values": {
+          "temperature_k": {
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "source_url": "https://arxiv.org/abs/2612.27749",
+            "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K."
+          }
+        },
+        "mass_model": {
+          "value_solar": 0.048,
+          "status": "model-derived",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "source_url": "https://arxiv.org/abs/2612.27749",
+          "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass."
+        }
+      },
+      "catalog_sources": [
+        {
+          "catalog_id": "constellation-motion-before-20261019",
+          "scope": "Original component observations and adopted velocity before shared system propagation. Individual/source RVs include their original scope and may contain orbital motion; not the adopted common bulk velocity.",
+          "record": {
+            "temperature_k": 900,
+            "mass_solar": null,
+            "luminosity_solar": 5.75e-06,
+            "radius_solar": null,
+            "metallicity_dex": null,
+            "age_gyr": null,
+            "metallicity_kind": null,
+            "absolute_mag": null,
+            "apparent_mag": null,
+            "vx_kms": null,
+            "vy_kms": null,
+            "vz_kms": null,
+            "raw_astrometry": null,
+            "spectral_type": "T6.5",
+            "known_planets": null,
+            "x_pc": 13.386313693,
+            "y_pc": -1.124011375,
+            "z_pc": 5.693733924,
+            "epoch": 2000.0,
+            "constellation": "Scorpius",
+            "id": "lp-804-27-ba",
+            "name": "LP 804-27 Ba",
+            "type": "brown_dwarf",
+            "designations": [
+              "HIP 79431 Ba"
+            ],
+            "subtypes": [],
+            "notes": " LP 804-27 Ba is the brighter of two brown dwarfs 0.07 arcsec (about 1 au in projection) apart. In September 2026 it lay 1.97 arcsec from A at position angle 113.5 degrees, a projected 29 au. Drawn at A's position and distance. Reviewed individual literature: Spectral type and luminosity are estimated from its infrared brightness; temperature and mass are model values. The orbit around A gives only a rough mass for both brown dwarfs together, 178 +67/-68 Jupiter masses.",
+            "stellar_observations": {
+              "modelled_values": {
+                "temperature_k": {
+                  "status": "model-derived",
+                  "reference": "arXiv:2612.27749 (submitted to ApJL)",
+                  "source_url": "https://arxiv.org/abs/2612.27749",
+                  "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K."
+                }
+              },
+              "mass_model": {
+                "value_solar": 0.048,
+                "status": "model-derived",
+                "reference": "arXiv:2612.27749 (submitted to ApJL)",
+                "source_url": "https://arxiv.org/abs/2612.27749",
+                "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "temperature_k": 800,
+      "mass_solar": null,
+      "luminosity_solar": 4.27e-06,
+      "radius_solar": null,
+      "metallicity_dex": null,
+      "age_gyr": null,
+      "metallicity_kind": null,
+      "absolute_mag": null,
+      "apparent_mag": null,
+      "vx_kms": -0.58943,
+      "vy_kms": -9.313957,
+      "vz_kms": -12.566531,
+      "raw_astrometry": {
+        "ra_deg": 243.17425206530802,
+        "dec_deg": -18.876454482180023,
+        "epoch": 2016.0,
+        "parallax_mas": 68.5393,
+        "parallax_error_mas": 0.0267,
+        "pm_ra_cosdec_masyr": 35.088,
+        "pm_ra_error_masyr": 0.096,
+        "pm_dec_masyr": -212.877,
+        "pm_dec_error_masyr": 0.071,
+        "radial_velocity_kms": -4.727,
+        "radial_velocity_error_kms": 0.154,
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline); shared primary astrometry approximation",
+        "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity); compiled-primary-proxy; shared systemic velocity approximation"
+      },
+      "spectral_type": "T7",
+      "known_planets": null,
+      "x_pc": 13.386239564,
+      "y_pc": -1.124005151,
+      "z_pc": 5.693702394,
+      "epoch": 2000.0,
+      "constellation": "Scorpius",
+      "id": "lp-804-27-bb",
+      "name": "LP 804-27 Bb",
+      "type": "brown_dwarf",
+      "designations": [
+        "HIP 79431 Bb"
+      ],
+      "subtypes": [
+        "T-type"
+      ],
+      "notes": " LP 804-27 Bb is the fainter of two brown dwarfs 0.07 arcsec (about 1 au in projection) apart. In September 2026 it lay 2.04 arcsec from A at position angle 113.7 degrees, a projected 30 au. Drawn at A's position and distance. Reviewed individual literature: Spectral type and luminosity are estimated from its infrared brightness; temperature and mass are model values. The orbit around A gives only a rough mass for both brown dwarfs together, 178 +67/-68 Jupiter masses. Adopted common system motion from LP 804-27 A: RV -4.727 km/s (Gaia DR4 6245870673116518784 (gaia_source radial_velocity); compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. One shared velocity for all three members, from A's Hipparcos-Gaia long-baseline proper motion. The brown dwarfs have no radial velocity of their own, and orbital motion is not modelled. Shown at the system distance of LP 804-27 Ba (14.59 pc); its own parallax gives 14.59 pc.",
+      "stellar_observations": {
+        "modelled_values": {
+          "temperature_k": {
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "source_url": "https://arxiv.org/abs/2612.27749",
+            "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K."
+          }
+        },
+        "mass_model": {
+          "value_solar": 0.0431,
+          "status": "model-derived",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "source_url": "https://arxiv.org/abs/2612.27749",
+          "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass."
+        }
+      },
+      "catalog_sources": [
+        {
+          "catalog_id": "constellation-motion-before-20261019",
+          "scope": "Original component observations and adopted velocity before shared system propagation. Individual/source RVs include their original scope and may contain orbital motion; not the adopted common bulk velocity.",
+          "record": {
+            "temperature_k": 800,
+            "mass_solar": null,
+            "luminosity_solar": 4.27e-06,
+            "radius_solar": null,
+            "metallicity_dex": null,
+            "age_gyr": null,
+            "metallicity_kind": null,
+            "absolute_mag": null,
+            "apparent_mag": null,
+            "vx_kms": null,
+            "vy_kms": null,
+            "vz_kms": null,
+            "raw_astrometry": null,
+            "spectral_type": "T7",
+            "known_planets": null,
+            "x_pc": 13.386313693,
+            "y_pc": -1.124011375,
+            "z_pc": 5.693733924,
+            "epoch": 2000.0,
+            "constellation": "Scorpius",
+            "id": "lp-804-27-bb",
+            "name": "LP 804-27 Bb",
+            "type": "brown_dwarf",
+            "designations": [
+              "HIP 79431 Bb"
+            ],
+            "subtypes": [],
+            "notes": " LP 804-27 Bb is the fainter of two brown dwarfs 0.07 arcsec (about 1 au in projection) apart. In September 2026 it lay 2.04 arcsec from A at position angle 113.7 degrees, a projected 30 au. Drawn at A's position and distance. Reviewed individual literature: Spectral type and luminosity are estimated from its infrared brightness; temperature and mass are model values. The orbit around A gives only a rough mass for both brown dwarfs together, 178 +67/-68 Jupiter masses.",
+            "stellar_observations": {
+              "modelled_values": {
+                "temperature_k": {
+                  "status": "model-derived",
+                  "reference": "arXiv:2612.27749 (submitted to ApJL)",
+                  "source_url": "https://arxiv.org/abs/2612.27749",
+                  "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K."
+                }
+              },
+              "mass_model": {
+                "value_solar": 0.0431,
+                "status": "model-derived",
+                "reference": "arXiv:2612.27749 (submitted to ApJL)",
+                "source_url": "https://arxiv.org/abs/2612.27749",
+                "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "temperature_k": null,
       "mass_solar": null,
       "luminosity_solar": null,
@@ -364024,38 +364482,38 @@
       }
     },
     {
-      "temperature_k": null,
+      "temperature_k": 46500,
       "mass_solar": 42.8,
-      "luminosity_solar": null,
-      "radius_solar": null,
+      "luminosity_solar": 548000,
+      "radius_solar": 11.4,
       "metallicity_dex": null,
       "age_gyr": null,
       "metallicity_kind": null,
       "absolute_mag": null,
       "apparent_mag": null,
-      "vx_kms": -29.929458,
-      "vy_kms": 1.011389,
-      "vz_kms": -32.044329,
+      "vx_kms": -28.827154,
+      "vy_kms": 3.083444,
+      "vz_kms": -25.011224,
       "raw_astrometry": {
         "ra_deg": 250.335101,
         "dec_deg": -48.762986,
         "epoch": 2000,
-        "parallax_mas": 0.84,
-        "parallax_error_mas": null,
+        "parallax_mas": 0.87108,
+        "parallax_error_mas": 0.0118,
         "pm_ra_cosdec_masyr": 9.7,
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": -7.3,
         "pm_dec_error_masyr": null,
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
-        "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+        "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M), reviewed 2026-12-31; shared parent astrometry for unresolved members (approximate)",
         "radial_velocity_ref": null
       },
       "spectral_type": "O3.5-4III(f*)",
       "known_planets": null,
-      "x_pc": 1118.913330471,
-      "y_pc": -481.60987182,
-      "z_pc": -33.479334678,
+      "x_pc": 1054.07112886,
+      "y_pc": -453.70007438,
+      "z_pc": -31.539172102,
       "epoch": 2000.0,
       "constellation": "Ara",
       "id": "hip-81702",
@@ -364113,7 +364571,7 @@
         "Giant",
         "Spectroscopic binary"
       ],
-      "notes": " MSC physical hierarchy 16413-4846, component Aa1. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Reviewed individual literature: Mass from Mahy et al. 2018, 2018A&A...616A..75M. Shown at the system distance of HD 150136 B (1218.62 pc); its own parallax gives 1190.48 pc.",
+      "notes": " MSC physical hierarchy 16413-4846, component Aa1. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Reviewed individual literature: Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance. Reviewed individual literature: Mass from Mahy et al. 2018, 2018A&A...616A..75M.",
       "unresolved_photometry": {
         "magnitude_v": 5.65,
         "error_mag": null,
@@ -364131,14 +364589,14 @@
             "radius_solar": null,
             "metallicity_dex": null,
             "age_gyr": null,
-            "absolute_mag": -5.123281,
+            "absolute_mag": -4.649709,
             "epoch": 2000.0,
-            "x_pc": 1310.943819497,
-            "y_pc": -564.265187495,
-            "z_pc": -39.224606702,
-            "vx_kms": -29.810781,
-            "vy_kms": 1.234472,
-            "vz_kms": -31.287126,
+            "x_pc": 1054.070878273,
+            "y_pc": -453.700221867,
+            "z_pc": -31.538739511,
+            "vx_kms": -28.827154,
+            "vy_kms": 3.083444,
+            "vz_kms": -25.011224,
             "type": "star",
             "id": "hip-81702",
             "name": "HD 150136",
@@ -364191,7 +364649,7 @@
               "WEB 13796",
               "HD 150136"
             ],
-            "notes": "Naked-eye star: SIMBAD compiled Johnson V=5.65 (2002yCat.2237....0D). SIMBAD identity HD 150136; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
+            "notes": "Naked-eye star: SIMBAD compiled Johnson V=5.65 (2002yCat.2237....0D). SIMBAD identity HD 150136; associated-cluster distance (NGC 6193) distance; absolute V uses no extinction correction.",
             "raw_astrometry": {
               "ra_deg": 250.33506495784,
               "dec_deg": -48.76298068473,
@@ -364212,141 +364670,45 @@
               "Variable star"
             ],
             "known_planets": 0,
-            "apparent_mag": 5.649999768
+            "apparent_mag": 5.65000044
           },
           "scope": "Original HD 150136 catalog source; component contributions are not separated here. Retained source measurements, not individual component measurements."
-        },
-        {
-          "catalog_id": "system-distance-before-20261218",
-          "record": {
-            "temperature_k": null,
-            "mass_solar": 42.8,
-            "luminosity_solar": null,
-            "radius_solar": null,
-            "metallicity_dex": null,
-            "age_gyr": null,
-            "metallicity_kind": null,
-            "absolute_mag": null,
-            "apparent_mag": null,
-            "vx_kms": -29.810781,
-            "vy_kms": 1.234472,
-            "vz_kms": -31.287126,
-            "raw_astrometry": {
-              "ra_deg": 250.335101,
-              "dec_deg": -48.762986,
-              "epoch": 2000,
-              "parallax_mas": 0.84,
-              "parallax_error_mas": null,
-              "pm_ra_cosdec_masyr": 9.7,
-              "pm_ra_error_masyr": null,
-              "pm_dec_masyr": -7.3,
-              "pm_dec_error_masyr": null,
-              "radial_velocity_kms": null,
-              "radial_velocity_error_kms": null,
-              "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
-              "radial_velocity_ref": null
-            },
-            "spectral_type": "O3.5-4III(f*)",
-            "known_planets": null,
-            "x_pc": 1093.071760627,
-            "y_pc": -470.486977132,
-            "z_pc": -32.70612147,
-            "epoch": 2000.0,
-            "constellation": "Ara",
-            "id": "hip-81702",
-            "name": "HD 150136 Aa1",
-            "type": "star",
-            "designations": [
-              "HIP 81702",
-              "1RXS J164120.6-484543",
-              "2MASS J16412042-4845465",
-              "2MASS J16412042-4845466",
-              "[SZP2005] 20",
-              "[W63] 56",
-              "ALS 3701",
-              "CCDM J16413-4846A",
-              "CD-48 11070",
-              "CGO 386",
-              "Cl* NGC 6193 VF 1",
-              "CPC 0 15098",
-              "CPD-48 8703",
-              "CSI-48 11070 22",
-              "DUN 206A",
-              "Gaia DR2 5940954177259978880",
-              "Gaia DR3 5940954177259978880",
-              "GC 22419",
-              "GCRV 9578",
-              "GEN# +2.61930001",
-              "GOS G336.71-01.57 02",
-              "GSC 08334-01503",
-              "Hbg 1188",
-              "HIC 81702",
-              "HR 6187",
-              "IDS 16338-4834 A",
-              "LS 3701",
-              "MLO 8A",
-              "MSX5C G336.7116-01.5733",
-              "NGC 6193 1",
-              "NSV 20732",
-              "PPM 322034",
-              "SAO 227049",
-              "SBC9 1776",
-              "SKY# 30052",
-              "TIC 39654517",
-              "TYC 8334-1503-1",
-              "UBV 14085",
-              "UCAC3 83-274638",
-              "UCAC4 207-123594",
-              "uvby98 261930001",
-              "WDS J16413-4846A",
-              "WEB 13796",
-              "HD 150136",
-              "WDS J16413-4846Aa1",
-              "hip-81702"
-            ],
-            "subtypes": [
-              "Giant",
-              "Spectroscopic binary"
-            ],
-            "notes": " MSC physical hierarchy 16413-4846, component Aa1. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Reviewed individual literature: Mass from Mahy et al. 2018, 2018A&A...616A..75M."
-          },
-          "scope": "This star at its own parallax, before it was shown at its system's distance. Retained source values, not the shown position."
         }
       ]
     },
     {
-      "temperature_k": null,
+      "temperature_k": 40000,
       "mass_solar": 29.5,
-      "luminosity_solar": null,
-      "radius_solar": null,
+      "luminosity_solar": 158000,
+      "radius_solar": 8.3,
       "metallicity_dex": null,
       "age_gyr": null,
       "metallicity_kind": null,
       "absolute_mag": null,
       "apparent_mag": null,
-      "vx_kms": -29.929458,
-      "vy_kms": 1.011389,
-      "vz_kms": -32.044329,
+      "vx_kms": -28.827154,
+      "vy_kms": 3.083444,
+      "vz_kms": -25.011224,
       "raw_astrometry": {
         "ra_deg": 250.335101,
         "dec_deg": -48.762986,
         "epoch": 2000,
-        "parallax_mas": 0.84,
-        "parallax_error_mas": null,
+        "parallax_mas": 0.87108,
+        "parallax_error_mas": 0.0118,
         "pm_ra_cosdec_masyr": 9.7,
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": -7.3,
         "pm_dec_error_masyr": null,
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
-        "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+        "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M), reviewed 2026-12-31; shared parent astrometry for unresolved members (approximate)",
         "radial_velocity_ref": null
       },
       "spectral_type": "O5.5",
       "known_planets": null,
-      "x_pc": 1118.913330471,
-      "y_pc": -481.60987182,
-      "z_pc": -33.479334678,
+      "x_pc": 1054.07112886,
+      "y_pc": -453.70007438,
+      "z_pc": -31.539172102,
       "epoch": 2000.0,
       "constellation": "Ara",
       "id": "hip-81702-component-b",
@@ -364358,7 +364720,7 @@
       "subtypes": [
         "Spectroscopic binary"
       ],
-      "notes": " MSC physical hierarchy 16413-4846, component Aa2. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Reviewed individual literature: Mass from Mahy et al. 2018, 2018A&A...616A..75M. Shown at the system distance of HD 150136 Aa1 (1218.62 pc); its own parallax gives 1190.48 pc.",
+      "notes": " MSC physical hierarchy 16413-4846, component Aa2. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Reviewed individual literature: Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance. Reviewed individual literature: Mass from Mahy et al. 2018, 2018A&A...616A..75M.",
       "catalog_sources": [
         {
           "catalog_id": "batch-split-before-20261126",
@@ -364394,38 +364756,38 @@
       }
     },
     {
-      "temperature_k": 39500.0,
+      "temperature_k": 36000,
       "mass_solar": null,
-      "luminosity_solar": null,
-      "radius_solar": null,
+      "luminosity_solar": 77400,
+      "radius_solar": 7.2,
       "metallicity_dex": null,
       "age_gyr": null,
       "metallicity_kind": null,
-      "absolute_mag": -3.029342437,
+      "absolute_mag": -2.899709788,
       "apparent_mag": 7.4,
-      "vx_kms": -29.929458,
-      "vy_kms": 1.011389,
-      "vz_kms": -32.044329,
+      "vx_kms": -28.827154,
+      "vy_kms": 3.083444,
+      "vz_kms": -25.011224,
       "raw_astrometry": {
         "ra_deg": 250.335101,
         "dec_deg": -48.762986,
         "epoch": 2000,
-        "parallax_mas": 0.84,
-        "parallax_error_mas": null,
+        "parallax_mas": 0.87108,
+        "parallax_error_mas": 0.0118,
         "pm_ra_cosdec_masyr": 9.7,
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": -7.3,
         "pm_dec_error_masyr": null,
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
-        "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+        "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M), reviewed 2026-12-31; shared parent astrometry for unresolved members (approximate)",
         "radial_velocity_ref": null
       },
       "spectral_type": "O6V",
       "known_planets": null,
-      "x_pc": 1118.913330471,
-      "y_pc": -481.60987182,
-      "z_pc": -33.479334678,
+      "x_pc": 1054.07112886,
+      "y_pc": -453.70007438,
+      "z_pc": -31.539172102,
       "epoch": 2000.0,
       "constellation": "Ara",
       "id": "msc-16413-4846-ab",
@@ -364437,7 +364799,7 @@
       "subtypes": [
         "Main-sequence"
       ],
-      "notes": " MSC physical hierarchy 16413-4846, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Estimated temperature from Pecaut-Mamajek 2022.04.16 O6V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Shown at the system distance of HD 150136 Aa1 (1218.62 pc); its own parallax gives 1190.48 pc."
+      "notes": " MSC physical hierarchy 16413-4846, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Reviewed individual literature: Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance."
     },
     {
       "temperature_k": null,
@@ -364447,31 +364809,31 @@
       "metallicity_dex": null,
       "age_gyr": null,
       "metallicity_kind": null,
-      "absolute_mag": -1.369342436,
+      "absolute_mag": -1.239709788,
       "apparent_mag": 9.06,
-      "vx_kms": -29.929458,
-      "vy_kms": 1.011389,
-      "vz_kms": -32.044329,
+      "vx_kms": -28.827154,
+      "vy_kms": 3.083444,
+      "vz_kms": -25.011224,
       "raw_astrometry": {
         "ra_deg": 250.335204,
         "dec_deg": -48.762523,
         "epoch": 2000,
-        "parallax_mas": 0.78,
-        "parallax_error_mas": null,
+        "parallax_mas": 0.87108,
+        "parallax_error_mas": 0.0118,
         "pm_ra_cosdec_masyr": 0.9,
         "pm_ra_error_masyr": null,
         "pm_dec_masyr": -3.6,
         "pm_dec_error_masyr": null,
         "radial_velocity_kms": null,
         "radial_velocity_error_kms": null,
-        "astrometry_ref": "MSC 2026-06-19; shared parent astrometry for unresolved members (approximate)",
+        "astrometry_ref": "MSC 2026-06-19 position and proper motion; parallax NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M), reviewed 2026-12-31; shared parent astrometry for unresolved members (approximate)",
         "radial_velocity_ref": null
       },
       "spectral_type": null,
       "known_planets": null,
-      "x_pc": 1118.91676709,
-      "y_pc": -481.602264254,
-      "z_pc": -33.473914939,
+      "x_pc": 1054.074366322,
+      "y_pc": -453.692907681,
+      "z_pc": -31.534066444,
       "epoch": 2000.0,
       "constellation": "Ara",
       "id": "msc-16413-4846-b",
@@ -364481,7 +364843,7 @@
         "WDS J16413-4846B"
       ],
       "subtypes": [],
-      "notes": " MSC physical hierarchy 16413-4846, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled. Shown at the system distance from Gaia DR4 5940954177266933248 (0.8206 +/- 0.0346 mas, bias-corrected) (1218.62 pc); its own parallax gives 1282.05 pc."
+      "notes": " MSC physical hierarchy 16413-4846, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Shared system motion from the parent astrometry; orbital motion of the components is not modeled."
     },
     {
       "temperature_k": 6461.0,
@@ -390586,10 +390948,10 @@
       "epoch": 2000.0,
       "constellation": "Cygnus",
       "id": "hip-95947",
-      "name": "Albereo Aa",
+      "name": "Albireo Aa",
       "type": "star",
       "designations": [
-        "Albireo",
+        "Albereo",
         "Beta Cygni A",
         "Beta1 Cygni",
         "HIP 95947",
@@ -390637,7 +390999,7 @@
         "WEB 16802",
         "WISE J193043.45+275736.9",
         "YZ 27 10049",
-        "Albereo",
+        "Albireo",
         "WDS J19307+2758Aa",
         "hip-95947",
         "* bet01 Cyg A",
@@ -390649,7 +391011,7 @@
         "Bright giant",
         "Variable star"
       ],
-      "notes": " MSC physical hierarchy 19307+2758, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albereo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Shown at the system distance of Albereo B (123.20 pc); its own parallax gives 133.16 pc.",
+      "notes": " MSC physical hierarchy 19307+2758, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albireo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Shown at the system distance of Albireo B (123.20 pc); its own parallax gives 133.16 pc.",
       "catalog_sources": [
         {
           "catalog_id": "constellation-motion-before-20261019",
@@ -390690,10 +391052,10 @@
             "epoch": 2000.0,
             "constellation": "Cygnus",
             "id": "hip-95947",
-            "name": "Albereo Aa",
+            "name": "Albireo Aa",
             "type": "star",
             "designations": [
-              "Albireo",
+              "Albereo",
               "Beta Cygni A",
               "Beta1 Cygni",
               "HIP 95947",
@@ -390741,7 +391103,7 @@
               "WEB 16802",
               "WISE J193043.45+275736.9",
               "YZ 27 10049",
-              "Albereo",
+              "Albireo",
               "WDS J19307+2758Aa",
               "hip-95947",
               "* bet01 Cyg A",
@@ -390772,12 +391134,12 @@
             "vz_kms": -7.029588,
             "type": "star",
             "id": "hip-95947",
-            "name": "Albereo",
+            "name": "Albireo",
             "spectral_type": "K3II+B9.5V",
             "constellation": "Cygnus",
             "metallicity_kind": "[Fe/H]",
             "designations": [
-              "Albireo",
+              "Albereo",
               "Beta Cygni A",
               "Beta1 Cygni",
               "HIP 95947",
@@ -390825,7 +391187,7 @@
               "WEB 16802",
               "WISE J193043.45+275736.9",
               "YZ 27 10049",
-              "Albereo"
+              "Albireo"
             ],
             "notes": "Western constellation line-figure star (HIP 95947; Stellarium Cyg). SIMBAD identity * bet01 Cyg; SIMBAD compiled Johnson V=3.08; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, luminosity_solar; Stefan-Boltzmann scaling for radius_solar. Shared exact-identity physical supplements (metallicity_dex: 2022ApJS..259...35A).",
             "raw_astrometry": {
@@ -390849,7 +391211,7 @@
             "known_planets": 0,
             "apparent_mag": 3.07999984
           },
-          "scope": "Original Albereo catalog source; component contributions are not separated here. Retained source measurements, not individual component measurements."
+          "scope": "Original Albireo catalog source; component contributions are not separated here. Retained source measurements, not individual component measurements."
         },
         {
           "catalog_id": "system-distance-before-20261218",
@@ -390889,10 +391251,10 @@
             "epoch": 2000.0,
             "constellation": "Cygnus",
             "id": "hip-95947",
-            "name": "Albereo Aa",
+            "name": "Albireo Aa",
             "type": "star",
             "designations": [
-              "Albireo",
+              "Albereo",
               "Beta Cygni A",
               "Beta1 Cygni",
               "HIP 95947",
@@ -390940,7 +391302,7 @@
               "WEB 16802",
               "WISE J193043.45+275736.9",
               "YZ 27 10049",
-              "Albereo",
+              "Albireo",
               "WDS J19307+2758Aa",
               "hip-95947",
               "* bet01 Cyg A",
@@ -390952,7 +391314,7 @@
               "Bright giant",
               "Variable star"
             ],
-            "notes": " MSC physical hierarchy 19307+2758, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albereo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
+            "notes": " MSC physical hierarchy 19307+2758, component Aa. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albireo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
           },
           "scope": "This star at its own parallax, before it was shown at its system's distance. Retained source values, not the shown position."
         }
@@ -390994,7 +391356,7 @@
       "epoch": 2000.0,
       "constellation": "Cygnus",
       "id": "msc-19307+2758-ab",
-      "name": "Albereo Ab",
+      "name": "Albireo Ab",
       "type": "star",
       "designations": [
         "WDS J19307+2758Ab"
@@ -391002,7 +391364,7 @@
       "subtypes": [
         "Main-sequence"
       ],
-      "notes": " MSC physical hierarchy 19307+2758, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Estimated temperature from Pecaut-Mamajek 2022.04.16 B9.5V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albereo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Shown at the system distance of Albereo Aa (123.20 pc); its own parallax gives 133.16 pc.",
+      "notes": " MSC physical hierarchy 19307+2758, component Ab. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Estimated temperature from Pecaut-Mamajek 2022.04.16 B9.5V mean dwarf sequence (interpolation where needed); not an object-specific measurement. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albireo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Shown at the system distance of Albireo Aa (123.20 pc); its own parallax gives 133.16 pc.",
       "catalog_sources": [
         {
           "catalog_id": "constellation-motion-before-20261019",
@@ -391043,7 +391405,7 @@
             "epoch": 2000.0,
             "constellation": "Cygnus",
             "id": "msc-19307+2758-ab",
-            "name": "Albereo Ab",
+            "name": "Albireo Ab",
             "type": "star",
             "designations": [
               "WDS J19307+2758Ab"
@@ -391090,7 +391452,7 @@
       "epoch": 2000.0,
       "constellation": "Cygnus",
       "id": "msc-19307+2758-b",
-      "name": "Albereo B",
+      "name": "Albireo B",
       "type": "star",
       "designations": [
         "WDS J19307+2758B",
@@ -391136,7 +391498,7 @@
       "subtypes": [
         "Main-sequence"
       ],
-      "notes": " MSC physical hierarchy 19307+2758, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albereo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Shown at the system distance from Gaia DR4 2026113339752723456 (8.117 +/- 0.027 mas, bias-corrected) (123.20 pc); its own parallax gives 119.33 pc.",
+      "notes": " MSC physical hierarchy 19307+2758, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. radius_solar derived by Stefan-Boltzmann scaling from adopted inputs (solar Teff=5772 K); inherits their measurement/model/estimate assumptions. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albireo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference. Shown at the system distance from Gaia DR4 2026113339752723456 (8.117 +/- 0.027 mas, bias-corrected) (123.20 pc); its own parallax gives 119.33 pc.",
       "catalog_sources": [
         {
           "catalog_id": "constellation-motion-before-20261019",
@@ -391177,7 +391539,7 @@
             "epoch": 2000.0,
             "constellation": "Cygnus",
             "id": "msc-19307+2758-b",
-            "name": "Albereo B",
+            "name": "Albireo B",
             "type": "star",
             "designations": [
               "WDS J19307+2758B",
@@ -391263,7 +391625,7 @@
             "epoch": 2000.0,
             "constellation": "Cygnus",
             "id": "msc-19307+2758-b",
-            "name": "Albereo B",
+            "name": "Albireo B",
             "type": "star",
             "designations": [
               "WDS J19307+2758B",
@@ -391349,7 +391711,7 @@
             "epoch": 2000.0,
             "constellation": "Cygnus",
             "id": "msc-19307+2758-b",
-            "name": "Albereo B",
+            "name": "Albireo B",
             "type": "star",
             "designations": [
               "WDS J19307+2758B",
@@ -391395,7 +391757,7 @@
             "subtypes": [
               "Main-sequence"
             ],
-            "notes": " MSC physical hierarchy 19307+2758, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albereo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
+            "notes": " MSC physical hierarchy 19307+2758, component B. Shared system distance for close components is approximate. Catalog magnitude/spectral-type masses and minimum companion masses are withheld. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Component-scoped catalog measurements/estimates; details in catalog-work/star-systems/catalog-companions-audit.json. Adopted common system motion from Albireo Aa: RV -24.7752 km/s (SIMBAD TAP snapshot 2026-10-01; compiled-primary-proxy). All adopted members use the same Galactic velocity vector for linear propagation; component orbital velocities are not modeled. Native positions, proper motions, parallaxes and their uncertainties are retained. Previous RVs, errors and vectors are retained as source observations. This adoption supersedes earlier motion assumptions in the source notes. Shared primary astrometric basis and a single Galactic Cartesian velocity for all listed targets. This is a common linear-propagation approximation; individual measured positions, distances and proper motions are not overwritten. No orbital phase integration or binding-energy inference."
           }
         }
       ]

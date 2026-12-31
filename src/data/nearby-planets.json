@@ -6,7 +6,8 @@
     "planets.adql": "7f1edb850dfc75df717f1287b00b23c36c01d801501d916c7eef0c274a91928b",
     "pulsar-planets.csv": "c3a384b9c338b4f502096269c670ff5819cf9426654bc6638323898393d64dd2",
     "pulsar-planets.adql": "c285dd354a4351af8937a6f0a00b22426b26d5f44d225915d2107333a7fdd7e2",
-    "catalog-work/gaia-dr4/adopted-planet-orbits-20261205.json": "a29909eacb4064d03bd87d47d8284024bba6f87b10d9822d1b930aa74ec14652"
+    "catalog-work/gaia-dr4/adopted-planet-orbits-20261205.json": "a29909eacb4064d03bd87d47d8284024bba6f87b10d9822d1b930aa74ec14652",
+    "catalog-work/nearby-planets/reviewed-planets.json": "fcf3b153728d5dab8821e70f30c1a7504d61a8ac61cce637c44541fa5806bdf6"
   },
   "aliases": {
     "hip-16537": "epsilon-eridani",
@@ -3018,7 +3019,7 @@
     },
     {
       "hostStarId": "cns5-3975",
-      "name": "LP 804-27",
+      "name": "LP 804-27 A",
       "source": {
         "label": "NASA Exoplanet Archive",
         "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
@@ -5087,6 +5088,26 @@
           "name": "GJ 328 b",
           "color": "#aaa19b",
           "semiMajorAxisAu": 4.11,
+          "distanceKind": "semi-major-axis",
+          "distanceLimit": 0
+        }
+      ]
+    },
+    {
+      "hostStarId": "cns5-2435",
+      "name": "GJ 371",
+      "source": {
+        "label": "Binnenfeld et al. 2026",
+        "url": "https://arxiv.org/abs/2612.26186",
+        "epoch": "2026-12-31",
+        "note": "Values of the discovery paper; the NASA Exoplanet Archive does not list this planet yet. Distances are approximate orbital sizes, not current positions."
+      },
+      "planets": [
+        {
+          "id": "exo-hd-85488-b",
+          "name": "HD 85488 b",
+          "color": "#aaa19b",
+          "semiMajorAxisAu": 0.959,
           "distanceKind": "semi-major-axis",
           "distanceLimit": 0
         }
@@ -35202,7 +35223,7 @@
       "id": "exo-hip-79431-b",
       "name": "HIP 79431 b",
       "hostStarId": "cns5-3975",
-      "hostName": "LP 804-27",
+      "hostName": "LP 804-27 A",
       "color": "#aaa19b",
       "massProvenance": "Msini",
       "controversial": false,
@@ -52775,6 +52796,85 @@
           },
           "estimated": false
         }
+      }
+    },
+    {
+      "kind": "extrasolar",
+      "id": "exo-hd-85488-b",
+      "name": "HD 85488 b",
+      "hostStarId": "cns5-2435",
+      "hostName": "GJ 371",
+      "color": "#aaa19b",
+      "massProvenance": "Msini",
+      "controversial": false,
+      "discoveryMethod": "Radial Velocity",
+      "discoveryYear": 2026,
+      "discoveryFacility": "W. M. Keck Observatory",
+      "discoverySource": {
+        "label": "Binnenfeld et al. 2026",
+        "url": "https://arxiv.org/abs/2612.26186"
+      },
+      "metrics": {
+        "pl_bmasse": {
+          "value": 334.7,
+          "errorPlus": 23.5,
+          "errorMinus": -23.5,
+          "limit": 0,
+          "source": {
+            "label": "Binnenfeld et al. 2026",
+            "url": "https://arxiv.org/abs/2612.26186"
+          },
+          "estimated": false
+        },
+        "pl_orbsmax": {
+          "value": 0.959,
+          "errorPlus": 0.024,
+          "errorMinus": -0.025,
+          "limit": 0,
+          "source": {
+            "label": "Binnenfeld et al. 2026",
+            "url": "https://arxiv.org/abs/2612.26186"
+          },
+          "estimated": false
+        },
+        "pl_orbper": {
+          "value": 402.59,
+          "errorPlus": 0.9,
+          "errorMinus": -0.83,
+          "limit": 0,
+          "source": {
+            "label": "Binnenfeld et al. 2026",
+            "url": "https://arxiv.org/abs/2612.26186"
+          },
+          "estimated": false
+        },
+        "pl_orbeccen": {
+          "value": 0.197,
+          "errorPlus": 0.038,
+          "errorMinus": -0.041,
+          "limit": 0,
+          "source": {
+            "label": "Binnenfeld et al. 2026",
+            "url": "https://arxiv.org/abs/2612.26186"
+          },
+          "estimated": false
+        },
+        "pl_rvamp": {
+          "value": 36.8,
+          "errorPlus": 1.7,
+          "errorMinus": -1.8,
+          "limit": 0,
+          "source": {
+            "label": "Binnenfeld et al. 2026",
+            "url": "https://arxiv.org/abs/2612.26186"
+          },
+          "estimated": false
+        }
+      },
+      "reviewedSource": {
+        "label": "Binnenfeld et al. 2026",
+        "url": "https://arxiv.org/abs/2612.26186",
+        "reviewed": "2026-12-31"
       }
     },
     {

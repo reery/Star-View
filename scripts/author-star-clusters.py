@@ -60,6 +60,7 @@ NETOPIL_2016 = source('Netopil et al. (2016), high-quality spectroscopic sample'
 CURRIE_2010 = source('Currie et al. (2010)', 'https://doi.org/10.1088/0067-0049/186/2/191')
 DALESSANDRO_2021 = source('Dalessandro et al. (2021), HARPS-N velocities of the cluster stars', 'https://doi.org/10.3847/1538-4357/abda43')
 FANELLI_2022 = source('Fanelli et al. (2022), 27 red supergiants of the Perseus complex', 'https://doi.org/10.1051/0004-6361/202142492')
+AL_2026 = source('Al et al. (2026), King profile of Gaia DR3 stars', 'https://doi.org/10.1093/mnras/stag2280')
 # Mean velocity of the stars within 16.5–25′ of both cluster centers; the error is their dispersion.
 DOUBLE_CLUSTER_VELOCITY = (-47.4, 2.9, DALESSANDRO_2021)
 # Mean of 27 red supergiants across the complex around both clusters; the error is their dispersion.
@@ -137,10 +138,11 @@ CLUSTERS = [
         'designations': ['h Persei', 'Double Cluster', 'Caldwell 14', 'Melotte 13', 'Collinder 24'],
         'constellation': 'Perseus',
         'row': 'NGC_869',
+        'core_radius': (2.00, AL_2026),
         'magnitude_row': 'NGC 869',
         'metallicity': DOUBLE_CLUSTER_METALLICITY,
         'radial_velocity': DOUBLE_CLUSTER_VELOCITY,
-        'notes': 'The western half of the Double Cluster; NGC 884 lies 0.4° to the east at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022).',
+        'notes': 'The western half of the Double Cluster; NGC 884 lies 0.4° to the east at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022). The two clusters are probably not bound to each other (Al et al. 2026).',
         'distance': ('hunt-reffert', 'Gaia DR3 parallaxes of 402 members', HUNT_REFFERT_2023),
         'age_myr': 14, 'age_error_myr': 2,
         'age_method': 'Main-sequence turnoff, red supergiants and pre-main-sequence stars all give the same age',
@@ -154,10 +156,11 @@ CLUSTERS = [
         'designations': ['Chi Persei Cluster', 'Double Cluster', 'Caldwell 14', 'Melotte 14', 'Collinder 25'],
         'constellation': 'Perseus',
         'row': 'NGC_884',
+        'core_radius': (2.38, AL_2026),
         'magnitude_row': 'NGC 884',
         'metallicity': DOUBLE_CLUSTER_METALLICITY,
         'radial_velocity': DOUBLE_CLUSTER_VELOCITY,
-        'notes': 'The eastern half of the Double Cluster; NGC 869 lies 0.4° to the west at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022).',
+        'notes': 'The eastern half of the Double Cluster; NGC 869 lies 0.4° to the west at nearly the same distance. Both are the core of the Perseus OB1 association. Gaia DR3 measured the radial velocities of too few bright members, so the velocity is the mean of HARPS-N spectra of stars in both clusters (Dalessandro et al. 2021). [Fe/H] is the mean of 27 red supergiants across the surrounding Perseus complex (Fanelli et al. 2022). The two clusters are probably not bound to each other (Al et al. 2026).',
         'distance': ('hunt-reffert', 'Gaia DR3 parallaxes of 287 members', HUNT_REFFERT_2023),
         'age_myr': 14, 'age_error_myr': 2,
         'age_method': 'Main-sequence turnoff, red supergiants and pre-main-sequence stars all give the same age',
@@ -246,6 +249,7 @@ SOURCES = [
     {'name': 'Currie et al. (2010); age of the Double Cluster', 'url': CURRIE_2010['url']},
     {'name': 'Dalessandro et al. (2021); radial velocity of the Double Cluster', 'url': DALESSANDRO_2021['url']},
     {'name': 'Fanelli et al. (2022); metallicity of the red supergiants around the Double Cluster', 'url': FANELLI_2022['url']},
+    {'name': 'Al et al. (2026); core radii of the Double Cluster', 'url': AL_2026['url']},
     {'name': 'Reyes et al. (2025); asteroseismic age of Messier 67', 'url': 'https://doi.org/10.1093/mnras/staf353'},
     {'name': 'Fritzewski et al. (2019); isochrone age of NGC 3532', 'url': 'https://doi.org/10.1051/0004-6361/201833587'},
     {'name': 'Bonatto et al. (2006); age of the Jewel Box', 'url': 'https://doi.org/10.1051/0004-6361:20065092'},
@@ -350,6 +354,11 @@ def record(cluster: dict, rows: dict, metallicities: dict, magnitudes: dict, mem
         }
     else:
         magnitude = dict.fromkeys(('apparent_v', 'apparent_v_error', 'apparent_v_source', 'absolute_v', 'absolute_v_error', 'absolute_v_source'))
+    core_radius = {}
+    if 'core_radius' in cluster:
+        # Published in arcminutes, so that it follows the adopted distance.
+        arcmin, core_source = cluster['core_radius']
+        core_radius = {'core_radius_pc': round(distance_pc * math.tan(math.radians(arcmin / 60)), 2), 'core_radius_source': core_source}
     longitude = math.degrees(math.atan2(position[1], position[0])) % 360
     latitude = math.degrees(math.asin(position[2] / math.hypot(*position)))
     details = {
@@ -365,6 +374,7 @@ def record(cluster: dict, rows: dict, metallicities: dict, magnitudes: dict, mem
         'mass_solar': round(number('MassJ')), 'mass_error_solar': round(number('e_MassJ')),
         'half_member_radius_pc': round(number('r50Jpc'), 2), 'core_radius_pc': None, 'tidal_radius_pc': round(number('rJpc'), 2),
         'structure_source': HUNT_REFFERT_2024,
+        **core_radius,
         'radial_velocity_kms': radial_velocity[0], 'radial_velocity_error_kms': radial_velocity[1],
         'radial_velocity_source': radial_velocity[2],
         **magnitude,
@@ -414,7 +424,7 @@ GLOBULARS = [
         'age_myr': 12080, 'age_error_myr': 750,
         'age_method': 'Mean age of about 8,100 subgiants fitted one by one; the ± is the spread of their ages',
         'age_source': source('Clontz et al. (2024), oMEGACat IV', 'https://arxiv.org/abs/2409.13855'),
-        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+        'notable_members': [(COMPACT, 'omegacat-bh-2', 'oMEGACat BH-2')], 'palette': GLOBULAR_PALETTE,
     },
     {
         'id': '47-tucanae', 'name': '47 Tucanae', 'row': 'NGC 104', 'metallicity_row': 'NGC104', 'age_row': '104',
@@ -518,7 +528,7 @@ GLOBULARS = [
         'id': 'ngc-3201', 'name': 'NGC 3201', 'row': 'NGC 3201', 'metallicity_row': 'NGC3201', 'age_row': '3201',
         'designations': ['Caldwell 79', 'Melotte 99'], 'constellation': 'Vela',
         'notes': 'A loose globular cluster with a very high radial velocity. Two of its stars orbit unseen black holes.',
-        'notable_members': [], 'palette': GLOBULAR_PALETTE,
+        'notable_members': [(COMPACT, 'ngc-3201-bh1', 'NGC 3201 BH1'), (COMPACT, 'ngc-3201-bh2', 'NGC 3201 BH2')], 'palette': GLOBULAR_PALETTE,
     },
     {
         'id': 'ngc-4833', 'name': 'NGC 4833', 'row': 'NGC 4833', 'metallicity_row': 'NGC4833', 'age_row': '4833',

@@ -5979,12 +5979,20 @@
       "value_solar": 1.94,
       "source": "el-badry-2026-openorbit"
     },
+    "gaia-bh31-b": {
+      "value_solar": 0.97,
+      "source": "el-badry-2026-openorbit"
+    },
     "gaia-bh32-b": {
       "value_solar": 0.86,
       "source": "el-badry-2026-openorbit"
     },
     "gaia-bh33-b": {
       "value_solar": 0.98,
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh34-b": {
+      "value_solar": 2.66,
       "source": "el-badry-2026-openorbit"
     },
     "gaia-bh35-b": {
@@ -6035,6 +6043,10 @@
       "value_solar": 0.77,
       "source": "el-badry-2026-long-period"
     },
+    "gaia-bh48-b": {
+      "value_solar": 0.84,
+      "source": "el-badry-2026-long-period"
+    },
     "gaia-bh49-b": {
       "value_solar": 0.64,
       "source": "el-badry-2026-long-period"
@@ -6043,8 +6055,16 @@
       "value_solar": 0.71,
       "source": "mazeh-2026"
     },
+    "gaia-bh50-b": {
+      "value_solar": 0.81,
+      "source": "el-badry-2026-long-period"
+    },
     "gaia-bh51-b": {
       "value_solar": 0.83,
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh52-b": {
+      "value_solar": 0.81,
       "source": "el-badry-2026-long-period"
     },
     "gaia-bh7-b": {
@@ -12055,10 +12075,6 @@
       "value_solar": 1.25,
       "source": "gaia-dr4-photometric",
       "fills_blank": true
-    },
-    "hip-27321": {
-      "value_solar": 1.54,
-      "source": "allende-prieto-1999"
     },
     "hip-27346": {
       "value_solar": 1.91,
@@ -24770,6 +24786,14 @@
       "value_solar": 2.4,
       "source": "de-marco-2022"
     },
+    "ngc-3201-bh1-b": {
+      "value_solar": 0.81,
+      "source": "giesers-2019"
+    },
+    "ngc-3201-bh2-b": {
+      "value_solar": 0.61,
+      "source": "giesers-2019"
+    },
     "ngc-3603-b": {
       "value_solar": 132.0,
       "source": "crowther-2010"
@@ -24777,6 +24801,10 @@
     "ngc-3603-c": {
       "value_solar": 113.0,
       "source": "crowther-2010"
+    },
+    "omegacat-bh-2-b": {
+      "value_solar": 0.78,
+      "source": "whitaker-2026"
     },
     "orb6-01377-5714-a-b-b": {
       "value_solar": 2.02,
@@ -24819,10 +24847,22 @@
       "source": "gaia-dr4-photometric",
       "fills_blank": true
     },
+    "v747-cephei-a": {
+      "value_solar": 28.5,
+      "source": "martins-2005"
+    },
+    "v747-cephei-b": {
+      "value_solar": 9.5,
+      "source": "trigueros-paez-2021"
+    },
     "v901-orionis": {
       "value_solar": 6.4,
       "source": "tetzlaff-2011",
       "fills_blank": true
+    },
+    "vfts-243-b": {
+      "value_solar": 25.0,
+      "source": "shenar-2022"
     },
     "wr-142": {
       "value_solar": 28.6,

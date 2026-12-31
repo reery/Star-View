@@ -36,7 +36,8 @@
     "catalog-work/star-systems/literature-components/et-uma-20261201-selected.json": "3f0e0cc89b6a7ee095cdd62f102cbb39afc9c8e2c0eac84ff7ddd4634e5be051",
     "catalog-work/star-systems/literature-components/bright-fixes-20261203-selected.json": "300817d1f6acf313d8bf4bfa8ef902a696a8590688a2a0eaa08157824161d6b6",
     "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b",
-    "catalog-work/gaia-dr4/system-orbits-masses-20261210.csv": "00368041100dc5c49329aae72544c724b018d1e17336153aa7b847f2b58e80aa"
+    "catalog-work/gaia-dr4/system-orbits-masses-20261210.csv": "00368041100dc5c49329aae72544c724b018d1e17336153aa7b847f2b58e80aa",
+    "catalog-work/star-systems/literature-components/lp-804-27-20261231-selected.json": "1be24ecde11c4029764b548c9772d29ba6a1f49af51420a98d8922de2e3c2dad"
   },
   "objects": {
     "cns5-4975": {
@@ -4906,6 +4907,225 @@
         }
       },
       "note": "Spectral type from a Hubble spectrum that separates the star from Aa."
+    },
+    "hip-81702": {
+      "expectedName": "HD 150136 Aa1",
+      "systemId": "msc-16413-4846",
+      "component": "Aa1",
+      "fields": {
+        "temperature_k": {
+          "value": 46500,
+          "uncertainty": 1000,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum"
+        },
+        "luminosity_solar": {
+          "value": 548000,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4: log L = 5.86 at 1320 pc, scaled to 1148 pc"
+        },
+        "radius_solar": {
+          "value": 11.4,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4: 13.14 solar radii at 1320 pc, scaled to 1148 pc"
+        }
+      },
+      "note": "Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance."
+    },
+    "hip-81702-component-b": {
+      "expectedName": "HD 150136 Aa2",
+      "systemId": "msc-16413-4846",
+      "component": "Aa2",
+      "fields": {
+        "temperature_k": {
+          "value": 40000,
+          "uncertainty": 1000,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum"
+        },
+        "luminosity_solar": {
+          "value": 158000,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4: log L = 5.32 at 1320 pc, scaled to 1148 pc"
+        },
+        "radius_solar": {
+          "value": 8.3,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4: 9.54 solar radii at 1320 pc, scaled to 1148 pc"
+        }
+      },
+      "note": "Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance."
+    },
+    "msc-16413-4846-ab": {
+      "expectedName": "HD 150136 Ab",
+      "systemId": "msc-16413-4846",
+      "component": "Ab",
+      "fields": {
+        "temperature_k": {
+          "value": 36000,
+          "uncertainty": 1000,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum",
+          "replaces": {
+            "value": 39500.0
+          }
+        },
+        "luminosity_solar": {
+          "value": 77400,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4: log L = 5.01 at 1320 pc, scaled to 1148 pc"
+        },
+        "radius_solar": {
+          "value": 7.2,
+          "status": "model-derived",
+          "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+          "sourceUrl": "https://arxiv.org/abs/1202.6215",
+          "section": "Table 4: 8.24 solar radii at 1320 pc, scaled to 1148 pc"
+        }
+      },
+      "note": "Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance."
+    },
+    "lp-804-27-ba": {
+      "expectedName": "LP 804-27 Ba",
+      "expectedType": "brown_dwarf",
+      "systemId": "lp-804-27",
+      "component": "Ba",
+      "fields": {
+        "spectral_type": {
+          "value": "T6.5",
+          "status": "photometric",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "sourceUrl": "https://arxiv.org/abs/2612.27749",
+          "section": "Section IV.3, from the K-band brightness with the relations of Sanghi et al. 2023",
+          "caveat": "No resolved spectrum exists yet."
+        },
+        "temperature_k": {
+          "value": 900,
+          "uncertainty": 150,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "sourceUrl": "https://arxiv.org/abs/2612.27749",
+          "section": "Section IV.3, Sonora Flame Skimmer with [M/H] = +0.5",
+          "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K.",
+          "alternativeMeasurements": [
+            {
+              "value": 1030,
+              "method": "ATMO 2020 models, solar metallicity"
+            },
+            {
+              "value": 970,
+              "method": "Empirical relations of Sanghi et al. 2023"
+            }
+          ]
+        },
+        "luminosity_solar": {
+          "value": 5.75e-06,
+          "status": "empirical-relation",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "sourceUrl": "https://arxiv.org/abs/2612.27749",
+          "section": "Section IV.3: log L = -5.24 +/- 0.07, from the K-band brightness with the relations of Sanghi et al. 2023"
+        },
+        "mass_solar": {
+          "value": 0.048,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "sourceUrl": "https://arxiv.org/abs/2612.27749",
+          "section": "Section IV.3: 50.3 Jupiter masses at an assumed age of 5 Gyr",
+          "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass.",
+          "alternativeMeasurements": [
+            {
+              "value": 0.0559,
+              "method": "ATMO 2020 models at 5 Gyr"
+            },
+            {
+              "value": 0.0162,
+              "method": "Sonora Flame Skimmer at 0.5 Gyr"
+            }
+          ]
+        }
+      },
+      "note": "Spectral type and luminosity are estimated from its infrared brightness; temperature and mass are model values. The orbit around A gives only a rough mass for both brown dwarfs together, 178 +67/-68 Jupiter masses."
+    },
+    "lp-804-27-bb": {
+      "expectedName": "LP 804-27 Bb",
+      "expectedType": "brown_dwarf",
+      "systemId": "lp-804-27",
+      "component": "Bb",
+      "fields": {
+        "spectral_type": {
+          "value": "T7",
+          "status": "photometric",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "sourceUrl": "https://arxiv.org/abs/2612.27749",
+          "section": "Section IV.3, from the K-band brightness with the relations of Sanghi et al. 2023",
+          "caveat": "No resolved spectrum exists yet."
+        },
+        "temperature_k": {
+          "value": 800,
+          "uncertainty": 150,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "sourceUrl": "https://arxiv.org/abs/2612.27749",
+          "section": "Section IV.3, Sonora Flame Skimmer with [M/H] = +0.5",
+          "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K.",
+          "alternativeMeasurements": [
+            {
+              "value": 930,
+              "method": "ATMO 2020 models, solar metallicity"
+            },
+            {
+              "value": 900,
+              "method": "Empirical relations of Sanghi et al. 2023"
+            }
+          ]
+        },
+        "luminosity_solar": {
+          "value": 4.27e-06,
+          "status": "empirical-relation",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "sourceUrl": "https://arxiv.org/abs/2612.27749",
+          "section": "Section IV.3: log L = -5.37 +/- 0.07, from the K-band brightness with the relations of Sanghi et al. 2023"
+        },
+        "mass_solar": {
+          "value": 0.0431,
+          "modelled": true,
+          "status": "model-derived",
+          "reference": "arXiv:2612.27749 (submitted to ApJL)",
+          "sourceUrl": "https://arxiv.org/abs/2612.27749",
+          "section": "Section IV.3: 45.1 Jupiter masses at an assumed age of 5 Gyr",
+          "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass.",
+          "alternativeMeasurements": [
+            {
+              "value": 0.0507,
+              "method": "ATMO 2020 models at 5 Gyr"
+            },
+            {
+              "value": 0.0143,
+              "method": "Sonora Flame Skimmer at 0.5 Gyr"
+            }
+          ]
+        }
+      },
+      "note": "Spectral type and luminosity are estimated from its infrared brightness; temperature and mass are model values. The orbit around A gives only a rough mass for both brown dwarfs together, 178 +67/-68 Jupiter masses."
     }
   },
   "sourceReviews": {

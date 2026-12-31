@@ -60,7 +60,8 @@ def companion_row(source, host, header, visual=None):
     component = source.get("component", "B")
     period = host["compact"]["orbital_period_days"]
     # A wider outer star or an unmeasured orbit has no inner-binary period to quote.
-    in_orbit = f" in its {period:.4g}-day orbit" if period is not None and component == "B" else ""
+    length = None if period is None else f"{period:.4g}-day" if period < 10000 else f"{period / DAYS_PER_YEAR:.3g}-year"
+    in_orbit = f" in its {length} orbit" if length and component == "B" else ""
     notes = [f"Companion of {host['name']}{in_orbit}. {source['note']}"]
     if mass:
         uncertainty = f"{source['mass_solar']} ± {source['mass_error_solar']}" if source.get("mass_error_solar") is not None else f"about {source['mass_solar']}"

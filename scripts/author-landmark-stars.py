@@ -95,7 +95,8 @@ def aliases(source):
 def display_name(source):
     source_aliases = aliases(source)
     for prefix in ("NAME-IAU ", "NAME "):
-        names = [alias.removeprefix(prefix) for alias in source_aliases if alias.startswith(prefix)]
+        names = [alias.removeprefix(prefix) for alias in source_aliases if alias.startswith(prefix)
+                 and alias != "NAME Albereo"]  # SIMBAD also lists this misspelling of the IAU name Albireo.
         if names:
             return min(names, key=lambda name: (len(name), name.casefold()))
     main_id = re.sub(r"^(?:V\*|\*\*|\*)\s+", "", source["main_id"]).strip()

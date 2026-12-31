@@ -499,6 +499,36 @@
       "source_url": "https://arxiv.org/abs/2612.41239",
       "scope": "Read from stellar-evolution models that match the star's colour and brightness.",
       "matches": []
+    },
+    "martins-2005": {
+      "reference": "Martins et al. 2005, A&A 436, 1049, as adopted by Trigueros Páez et al. 2021",
+      "source_url": "https://arxiv.org/abs/2106.08865",
+      "scope": "Midpoint of 27 to 30 M☉, typical of the star's spectral type in models of hot stars.",
+      "matches": []
+    },
+    "trigueros-paez-2021": {
+      "reference": "Trigueros Páez et al. 2021, A&A 655, A4",
+      "source_url": "https://arxiv.org/abs/2106.08865",
+      "scope": "Midpoint of 8 to 11 M☉, from the orbit and a model mass of the brighter star.",
+      "matches": []
+    },
+    "whitaker-2026": {
+      "reference": "Whitaker et al. 2026, ApJL 1006, L1",
+      "source_url": "https://arxiv.org/abs/2606.18350",
+      "scope": "Read from stellar-evolution models that match the star's brightness, for an age of 12 billion years.",
+      "matches": []
+    },
+    "giesers-2019": {
+      "reference": "Giesers et al. 2019, A&A 632, A3",
+      "source_url": "https://arxiv.org/abs/1909.04050",
+      "scope": "Read from stellar-evolution models that match the star's colour and brightness.",
+      "matches": []
+    },
+    "shenar-2022": {
+      "reference": "Shenar et al. 2022",
+      "source_url": "https://arxiv.org/abs/2207.07675",
+      "scope": "Mean of three estimates, from its spectral type, its spectrum and stellar-evolution models.",
+      "matches": []
     }
   },
   "reviewed": {
@@ -754,6 +784,12 @@
     "hd-176386-a": {
       "source": "guzman-diaz-2021"
     },
+    "hd-149834-a": {
+      "basis": "Eclipses, spectroscopic orbit and the primary's radius and gravity, Stassun et al. 2021"
+    },
+    "hd-149834-b": {
+      "basis": "Eclipses, spectroscopic orbit and the primary's radius and gravity, Stassun et al. 2021"
+    },
     "ty-coronae-australis-a": {
       "basis": "Eclipses and spectroscopic orbit, Vanko et al. 2013"
     },
@@ -840,6 +876,39 @@
     },
     "wr-142": {
       "source": "sander-2019"
+    },
+    "v747-cephei-a": {
+      "source": "martins-2005"
+    },
+    "v747-cephei-b": {
+      "source": "trigueros-paez-2021"
+    },
+    "omegacat-bh-2-b": {
+      "source": "whitaker-2026"
+    },
+    "gaia-bh31-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh34-b": {
+      "source": "el-badry-2026-openorbit"
+    },
+    "gaia-bh48-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh50-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "gaia-bh52-b": {
+      "source": "el-badry-2026-long-period"
+    },
+    "ngc-3201-bh1-b": {
+      "source": "giesers-2019"
+    },
+    "ngc-3201-bh2-b": {
+      "source": "giesers-2019"
+    },
+    "vfts-243-b": {
+      "source": "shenar-2022"
     }
   },
   "measuredSources": {

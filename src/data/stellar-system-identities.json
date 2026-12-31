@@ -8259,6 +8259,24 @@
       ]
     },
     {
+      "id": "lp-804-27",
+      "name": "LP 804-27",
+      "components": [
+        {
+          "starId": "cns5-3975",
+          "label": "A"
+        },
+        {
+          "starId": "lp-804-27-ba",
+          "label": "Ba"
+        },
+        {
+          "starId": "lp-804-27-bb",
+          "label": "Bb"
+        }
+      ]
+    },
+    {
       "id": "msc-00017+7337",
       "name": "HD 224890",
       "components": [
@@ -16934,7 +16952,7 @@
     },
     {
       "id": "msc-19307+2758",
-      "name": "Albereo",
+      "name": "Albireo",
       "components": [
         {
           "starId": "hip-95947",

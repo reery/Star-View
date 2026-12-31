@@ -17,9 +17,9 @@ afterAll(() => vi.unstubAllGlobals())
 
 describe('nearby exoplanet coverage and scientific qualifications', () => {
   it('covers every frozen host count and connects all rows to a detail card', () => {
-    // 362 nearest-5000, western constellation and naked-eye stellar hosts plus the pulsars Lich, PSR J1719-1438, PSR B0329+54 and PSR J2322-2650.
-    expect(nearby.systems).toHaveLength(366)
-    expect(extrasolarPlanets).toHaveLength(572)
+    // 363 nearest-5000, western constellation and naked-eye stellar hosts plus the pulsars Lich, PSR J1719-1438, PSR B0329+54 and PSR J2322-2650.
+    expect(nearby.systems).toHaveLength(367)
+    expect(extrasolarPlanets).toHaveLength(573)
     for (const system of nearby.systems) {
       const hostStats = stats[system.hostStarId]!
       expect(system.planets).toHaveLength(hostStats.known_planets!)
@@ -38,6 +38,12 @@ describe('nearby exoplanet coverage and scientific qualifications', () => {
     expect(planetCountForStar('hip-16537')).toBe(planetCountForStar('epsilon-eridani'))
     await loadPlanetarySystem('hip-16537')
     expect(planetarySystemForStar('hip-16537')).toMatchObject({ hostStarId: 'hip-16537', planets: planetarySystemForStar('epsilon-eridani')!.planets })
+  })
+
+  it('cites the paper of a planet the archive does not list yet', () => {
+    const planet = extrasolarPlanets.find((planet) => planet.id === 'exo-hd-85488-b')!
+    expect(planet.hostStarId).toBe('cns5-2435')
+    expect(extrasolarOrbitalSpecs(planet).find((spec) => spec.id === 'source')).toMatchObject({ value: 'Binnenfeld et al. 2026', sourceUrl: 'https://arxiv.org/abs/2612.26186' })
   })
 
   it('distinguishes minimum mass, calculated radii and equilibrium temperature', () => {

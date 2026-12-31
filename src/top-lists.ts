@@ -263,11 +263,15 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
         thumbnail.style.backgroundPosition = `${-40 * (place % THUMBNAIL_COLUMNS)}px ${-40 * Math.floor(place / THUMBNAIL_COLUMNS)}px`
         nameCell.prepend(thumbnail)
       }
+      const dotCell = (shown: boolean, label: string) => {
+        const td = cell(shown ? Object.assign(document.createElement('span'), { className: 'object-info-dot' }) : '')
+        if (shown) td.ariaLabel = td.title = label
+        return td
+      }
       const hd: HTMLTableCellElement[] = []
       if (hdColumn) {
         const available = !!entry.object && `./data/nebula-hd/${entry.object.id}.json` in hdModels
-        hd.push(cell(available ? Object.assign(document.createElement('span'), { className: 'object-info-dot' }) : ''))
-        if (available) hd[0]!.ariaLabel = hd[0]!.title = 'High-detail model available'
+        hd.push(dotCell(available, 'High-detail model available'))
       }
       const distance = cell(distanceText(entry.distance_pc))
       if (entry.distance_source) distance.title = entry.distance_source
@@ -278,9 +282,10 @@ export function initializeTopLists(signal: AbortSignal, options: () => TopListOp
       // Fixed decimals keep a ranked column aligned (6.90 below 10.39).
       const valueText = (value: number) => spec.unit === 'distance' ? distanceText(value)
         : value.toLocaleString('en-US', { minimumFractionDigits: spec.digits ?? 0, maximumFractionDigits: spec.digits ?? 0 }).replace('-', '−')
-      const value = entry.value === undefined ? [] : [cell(valueText(entry.value))]
+      const value = metric ? [cell(entry.value === undefined ? '—' : valueText(entry.value))] : []
       // Fields can exceed their column, so each carries its full text as a tooltip.
-      const values = [...value, ...entry.fields?.map((field) => {
+      const values = [...value, ...entry.fields?.map((field, index) => {
+        if (columns?.[index] === 'Confirmed') return dotCell(!!field, 'Confirmed')
         const td = cell(field || '—')
         if (field) td.title = field
         return td

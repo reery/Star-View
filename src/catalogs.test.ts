@@ -654,10 +654,11 @@ describe('catalog packages and display settings', () => {
   it('validates the source-defined compact-remnant overlay and its nullable measurements', () => {
     const compactManifest = parseCompactOverlayManifest(compactManifestRaw)
     const compact = parseCompactOverlayPayload(JSON.parse(compactPayloadRaw), compactManifest)
-    expect(compact).toHaveLength(530)
-    expect(compactManifest.counts).toEqual({ pulsar: 446, neutron_star: 25, black_hole: 59 })
+    expect(compact).toHaveLength(556)
+    expect(compactManifest.counts).toEqual({ pulsar: 446, neutron_star: 25, black_hole: 85 })
     // Only reviewed landmarks lie beyond the radius: famous pulsars, neutron stars of historical remnants, microquasars, gamma-ray binaries, magnetars and Sagittarius A*. PSR J0955-3947 moved out with its Gaia DR4 parallax.
-    expect(compact.filter((object) => object.compact?.distance_method !== 'Dispersion measure model' && Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j0955m3947', 'psr-j0045m7319', 'psr-j0514m4002e', 'psr-j0537m6910', 'psr-j0540m6919', 'psr-j0952m0607', 'psr-j1119m6127', 'psr-j1124m5916', 'psr-j1141m6545', 'psr-j1513m5908', 'psr-j1550m5418', 'psr-j1745m2900', 'psr-j1748m2446ad', 'psr-j1824m2452a', 'psr-j1824m2452i', 'psr-j1833m1034', 'psr-j1841m0456', 'psr-j1846m0258', 'psr-j1903p0327', 'psr-j1906p0746', 'psr-j1915p1606', 'psr-j2129p1210c', 'psr-j1915p1606-b', 'psr-j2129p1210c-b', 'gaia-bh51', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', '1fgl-j1018m5856', 'cygnus-x-3', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star', '1e-161348m5055'])
+    expect(compact.filter((object) => object.compact?.distance_method !== 'Dispersion measure model' && Math.hypot(object.x_pc, object.y_pc, object.z_pc) * 3.261563777 > 10000).map((object) => object.id)).toEqual(['psr-j0955m3947', 'psr-j0045m7319', 'psr-j0514m4002e', 'psr-j0537m6910', 'psr-j0540m6919', 'psr-j0952m0607', 'psr-j1119m6127', 'psr-j1124m5916', 'psr-j1141m6545', 'psr-j1513m5908', 'psr-j1550m5418', 'psr-j1745m2900', 'psr-j1748m2446ad', 'psr-j1824m2452a', 'psr-j1824m2452i', 'psr-j1833m1034', 'psr-j1841m0456', 'psr-j1846m0258', 'psr-j1903p0327', 'psr-j1906p0746', 'psr-j1915p1606', 'psr-j2129p1210c', 'psr-j1915p1606-b', 'psr-j2129p1210c-b', 'gaia-bh51', 'cxou-j232327', 'ns-1987a', 'ss-433', 'grs-1915p105', '1fgl-j1018m5856', 'cygnus-x-3', 'sgr-1806m20', 'sgr-1900p14', 'sgr-a-star', '1e-161348m5055', 'omegacat-bh-2',
+      'gro-j1655m40', 'swift-j1727m1613', 'grs-1009m45', 'xte-j1550m564', 'v4641-sagittarii', 'grs-1124m684', 'gx-339m4', 'maxi-j1305m704', '4u-1543m475', 'h-1705m250', 'xte-j1859p226', 'gs-1354m64', 'gaia-bh31', 'gaia-bh34', 'gaia-bh48', 'gaia-bh50', 'gaia-bh52', 'ngc-3201-bh1', 'ngc-3201-bh2', 'lmc-x-1', 'lmc-x-3', 'vfts-243', 'm33-x-7'])
     // The landmark pulsar renders from its verbatim ATNF record like the pulsars inside the radius.
     expect(compact.find((object) => object.id === 'psr-j1748m2446ad')?.compact).toMatchObject({
       rotation_period_s: 0.00139595482, orbital_period_days: 1.09443034, companion: 'Main-sequence star', companion_min_mass_solar: 0.1386,
@@ -696,7 +697,7 @@ describe('catalog packages and display settings', () => {
     })
     // Black holes seen only through astrometry stay candidates until velocities confirm them.
     expect(compact.filter((object) => object.type === 'black_hole' && object.compact?.confidence === 'candidate').map((object) => object.id)).toEqual(
-      ['gaia-bh28', 'gaia-bh29', 'gaia-bh30', 'gaia-bh32', 'gaia-bh33', 'gaia-bh35', 'gaia-bh36', 'gaia-bh37', 'ss-433', 'cygnus-x-3'])
+      ['gaia-bh28', 'gaia-bh29', 'gaia-bh30', 'gaia-bh32', 'gaia-bh33', 'gaia-bh35', 'gaia-bh36', 'gaia-bh37', 'ss-433', 'cygnus-x-3', 'omegacat-bh-2', 'gaia-bh50', 'gaia-bh52'])
     expect(compact.find((object) => object.id === 'gaia-ns1')).toMatchObject({
       type: 'neutron_star', mass_solar: 1.9, compact: { confidence: 'candidate' },
     })

@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-30",
+  "reviewedAt": "2026-12-31",
   "articles": {
     "pleiades-nebula": {
       "name": "Pleiades Nebula",
@@ -6476,6 +6476,141 @@
           "source": {
             "title": "Kaspi et al. (1998) · The 69 ms radio pulsar near the supernova remnant RCW 103",
             "url": "https://arxiv.org/abs/astro-ph/9806328"
+          }
+        }
+      ]
+    },
+    "ngc-6188": {
+      "name": "NGC 6188",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_6188",
+      "introduction": "is the glowing edge of a dark cloud in Ara, the Altar, about 3,700 light-years away. Its dust looks like two dragons face to face, so it is called the Fighting Dragons of Ara. The bright stars beside it are eating the dragons away. It is also known as the Rim Nebula or the Firebird Nebula.",
+      "source": {
+        "title": "NOIRLab: Dueling Dust Dragons (in Space!)",
+        "url": "https://noirlab.edu/public/images/iotw2528b/"
+      },
+      "image": {
+        "file": "ngc-6188.avif",
+        "width": 600,
+        "height": 450,
+        "alt": "A ragged ridge of dark dust with a bright red rim crosses the picture. Two of its bulges look like the heads of dragons facing each other, below a sky of blue haze and stars.",
+        "caption": "Dark Energy Camera, Víctor M. Blanco Telescope · visible light · 2025",
+        "credit": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA. Image processing: R. Colombari and M. Zamani (NSF NOIRLab). North is to the right. Cropped, resized to 600 × 450 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "NOIRLab: Dueling Dust Dragons (in Space!) (Close-up)",
+          "url": "https://noirlab.edu/public/images/iotw2528a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Stars that eat their cradle",
+          "text": "The young cluster NGC 6193 was born from this cloud and now destroys it. Its two brightest stars, HD 150136 and HD 150135, flood the cloud with ultraviolet light. It strips the gas off its edge and makes it glow. We look along that edge, which is why the bright rim is so thin and sharp.",
+          "source": {
+            "title": "Comerón et al. (2005) · Star formation in RCW 108: triggered or spontaneous?",
+            "url": "https://arxiv.org/abs/astro-ph/0412125"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The next litter",
+          "text": "Deep inside the dark cloud, mostly hidden from visible light, a second cluster is forming. Radio telescopes of the ALMA observatory found 33 dense clumps of gas there, most of them strung along arcs around its hot young stars. Several may collapse into stars of their own.",
+          "source": {
+            "title": "ALMA study of RCW 108 (2026) · The embedded cluster RCW 108",
+            "url": "https://arxiv.org/abs/2611.37446"
+          }
+        },
+        {
+          "id": "3",
+          "title": "From dragons to pillars",
+          "text": "The ridge is starting to break up into columns. Denser knots shield the gas behind them while everything around is blown away. In the future it could look like the Pillars of Creation in the Eagle Nebula, or like the Cone Nebula.",
+          "source": {
+            "title": "ESO: A Grand Extravaganza of New Stars",
+            "url": "https://www.eso.org/public/news/eso1510/"
+          }
+        },
+        {
+          "id": "4",
+          "title": "Famous on a DVD",
+          "text": "Astronomers know this place by one more name. The European Southern Observatory once put a picture of it on the cover of its software collection Scisoft, and so it became the Scisoft Nebula.",
+          "source": {
+            "title": "ESO: A Grand Extravaganza of New Stars",
+            "url": "https://www.eso.org/public/news/eso1510/"
+          }
+        }
+      ]
+    },
+    "ngc-7822": {
+      "name": "NGC 7822",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_7822",
+      "introduction": "is a glowing bubble in Cepheus, about 3,300 light-years away and some 170 light-years wide. On the sky it is as wide as six full Moons side by side. It curls like a giant question mark, so it is also called the Question Mark Nebula. The dot below it is another nebula, much farther away.",
+      "source": {
+        "title": "NASA APOD: NGC 7822: Cosmic Question Mark",
+        "url": "https://apod.nasa.gov/apod/ap211013.html"
+      },
+      "image": {
+        "file": "ngc-7822.avif",
+        "width": 600,
+        "height": 450,
+        "alt": "Glowing gas curls like the top of a question mark: an orange and gold arc above a dark blue hollow, and below it a bright patch crossed by black, ragged dust clouds.",
+        "caption": "Amateur telescope · light of sulfur, hydrogen and oxygen in invented colors · 76 hours of exposure",
+        "credit": "Ram Samudrala. Cropped, resized to 600 × 450 and converted to AVIF; colors unchanged.",
+        "source": {
+          "title": "Wikimedia Commons: NGC 7822",
+          "url": "https://commons.wikimedia.org/wiki/File:Ngc7822_153x420%2B52x360%2B155x420%2B52x360%2B168x420%2B80x360_4556m_76h.jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "One bubble, many names",
+          "text": "The bright arc in the north was first listed on its own as NGC 7822. It belongs to one big bubble, Sharpless 171. In the middle sits the young star cluster Berkeley 59. Its hot stars, led by V747 Cephei, make the gas glow and blow the bubble up with their winds.",
+          "source": {
+            "title": "Gahm et al. (2022) · Expanding shells around young clusters: S 171/Be 59",
+            "url": "https://arxiv.org/abs/2205.05372"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A shell in pieces",
+          "text": "The cold shell around the bubble has broken into clouds, and some of them stand black in front of the glow. The heavy ones drift outward at 4 kilometers per second. Small ones fly three times as fast and have come farther, probably because dense little clouds are harder to slow down. Among the pieces that come toward us is a trunk of dusty gas that astronomers call the Dancing Queen.",
+          "source": {
+            "title": "Gahm et al. (2022) · Expanding shells around young clusters: S 171/Be 59",
+            "url": "https://arxiv.org/abs/2205.05372"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Stars from the edge",
+          "text": "With the Spitzer Space Telescope, astronomers found 821 newborn stars here. Many of the youngest sit in the shell and in the pillars, and most of the pillars point at the hot stars of Berkeley 59. The growing bubble seems to squeeze the gas around it until new stars form.",
+          "source": {
+            "title": "Mintz et al. (2021) · Testing models of triggered star formation in Cepheus OB4",
+            "url": "https://arxiv.org/abs/2110.03559"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A cluster on the move",
+          "text": "Berkeley 59 is only about three million years old and weighs some 650 Suns. Its stars are drifting apart, and the farther out they are, the faster they go. They do not spread evenly: more of them head north, toward the bright arc.",
+          "source": {
+            "title": "Wiesneth et al. (2025) · The asymmetric expansion of Berkeley 59",
+            "url": "https://arxiv.org/abs/2509.19175"
+          }
+        },
+        {
+          "id": "5",
+          "title": "A glow in gamma rays",
+          "text": "The Fermi space telescope sees the whole region shine in gamma rays, in a patch about two degrees across. The winds of the cluster probably speed up particles to nearly the speed of light, which then crash into the gas around it.",
+          "source": {
+            "title": "Fermi-LAT study (2026) · Diffuse gamma-ray emissions around Berkeley 59",
+            "url": "https://arxiv.org/abs/2605.07479"
           }
         }
       ]

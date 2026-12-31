@@ -16,7 +16,7 @@ const velocityFields = ['vx_kms', 'vy_kms', 'vz_kms'] as const
 
 describe('constellation data and common system motion', () => {
   it('propagates all 199 reviewed systems together in both motion frames', () => {
-    expect(motionReview.systems).toHaveLength(199)
+    expect(motionReview.systems).toHaveLength(200)
     let members = 0
     for (const review of motionReview.systems) {
       const primary = pool.get(review.primaryStarId)!
@@ -37,7 +37,7 @@ describe('constellation data and common system motion', () => {
         expect(spaceMotionForStar(star).title, id).toContain(review.radialVelocity.status.includes('proxy') && !review.primaryStarId.startsWith('hip-17847') ? 'as a proxy' : 'center-of-mass')
       }
     }
-    expect(members).toBe(523)
+    expect(members).toBe(526)
   })
 
   it('preserves every native component motion bundle and its uncertainties as source data', () => {

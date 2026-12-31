@@ -22,7 +22,7 @@
         "vy_kms": -13.315189,
         "vz_kms": -7.428537,
         "temperature_k": 8128.0,
-        "mass_solar": null,
+        "mass_solar": 1.789,
         "luminosity_solar": 8.769732603870303,
         "radius_solar": 1.4791083881682074,
         "metallicity_dex": -0.0174,
@@ -35,7 +35,7 @@
         "constellation": "Pictor",
         "spectral_type": "A6V",
         "metallicity_kind": "[Fe/H]",
-        "notes": "Western constellation line-figure star (HIP 27321; Stellarium Pic). SIMBAD identity * bet Pic; SIMBAD compiled Johnson V=3.86; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for age_gyr. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B). Reviewed literature age: 23 +/- 3 Myr, the Beta Pictoris moving-group age of Mamajek & Bell (2014), replaces the Gaia DR3 FLAME age of 449 Myr.",
+        "notes": "Western constellation line-figure star (HIP 27321; Stellarium Pic). SIMBAD identity * bet Pic; SIMBAD compiled Johnson V=3.86; inverse Gaia DR4 parallax distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, radius_solar, luminosity_solar; Gaia DR3 model values for age_gyr. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B). Reviewed literature age: 23 +/- 3 Myr, the Beta Pictoris moving-group age of Mamajek & Bell (2014), replaces the Gaia DR3 FLAME age of 449 Myr. Mass: 1.789 +0.024/-0.027 Msun, measured from the orbits of its planets (Sutlieff et al. 2026); it replaces the 1.54 Msun of stellar models (Allende Prieto & Lambert 1999).",
         "designations": [
           "HIP 27321"
         ],
@@ -53,12 +53,6 @@
           "epoch": 2000.0,
           "astrometry_ref": "SIMBAD TAP snapshot 2026-10-01; parallax Gaia DR4 4792774797545800832 (all_source_astrometry; corrected by tentative_parallax_bias -0.0579 mas)",
           "radial_velocity_ref": "SIMBAD TAP snapshot 2026-10-01"
-        },
-        "stellar_observations": {
-          "mass_model": {
-            "value_solar": 1.54,
-            "source": "allende-prieto-1999"
-          }
         }
       }
     },
@@ -888,7 +882,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0"
+      "sha256": "d3e3f766fdaa6e8d7565a233a5c2f2320aa964d9b2c58d6c90b1e3f6cc21743c"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

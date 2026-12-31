@@ -22,6 +22,8 @@ OUTPUT = ROOT / "src/data/nearby-planets.json"
 # Reviewed Gaia DR4 orbits of known planets (catalog-work/gaia-dr4/nearby-systems.py, decided 2026-12-05).
 GAIA_DR4_ORBITS = ROOT / "catalog-work/gaia-dr4/adopted-planet-orbits-20261205.json"
 GAIA_DR4_SOURCE = {"label": "Gaia Collaboration 2026", "url": "https://www.cosmos.esa.int/web/gaia/dr4-exoplanets"}
+# Planets of accepted papers that the archive does not list yet.
+REVIEWED = WORK / "reviewed-planets.json"
 # Archive estimates calculated from the mass; they no longer fit once the minimum mass becomes a true mass.
 MASS_DERIVED = ("pl_rade", "pl_dens")
 FIELDS = ["pl_rade", "pl_bmasse", "pl_dens", "pl_eqt", "pl_insol", "pl_orbsmax",
@@ -136,6 +138,16 @@ def adopt_gaia_dr4_orbit(row, orbit):
     return metrics, superseded
 
 
+def reviewed_row(entry):
+    """A reviewed planet as an archive row, every value from its one paper."""
+    link = f'<a href="{entry["source"]["url"]}">{entry["source"]["label"]}</a>'
+    row = {**entry, "cb_flag": "0", "pl_controv_flag": "0", "disc_refname": link}
+    for field in FIELDS:
+        value, plus, minus = entry["values"].get(field, ("", "", ""))
+        row.update({field: str(value), field + "err1": str(plus), field + "err2": str(minus), field + "lim": "0", field + "_reflink": link})
+    return row
+
+
 def build():
     manifest = json.loads((WORK / "source-manifest.json").read_text())
     for name, expected in manifest["checksumsSha256"].items():
@@ -143,6 +155,10 @@ def build():
             raise ValueError(f"Checksum mismatch: {name}")
     with (WORK / "planets.csv").open() as handle:
         rows = list(csv.DictReader(handle))
+    reviewed = {entry["pl_name"]: entry for entry in json.loads(REVIEWED.read_text())["planets"]}
+    if listed := sorted(row["pl_name"] for row in rows if row["pl_name"] in reviewed):
+        raise ValueError(f"The archive now lists reviewed planets; remove them from {REVIEWED.name}: {listed}")
+    rows += [reviewed_row(entry) for entry in reviewed.values()]
     stellar_hosts, aliases = inventory()
     hosts = list(stellar_hosts.items())
     if (WORK / "pulsar-planets.csv").exists():
@@ -187,19 +203,26 @@ def build():
                             "massProvenance": mass_provenance, "controversial": row["pl_controv_flag"] == "1",
                             "discoveryMethod": row["discoverymethod"], "discoveryYear": int(row["disc_year"]),
                             "discoveryFacility": row["disc_facility"], "discoverySource": reference(row["disc_refname"]),
-                            "metrics": metrics, **({"supersededMetrics": superseded} if superseded else {})})
+                            "metrics": metrics, **({"supersededMetrics": superseded} if superseded else {}),
+                            **({"reviewedSource": {**entry["source"], "reviewed": entry["reviewed"]}} if (entry := reviewed.get(row["pl_name"])) else {})})
             system_planets.append({"id": identifier, "name": row["pl_name"], "color": color,
                                    "semiMajorAxisAu": distance["value"] if distance else None,
                                    "distanceKind": "projected" if row["discoverymethod"] == "Imaging" else "semi-major-axis",
                                    "distanceLimit": distance["limit"] if distance else 0})
         system_planets.sort(key=lambda planet: planet["semiMajorAxisAu"] if planet["semiMajorAxisAu"] is not None else math.inf)
+        entries = [reviewed[row["pl_name"]] for row in members if row["pl_name"] in reviewed]
+        if entries and len(entries) != len(members):
+            raise ValueError(f"{host_id} mixes archive and reviewed planets; its source line covers only one of them")
         systems.append({"hostStarId": host_id, "name": star["name"], "source": {
+            **entries[0]["source"], "epoch": entries[0]["reviewed"], "note": "Values of the discovery paper; the NASA Exoplanet Archive does not list this planet yet. Distances are approximate orbital sizes, not current positions."}
+            if entries else {
             "label": "NASA Exoplanet Archive", "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
             "epoch": manifest["pulsarsRetrieved"] if host_id.startswith("psr-") else manifest["retrieved"], "note": "Composite published parameters; values may come from different studies. Distances are approximate orbital sizes or projected separations for imaging discoveries, not current positions."},
             "planets": system_planets})
     if orbits:
         raise ValueError(f"Gaia DR4 orbits without an archive planet: {sorted(orbits)}")
-    checksums = {**manifest["checksumsSha256"], str(GAIA_DR4_ORBITS.relative_to(ROOT)): hashlib.sha256(GAIA_DR4_ORBITS.read_bytes()).hexdigest()}
+    checksums = {**manifest["checksumsSha256"], **{str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                                                   for path in (GAIA_DR4_ORBITS, REVIEWED)}}
     return {"schemaVersion": 1, "retrieved": manifest["retrieved"], "sourceChecksumsSha256": checksums,
             "aliases": aliases, "systems": systems, "planets": planets}
 

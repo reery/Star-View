@@ -2768,6 +2768,34 @@
         "hot_gas_source": "The hotter of two components, debris of the star; the gas behind the blast wave has about 0.2 keV; Braun et al. 2019, https://arxiv.org/abs/1909.01923",
         "drawn_as": "Simulated blast wave and debris in false color"
       }
+    },
+    {
+      "id": "ngc-6188", "name": "NGC 6188", "type": "hii_region",
+      "designations": ["Fighting Dragons of Ara", "Dragons of Ara", "Rim Nebula", "Firebird Nebula", "RCW 108", "Gum 53"],
+      "ra_deg": 250.0, "dec_deg": -48.5, "position_source": "SIMBAD position of NGC 6188",
+      "distance": {"pc": 1148, "error_pc": 16, "source": "Gaia EDR3 parallaxes of 68 stars of NGC 6193, the cluster that lights it (Villafranca O-010), 1148 +16/−15 pc; Maíz Apellániz et al. 2022, A&A 657, A131. The Gaia DR4 parallax of its star HD 150135 agrees, 1153 ± 16 pc"},
+      "angular_size_arcmin": [60, 60],
+      "illuminating_stars": "HD 150136 and HD 150135, the O stars of the young cluster NGC 6193",
+      "illuminating_star_links": [{"catalog": "naked-eye-stars", "id": "hip-81702", "name": "HD 150136"}, {"catalog": "notable-distant-stars", "id": "hd-150135-aa", "name": "HD 150135"}],
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "The glowing edge of a dark cloud in Ara, which looks like two dragons face to face. The young cluster NGC 6193 is eating the cloud away.",
+      "source_label": "Rodgers, Campbell & Whiteoak (1960), RCW 108", "source_url": "https://ui.adsabs.harvard.edu/abs/1960MNRAS.121..103R",
+      "model_note": "Sky extent from Rodgers, Campbell & Whiteoak (1960), who give 60 arcmin for the bright part of RCW 108, about 20 pc at 1.15 kpc. Up close, the gas is simulated: a cavity around the O stars HD 150136 and HD 150135, open toward us, whose western wall is the edge of a cold, dark cloud. Its broad light and colors as seen from the Sun follow a photograph by J. Pérez (ESO, CC BY 4.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its invented colors follow a picture by R. Barbá (CC BY 3.0). Its warm dust follows WISE 12 μm maps. The dark clouds are placed by hand where the photograph shows them. Depth, the young stars and all threads and clumps are illustrative."
+    },
+    {
+      "id": "ngc-7822", "name": "NGC 7822", "type": "hii_region",
+      "designations": ["Question Mark Nebula", "Sh 2-171", "Sharpless 171", "Cederblad 214", "CTB 2"],
+      "ra_deg": 0.2858, "dec_deg": 67.4214, "position_source": "SIMBAD position of NGC 7822, which stands for the whole region Sh 2-171",
+      "distance": {"pc": 1009, "error_pc": 12, "source": "Gaia DR3 parallaxes of the young stars of Berkeley 59, the cluster that lights it, 1009 ± 12 pc; Wiesneth et al. 2025, A&A 703, A193"},
+      "angular_size_arcmin": [180, 180],
+      "illuminating_stars": "V747 Cephei, BD+66 1675 and the other O stars of the young cluster Berkeley 59",
+      "illuminating_star_links": [{"catalog": "notable-distant-stars", "id": "v747-cephei-a", "name": "V747 Cephei"}, {"catalog": "notable-distant-stars", "id": "bd-p66-1675-a", "name": "BD+66 1675"}],
+      "calibrate": false, "calibrate_note": "Beyond the 2000-ly census; kept out of the zero points so the census calibration stays unchanged.",
+      "shape": "ellipsoid", "palette": "ionized_gas",
+      "notes": "A huge glowing bubble in Cepheus, shaped like a question mark. The young cluster Berkeley 59 blew it and is eroding dark pillars inside it.",
+      "source_label": "Sharpless (1959), Sh 2-171", "source_url": "https://ui.adsabs.harvard.edu/abs/1959ApJS....4..257S",
+      "model_note": "Sky extent from Sharpless (1959), 180 arcmin, about 53 pc at 1.01 kpc. Up close, the gas is simulated: a bubble around the O stars of Berkeley 59 with three hollows, and dark clouds before it, as the near side of the shell moves toward us (Gahm et al. 2022). Its broad light and colors as seen from the Sun follow a photograph by Carsten Frenzl (CC BY 2.0), continued past its edge with the Digitized Sky Survey 2 (STScI/NASA, colored by CDS). Its invented colors follow a picture by Darko7411 (CC BY-SA 4.0). Its warm dust follows WISE 12 μm maps. The dark clouds are placed by hand where the photograph shows them. Depth, the young stars and all threads and clumps are illustrative."
     }
   ]
 }

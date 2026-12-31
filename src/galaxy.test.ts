@@ -214,6 +214,9 @@ describe('Nearby galaxies', () => {
     expect(galaxy('messier-81').galaxy!.black_hole_mass?.value_solar).toBe(47_800_000)
     expect(galaxy('messier-81').galaxy!.total_mass).toBeUndefined()
     expect(galaxy('centaurus-a').galaxy!.radial_velocity_error_kms).toBeNull()
+    expect(galaxies.filter((star) => star.galaxy!.nova_rate)).toHaveLength(13)
+    expect(galaxy('andromeda-galaxy').galaxy!.nova_rate).toMatchObject({ per_year: 40, lower_error: 4, upper_error: 5 })
+    expect(galaxy('milky-way').galaxy!.nova_rate?.per_year).toEqual([26, 48])
   })
 
   it('keeps the Centaurus A jets in the same place in radio and X-rays and out of visible light', () => {

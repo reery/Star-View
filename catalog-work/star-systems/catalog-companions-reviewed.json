@@ -2,7 +2,8 @@
   "schemaVersion": 1,
   "frozenInputs": [
     "catalog-work/star-systems/adhara-b-simbad.txt",
-    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json"
+    "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json",
+    "catalog-work/star-systems/literature-components/lp-804-27-20261231-selected.json"
   ],
   "systems": [
     {
@@ -149,6 +150,64 @@
             "astrometry_ref": "Gaia DR4 6001701610561013632; parallax corrected by tentative_parallax_bias -0.0588 mas"
           },
           "note": "Omega Lupi B lies 11.6 arcsec from A at position angle 28 degrees, a projected 757 au. No spectral type has been published."
+        }
+      ]
+    },
+    {
+      "id": "lp-804-27",
+      "name": "LP 804-27",
+      "parentStarId": "cns5-3975",
+      "sourceRef": "lp-804-27-reviewed-a-ba-bb",
+      "sourceUrl": "https://arxiv.org/abs/2612.27749",
+      "evidence": {
+        "reviewedOn": "2026-12-31",
+        "source": "arXiv:2612.27749 (submitted to ApJL), sections II-IV and Table 1",
+        "primaryGaiaDr3Id": "6245870673116518784",
+        "frozenInput": "catalog-work/star-systems/literature-components/lp-804-27-20261231-selected.json",
+        "scope": "Brown dwarf pair imaged with JWST/MIRI and Keck/NIRC2 in 2026 and, unresolved, with VLT/NACO in 2016; the two epochs show common proper motion with A. The outer and inner orbits are not modelled."
+      },
+      "components": [
+        {
+          "starId": "cns5-3975",
+          "label": "A",
+          "designations": [
+            "LP 804-27 A",
+            "HIP 79431 A"
+          ],
+          "astrometry": {
+            "ra_deg": 243.17425206530802,
+            "dec_deg": -18.876454482180023,
+            "epoch": 2016.0,
+            "parallax_mas": 68.5393,
+            "parallax_error_mas": 0.0267,
+            "pm_ra_cosdec_masyr": 35.088,
+            "pm_ra_error_masyr": 0.096,
+            "pm_dec_masyr": -212.877,
+            "pm_dec_error_masyr": 0.071,
+            "radial_velocity_kms": -4.727,
+            "radial_velocity_error_kms": 0.154,
+            "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)",
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)"
+          },
+          "note": "LP 804-27 A is the red dwarf, host of the planet HIP 79431 b. Its existing measurements are retained: the brown dwarfs are more than 9 magnitudes fainter in the near infrared."
+        },
+        {
+          "starId": "lp-804-27-ba",
+          "label": "Ba",
+          "type": "brown_dwarf",
+          "designations": [
+            "HIP 79431 Ba"
+          ],
+          "note": "LP 804-27 Ba is the brighter of two brown dwarfs 0.07 arcsec (about 1 au in projection) apart. In September 2026 it lay 1.97 arcsec from A at position angle 113.5 degrees, a projected 29 au. Drawn at A's position and distance."
+        },
+        {
+          "starId": "lp-804-27-bb",
+          "label": "Bb",
+          "type": "brown_dwarf",
+          "designations": [
+            "HIP 79431 Bb"
+          ],
+          "note": "LP 804-27 Bb is the fainter of two brown dwarfs 0.07 arcsec (about 1 au in projection) apart. In September 2026 it lay 2.04 arcsec from A at position angle 113.7 degrees, a projected 30 au. Drawn at A's position and distance."
         }
       ]
     }

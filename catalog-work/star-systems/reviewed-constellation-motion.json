@@ -11284,7 +11284,7 @@
     },
     {
       "systemId": "msc-19307+2758",
-      "expectedName": "Albereo",
+      "expectedName": "Albireo",
       "primaryStarId": "hip-95947",
       "expectedComponents": {
         "hip-95947": "Aa",
@@ -16771,6 +16771,77 @@
         "scope": "Radial velocity of the dominant star A, used for the pair. A FEROS spectrum of 2006 gives -6.81 +/- 0.17 km/s. B's own Gaia DR3 value, -5.86 +/- 0.13 km/s, includes about 0.6 km/s more gravitational redshift than a giant's."
       },
       "scope": "One shared velocity for both stars, from A's Hipparcos-Gaia long-baseline proper motion at B's parallax. A's short-baseline Gaia proper motion differs from it, possibly because of an unseen close companion. The pair's own orbital motion is not modelled."
+    },
+    {
+      "systemId": "lp-804-27",
+      "expectedName": "LP 804-27",
+      "primaryStarId": "cns5-3975",
+      "expectedComponents": {
+        "cns5-3975": "A",
+        "lp-804-27-ba": "Ba",
+        "lp-804-27-bb": "Bb"
+      },
+      "expectedInputs": {
+        "cns5-3975": {
+          "raw_astrometry": {
+            "ra_deg": 243.17425206530802,
+            "dec_deg": -18.876454482180023,
+            "epoch": 2016.0,
+            "parallax_mas": 68.5393,
+            "parallax_error_mas": 0.0267,
+            "pm_ra_cosdec_masyr": 35.088,
+            "pm_ra_error_masyr": 0.096,
+            "pm_dec_masyr": -212.877,
+            "pm_dec_error_masyr": 0.071,
+            "radial_velocity_kms": -4.727,
+            "radial_velocity_error_kms": 0.154,
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)"
+          },
+          "vx_kms": -0.541288,
+          "vy_kms": -9.314199,
+          "vz_kms": -12.679767
+        },
+        "lp-804-27-ba": {
+          "raw_astrometry": null,
+          "vx_kms": null,
+          "vy_kms": null,
+          "vz_kms": null
+        },
+        "lp-804-27-bb": {
+          "raw_astrometry": null,
+          "vx_kms": null,
+          "vy_kms": null,
+          "vz_kms": null
+        }
+      },
+      "excludedComponents": {},
+      "motionInputs": {
+        "ra_deg": 243.17425206530802,
+        "dec_deg": -18.876454482180023,
+        "epoch": 2016.0,
+        "parallax_mas": 68.5393,
+        "parallax_error_mas": 0.0267,
+        "pm_ra_cosdec_masyr": 35.088,
+        "pm_ra_error_masyr": 0.096,
+        "pm_dec_masyr": -212.877,
+        "pm_dec_error_masyr": 0.071,
+        "radial_velocity_kms": -4.727,
+        "radial_velocity_error_kms": 0.154,
+        "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+        "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)"
+      },
+      "radialVelocity": {
+        "valueKms": -4.727,
+        "uncertaintyKms": 0.154,
+        "uncertaintyKind": "1-sigma",
+        "reference": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)",
+        "sourceUrl": "https://gea.esac.esa.int/archive/",
+        "section": "gaia_source radial_velocity",
+        "status": "compiled-primary-proxy",
+        "scope": "Radial velocity of the red dwarf A, used for the whole system. It includes A's own small motion around the brown dwarf pair."
+      },
+      "scope": "One shared velocity for all three members, from A's Hipparcos-Gaia long-baseline proper motion. The brown dwarfs have no radial velocity of their own, and orbital motion is not modelled."
     }
   ],
   "unavailableSystems": [],

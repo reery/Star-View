@@ -117,7 +117,8 @@ export function globularRadius(core: number, halfLight: number, limit: number): 
 function clusterRadius(details: StarClusterDetails): (random: () => number) => number {
   const { core_radius_pc: core, half_member_radius_pc: scale } = details
   const limit = clusterExtentPc(details)
-  if (core !== null) {
+  // Open clusters, which count members, keep the Plummer sphere.
+  if (core !== null && details.members_total === null) {
     const radius = globularRadius(core, scale, limit)
     return (random) => radius(random())
   }

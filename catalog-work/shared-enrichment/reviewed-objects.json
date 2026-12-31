@@ -18090,9 +18090,10 @@
       ],
       "scope": "Exact named catalog object * bet Pic / HIP 27321 / HD 39060; distinct companions are excluded.",
       "values": {
-        "age_gyr": "0.023"
+        "age_gyr": "0.023",
+        "mass_solar": "1.789"
       },
-      "notes": "Western constellation line-figure star (HIP 27321; Stellarium Pic). SIMBAD identity * bet Pic; SIMBAD compiled Johnson V=3.86; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, mass_solar, radius_solar, luminosity_solar; Gaia DR3 model values for age_gyr. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B). Reviewed literature age: 23 +/- 3 Myr, the Beta Pictoris moving-group age of Mamajek & Bell (2014), replaces the Gaia DR3 FLAME age of 449 Myr.",
+      "notes": "Western constellation line-figure star (HIP 27321; Stellarium Pic). SIMBAD identity * bet Pic; SIMBAD compiled Johnson V=3.86; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction. Physical parameters: published Hipparcos-source models for temperature_k, radius_solar, luminosity_solar; Gaia DR3 model values for age_gyr. Shared exact-identity physical supplements (metallicity_dex: 2023ApJS..266...11B). Reviewed literature age: 23 +/- 3 Myr, the Beta Pictoris moving-group age of Mamajek & Bell (2014), replaces the Gaia DR3 FLAME age of 449 Myr. Mass: 1.789 +0.024/-0.027 Msun, measured from the orbits of its planets (Sutlieff et al. 2026); it replaces the 1.54 Msun of stellar models (Allende Prieto & Lambert 1999).",
       "sourceSelections": {
         "physicalLiteratureReview": {
           "source": "catalog-work/shared-enrichment/literature-conflict-review.json",
@@ -18113,6 +18114,42 @@
               "caveat": "Moving-group age with its published 1-sigma uncertainty."
             }
           }
+        },
+        "dynamicalMassReview": {
+          "source": "https://arxiv.org/abs/2606.23801",
+          "fields": [
+            "mass_solar"
+          ],
+          "decision": "Adopt the refereed dynamical mass over the model mass of 1.54 Msun.",
+          "adoptedFields": {
+            "mass_solar": {
+              "value": 1.789,
+              "uncertaintyMinus": 0.027,
+              "uncertaintyPlus": 0.024,
+              "uncertaintyConvention": "mode with 1-sigma interval",
+              "status": "dynamical",
+              "reference": "Sutlieff et al. 2026; 2026ApJ..1006L..10S",
+              "url": "https://arxiv.org/abs/2606.23801",
+              "section": "Orbit-fit table, M_star",
+              "method": "Joint orbit fit of the planets' imaging, the star's radial velocities and Hipparcos-Gaia astrometry."
+            }
+          },
+          "supersededValues": {
+            "mass_solar": {
+              "value": 1.54,
+              "status": "model-derived",
+              "reference": "1999A&A...352..555A"
+            }
+          },
+          "supportingMeasurements": [
+            {
+              "value": 1.76,
+              "uncertainty": 0.02,
+              "reference": "arXiv:2612.31651 (submitted to MNRAS)",
+              "url": "https://arxiv.org/abs/2612.31651",
+              "section": "Table 2, Gaia DR4 time-series astrometry"
+            }
+          ]
         }
       }
     },

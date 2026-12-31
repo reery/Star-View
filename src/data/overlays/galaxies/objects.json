@@ -72,6 +72,19 @@
           "real": "#ffe2b8",
           "exaggerated": "#ffcd85"
         },
+        "nova_rate": {
+          "per_year": [
+            26,
+            48
+          ],
+          "lower_error": null,
+          "upper_error": null,
+          "scope": "All-sky surveys disagree: about 26 in visible light, 48 in the infrared, which dust hardly dims",
+          "source": {
+            "label": "Kawash et al. (2022); Zuckerman et al. (2023)",
+            "url": "https://doi.org/10.1093/mnras/stad1625"
+          }
+        },
         "population": {
           "absolute_v": -21.51,
           "error_v": 0.38,
@@ -162,6 +175,16 @@
           "real": "#dfe5ff",
           "exaggerated": "#a9c0ff"
         },
+        "nova_rate": {
+          "per_year": 2.4,
+          "lower_error": 0.8,
+          "upper_error": 0.8,
+          "scope": "From 16 years of the OGLE survey",
+          "source": {
+            "label": "Mróz et al. (2016)",
+            "url": "https://doi.org/10.3847/0067-0049/222/1/9"
+          }
+        },
         "population": {
           "absolute_v": -18.08,
           "error_v": 0.1,
@@ -249,6 +272,16 @@
         "palette": {
           "real": "#e2e7ff",
           "exaggerated": "#b4c8ff"
+        },
+        "nova_rate": {
+          "per_year": 0.9,
+          "lower_error": 0.4,
+          "upper_error": 0.4,
+          "scope": "From 16 years of the OGLE survey",
+          "source": {
+            "label": "Mróz et al. (2016)",
+            "url": "https://doi.org/10.3847/0067-0049/222/1/9"
+          }
         },
         "population": {
           "absolute_v": -16.79,
@@ -339,6 +372,16 @@
           "real": "#fff0dc",
           "exaggerated": "#ffd59a"
         },
+        "nova_rate": {
+          "per_year": 40,
+          "lower_error": 4,
+          "upper_error": 5,
+          "scope": "From 262 novae seen between 1995 and 2016",
+          "source": {
+            "label": "Rector et al. (2022)",
+            "url": "https://doi.org/10.3847/1538-4357/ac87ad"
+          }
+        },
         "population": {
           "absolute_v": -21.2,
           "error_v": null,
@@ -427,6 +470,16 @@
         "palette": {
           "real": "#e6ebff",
           "exaggerated": "#b8caff"
+        },
+        "nova_rate": {
+          "per_year": 2.5,
+          "lower_error": 0.7,
+          "upper_error": 1,
+          "scope": "From 6 novae found between 1995 and 2002",
+          "source": {
+            "label": "Williams & Shafter (2004)",
+            "url": "https://doi.org/10.1086/422833"
+          }
         },
         "population": {
           "absolute_v": -18.97,
@@ -3102,6 +3155,16 @@
             "url": "https://arxiv.org/abs/2601.17439"
           }
         },
+        "nova_rate": {
+          "per_year": 33,
+          "lower_error": 8,
+          "upper_error": 13,
+          "scope": "From 12 novae found in 5 months",
+          "source": {
+            "label": "Neill & Shara (2004)",
+            "url": "https://doi.org/10.1086/381484"
+          }
+        },
         "disk": {
           "position_angle_deg": 157,
           "inclination_deg": 59
@@ -3282,6 +3345,16 @@
           "source": {
             "label": "Cappellari et al. (2009)",
             "url": "https://arxiv.org/abs/0812.1000"
+          }
+        },
+        "nova_rate": {
+          "per_year": 28,
+          "lower_error": 11,
+          "upper_error": 17,
+          "scope": "From 6 novae. An independent survey of 1985–1989 also gave 28",
+          "source": {
+            "label": "Mlangeni et al. (2026)",
+            "url": "https://arxiv.org/abs/2612.14833"
           }
         },
         "disk": {
@@ -3534,6 +3607,16 @@
           "real": "#e5eaff",
           "exaggerated": "#a5beff"
         },
+        "nova_rate": {
+          "per_year": 2,
+          "lower_error": 0.3,
+          "upper_error": 0.5,
+          "scope": "From 9 likely novae found between 2001 and 2012",
+          "source": {
+            "label": "Franck et al. (2012)",
+            "url": "https://doi.org/10.1088/0004-637X/760/1/13"
+          }
+        },
         "disk": {
           "position_angle_deg": 124,
           "inclination_deg": 63
@@ -3710,6 +3793,16 @@
           "real": "#e5eaff",
           "exaggerated": "#a5beff"
         },
+        "nova_rate": {
+          "per_year": 5,
+          "lower_error": 1.4,
+          "upper_error": 1.8,
+          "scope": "From 4 likely novae found between 2005 and 2007",
+          "source": {
+            "label": "Güth et al. (2010)",
+            "url": "https://doi.org/10.1088/0004-637X/720/2/1155"
+          }
+        },
         "disk": {
           "position_angle_deg": 116,
           "inclination_deg": 41
@@ -3795,6 +3888,16 @@
         "palette": {
           "real": "#e5eaff",
           "exaggerated": "#a5beff"
+        },
+        "nova_rate": {
+          "per_year": 19,
+          "lower_error": 3,
+          "upper_error": 5,
+          "scope": "From 19 novae found between 2012 and 2019",
+          "source": {
+            "label": "Shafter et al. (2021)",
+            "url": "https://arxiv.org/abs/2110.00676"
+          }
         },
         "disk": {
           "position_angle_deg": 45,
@@ -3882,6 +3985,16 @@
         "palette": {
           "real": "#e5eaff",
           "exaggerated": "#a5beff"
+        },
+        "nova_rate": {
+          "per_year": 11.7,
+          "lower_error": 1.5,
+          "upper_error": 1.9,
+          "scope": "From 13 novae found in 3 years",
+          "source": {
+            "label": "Coelho et al. (2008)",
+            "url": "https://doi.org/10.1086/591517"
+          }
         },
         "disk": {
           "position_angle_deg": 39,
@@ -4056,6 +4169,19 @@
         "palette": {
           "real": "#e5eaff",
           "exaggerated": "#a5beff"
+        },
+        "nova_rate": {
+          "per_year": [
+            18,
+            172
+          ],
+          "lower_error": null,
+          "upper_error": null,
+          "scope": "Surveys disagree: 18 from the ground, 172 from Hubble images, whose novae were not confirmed by spectra",
+          "source": {
+            "label": "Shafter et al. (2000); Mandel et al. (2022)",
+            "url": "https://doi.org/10.1093/mnras/stac2960"
+          }
         },
         "disk": {
           "position_angle_deg": 172,
@@ -7326,6 +7452,16 @@
         "palette": {
           "real": "#fff0e0",
           "exaggerated": "#ffd49e"
+        },
+        "nova_rate": {
+          "per_year": 189,
+          "lower_error": 22,
+          "upper_error": 26,
+          "scope": "From 37 novae found in 14 months",
+          "source": {
+            "label": "Curtin et al. (2015)",
+            "url": "https://doi.org/10.1088/0004-637X/811/1/34"
+          }
         },
         "population": {
           "absolute_v": -22.76,
