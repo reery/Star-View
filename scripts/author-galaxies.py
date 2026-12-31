@@ -845,6 +845,31 @@ SOURCES = [
 ]
 
 
+def nova_rate(scope: str, label: str, url: str, per_year, lower_error=None, upper_error=None) -> dict:
+    return {'per_year': per_year, 'lower_error': lower_error, 'upper_error': upper_error, 'scope': scope, 'source': source(label, url)}
+
+
+# Novae per year in the whole galaxy, corrected by each paper for those its survey missed. A pair is the range of surveys
+# that disagree. Left out: M32 and M110, whose rates rest on one nova or candidate each, and upper limits (NGC 147, NGC 185).
+NOVA_RATES = {
+    'milky-way': nova_rate('All-sky surveys disagree: about 26 in visible light, 48 in the infrared, which dust hardly dims',
+                           'Kawash et al. (2022); Zuckerman et al. (2023)', 'https://doi.org/10.1093/mnras/stad1625', [26, 48]),
+    'large-magellanic-cloud': nova_rate('From 16 years of the OGLE survey', 'Mróz et al. (2016)', 'https://doi.org/10.3847/0067-0049/222/1/9', 2.4, .8, .8),
+    'small-magellanic-cloud': nova_rate('From 16 years of the OGLE survey', 'Mróz et al. (2016)', 'https://doi.org/10.3847/0067-0049/222/1/9', .9, .4, .4),
+    'andromeda-galaxy': nova_rate('From 262 novae seen between 1995 and 2016', 'Rector et al. (2022)', 'https://doi.org/10.3847/1538-4357/ac87ad', 40, 4, 5),
+    'triangulum-galaxy': nova_rate('From 6 novae found between 1995 and 2002', 'Williams & Shafter (2004)', 'https://doi.org/10.1086/422833', 2.5, .7, 1),
+    'messier-81': nova_rate('From 12 novae found in 5 months', 'Neill & Shara (2004)', 'https://doi.org/10.1086/381484', 33, 8, 13),
+    'centaurus-a': nova_rate('From 6 novae. An independent survey of 1985–1989 also gave 28', 'Mlangeni et al. (2026)', 'https://arxiv.org/abs/2612.14833', 28, 11, 17),
+    'messier-83': nova_rate('From 19 novae found between 2012 and 2019', 'Shafter et al. (2021)', 'https://arxiv.org/abs/2110.00676', 19, 3, 5),
+    'whirlpool-galaxy': nova_rate('Surveys disagree: 18 from the ground, 172 from Hubble images, whose novae were not confirmed by spectra',
+                                  'Shafter et al. (2000); Mandel et al. (2022)', 'https://doi.org/10.1093/mnras/stac2960', [18, 172]),
+    'pinwheel-galaxy': nova_rate('From 13 novae found in 3 years', 'Coelho et al. (2008)', 'https://doi.org/10.1086/591517', 11.7, 1.5, 1.9),
+    'messier-94': nova_rate('From 4 likely novae found between 2005 and 2007', 'Güth et al. (2010)', 'https://doi.org/10.1088/0004-637X/720/2/1155', 5, 1.4, 1.8),
+    'ngc-2403': nova_rate('From 9 likely novae found between 2001 and 2012', 'Franck et al. (2012)', 'https://doi.org/10.1088/0004-637X/760/1/13', 2, .3, .5),
+    'messier-49': nova_rate('From 37 novae found in 14 months', 'Curtin et al. (2015)', 'https://doi.org/10.1088/0004-637X/811/1/34', 189, 22, 26),
+}
+
+
 def galactic_pc(ra_deg: float, dec_deg: float, distance_pc: float) -> list[float]:
     alpha, delta = math.radians(ra_deg), math.radians(dec_deg)
     equatorial = (math.cos(delta) * math.cos(alpha), math.cos(delta) * math.sin(alpha), math.sin(delta))
@@ -880,11 +905,13 @@ def apparent_v(galaxy: dict) -> dict | None:
 def record(galaxy: dict) -> dict:
     if seen := apparent_v(galaxy):
         galaxy = {**galaxy, 'apparent_v': seen}
+    if rate := NOVA_RATES.get(galaxy['id']):
+        galaxy = {**galaxy, 'nova_rate': rate}
     details = {key: galaxy[key] for key in (
         'morphology', 'classification', 'ra_deg', 'dec_deg', 'distance_pc', 'distance_error_pc', 'distance_method',
         'distance_source', 'diameter_pc', 'angular_size_deg', 'size_source', 'star_count', 'star_count_source', 'total_mass',
         'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source', 'model_radius_pc', 'palette',
-        'half_light_diameter', 'black_hole_mass', 'disk', 'population', 'apparent_v', 'spheroid', 'model_note') if key in galaxy}
+        'half_light_diameter', 'black_hole_mass', 'nova_rate', 'disk', 'population', 'apparent_v', 'spheroid', 'model_note') if key in galaxy}
     if galaxy['angular_size_deg'] is not None:
         # Isophotal major axis at the adopted distance.
         details['diameter_pc'] = round(2 * galaxy['distance_pc'] * math.tan(math.radians(galaxy['angular_size_deg'][0]) / 2), -1)
@@ -893,7 +920,7 @@ def record(galaxy: dict) -> dict:
         'distance_source', 'diameter_pc', 'angular_size_deg', 'size_source', 'star_count', 'star_count_source',
         *(['total_mass'] if 'total_mass' in galaxy else []),
         'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source', 'model_radius_pc', 'palette',
-        *(key for key in ('half_light_diameter', 'black_hole_mass', 'disk', 'population', 'apparent_v', 'spheroid') if key in galaxy)]}
+        *(key for key in ('half_light_diameter', 'black_hole_mass', 'nova_rate', 'disk', 'population', 'apparent_v', 'spheroid') if key in galaxy)]}
     x, y, z = sagittarius_a_star_pc() if galaxy['id'] == 'milky-way' else galactic_pc(galaxy['ra_deg'], galaxy['dec_deg'], galaxy['distance_pc'])
     longitude, latitude = galactic_lb([x, y, z])
     details['position_source'] = f'{galaxy.get("center_label", "NED J2000 center")} (l = {longitude:.2f}°, b = {latitude:.2f}°) at the {details["distance_source"]["label"]} distance' \
@@ -921,7 +948,8 @@ def files() -> dict[str, str]:
         'epoch': 2000,
         'objectCount': len(objects),
         'counts': {'galaxy': len(objects)},
-        'sources': SOURCES,
+        'sources': SOURCES + [{'name': f'{rate["label"]}; nova rates', 'url': rate['url']}
+                              for rate in {rate['source']['url']: rate['source'] for rate in NOVA_RATES.values()}.values()],
         'cutoffPolicy': 'Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, the Spindle and Antennae Galaxies, and the Messier galaxies of Leo, Ursa Major and the Virgo Cluster.',
         'snapshot': 'J2000 Galactic frame; values reviewed 2026-12-26.',
     }

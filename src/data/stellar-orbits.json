@@ -7278,6 +7278,11 @@
       "orbits": []
     },
     {
+      "systemId": "lp-804-27",
+      "name": "LP 804-27",
+      "orbits": []
+    },
+    {
       "systemId": "msc-00017+7337",
       "name": "HD 224890",
       "orbits": [
@@ -20917,10 +20922,10 @@
           ],
           "primary": "Aa",
           "secondary": "Ab",
-          "semiMajorAxisAu": 20.27380952,
+          "semiMajorAxisAu": 19.55044313,
           "axisDerivation": {
             "angularAxisArcsec": 0.01703,
-            "parallaxMas": 0.84,
+            "parallaxMas": 0.87108,
             "parallaxStarId": "hip-81702"
           },
           "id": "msc-16413-4846-0"
@@ -23395,7 +23400,7 @@
     },
     {
       "systemId": "msc-19307+2758",
-      "name": "Albereo",
+      "name": "Albireo",
       "orbits": [
         {
           "periodYears": 120.3,

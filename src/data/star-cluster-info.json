@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-27",
+  "reviewedAt": "2026-12-31",
   "articles": {
     "hyades": {
       "name": "Hyades",
@@ -25,25 +25,34 @@
         {
           "id": "1",
           "title": "The first planet in a cluster",
-          "text": "Ain, the Bull’s Eye, carries a gas giant planet, the first planet found in any open cluster. Four more Hyades stars are now known to host planets: HD 285507 has a hot Jupiter, K2-25 a Neptune-sized planet, K2-136 a system of three and TOI-4364 a mini-Neptune."
+          "text": "Ain, the Bull’s Eye, carries a gas giant planet, the first planet found in any open cluster. Planets have also turned up around four fainter Hyades stars: HD 285507 has a hot Jupiter, K2-25 a Neptune-sized planet, K2-136 a system of three and TOI-4364 a mini-Neptune."
         },
         {
           "id": "2",
+          "title": "A planet found by a wobble",
+          "text": "In December 2026, Gaia’s fourth data release added another: a giant planet around the Sun-like star HD 26736, also named Gaia-7 b. Gaia saw the star shift slightly back and forth on the sky as the planet tugged at it. Telescopes on the ground had tracked the star’s velocity for almost 16 years, and their measurements confirmed the orbit. One lap takes about four years, twice as long as a year on Mars.",
+          "source": {
+            "title": "Gaia Collaboration, Sozzetti et al. (2026): Gaia Data Release 4: The Exoplanet Candidate Catalogue",
+            "url": "https://arxiv.org/abs/2612.15775"
+          }
+        },
+        {
+          "id": "3",
           "title": "Giants at the head of the Bull",
           "text": "The five brightest members have used up the hydrogen in their cores and swollen into giants. Four of them, Prima Hyadum, Secunda Hyadum, Ain and Chamukuy, outline the head of Taurus together with Aldebaran. The fifth, Theta1 Tau, sits right next to the brighter Chamukuy, a close pair visible to the naked eye."
         },
         {
-          "id": "3",
+          "id": "4",
           "title": "Weeping sisters",
           "text": "In Greek myth the Hyades were five daughters of Atlas and half-sisters of the Pleiades. After their brother Hyas died, the weeping sisters became stars, and the cluster has been linked with rain ever since; in England it was known as the “April Rainers”. Homer’s Iliad already places it on the shield that Hephaistos forged for Achilles. Messier left it out of his 1781 catalog, so it has no Messier number."
         },
         {
-          "id": "4",
+          "id": "5",
           "title": "A rung on the distance ladder",
           "text": "The Hyades are close enough to measure directly: as Earth orbits the Sun, the member stars shift back and forth against the distant sky. Hipparcos and Hubble measured that shift, and comparing the stars’ colors and brightness gives the same 47 parsecs. Because the two methods agree, the cluster anchors the ladder of methods that reaches out to other galaxies."
         },
         {
-          "id": "5",
+          "id": "6",
           "title": "Dated by its faintest members",
           "text": "Stars destroy their lithium once their cores get hot enough, but the faintest brown dwarfs never do. In 2018, spectra of six brown dwarfs in the Hyades from the 10.4-meter Gran Telescopio Canarias showed lithium only in the two coolest. Where it disappears dates the cluster to 650 ± 70 million years. Until then, the method had only worked for clusters younger than about 200 million years.",
           "source": {
@@ -52,7 +61,7 @@
           }
         },
         {
-          "id": "6",
+          "id": "7",
           "title": "Slowly evaporating",
           "text": "At birth the Hyades probably held 800–1,600 solar masses of stars, much more than today. Heavier stars sink to the core and fling lighter ones outward, where the Milky Way’s pull strips them away. About a third of the known members already lie beyond the cluster’s tidal radius of 33 light-years. In the end, perhaps a dozen star systems will remain."
         }
@@ -207,6 +216,15 @@
         },
         {
           "id": "2",
+          "title": "A pair, but not a couple",
+          "text": "The two clusters lie side by side and probably formed in the same star-forming region, so the name Double Cluster fits. But they are not a binary cluster, a pair held together by gravity. A 2026 study compared their motions and masses and put the chance that they are bound at about 1 percent. Even odds would take some 24 times their combined mass. In its simulations, the two drift about 3,000 light-years apart within 100 million years.",
+          "source": {
+            "title": "Al et al. (2026): Revisiting the Double Cluster in Perseus",
+            "url": "https://doi.org/10.1093/mnras/stag2280"
+          }
+        },
+        {
+          "id": "3",
           "title": "Only 14 million years old",
           "text": "A 2010 survey photographed about 47,000 stars in the field and took spectra of 11,000. The hottest stars about to leave the main sequence, the brightness of the red supergiants and the young stars still contracting toward the main sequence all give the same age: about 14 million years for both clusters and their halo. At least 13,000 stars belong to the region, with a total mass of at least 20,000 Suns.",
           "source": {
@@ -215,12 +233,12 @@
           }
         },
         {
-          "id": "3",
+          "id": "4",
           "title": "Red supergiants among blue stars",
           "text": "The hottest stars still burning hydrogen in their cores are blue-white, of spectral type B0. Red supergiants shine among them: NGC 884 holds five prominent ones, all variable and all around 8th magnitude: RS Persei, AD Persei, FZ Persei, V403 Persei and V439 Persei."
         },
         {
-          "id": "4",
+          "id": "5",
           "title": "Half the Sun’s iron",
           "text": "In 2022, spectra of 27 red supergiants spread across the complex around the Double Cluster showed the same iron content in all of them: half that of the Sun. The stars scatter by only 0.03 dex, far less than the 0.15–0.20 dex typical of stars in the Milky Way’s disk, which supports the idea that they formed together.",
           "source": {
@@ -229,7 +247,7 @@
           }
         },
         {
-          "id": "5",
+          "id": "6",
           "title": "The hilt of Perseus’s sword",
           "text": "Hipparchus cataloged the Double Cluster as a patch of light around 130 BC, and in myth it is the jeweled hilt of the hero’s sword. Johann Bayer gave it the letters h and χ in 1603. Messier left it out of his catalog. It never sets from most northern temperate latitudes, lies near the radiant of the Perseid meteor shower and is invisible from south of about 30° S."
         }
@@ -401,6 +419,15 @@
         },
         {
           "id": "4",
+          "title": "The first of 10,000?",
+          "text": "Models say thousands of smaller black holes, left by exploded stars, should also drift through the cluster. In 2026 astronomers found the first, oMEGACat BH-2. In more than 20 years of Hubble images, a star slightly lighter than the Sun swings around something unseen of about 4.5 solar masses, too heavy to be a neutron star. One orbit takes roughly 94 years, the longest known for any black hole with a companion star.",
+          "source": {
+            "title": "ESA/Hubble (2026): Hubble discovers first of star cluster’s missing black holes",
+            "url": "https://esahubble.org/news/heic2610/"
+          }
+        },
+        {
+          "id": "5",
           "title": "A star that was not one",
           "text": "Around the year 150, Ptolemy listed it as a star on the centaur’s back, and in 1603 Johann Bayer gave it the Greek letter omega. Edmond Halley saw in 1677 that it was not a star. In 1826 James Dunlop recognized it as a globular cluster, a “beautiful globe of stars very gradually and moderately compressed to the centre”."
         }

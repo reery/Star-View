@@ -119,7 +119,7 @@
     },
     {
       "hip": 95947,
-      "name": "Albereo",
+      "name": "Albireo",
       "ra_deg": 292.68031501400833,
       "dec_deg": 27.959673631221666,
       "magnitude_v": 3.05,
@@ -141,7 +141,7 @@
         "epoch": 2000.0,
         "type": "star",
         "id": "hip-95947",
-        "name": "Albereo",
+        "name": "Albireo",
         "constellation": "Cygnus",
         "spectral_type": "K3II+B9.5V",
         "metallicity_kind": "[Fe/H]",
@@ -1599,7 +1599,7 @@
       "label": "Adopted star positions and names",
       "url": "https://simbad.cds.unistra.fr/simbad/",
       "path": "src/data/catalogs/western-constellation-stars/stars.csv",
-      "sha256": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0"
+      "sha256": "d3e3f766fdaa6e8d7565a233a5c2f2320aa964d9b2c58d6c90b1e3f6cc21743c"
     },
     {
       "label": "Hipparcos Johnson V magnitudes",

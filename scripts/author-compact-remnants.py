@@ -360,7 +360,7 @@ def empty_pulsar_details():
     }
 
 
-def pulsar_object(record, glitch_count, measured, adopted=None, modelled=None, model_kpc=None):
+def pulsar_object(record, glitch_count, measured, adopted=None, modelled=None, model_kpc=None, dispersion=None):
     psrj = record["PSRJ"][0]
     ra, dec, position_source = position(record)
     atnf_kpc, atnf_method, atnf_source = distance(record)
@@ -423,7 +423,7 @@ def pulsar_object(record, glitch_count, measured, adopted=None, modelled=None, m
         **empty_pulsar_details(),
         "period_derivative": significant(derivative),
         "period_derivative_error": significant(derivative_error, 2) or None,
-        "dispersion_measure_pc_cm3": value(record, "DM"),
+        "dispersion_measure_pc_cm3": dispersion["value_pc_cm3"] if dispersion else value(record, "DM"),
         "transverse_velocity_kms": transverse,
         "pulsar_classes": pulsar_classes(record, period),
         "associations": associations(record),
@@ -449,6 +449,9 @@ def pulsar_object(record, glitch_count, measured, adopted=None, modelled=None, m
         note += f" Mass {measured['mass_solar']} ± {measured['mass_error_solar']} M_sun: {measured['source_label']}, {measured['source_url']}."
         if measured.get("note"):
             note += f" {measured['note']}"
+    if dispersion:
+        note += (f" Dispersion measure {dispersion['value_pc_cm3']} ± {dispersion['error_pc_cm3']} pc cm^-3: "
+                 f"{dispersion['source_label']}, {dispersion['source_url']}. {dispersion['note']}")
     if unmeasured_p1 is not None:
         note += f" ATNF lists P1 = 0 ± {unmeasured_p1:g}: the spin-down is not measured, so no characteristic age, field or spin-down power follows."
     if minimum is not None:
@@ -612,7 +615,9 @@ def render():
     glitches = glitch_counts(GLITCHES.read_text(encoding="latin-1"))
     masses = reviewed["pulsarMasses"]
     model_distances = json.loads(MODEL_DISTANCES.read_text())["distances_kpc"]
-    distances, modelled_masses = reviewed["adoptedDistances"], reviewed["modelledMasses"]
+    distances, modelled_masses, dispersions = reviewed["adoptedDistances"], reviewed["modelledMasses"], reviewed["dispersionMeasures"]
+    if filled := [record["PSRJ"][0] for record in records if record["PSRJ"][0] in dispersions and "DM" in record]:
+        raise ValueError(f"ATNF now lists a dispersion measure; review {filled}")
     # Landmark pulsars beyond the radius render from their verbatim records like the others.
     landmark_reasons = json.loads(LANDMARK_REVIEW.read_text())["landmarks"]
     landmarks = [record for _, record in parse_records(LANDMARKS.read_text(encoding="latin-1"))]
@@ -620,9 +625,9 @@ def render():
         raise ValueError("Frozen landmark pulsars do not match atnf-landmarks.json or lie inside the radius")
     pulsars = {record["PSRJ"][0]: pulsar_object(record, glitches.get(record["PSRJ"][0]), masses.get(record["PSRJ"][0]),
                                                 distances.get(record["PSRJ"][0]), modelled_masses.get(record["PSRJ"][0]),
-                                                model_distances.get(record["PSRJ"][0])) for record in records + landmarks}
-    if (set(masses) | set(distances) | set(modelled_masses)) - set(pulsars):
-        raise ValueError("Reviewed pulsar masses and distances name pulsars outside the overlay")
+                                                model_distances.get(record["PSRJ"][0]), dispersions.get(record["PSRJ"][0])) for record in records + landmarks}
+    if (set(masses) | set(distances) | set(modelled_masses) | set(dispersions)) - set(pulsars):
+        raise ValueError("Reviewed pulsar values name pulsars outside the overlay")
     if set(masses) & set(modelled_masses):
         raise ValueError("A measured pulsar mass must replace its modelled mass")
     objects = list(pulsars.values())
@@ -665,6 +670,7 @@ def render():
             *({"name": name, "url": url} for name, url in sorted({(entry["source_label"], entry["source_url"]) for entry in [*masses.values(), *reviewed["neutronStarCompanions"]]})),
             *({"name": name, "url": url} for name, url in sorted({(entry["source_label"], entry["source_url"]) for entry in curated})),
             *({"name": name, "url": url} for name, url in sorted({(entry["source_label"], entry["source_url"]) for entry in distances.values()})),
+            *({"name": entry["source_label"], "url": entry["source_url"]} for entry in dispersions.values()),
             {"name": "Ocker & Cordes 2026; NE2025 electron density model", "url": "https://arxiv.org/abs/2602.11838"},
             *({"name": entry["reference"], "url": entry["source_url"]} for entry in modelled_masses.values()),
             {"name": "BlackCAT catalogue of black-hole X-ray transients", "url": "https://arxiv.org/abs/1510.08869"},

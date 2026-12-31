@@ -30,6 +30,7 @@ function validDetails(value: unknown): value is GalaxyDetails {
   const size = details.angular_size_deg
   const stars = details.star_count
   const masses = [details.total_mass, details.black_hole_mass] as (Record<string, unknown> | undefined)[]
+  const novae = details.nova_rate as Record<string, unknown> | undefined
   const spheroid = details.spheroid as Record<string, unknown> | undefined
   const population = details.population as Record<string, unknown> | undefined
   const apparent = details.apparent_v as Record<string, unknown> | undefined
@@ -47,6 +48,9 @@ function validDetails(value: unknown): value is GalaxyDetails {
     && (details.half_light_diameter === undefined || details.half_light_diameter === true)
     && masses.every((mass) => mass === undefined || (['value_solar', 'lower_error_solar', 'upper_error_solar'].every((key) => positive(mass[key]))
       && text(mass.scope) && validSource(mass.source)))
+    && (novae === undefined || (text(novae.scope) && validSource(novae.source) && (Array.isArray(novae.per_year)
+      ? novae.per_year.length === 2 && novae.per_year.every(positive) && novae.per_year[0]! < novae.per_year[1]! && novae.lower_error === null && novae.upper_error === null
+      : ['per_year', 'lower_error', 'upper_error'].every((key) => positive(novae[key])))))
     && (population === undefined || (finite(population.absolute_v) && validSource(population.source)
       && (population.error_v === null || positive(population.error_v))
       && (population.half_light_radius_pc === undefined ? population.surface_brightness_v === undefined

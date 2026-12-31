@@ -335,7 +335,7 @@ function explorePages(pages: Record<string, ObjectPage | ObjectPageAlias>, const
     columns: ['Name', 'Distance (ly)', ...table.metric ? [table.unit ? `${table.metric} (${table.unit === 'distance' ? 'ly' : table.unit})` : table.metric] : [], ...table.columns ?? [], 'Constellation'],
     rows: table.entries.map((entry) => ({
       name: entry.name, ...linked(entry.object?.id),
-      values: [lightYears(entry.distance_pc), ...entry.value === undefined ? [] : [table.unit === 'distance' ? lightYears(entry.value) : fixed(entry.value, table.digits ?? 0)],
+      values: [lightYears(entry.distance_pc), ...table.metric ? [entry.value === undefined ? '—' : table.unit === 'distance' ? lightYears(entry.value) : fixed(entry.value, table.digits ?? 0)] : [],
         ...entry.fields?.map((field) => field || '—') ?? [], entry.constellation],
     })),
   })

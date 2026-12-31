@@ -35,6 +35,14 @@
       "selection": "Double Cluster radial velocity −47.4 km/s, dispersion 2.9 km/s, the HARPS-N mean of the stars within 16.5–25′ of the two centers (Dalessandro et al. 2021). [Fe/H] = −0.30, dispersion 0.03 dex, the mean of 27 red supergiants of the Perseus complex (Fanelli et al. 2022, https://doi.org/10.1051/0004-6361/202142492)."
     },
     {
+      "file": null,
+      "catalog": "Literature values in scripts/author-star-clusters.py",
+      "reference": "Al et al., MNRAS 554, stag2280 (published online 2026-11-26)",
+      "doi": "https://doi.org/10.1093/mnras/stag2280",
+      "query": "arXiv:2611.27262v1, Tables 3, 4 and 6 and Sects. 4.2.2, 5.2 and 5.3",
+      "selection": "Adopted: King-profile core radii of NGC 869 (2.00 ± 0.08′) and NGC 884 (2.38 ± 0.14′), converted at the adopted distances. Not adopted, NGC 869 and NGC 884 in turn: isochrone age 12 ± 1 Myr for both (agrees with Currie et al. 2010; at solar metallicity 15.8 and 13.1 Myr); photometric distance 2.29 ± 0.23 and 2.29 ± 0.22 kpc; inverse Gaia parallax 2466 ± 6 and 2497 ± 10 pc; [Fe/H] −0.30 ± 0.10, taken from Marsakov et al. (2016); LAMOST radial velocities −43.9 (+1.3/−1.2) km/s from 108 stars and −38.0 (+1.3/−1.4) km/s from 71 stars, with binaries not removed; King tidal radii 102 ± 6′ and 82 ± 7′; observed masses 2500 ± 109 and 1900 ± 88 M☉ and masses extrapolated to 0.1 M☉ of 6409 (+224/−200) and 4547 (+110/−91) M☉, formal errors only; 830 and 644 members with P > 0.75."
+    },
+    {
       "file": "baumgardt-globular-clusters.tsv",
       "catalog": "Fundamental parameters of Galactic globular clusters (Baumgardt, Hilker, Sollima, Bellini, Vasiliev et al.)",
       "reference": "Baumgardt & Vasiliev (2021), MNRAS 505, 5957; Vasiliev & Baumgardt (2021), MNRAS 505, 5978",

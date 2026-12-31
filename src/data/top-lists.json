@@ -831,14 +831,14 @@
      }
     },
     {
-     "name": "HD 15629",
-     "value": 452000.0,
-     "distance_pc": 2075.0,
-     "constellation": "Cassiopeia",
+     "name": "HD 150136 Aa1",
+     "value": 548000.0,
+     "distance_pc": 1148.0,
+     "constellation": "Ara",
      "object": {
-      "catalog": "notable-distant-stars",
-      "id": "hd-15629",
-      "designation": "HIP 11891"
+      "catalog": "naked-eye-stars",
+      "id": "hip-81702",
+      "designation": "HIP 81702"
      }
     }
    ]
@@ -6419,7 +6419,7 @@
        }
       },
       {
-       "name": "LP 804-27",
+       "name": "LP 804-27 A",
        "value": 0.51,
        "distance_pc": 14.59,
        "constellation": "Scorpius",
@@ -7023,6 +7023,17 @@
        }
       },
       {
+       "name": "NGC 7822",
+       "value": 52.84,
+       "distance_pc": 1009.0,
+       "constellation": "Cepheus",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-7822",
+        "designation": null
+       }
+      },
+      {
        "name": "Seagull Nebula",
        "value": 50.06,
        "distance_pc": 1147.0,
@@ -7030,6 +7041,17 @@
        "object": {
         "catalog": "nebulae",
         "id": "seagull-nebula",
+        "designation": null
+       }
+      },
+      {
+       "name": "NGC 6188",
+       "value": 20.04,
+       "distance_pc": 1148.0,
+       "constellation": "Ara",
+       "object": {
+        "catalog": "nebulae",
+        "id": "ngc-6188",
         "designation": null
        }
       },
@@ -16340,15 +16362,16 @@
   {
    "id": "black-holes",
    "title": "Black holes",
-   "description": "Every confirmed black hole in Star View, nearest first, with its mass and how it was found.",
+   "description": "Every black hole in Star View, confirmed or candidate, nearest first, with its mass and how it was found.",
    "metric": "Mass",
    "unit": "M☉",
    "digits": 1,
    "order": "distance",
    "columns": [
+    "Confirmed",
     "Detection"
    ],
-   "method": "From Star View’s compact-object overlay, nearest first. Candidates are not included.",
+   "method": "From Star View’s compact-object overlay, nearest first. Candidates still await confirmation, for example from the changing velocity of their companion star. A dash marks a mass that is disputed or not well known.",
    "entries": [
     {
      "name": "Gaia BH27",
@@ -16361,6 +16384,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16375,6 +16399,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16389,6 +16414,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16403,6 +16429,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16417,6 +16444,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16431,6 +16459,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16445,6 +16474,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16459,6 +16489,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16473,6 +16504,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16487,6 +16519,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Spectroscopic binary orbit"
      ]
     },
@@ -16501,6 +16534,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit confirmed with ground-based radial velocities"
      ]
     },
@@ -16515,6 +16549,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16529,6 +16564,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16543,6 +16579,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16557,6 +16594,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16571,6 +16609,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16585,6 +16624,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16599,6 +16639,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16613,6 +16654,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16627,6 +16669,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16641,6 +16684,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16655,6 +16699,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16669,6 +16714,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16683,6 +16729,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Dynamical mass of an X-ray binary"
      ]
     },
@@ -16697,6 +16744,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16711,6 +16759,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16725,6 +16774,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric microlensing"
      ]
     },
@@ -16739,7 +16789,23 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "Gaia DR4 4072369144058313216",
+     "value": 11.4,
+     "distance_pc": 1540.0,
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-dr4-4072369144058313216",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Spectroscopic binary orbit (Gaia DR4)"
      ]
     },
     {
@@ -16753,6 +16819,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Dynamical mass of an X-ray binary"
      ]
     },
@@ -16767,7 +16834,53 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "Gaia BH29",
+     "value": 8.32,
+     "distance_pc": 1848.0,
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh29",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "Gaia BH35",
+     "value": 12.2,
+     "distance_pc": 1848.0,
+     "constellation": "Lyra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh35",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "Gaia BH28",
+     "value": 8.77,
+     "distance_pc": 1883.0,
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh28",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Astrometric and spectroscopic binary orbit"
      ]
     },
     {
@@ -16781,6 +16894,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16795,6 +16909,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16809,6 +16924,22 @@
       "designation": null
      },
      "fields": [
+      "Yes",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "Gaia BH32",
+     "value": 9.6,
+     "distance_pc": 2049.0,
+     "constellation": "Lacerta",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh32",
+      "designation": null
+     },
+     "fields": [
+      "",
       "Astrometric binary orbit"
      ]
     },
@@ -16823,6 +16954,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16837,6 +16969,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16851,6 +16984,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16865,6 +16999,22 @@
       "designation": null
      },
      "fields": [
+      "Yes",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "Gaia BH33",
+     "value": 7.9,
+     "distance_pc": 2217.0,
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh33",
+      "designation": null
+     },
+     "fields": [
+      "",
       "Astrometric binary orbit"
      ]
     },
@@ -16879,7 +17029,23 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "Gaia BH36",
+     "value": 8.3,
+     "distance_pc": 2273.0,
+     "constellation": "Sagitta",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh36",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Astrometric binary orbit"
      ]
     },
     {
@@ -16893,6 +17059,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16907,6 +17074,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Dynamical mass of an X-ray binary"
      ]
     },
@@ -16921,6 +17089,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16935,7 +17104,53 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "Gaia BH37",
+     "value": 7.87,
+     "distance_pc": 2577.0,
+     "constellation": "Cepheus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh37",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "XTE J1650-500",
+     "value": 5.65,
+     "distance_pc": 2600.0,
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "xte-j1650m500",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "Gaia BH30",
+     "value": 8.33,
+     "distance_pc": 2618.0,
+     "constellation": "Musca",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh30",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Astrometric binary orbit"
      ]
     },
     {
@@ -16949,6 +17164,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric binary orbit"
      ]
     },
@@ -16963,6 +17179,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Dynamical mass of an X-ray binary"
      ]
     },
@@ -16977,6 +17194,7 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Astrometric and spectroscopic binary orbit"
      ]
     },
@@ -16991,6 +17209,241 @@
       "designation": null
      },
      "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "GRO J1655-40",
+     "value": 6,
+     "distance_pc": 3200.0,
+     "constellation": "Scorpius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gro-j1655m40",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "Swift J1727.8-1613",
+     "distance_pc": 3700.0,
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "swift-j1727m1613",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "Gaia BH52",
+     "distance_pc": 3770.0,
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh52",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "GRS 1009-45",
+     "distance_pc": 3800.0,
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "grs-1009m45",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "Gaia BH48",
+     "value": 12.2,
+     "distance_pc": 4090.0,
+     "constellation": "Corona Borealis",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh48",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "XTE J1550-564",
+     "value": 9.1,
+     "distance_pc": 4380.0,
+     "constellation": "Norma",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "xte-j1550m564",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "4U 1543-475",
+     "value": 9.4,
+     "distance_pc": 4600.0,
+     "constellation": "Lupus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "4u-1543m475",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "V4641 Sagittarii",
+     "value": 6.4,
+     "distance_pc": 4700.0,
+     "constellation": "Sagittarius",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "v4641-sagittarii",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "NGC 3201 BH2",
+     "distance_pc": 4740.0,
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "ngc-3201-bh2",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Spectroscopic binary orbit"
+     ]
+    },
+    {
+     "name": "NGC 3201 BH1",
+     "distance_pc": 4740.0,
+     "constellation": "Vela",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "ngc-3201-bh1",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Spectroscopic binary orbit"
+     ]
+    },
+    {
+     "name": "GRS 1124-684",
+     "value": 11,
+     "distance_pc": 4950.0,
+     "constellation": "Musca",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "grs-1124m684",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "Gaia BH34",
+     "value": 13.1,
+     "distance_pc": 4975.0,
+     "constellation": "Carina",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh34",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "oMEGACat BH-2",
+     "value": 4.46,
+     "distance_pc": 5430.0,
+     "constellation": "Centaurus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "omegacat-bh-2",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Astrometric binary orbit (Hubble and Webb)"
+     ]
+    },
+    {
+     "name": "SS 433",
+     "distance_pc": 5500.0,
+     "constellation": "Aquila",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "ss-433",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Microquasar: precessing jets at 26% of the speed of light, seen in shifting emission lines"
+     ]
+    },
+    {
+     "name": "Gaia BH31",
+     "value": 11.8,
+     "distance_pc": 5882.0,
+     "constellation": "Lyra",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh31",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Astrometric and spectroscopic binary orbit"
+     ]
+    },
+    {
+     "name": "MAXI J1305-704",
+     "value": 8.9,
+     "distance_pc": 7500.0,
+     "constellation": "Musca",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "maxi-j1305m704",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
       "Dynamical mass of an X-ray binary"
      ]
     },
@@ -17005,7 +17458,23 @@
       "designation": null
      },
      "fields": [
+      "Yes",
       "Orbits of the S-stars (GRAVITY interferometry)"
+     ]
+    },
+    {
+     "name": "H 1705-250",
+     "value": 6.4,
+     "distance_pc": 8600.0,
+     "constellation": "Ophiuchus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "h-1705m250",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
      ]
     },
     {
@@ -17019,6 +17488,21 @@
       "designation": null
      },
      "fields": [
+      "Yes",
+      "Astrometric binary orbit"
+     ]
+    },
+    {
+     "name": "Gaia BH50",
+     "distance_pc": 9280.0,
+     "constellation": "Pegasus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gaia-bh50",
+      "designation": null
+     },
+     "fields": [
+      "",
       "Astrometric binary orbit"
      ]
     },
@@ -17033,6 +17517,125 @@
       "designation": null
      },
      "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "Cygnus X-3",
+     "distance_pc": 9670.0,
+     "constellation": "Cygnus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "cygnus-x-3",
+      "designation": null
+     },
+     "fields": [
+      "",
+      "Microquasar: X-ray binary with relativistic radio jets and gamma-ray flares"
+     ]
+    },
+    {
+     "name": "GX 339-4",
+     "value": 5.9,
+     "distance_pc": 10000.0,
+     "constellation": "Ara",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gx-339m4",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "XTE J1859+226",
+     "value": 7.8,
+     "distance_pc": 12500.0,
+     "constellation": "Vulpecula",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "xte-j1859p226",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "GS 1354-64",
+     "distance_pc": 25000.0,
+     "constellation": "Circinus",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "gs-1354m64",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "LMC X-3",
+     "value": 6.98,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "lmc-x-3",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "VFTS 243",
+     "value": 10.1,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "vfts-243",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Spectroscopic binary orbit"
+     ]
+    },
+    {
+     "name": "LMC X-1",
+     "value": 10.91,
+     "distance_pc": 49590.0,
+     "constellation": "Dorado",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "lmc-x-1",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
+      "Dynamical mass of an X-ray binary"
+     ]
+    },
+    {
+     "name": "M33 X-7",
+     "value": 11.4,
+     "distance_pc": 840000.0,
+     "constellation": "Triangulum",
+     "object": {
+      "catalog": "compact-remnants",
+      "id": "m33-x-7",
+      "designation": null
+     },
+     "fields": [
+      "Yes",
       "Dynamical mass of an X-ray binary"
      ]
     }

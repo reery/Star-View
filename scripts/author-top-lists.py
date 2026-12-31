@@ -521,9 +521,9 @@ def all_pulsars(remnants):
 
 
 def black_holes(remnants):
-    # Candidates stay out, as in the nearest-of-each-kind list.
-    confirmed = sorted((remnant for remnant in remnants if remnant["type"] == "black_hole" and remnant["compact"]["confidence"] == "confirmed"), key=distance)
-    return [{**remnant_entry(remnant, remnant["mass_solar"]), "fields": [remnant["compact"]["detection_method"]]} for remnant in confirmed]
+    nearest = sorted((remnant for remnant in remnants if remnant["type"] == "black_hole"), key=distance)
+    return [{**remnant_entry(remnant, remnant["mass_solar"]),
+             "fields": ["Yes" if remnant["compact"]["confidence"] == "confirmed" else "", remnant["compact"]["detection_method"]]} for remnant in nearest]
 
 
 # From star birth to star death; titles follow the object filter.
@@ -868,9 +868,9 @@ def build():
          "source": {"label": "ATNF Pulsar Catalogue v2.9.0", "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/"},
          "entries": fastest_pulsars(overlay)},
         {"id": "black-holes", "title": "Black holes",
-         "description": "Every confirmed black hole in Star View, nearest first, with its mass and how it was found.",
-         "metric": "Mass", "unit": "M☉", "digits": 1, "order": "distance", "columns": ["Detection"],
-         "method": "From Star View’s compact-object overlay, nearest first. Candidates are not included.",
+         "description": "Every black hole in Star View, confirmed or candidate, nearest first, with its mass and how it was found.",
+         "metric": "Mass", "unit": "M☉", "digits": 1, "order": "distance", "columns": ["Confirmed", "Detection"],
+         "method": "From Star View’s compact-object overlay, nearest first. Candidates still await confirmation, for example from the changing velocity of their companion star. A dash marks a mass that is disputed or not well known.",
          "entries": black_holes(overlay)},
         {"id": "galaxies", "title": "Galaxies",
          "description": "Every galaxy in Star View, from the Milky Way and its satellites to the great spirals beyond the Local Group such as the Whirlpool Galaxy, nearest first.",

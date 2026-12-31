@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-31",
+  "purpose": "Selected source values for the LP 804-27 A/Ba/Bb review (docs/catalog-sourcing.md, \"LP 804-27 brown dwarf pair (2026-12-31)\").",
+  "source": {
+    "reference": "arXiv:2612.27749v1, submitted to ApJL (not yet accepted on 2026-12-31)",
+    "url": "https://arxiv.org/abs/2612.27749",
+    "title": "JWST/MIRI Coronagraphy Reveals a Complex M-dwarf System: an Eccentric Warm Jupiter and Benchmark Binary Brown-Dwarf Pair Orbiting HIP 79431"
+  },
+  "identity": {
+    "A": {
+      "starId": "cns5-3975",
+      "hip": 79431,
+      "gaiaDr3": "6245870673116518784"
+    },
+    "Ba": "brighter, northwestern component",
+    "Bb": "fainter, southeastern component"
+  },
+  "relativeAstrometry": {
+    "section": "Table 1",
+    "rows": [
+      {
+        "date": "2016-03-16",
+        "instrument": "VLT/NACO",
+        "source": "Ba+Bb",
+        "separationArcsec": [
+          2.317,
+          0.013
+        ],
+        "positionAngleDeg": [
+          119.7,
+          0.43
+        ]
+      },
+      {
+        "date": "2026-08-28",
+        "instrument": "JWST/MIRI F1065C",
+        "source": "Ba+Bb",
+        "separationArcsec": [
+          2.024,
+          0.02
+        ],
+        "positionAngleDeg": [
+          113.61,
+          0.57
+        ]
+      },
+      {
+        "date": "2026-09-02",
+        "instrument": "Keck/NIRC2 Ks",
+        "source": "Ba",
+        "separationArcsec": [
+          1.973,
+          0.005
+        ],
+        "positionAngleDeg": [
+          113.54,
+          0.16
+        ]
+      },
+      {
+        "date": "2026-09-02",
+        "instrument": "Keck/NIRC2 Ks",
+        "source": "Bb",
+        "separationArcsec": [
+          2.043,
+          0.005
+        ],
+        "positionAngleDeg": [
+          113.7,
+          0.15
+        ]
+      },
+      {
+        "date": "2026-09-02",
+        "instrument": "Keck/NIRC2 Ks",
+        "source": "Bb relative to Ba",
+        "separationArcsec": [
+          0.0705,
+          0.0017
+        ],
+        "positionAngleDeg": [
+          118.09,
+          1.42
+        ]
+      }
+    ]
+  },
+  "componentEstimates": {
+    "section": "Section IV.3; Ba then Bb",
+    "assumedAgeGyr": 5,
+    "flameSkimmer": {
+      "metallicity": 0.5,
+      "temperatureK": [
+        900,
+        800
+      ],
+      "massJupiter": [
+        50.3,
+        45.1
+      ]
+    },
+    "atmo2020": {
+      "temperatureK": [
+        1030,
+        930
+      ],
+      "massJupiter": [
+        58.6,
+        53.1
+      ]
+    },
+    "sanghiRelations": {
+      "logLuminositySolar": [
+        -5.24,
+        -5.37
+      ],
+      "logLuminosityError": 0.07,
+      "temperatureK": [
+        970,
+        900
+      ],
+      "massJupiter": [
+        53,
+        49
+      ],
+      "spectralType": [
+        "T6.5",
+        "T7"
+      ]
+    },
+    "flameSkimmerMassRangeJupiter": {
+      "0.5 Gyr": [
+        17,
+        15
+      ],
+      "8 Gyr": [
+        58,
+        54
+      ]
+    },
+    "temperatureUncertaintyK": 150
+  },
+  "notAdopted": {
+    "outerOrbit": "a = 47 +14/-12 au, P = 400 +160/-140 yr, e = 0.18 +0.12/-0.17: a small arc, mass and eccentricity weakly constrained (Table 2).",
+    "dynamicalMassJupiter": "178 +67/-68 for Ba+Bb together; prior dependent (215 +136/-113 with a log-uniform prior).",
+    "planetB": "P = 109.56 +0.24/-0.28 d, M sin i = 1.885 +0.084/-0.080 MJup, e = 0.269 +0.037/-0.040: wait for the refereed version or the NASA archive."
+  }
+}

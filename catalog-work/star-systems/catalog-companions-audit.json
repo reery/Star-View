@@ -3075,6 +3075,430 @@
         "scope": "One shared velocity for both stars, from A's Hipparcos-Gaia long-baseline proper motion at B's parallax. A's short-baseline Gaia proper motion differs from it, possibly because of an unseen close companion. The pair's own orbital motion is not modelled."
       }
     },
+    "cns5-3975": {
+      "membership": {
+        "reviewedOn": "2026-12-31",
+        "source": "arXiv:2612.27749 (submitted to ApJL), sections II-IV and Table 1",
+        "primaryGaiaDr3Id": "6245870673116518784",
+        "frozenInput": "catalog-work/star-systems/literature-components/lp-804-27-20261231-selected.json",
+        "scope": "Brown dwarf pair imaged with JWST/MIRI and Keck/NIRC2 in 2026 and, unresolved, with VLT/NACO in 2016; the two epochs show common proper motion with A. The outer and inner orbits are not modelled."
+      },
+      "component": "A",
+      "astrometryScope": "LP 804-27 A is the red dwarf, host of the planet HIP 79431 b. Its existing measurements are retained: the brown dwarfs are more than 9 magnitudes fainter in the near infrared.",
+      "constellationSystemMotion": {
+        "systemId": "lp-804-27",
+        "primaryStarId": "cns5-3975",
+        "radialVelocity": {
+          "valueKms": -4.727,
+          "uncertaintyKms": 0.154,
+          "uncertaintyKind": "1-sigma",
+          "reference": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)",
+          "sourceUrl": "https://gea.esac.esa.int/archive/",
+          "section": "gaia_source radial_velocity",
+          "status": "compiled-primary-proxy",
+          "scope": "Radial velocity of the red dwarf A, used for the whole system. It includes A's own small motion around the brown dwarf pair."
+        },
+        "motionInputs": {
+          "ra_deg": 243.17425206530802,
+          "dec_deg": -18.876454482180023,
+          "epoch": 2016.0,
+          "parallax_mas": 68.5393,
+          "parallax_error_mas": 0.0267,
+          "pm_ra_cosdec_masyr": 35.088,
+          "pm_ra_error_masyr": 0.096,
+          "pm_dec_masyr": -212.877,
+          "pm_dec_error_masyr": 0.071,
+          "radial_velocity_kms": -4.727,
+          "radial_velocity_error_kms": 0.154,
+          "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+          "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)"
+        },
+        "adoptedVectorKms": [
+          -0.58943,
+          -9.313957,
+          -12.566531
+        ],
+        "retainedOriginal": {
+          "raw_astrometry": {
+            "ra_deg": 243.17425206530802,
+            "dec_deg": -18.876454482180023,
+            "epoch": 2016.0,
+            "parallax_mas": 68.5393,
+            "parallax_error_mas": 0.0267,
+            "pm_ra_cosdec_masyr": 35.088,
+            "pm_ra_error_masyr": 0.096,
+            "pm_dec_masyr": -212.877,
+            "pm_dec_error_masyr": 0.071,
+            "radial_velocity_kms": -4.727,
+            "radial_velocity_error_kms": 0.154,
+            "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+            "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)"
+          },
+          "vx_kms": -0.541288,
+          "vy_kms": -9.314199,
+          "vz_kms": -12.679767
+        },
+        "scope": "One shared velocity for all three members, from A's Hipparcos-Gaia long-baseline proper motion. The brown dwarfs have no radial velocity of their own, and orbital motion is not modelled."
+      }
+    },
+    "lp-804-27-ba": {
+      "membership": {
+        "reviewedOn": "2026-12-31",
+        "source": "arXiv:2612.27749 (submitted to ApJL), sections II-IV and Table 1",
+        "primaryGaiaDr3Id": "6245870673116518784",
+        "frozenInput": "catalog-work/star-systems/literature-components/lp-804-27-20261231-selected.json",
+        "scope": "Brown dwarf pair imaged with JWST/MIRI and Keck/NIRC2 in 2026 and, unresolved, with VLT/NACO in 2016; the two epochs show common proper motion with A. The outer and inner orbits are not modelled."
+      },
+      "component": "Ba",
+      "astrometryScope": "LP 804-27 Ba is the brighter of two brown dwarfs 0.07 arcsec (about 1 au in projection) apart. In September 2026 it lay 1.97 arcsec from A at position angle 113.5 degrees, a projected 29 au. Drawn at A's position and distance.",
+      "reviewedLiterature": {
+        "expectedName": "LP 804-27 Ba",
+        "expectedType": "brown_dwarf",
+        "systemId": "lp-804-27",
+        "component": "Ba",
+        "fields": {
+          "spectral_type": {
+            "value": "T6.5",
+            "status": "photometric",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3, from the K-band brightness with the relations of Sanghi et al. 2023",
+            "caveat": "No resolved spectrum exists yet."
+          },
+          "temperature_k": {
+            "value": 900,
+            "uncertainty": 150,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3, Sonora Flame Skimmer with [M/H] = +0.5",
+            "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K.",
+            "alternativeMeasurements": [
+              {
+                "value": 1030,
+                "method": "ATMO 2020 models, solar metallicity"
+              },
+              {
+                "value": 970,
+                "method": "Empirical relations of Sanghi et al. 2023"
+              }
+            ]
+          },
+          "luminosity_solar": {
+            "value": 5.75e-06,
+            "status": "empirical-relation",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3: log L = -5.24 +/- 0.07, from the K-band brightness with the relations of Sanghi et al. 2023"
+          },
+          "mass_solar": {
+            "value": 0.048,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3: 50.3 Jupiter masses at an assumed age of 5 Gyr",
+            "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass.",
+            "alternativeMeasurements": [
+              {
+                "value": 0.0559,
+                "method": "ATMO 2020 models at 5 Gyr"
+              },
+              {
+                "value": 0.0162,
+                "method": "Sonora Flame Skimmer at 0.5 Gyr"
+              }
+            ]
+          }
+        },
+        "note": "Spectral type and luminosity are estimated from its infrared brightness; temperature and mass are model values. The orbit around A gives only a rough mass for both brown dwarfs together, 178 +67/-68 Jupiter masses.",
+        "adopted": {
+          "spectral_type": {
+            "value": "T6.5",
+            "status": "photometric",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3, from the K-band brightness with the relations of Sanghi et al. 2023",
+            "caveat": "No resolved spectrum exists yet."
+          },
+          "temperature_k": {
+            "value": 900,
+            "uncertainty": 150,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3, Sonora Flame Skimmer with [M/H] = +0.5",
+            "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K.",
+            "alternativeMeasurements": [
+              {
+                "value": 1030,
+                "method": "ATMO 2020 models, solar metallicity"
+              },
+              {
+                "value": 970,
+                "method": "Empirical relations of Sanghi et al. 2023"
+              }
+            ]
+          },
+          "luminosity_solar": {
+            "value": 5.75e-06,
+            "status": "empirical-relation",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3: log L = -5.24 +/- 0.07, from the K-band brightness with the relations of Sanghi et al. 2023"
+          },
+          "mass_solar": {
+            "value": 0.048,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3: 50.3 Jupiter masses at an assumed age of 5 Gyr",
+            "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass.",
+            "alternativeMeasurements": [
+              {
+                "value": 0.0559,
+                "method": "ATMO 2020 models at 5 Gyr"
+              },
+              {
+                "value": 0.0162,
+                "method": "Sonora Flame Skimmer at 0.5 Gyr"
+              }
+            ]
+          }
+        },
+        "retained": {}
+      },
+      "constellationSystemMotion": {
+        "systemId": "lp-804-27",
+        "primaryStarId": "cns5-3975",
+        "radialVelocity": {
+          "valueKms": -4.727,
+          "uncertaintyKms": 0.154,
+          "uncertaintyKind": "1-sigma",
+          "reference": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)",
+          "sourceUrl": "https://gea.esac.esa.int/archive/",
+          "section": "gaia_source radial_velocity",
+          "status": "compiled-primary-proxy",
+          "scope": "Radial velocity of the red dwarf A, used for the whole system. It includes A's own small motion around the brown dwarf pair."
+        },
+        "motionInputs": {
+          "ra_deg": 243.17425206530802,
+          "dec_deg": -18.876454482180023,
+          "epoch": 2016.0,
+          "parallax_mas": 68.5393,
+          "parallax_error_mas": 0.0267,
+          "pm_ra_cosdec_masyr": 35.088,
+          "pm_ra_error_masyr": 0.096,
+          "pm_dec_masyr": -212.877,
+          "pm_dec_error_masyr": 0.071,
+          "radial_velocity_kms": -4.727,
+          "radial_velocity_error_kms": 0.154,
+          "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+          "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)"
+        },
+        "adoptedVectorKms": [
+          -0.58943,
+          -9.313957,
+          -12.566531
+        ],
+        "retainedOriginal": {
+          "raw_astrometry": null,
+          "vx_kms": null,
+          "vy_kms": null,
+          "vz_kms": null
+        },
+        "scope": "One shared velocity for all three members, from A's Hipparcos-Gaia long-baseline proper motion. The brown dwarfs have no radial velocity of their own, and orbital motion is not modelled."
+      },
+      "spectralSubtypes": {
+        "spectralType": "T6.5",
+        "labels": [
+          "T-type"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      }
+    },
+    "lp-804-27-bb": {
+      "membership": {
+        "reviewedOn": "2026-12-31",
+        "source": "arXiv:2612.27749 (submitted to ApJL), sections II-IV and Table 1",
+        "primaryGaiaDr3Id": "6245870673116518784",
+        "frozenInput": "catalog-work/star-systems/literature-components/lp-804-27-20261231-selected.json",
+        "scope": "Brown dwarf pair imaged with JWST/MIRI and Keck/NIRC2 in 2026 and, unresolved, with VLT/NACO in 2016; the two epochs show common proper motion with A. The outer and inner orbits are not modelled."
+      },
+      "component": "Bb",
+      "astrometryScope": "LP 804-27 Bb is the fainter of two brown dwarfs 0.07 arcsec (about 1 au in projection) apart. In September 2026 it lay 2.04 arcsec from A at position angle 113.7 degrees, a projected 30 au. Drawn at A's position and distance.",
+      "reviewedLiterature": {
+        "expectedName": "LP 804-27 Bb",
+        "expectedType": "brown_dwarf",
+        "systemId": "lp-804-27",
+        "component": "Bb",
+        "fields": {
+          "spectral_type": {
+            "value": "T7",
+            "status": "photometric",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3, from the K-band brightness with the relations of Sanghi et al. 2023",
+            "caveat": "No resolved spectrum exists yet."
+          },
+          "temperature_k": {
+            "value": 800,
+            "uncertainty": 150,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3, Sonora Flame Skimmer with [M/H] = +0.5",
+            "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K.",
+            "alternativeMeasurements": [
+              {
+                "value": 930,
+                "method": "ATMO 2020 models, solar metallicity"
+              },
+              {
+                "value": 900,
+                "method": "Empirical relations of Sanghi et al. 2023"
+              }
+            ]
+          },
+          "luminosity_solar": {
+            "value": 4.27e-06,
+            "status": "empirical-relation",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3: log L = -5.37 +/- 0.07, from the K-band brightness with the relations of Sanghi et al. 2023"
+          },
+          "mass_solar": {
+            "value": 0.0431,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3: 45.1 Jupiter masses at an assumed age of 5 Gyr",
+            "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass.",
+            "alternativeMeasurements": [
+              {
+                "value": 0.0507,
+                "method": "ATMO 2020 models at 5 Gyr"
+              },
+              {
+                "value": 0.0143,
+                "method": "Sonora Flame Skimmer at 0.5 Gyr"
+              }
+            ]
+          }
+        },
+        "note": "Spectral type and luminosity are estimated from its infrared brightness; temperature and mass are model values. The orbit around A gives only a rough mass for both brown dwarfs together, 178 +67/-68 Jupiter masses.",
+        "adopted": {
+          "spectral_type": {
+            "value": "T7",
+            "status": "photometric",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3, from the K-band brightness with the relations of Sanghi et al. 2023",
+            "caveat": "No resolved spectrum exists yet."
+          },
+          "temperature_k": {
+            "value": 800,
+            "uncertainty": 150,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3, Sonora Flame Skimmer with [M/H] = +0.5",
+            "scope": "Read from metal-rich brown dwarf cooling models that match its infrared brightness. Uncertain by about 150 K.",
+            "alternativeMeasurements": [
+              {
+                "value": 930,
+                "method": "ATMO 2020 models, solar metallicity"
+              },
+              {
+                "value": 900,
+                "method": "Empirical relations of Sanghi et al. 2023"
+              }
+            ]
+          },
+          "luminosity_solar": {
+            "value": 4.27e-06,
+            "status": "empirical-relation",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3: log L = -5.37 +/- 0.07, from the K-band brightness with the relations of Sanghi et al. 2023"
+          },
+          "mass_solar": {
+            "value": 0.0431,
+            "modelled": true,
+            "status": "model-derived",
+            "reference": "arXiv:2612.27749 (submitted to ApJL)",
+            "sourceUrl": "https://arxiv.org/abs/2612.27749",
+            "section": "Section IV.3: 45.1 Jupiter masses at an assumed age of 5 Gyr",
+            "scope": "Read from brown dwarf cooling models for an assumed age of 5 billion years, not measured. A younger age would mean a much lower mass.",
+            "alternativeMeasurements": [
+              {
+                "value": 0.0507,
+                "method": "ATMO 2020 models at 5 Gyr"
+              },
+              {
+                "value": 0.0143,
+                "method": "Sonora Flame Skimmer at 0.5 Gyr"
+              }
+            ]
+          }
+        },
+        "retained": {}
+      },
+      "constellationSystemMotion": {
+        "systemId": "lp-804-27",
+        "primaryStarId": "cns5-3975",
+        "radialVelocity": {
+          "valueKms": -4.727,
+          "uncertaintyKms": 0.154,
+          "uncertaintyKind": "1-sigma",
+          "reference": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)",
+          "sourceUrl": "https://gea.esac.esa.int/archive/",
+          "section": "gaia_source radial_velocity",
+          "status": "compiled-primary-proxy",
+          "scope": "Radial velocity of the red dwarf A, used for the whole system. It includes A's own small motion around the brown dwarf pair."
+        },
+        "motionInputs": {
+          "ra_deg": 243.17425206530802,
+          "dec_deg": -18.876454482180023,
+          "epoch": 2016.0,
+          "parallax_mas": 68.5393,
+          "parallax_error_mas": 0.0267,
+          "pm_ra_cosdec_masyr": 35.088,
+          "pm_ra_error_masyr": 0.096,
+          "pm_dec_masyr": -212.877,
+          "pm_dec_error_masyr": 0.071,
+          "radial_velocity_kms": -4.727,
+          "radial_velocity_error_kms": 0.154,
+          "astrometry_ref": "2020yCat.1350....0G; parallax Gaia DR4 6245870673116518784 (nss_two_body_orbit; corrected by tentative_parallax_bias -0.0566 mas); proper motion 2021ApJS..254...42B (Hipparcos-Gaia long baseline)",
+          "radial_velocity_ref": "Gaia DR4 6245870673116518784 (gaia_source radial_velocity)"
+        },
+        "adoptedVectorKms": [
+          -0.58943,
+          -9.313957,
+          -12.566531
+        ],
+        "retainedOriginal": {
+          "raw_astrometry": null,
+          "vx_kms": null,
+          "vy_kms": null,
+          "vz_kms": null
+        },
+        "scope": "One shared velocity for all three members, from A's Hipparcos-Gaia long-baseline proper motion. The brown dwarfs have no radial velocity of their own, and orbital motion is not modelled."
+      },
+      "spectralSubtypes": {
+        "spectralType": "T7",
+        "labels": [
+          "T-type"
+        ],
+        "method": "Physical subtype from this component's own adopted spectrum; no aggregate-label inheritance"
+      }
+    },
     "hip-128": {
       "membership": {
         "source": "MSC 2026-06-19",
@@ -115649,7 +116073,7 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {
-        "absolute_mag": -5.123281
+        "absolute_mag": -4.649709
       },
       "unresolvedPhotometry": {
         "magnitude_v": 5.65,
@@ -115658,10 +116082,17 @@
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=HD+150136",
         "sourceStarId": "hip-81702",
-        "sourceAbsoluteMagnitude": -5.123281,
-        "sourceDistancePc": 1427.763099911,
-        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.65 (2002yCat.2237....0D). SIMBAD identity HD 150136; Bailer-Jones EDR3 geometric posterior median distance; absolute V uses no extinction correction.",
+        "sourceAbsoluteMagnitude": -4.649709,
+        "sourceDistancePc": 1147.999999928,
+        "sourceNotes": "Naked-eye star: SIMBAD compiled Johnson V=5.65 (2002yCat.2237....0D). SIMBAD identity HD 150136; associated-cluster distance (NGC 6193) distance; absolute V uses no extinction correction.",
         "policy": "Observed catalog-source photometry only; no individual component flux inferred."
+      },
+      "reviewedParallax": {
+        "parallaxMas": 0.87108,
+        "errorMas": 0.0118,
+        "source": "NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M)",
+        "mscParallax": 0.84,
+        "mscCode": "orb"
       },
       "withheldPhotometry": {
         "V": 5.65,
@@ -115702,7 +116133,62 @@
             "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
           }
         },
-        "retained": {}
+        "retained": {},
+        "previousReview": {
+          "expectedName": "HD 150136 Aa1",
+          "systemId": "msc-16413-4846",
+          "component": "Aa1",
+          "fields": {
+            "temperature_k": {
+              "value": 46500,
+              "uncertainty": 1000,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum"
+            },
+            "luminosity_solar": {
+              "value": 548000,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4: log L = 5.86 at 1320 pc, scaled to 1148 pc"
+            },
+            "radius_solar": {
+              "value": 11.4,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4: 13.14 solar radii at 1320 pc, scaled to 1148 pc"
+            }
+          },
+          "note": "Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance.",
+          "adopted": {
+            "temperature_k": {
+              "value": 46500,
+              "uncertainty": 1000,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum"
+            },
+            "luminosity_solar": {
+              "value": 548000,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4: log L = 5.86 at 1320 pc, scaled to 1148 pc"
+            },
+            "radius_solar": {
+              "value": 11.4,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4: 13.14 solar radii at 1320 pc, scaled to 1148 pc"
+            }
+          },
+          "retained": {}
+        }
       },
       "spectralSubtypes": {
         "spectralType": "O3.5-4III(f*)",
@@ -115749,6 +116235,13 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 0.87108,
+        "errorMas": 0.0118,
+        "source": "NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M)",
+        "mscParallax": 0.84,
+        "mscCode": "orb"
+      },
       "reviewedLiterature": {
         "expectedName": "HD 150136 Aa2",
         "systemId": "msc-16413-4846",
@@ -115776,7 +116269,62 @@
             "documentSha256": "4a2e74ef37f3ffc0a0fc4d9c125875801f6ddface9753e08678b1ccf7dfb4ab1"
           }
         },
-        "retained": {}
+        "retained": {},
+        "previousReview": {
+          "expectedName": "HD 150136 Aa2",
+          "systemId": "msc-16413-4846",
+          "component": "Aa2",
+          "fields": {
+            "temperature_k": {
+              "value": 40000,
+              "uncertainty": 1000,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum"
+            },
+            "luminosity_solar": {
+              "value": 158000,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4: log L = 5.32 at 1320 pc, scaled to 1148 pc"
+            },
+            "radius_solar": {
+              "value": 8.3,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4: 9.54 solar radii at 1320 pc, scaled to 1148 pc"
+            }
+          },
+          "note": "Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance.",
+          "adopted": {
+            "temperature_k": {
+              "value": 40000,
+              "uncertainty": 1000,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum"
+            },
+            "luminosity_solar": {
+              "value": 158000,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4: log L = 5.32 at 1320 pc, scaled to 1148 pc"
+            },
+            "radius_solar": {
+              "value": 8.3,
+              "status": "model-derived",
+              "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+              "sourceUrl": "https://arxiv.org/abs/1202.6215",
+              "section": "Table 4: 9.54 solar radii at 1320 pc, scaled to 1148 pc"
+            }
+          },
+          "retained": {}
+        }
       },
       "sourceSubtypes": [
         {
@@ -115820,10 +116368,17 @@
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
       "withheldIntegratedFields": {},
+      "reviewedParallax": {
+        "parallaxMas": 0.87108,
+        "errorMas": 0.0118,
+        "source": "NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M)",
+        "mscParallax": 0.84,
+        "mscCode": "orb"
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 7.4,
-        "distancePc": 1190.476190401,
+        "distancePc": 1148.000183609,
         "method": "Individual V and adopted component distance; no extinction correction"
       },
       "temperature_k": {
@@ -115832,6 +116387,79 @@
         "status": "estimated",
         "reference": "Pecaut-Mamajek 2022.04.16",
         "spectralType": "O6V"
+      },
+      "reviewedLiterature": {
+        "expectedName": "HD 150136 Ab",
+        "systemId": "msc-16413-4846",
+        "component": "Ab",
+        "fields": {
+          "temperature_k": {
+            "value": 36000,
+            "uncertainty": 1000,
+            "status": "model-derived",
+            "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+            "sourceUrl": "https://arxiv.org/abs/1202.6215",
+            "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum",
+            "replaces": {
+              "value": 39500.0
+            }
+          },
+          "luminosity_solar": {
+            "value": 77400,
+            "status": "model-derived",
+            "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+            "sourceUrl": "https://arxiv.org/abs/1202.6215",
+            "section": "Table 4: log L = 5.01 at 1320 pc, scaled to 1148 pc"
+          },
+          "radius_solar": {
+            "value": 7.2,
+            "status": "model-derived",
+            "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+            "sourceUrl": "https://arxiv.org/abs/1202.6215",
+            "section": "Table 4: 8.24 solar radii at 1320 pc, scaled to 1148 pc"
+          }
+        },
+        "note": "Temperature, luminosity and radius from the star's own spectrum, separated from its companions' (Mahy et al. 2012), scaled to the adopted distance.",
+        "adopted": {
+          "temperature_k": {
+            "value": 36000,
+            "uncertainty": 1000,
+            "status": "model-derived",
+            "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+            "sourceUrl": "https://arxiv.org/abs/1202.6215",
+            "section": "Table 4, CMFGEN fit of the star's own disentangled spectrum",
+            "replaces": {
+              "value": 39500.0
+            }
+          },
+          "luminosity_solar": {
+            "value": 77400,
+            "status": "model-derived",
+            "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+            "sourceUrl": "https://arxiv.org/abs/1202.6215",
+            "section": "Table 4: log L = 5.01 at 1320 pc, scaled to 1148 pc"
+          },
+          "radius_solar": {
+            "value": 7.2,
+            "status": "model-derived",
+            "reference": "Mahy et al. 2012, 2012A&A...540A..97M",
+            "sourceUrl": "https://arxiv.org/abs/1202.6215",
+            "section": "Table 4: 8.24 solar radii at 1320 pc, scaled to 1148 pc"
+          }
+        },
+        "retained": {},
+        "replaced": {
+          "temperature_k": {
+            "value": 39500.0,
+            "sourceEvidence": {
+              "field": "temperature_k",
+              "value": 39500,
+              "status": "estimated",
+              "reference": "Pecaut-Mamajek 2022.04.16",
+              "spectralType": "O6V"
+            }
+          }
+        }
       },
       "spectralSubtypes": {
         "spectralType": "O6V",
@@ -115869,10 +116497,17 @@
         ]
       },
       "astrometryScope": "Individual source direction when available; shared system distance/motion for unresolved close members; no orbital phase or individual radial velocity inferred.",
+      "reviewedParallax": {
+        "parallaxMas": 0.87108,
+        "errorMas": 0.0118,
+        "source": "NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Ma\u00edz Apell\u00e1niz et al. 2022, 2022A&A...657A.131M)",
+        "mscParallax": 0.78,
+        "mscCode": "DR3"
+      },
       "photometry": {
         "source": "MSC individual subsystem magnitude",
         "V": 9.06,
-        "distancePc": 1282.051281971,
+        "distancePc": 1148.000183608,
         "method": "Individual V and adopted component distance; no extinction correction"
       }
     },
@@ -131158,7 +131793,7 @@
       "unresolvedPhotometry": {
         "magnitude_v": 3.08,
         "error_mag": null,
-        "scope": "Albereo catalog source; unresolved component contributions",
+        "scope": "Albireo catalog source; unresolved component contributions",
         "source": "Reviewed parent catalog Johnson V; inverse of its adopted distance modulus",
         "source_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%2A+bet01+Cyg",
         "sourceStarId": "hip-95947",
@@ -381806,6 +382441,74 @@
       "decision": "covered-reviewed-system"
     },
     {
+      "sb9": "1778",
+      "component": "",
+      "spectra": [
+        "B1V",
+        ""
+      ],
+      "doubleLined": false,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "28.54",
+          "periodErrorDays": "0.01",
+          "periastron": "46276.7",
+          "periastronFlag": "0",
+          "k1Kms": "51",
+          "k2Kms": null,
+          "eccentricity": ".55",
+          "eccentricityError": ".02",
+          "argumentDeg": "259",
+          "argumentErrorDeg": "8",
+          "systemicKms": "-37",
+          "systemicErrorKms": "3",
+          "grade": "3",
+          "bibcode": "1988PASP..100.1076A",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "cpd-m48-8705"
+      ],
+      "uniqueIdentity": true,
+      "decision": "pending-companion-classification"
+    },
+    {
+      "sb9": "1781",
+      "component": "",
+      "spectra": [
+        "B2V",
+        ""
+      ],
+      "doubleLined": false,
+      "orbits": [
+        {
+          "orbit": "1",
+          "periodDays": "4.38",
+          "periodErrorDays": "0.07",
+          "periastron": "46227.16",
+          "periastronFlag": "0",
+          "k1Kms": "23",
+          "k2Kms": null,
+          "eccentricity": ".03",
+          "eccentricityError": ".07",
+          "argumentDeg": "328",
+          "argumentErrorDeg": "124",
+          "systemicKms": "-36",
+          "systemicErrorKms": "1",
+          "grade": "3",
+          "bibcode": "1988PASP..100.1076A",
+          "timeReference": "JD"
+        }
+      ],
+      "catalogIds": [
+        "hd-149834-a"
+      ],
+      "uniqueIdentity": true,
+      "decision": "covered-reviewed-system"
+    },
+    {
       "sb9": "1782",
       "component": "",
       "spectra": [
@@ -392917,8 +393620,8 @@
     }
   ],
   "constellationMotion": {
-    "systems": 199,
-    "components": 523,
+    "systems": 200,
+    "components": 526,
     "excludedComponents": {
       "proxima-centauri": "Preserve the previously requested independent measured motion of this wide companion.",
       "msc-06290+2013-ba": "Wide MSC B subsystem outside the explicitly identified close triple in Klement 2021; physical association and relative velocity require a separate review.",
@@ -405140,6 +405843,20 @@
           ]
         }
       },
+      "lp-804-27-ba": {
+        "systemId": "lp-804-27",
+        "referenceId": "cns5-3975",
+        "ownDistancePc": 14.590250233,
+        "systemDistancePc": 14.590169437,
+        "projectedSeparationAu": 0
+      },
+      "lp-804-27-bb": {
+        "systemId": "lp-804-27",
+        "referenceId": "lp-804-27-ba",
+        "ownDistancePc": 14.590250233,
+        "systemDistancePc": 14.590169437,
+        "projectedSeparationAu": 0
+      },
       "msc-00022+2705-b": {
         "systemId": "msc-00022+2705",
         "referenceId": "cns5-0006",
@@ -408048,33 +408765,6 @@
         "ownDistancePc": 79.302141159,
         "systemDistancePc": 79.070090002,
         "projectedSeparationAu": 5080
-      },
-      "msc-16413-4846-b": {
-        "systemId": "msc-16413-4846",
-        "gaiaDr4SourceId": "5940954177266933248",
-        "ownDistancePc": 1282.051281971,
-        "systemDistancePc": 1218.62052157
-      },
-      "hip-81702": {
-        "systemId": "msc-16413-4846",
-        "referenceId": "msc-16413-4846-b",
-        "ownDistancePc": 1190.476190401,
-        "systemDistancePc": 1218.62052157,
-        "projectedSeparationAu": 2005
-      },
-      "hip-81702-component-b": {
-        "systemId": "msc-16413-4846",
-        "referenceId": "hip-81702",
-        "ownDistancePc": 1190.476190401,
-        "systemDistancePc": 1218.62052157,
-        "projectedSeparationAu": 0
-      },
-      "msc-16413-4846-ab": {
-        "systemId": "msc-16413-4846",
-        "referenceId": "hip-81702",
-        "ownDistancePc": 1190.476190401,
-        "systemDistancePc": 1218.62052157,
-        "projectedSeparationAu": 0
       },
       "msc-16419-1955-c": {
         "systemId": "msc-16419-1955",
@@ -433051,12 +433741,12 @@
   ],
   "schemaVersion": 1,
   "reviewedOn": "2026-10-13",
-  "systems": 1930,
-  "components": 4535,
+  "systems": 1931,
+  "components": 4538,
   "selectedFieldCoverage": {
-    "individualApparentMagnitude": 2274,
+    "individualApparentMagnitude": 2275,
     "unresolvedSourcePhotometry": 1659,
-    "subtypes": 2856,
+    "subtypes": 2859,
     "missingSubtypes": [
       "gj-105-c",
       "cns5-1723",
@@ -435065,6 +435755,8 @@
       "cns5-5712",
       "cns5-5898",
       "wolf-1130-b",
+      "lp-804-27-ba",
+      "lp-804-27-bb",
       "msc-00393+3052-ab",
       "hip-3951-component-b",
       "msc-00507+6415-bb",
@@ -435355,14 +436047,14 @@
       "absolute_mag"
     ],
     "available": {
-      "spectral_type": 2743,
-      "temperature_k": 2545,
-      "mass_solar": 985,
-      "luminosity_solar": 1079,
-      "radius_solar": 1382,
-      "metallicity_dex": 718,
+      "spectral_type": 2746,
+      "temperature_k": 2550,
+      "mass_solar": 986,
+      "luminosity_solar": 1085,
+      "radius_solar": 1386,
+      "metallicity_dex": 719,
       "age_gyr": 126,
-      "absolute_mag": 2274
+      "absolute_mag": 2275
     },
     "withoutProperties": [
       "cns5-1615",
@@ -442761,6 +443453,23 @@
         "mass_solar",
         "metallicity_dex",
         "age_gyr"
+      ],
+      "cns5-3975": [
+        "age_gyr"
+      ],
+      "lp-804-27-ba": [
+        "mass_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
+      ],
+      "lp-804-27-bb": [
+        "mass_solar",
+        "radius_solar",
+        "metallicity_dex",
+        "age_gyr",
+        "absolute_mag"
       ],
       "hip-128": [
         "temperature_k",
@@ -451698,25 +452407,17 @@
         "age_gyr"
       ],
       "hip-81702": [
-        "temperature_k",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
       "hip-81702-component-b": [
-        "temperature_k",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
         "age_gyr",
         "absolute_mag"
       ],
       "msc-16413-4846-ab": [
         "mass_solar",
-        "luminosity_solar",
-        "radius_solar",
         "metallicity_dex",
         "age_gyr"
       ],
@@ -469713,8 +470414,8 @@
     }
   },
   "sourcePreservation": {
-    "componentRecordsWithSources": 2696,
-    "sourceRecords": 3835,
+    "componentRecordsWithSources": 2699,
+    "sourceRecords": 3838,
     "missingIndividualFieldsWithSourceValues": {
       "temperature_k": 440,
       "mass_solar": 238,
@@ -469731,25 +470432,25 @@
     }
   },
   "coverage": {
-    "temperature_k": 2545,
-    "mass_solar": 985,
-    "luminosity_solar": 1079,
-    "radius_solar": 1382,
-    "metallicity_dex": 718,
+    "temperature_k": 2550,
+    "mass_solar": 986,
+    "luminosity_solar": 1085,
+    "radius_solar": 1386,
+    "metallicity_dex": 719,
     "age_gyr": 126
   },
   "inputSha256": {
     "src/data/star-systems.json": "3183d35afecb266b83f77aa8fcc2a46676a3f71c91f0c4488e5ba9cb775c6ac4",
-    "src/data/object-designations.json": "5c2427352e5c3b299362ded17fc26d7518e5512c689f50c34ecdc6d8b8e0d2cd",
-    "src/data/object-stats.json": "6960defbacab1849ea1414dc88c2d11815b7b4b720bf4ed837f9e940bc585a14",
+    "src/data/object-designations.json": "86976ddf097e6f3bd2a85565df748bd4daf1761a1b2c082024d5fcaa64fc4cea",
+    "src/data/object-stats.json": "0d4846e151ff1cd3a19ca06b7cf0a183fb88501fe806b0c11cdfb31b79f13882",
     "catalog-work/bright-stars/retired-catalog/stars.csv": "7323a7558aa7af710cdd3829a865fe1c207629a47252fdcde4eef833dbab0cb1",
     "catalog-work/famous-cluster-stars/retired-catalog/stars.csv": "8b9c99b1cd701b3eff08baf6556e021934d7895c72788b7224a31a77b9dd618b",
-    "src/data/catalogs/naked-eye-stars/stars.csv": "046dc0c5a269beb4d2307ad582d15d2c41a674c304d209eead8fc45bf402f13b",
+    "src/data/catalogs/naked-eye-stars/stars.csv": "08976d48153fde19f2631741963242d196c977dfc31609a6b6f579ddb49fd44b",
     "src/data/catalogs/nearest-100/stars.csv": "dae99fa3d1c61791ec1c03d953deb15428062b3b3ca4c041b53c470f2427dac5",
     "src/data/catalogs/nearest-1000/stars.csv": "789d26d7c5c021f2c2fd6a1fdf1102122bf26d60a6f044405f6ad3abd30514f7",
-    "src/data/catalogs/nearest-5000/stars.csv": "f1b0c45dc6616e29bb3256be0f12d9c1f5089a9f6577d6c14dfb25f16e28d50d",
-    "src/data/catalogs/notable-distant-stars/stars.csv": "054ac82eb9791885932f0fd9020d598af64a0b793e9090fc7dc9f996d6e651a1",
-    "src/data/catalogs/western-constellation-stars/stars.csv": "2fdb9caaefdfd442df962a43a115c456095d825e32784b2d5c514235a73ac8e0",
+    "src/data/catalogs/nearest-5000/stars.csv": "162770212c7b0bd2df3a6c783ea722bfdc4dde46f2979f29d47b06cfb0affcaa",
+    "src/data/catalogs/notable-distant-stars/stars.csv": "18ec1fe1f22288b7756854474de88871a5a7f2ad5bdeb2fc719eff87eaa16798",
+    "src/data/catalogs/western-constellation-stars/stars.csv": "d3e3f766fdaa6e8d7565a233a5c2f2320aa964d9b2c58d6c90b1e3f6cc21743c",
     "src/data/stars.csv": "6c5155ca8846a4e0fd1c15ce0146b76a8834a0f98b08bdbe2588638cc26bd05d",
     "catalog-work/star-systems/catalog-companions-msc.json": "aa2d1c79f83c20f944b867d5cf0eb17f7828080d2927bf5f7580baf4d66e3358",
     "catalog-work/star-systems/catalog-companions-cifuentes.json": "bdd35ae8d422a55660f6055417684ec7dbe7bf8df6ec1657129b448bc73346b8",
@@ -469764,14 +470465,15 @@
     "catalog-work/star-systems/naked-eye-components-atmospheres-20261120.adql": "67158e79e05af9e4943e3c88a2d0bb858587c7f516ff073a66d1ce097f2e3899",
     "catalog-work/star-systems/naked-eye-components-gaia-20261120.csv": "b39a52365537421844aa239d4f4fd09c7c59065e347f21415016c8eb240a8138",
     "catalog-work/star-systems/naked-eye-components-gaia-20261120.adql": "d170df53fb5d612dc13b93860b4230e529ec43a08aee97ee836d8ae38d3861e2",
-    "catalog-work/star-systems/catalog-companions-reviewed.json": "3cd99f868e29d4c683634e5d7d608b90a66c6c860f0ed98b4ad4605bdc1397d7",
+    "catalog-work/star-systems/catalog-companions-reviewed.json": "e33db351fad6bdb89e1e2d2973dc92184f79987f64aeeb34ffeee758a7af59f0",
     "catalog-work/star-systems/adhara-b-simbad.txt": "4392455cb01b0101e38dd2404558b26d1913c10daf5dd0bcf42322508b4b4c81",
     "catalog-work/star-systems/literature-components/omega-lupi-20261210-selected.json": "fbf038c6e8b9c578d7e03d2cee4c2b217cb1547a87deb6f98982480795a94c3b",
-    "src/data/compact-system-identities.json": "69a58e24c670eb8ba7d5a1dfce5009a7630460fb1862094178e670d8b34a37b1",
+    "catalog-work/star-systems/literature-components/lp-804-27-20261231-selected.json": "1be24ecde11c4029764b548c9772d29ba6a1f49af51420a98d8922de2e3c2dad",
+    "src/data/compact-system-identities.json": "65abfe6898e7bb9dd03b61b4e90a63bc0ff2c3b05cc80f8ccb0d66af288121ab",
     "catalog-work/star-systems/msc-batch-reconciliation.json": "7bb6b42d1cd5161820ae1875301a34c207f239f90bff5048b57b7e403cc9c988",
     "catalog-work/star-systems/reviewed-companion-withdrawals.json": "9d8a81d208d180ff911ec33d2e2876d0c13abe0d4a1f5e6ad35aabcef4f00721",
     "catalog-work/star-systems/reviewed-msc-labels.json": "8212e2f3faff4fbcd87809c06a1eab6b82740c5f7e90f4de46cb81c626b70288",
-    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "51d93d52e00599dacf861323c94ee8ec082a67e77fc0401481c717c5e45a4f1e",
+    "catalog-work/star-systems/reviewed-msc-parallaxes.json": "462f45ef2020ee55c9c4ca076b21d32d92832d2138235ca3d1ad9c32e04a15da",
     "catalog-work/star-systems/msc-parallax-gaia-20261201.csv": "e4b743817fcb1ead4ed720f699267b356e94168b1237ce0d6c7db6a8c282d110",
     "catalog-work/star-systems/msc-parallax-gaia-nss-20261201.csv": "7e8a6364416f68bdbd897097ffe3de9edf6f243577110795182a18defee92083",
     "catalog-work/star-systems/msc-parallax-hipparcos-20261201.csv": "0a653234e20963190e0a5010428101d5327128824357f1bd91f644a956c440b7",
@@ -469807,7 +470509,7 @@
     "catalog-work/nearby-admissions/admissions.json": "44e5350d0d3fc59306a4e414ac042155779c916fb16a9ba9d4d008c10e7ba963",
     "catalog-work/nearby-admissions/census-components.csv": "a83f437148487b1605a7cf07e93bac0818053f14110df89bdb9ebc4de22f9f8c",
     "catalog-work/nearby-admissions/imaged-pairs.csv": "a8e000e3358877b5dcd6542caad9cd6607e3765f3e23c57c7b2d6643df3e68c3",
-    "catalog-work/star-systems/reviewed-companion-literature.json": "7507ee63c34d6222f2893d11bc924bf6eb2837e799e2e9bac2b8ffedf8fbf79f",
+    "catalog-work/star-systems/reviewed-companion-literature.json": "e4555a02aa84e685bd8c75db1eb55e04adaabea094bab537a0c22905dc8713af",
     "catalog-work/star-systems/literature-components/debcat-20261011.dat": "51af2a4e465a4e2dd8a5671926a1e1069b49eadd80402c4a8bec6785c3505bbe",
     "catalog-work/star-systems/literature-components/piccotti-2020-ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
     "catalog-work/star-systems/literature-components/piccotti-2020-table1.dat": "f5c73a9e5b438837432968eafafdc53b94abd9ccbfe7c633765234cd15a6f89c",
@@ -469876,7 +470578,7 @@
     "catalog-work/famous-cluster-stars/literature/david-2015-table5.json": "5ec5e756cf350042c57fa8d9f36efadaf2b661a830acf7114ae947940ec64948",
     "catalog-work/famous-cluster-stars/literature/reviewed-selected-tables.json": "db4c9ecfc59a78adc4ca0405e4aa4fd613fa5634fe1c1bb0588c493d5adfa929",
     "catalog-work/bright-stars/gap-motion-review.json": "2a5352086374dccb1398c02919fb6c96d3268a30786b44c64d4cc37b6a8c1a96",
-    "catalog-work/star-systems/reviewed-constellation-motion.json": "7ce95346bfecead3d87708c11aaa8fdc72eb5fde94c083366faf684666ec18a4",
+    "catalog-work/star-systems/reviewed-constellation-motion.json": "bbdc151ecf7a257846905da1aa539db8ce9a7bf58e741478dddcadf719a1919c",
     "catalog-work/star-systems/literature-components/constellation-20261019-intermediate-adoptions.json": "c5adccca31712f1e7fcbf19a3093109bbf814383529eb2f4dccae4b5b871bbbb",
     "catalog-work/gaia-dr4/system-orbits-rows-20261210.csv": "cbba2cce3dda76158e135c5ff2641195a0f829e9b1258409f05576090f91e062",
     "catalog-work/famous-cluster-stars/motion-review.json": "34964f9e053f935226add5d1046a643d88f89c3a464103abdf8da025021584b4",
@@ -469885,11 +470587,11 @@
     "src/data/long-baseline-motion.json": "f65bd4ebd4a83b1cbd04d1060400c613641da2871701bd7f5c03bf15d95f60fa",
     "catalog-work/star-systems/duplicate-component-merges.json": "3d84bb94e130f8179d4c8443c3c8a0487af24153e473d0eb0658a1c323ff6cb9",
     "catalog-work/nearest-100/physical-overrides.json": "447961791cea7492a7d7503890c4cd19bd9cb61645755f06570961710cdf7f5a",
-    "catalog-work/shared-enrichment/source-manifest.json": "97a6d27dce46599e0b6e441b5073a7a099f784b10dcdee9d060fea9d0c0763d9",
+    "catalog-work/shared-enrichment/source-manifest.json": "94b88a549fbdf252922884187f65dfb2f34855d0c838cfe6af3e6e0135ea172f",
     "catalog-work/star-systems/reviewed-unresolved-photometry.json": "291165120291df05fe0c334b4623e6aaa6f75fc0a729786ae0f7f0a7d2100209",
     "catalog-work/nearest-1000/individual-object-overrides.json": "7cebe87fc936f9f333170d86c73c9187829fe2e9aad16b2b4f28ef2b69c94c0e",
     "catalog-work/star-systems/reviewed-published-masses.json": "8e452433779eed910be250ccfeb97df9c3d2aebaf5f220d627b89cc9a0c31608",
-    "catalog-work/star-systems/reviewed-component-fill.json": "5ad0be1883dd0c1bce5c384a46dce637e797de552850497f9bfedb0324619d50",
+    "catalog-work/star-systems/reviewed-component-fill.json": "5dacaa199b70f4ae0388c3ce117e88b2de5639ac48e5cb8825a947cad4554d3c",
     "catalog-work/component-fill/source-manifest.json": "53550b3c9087a4355d356ddf05490bbe90d2f1e9110f7c858dd67da9ea9125d7",
     "catalog-work/bright-western-enrichment-20261021/physical-review.json": "c23c2b4057e0c6e559acfb5230307719b75185ee272414026939d71aefe605cd",
     "catalog-work/bright-western-enrichment-20261021/literature/piccotti-2020/ReadMe": "d36919462d3dc36e85f4cde8e93ce83b8c9da8b49fc92c546112bbcbaeeccd06",
@@ -469947,8 +470649,8 @@
     "catalog-work/bright-western-enrichment-20261021/target-identities.json": "09dda103a0b7c344098464e3e979cecf5c08b97ef7ec1105860d9a55fb5d3cfd",
     "catalog-work/bright-western-enrichment-20261021/source-crossmatches.json": "d07ff0547ad9d2f8156ce5c6ab3ae8493c0936788189f8fa3254f8a2499b8429",
     "catalog-work/bright-western-enrichment-20261021/baseline-scope.json": "51609482ec225d696925c18c702d3b1f070b3b60615ce80e95585509f75cc36a",
-    "catalog-work/shared-enrichment/reviewed-objects.json": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
-    "catalog-work/star-systems/retained-gsp-phot-adoptions.json": "93c7a568164e1417a2c7374d061153cd5055c7582c4330eb2b89ad508e31852c",
+    "catalog-work/shared-enrichment/reviewed-objects.json": "0bec8c03263f02f98db32a77f1a5f4e75ba7697264b543bc7c02ac99f574dda3",
+    "catalog-work/star-systems/retained-gsp-phot-adoptions.json": "cc5962ffeeb263236035c7c2b1507298dc89630642d556b8f44d876c220019d5",
     "catalog-work/star-systems/retained-flame-metallicity-adoptions.json": "72edbc2c4820b1ce19304e8f520d1c9b4abb27994413a5d092b6bd4ae32b3f9c",
     "catalog-work/star-systems/retained-component-fill-adoptions.json": "c36e3fda955af36648ccf5a0fe5f6b6b9f5f27cce5c0e39c57aef0151f061a40",
     "catalog-work/star-systems/retained-ultracool-type-adoptions.json": "00733179745c7e8bbca9c63b24935b41b8a45deaa51f1e1719e75879a53aacd2",
@@ -469958,8 +470660,8 @@
     "catalog-work/star-systems/giant-temperatures-combined-atmospheres-20261120.adql": "0deef7b99844ae0b913b73c3e488c151849e379d9ea7f540a1f80aa780076a60",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.csv": "88181ad616326fc05a8b5ba10158e40d841bae70d5c46acb7a9fcb2d7cab5498",
     "catalog-work/star-systems/giant-temperatures-class-reference-20261120.adql": "c2d292a66fea19237bc826b29c64d415bae668eabca9bce480de357eec16d270",
-    "src/data/stellar-orbits.json": "77e4587a4de6a87db938edbc3f613853a809c8a2ebe7c304a98f32122ffb2453",
+    "src/data/stellar-orbits.json": "0ea2c595ac783106b6b0f8dae670e6cb0d20d94bf181faa38fdce37f440554dd",
     "catalog-work/star-systems/system-distance-gaia-dr3-20261218.csv": "1d0ae27e173790129661413e37a99a0a3c8b34210d5f2a6845e5cd88fb0fa1ab",
-    "catalog-work/gaia-dr4/adopted-system-distances-20261218.json": "a39f7ca8354536e08247d13d7da43fa45dcae593bf942c3ade3f2ac8174ad211"
+    "catalog-work/gaia-dr4/adopted-system-distances-20261218.json": "d5728bda55c074ff45b09609438ad1423a663aa0de0fdaf43aeafad77f7502f0"
   }
 }

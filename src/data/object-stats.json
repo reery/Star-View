@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "retrieved": "2026-10-08",
-  "policy": "Exact reviewed SIMBAD identities and unique exact NASA host identifiers. SIMBAD classes contradicted by the record's own object type, single-star spectrum or luminosity are withheld from subtypes; sourceTypes keeps every SIMBAD code. GCVS 5.1 types of the exact GCVS name add variability classes; a SIMBAD pulsation class is withheld when GCVS lists the star as constant or gives it another pulsation class. Count distinct confirmed pscomppars planet rows per host, never system sy_pnum on stellar companions; circumbinary counts withheld. Zero means no confirmed host match in this archive snapshot, not absence of planets. Unresolved identities remain null. Apparent Johnson V is generated per row from reviewed absolute V and adopted distance; no blended flux substitution. Sun: eight planets and apparent V -26.74 (NASA Sun fact sheet).",
+  "policy": "Exact reviewed SIMBAD identities and unique exact NASA host identifiers. SIMBAD classes contradicted by the record's own object type, single-star spectrum or luminosity are withheld from subtypes; sourceTypes keeps every SIMBAD code. GCVS 5.1 types of the exact GCVS name add variability classes; a SIMBAD pulsation class is withheld when GCVS lists the star as constant or gives it another pulsation class. Count distinct confirmed pscomppars planet rows per host, plus reviewed planets of accepted papers that the archive does not list yet, never system sy_pnum on stellar companions; circumbinary counts withheld. Zero means no confirmed host match in this archive snapshot, not absence of planets. Unresolved identities remain null. Apparent Johnson V is generated per row from reviewed absolute V and adopted distance; no blended flux substitution. Sun: eight planets and apparent V -26.74 (NASA Sun fact sheet).",
   "sources": {
     "simbad": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
     "planets": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
@@ -6011,6 +6011,15 @@
       ],
       "planetHosts": []
     },
+    "2mass-j00012663-p6723461": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "2mass-j05103524-4208146": {
       "subtypes": [
         "T-type"
@@ -6156,6 +6165,25 @@
         "PM*",
         "SB*"
       ],
+      "planetHosts": []
+    },
+    "4u-1543m475": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "4u-1543m475-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "IL Lup: XNG",
       "planetHosts": []
     },
     "52-ori-a": {
@@ -6814,6 +6842,56 @@
       "simbadId": null,
       "sourceTypes": [],
       "gcvs": "V0594 Cas: INA",
+      "planetHosts": []
+    },
+    "bd-p66-1661": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "bd-p66-1674-a": {
+      "subtypes": [
+        "Giant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "bd-p66-1674-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "bd-p66-1675-a": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "bd-p66-1675-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "bd-p66-1675-c": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "bd-p67-1300": {
@@ -38865,7 +38943,7 @@
       "subtypes": [
         "Main-sequence"
       ],
-      "known_planets": 0,
+      "known_planets": 1,
       "simbadId": "HD  85488",
       "sourceTypes": [
         "*",
@@ -38874,7 +38952,9 @@
         "NIR",
         "PM*"
       ],
-      "planetHosts": []
+      "planetHosts": [
+        "HD 85488"
+      ]
     },
     "cns5-2436": {
       "subtypes": [],
@@ -82757,6 +82837,24 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "cpd-m48-8704": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "cpd-m48-8705": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "crab-nebula": {
       "subtypes": [],
       "known_planets": null,
@@ -85525,6 +85623,20 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "gaia-bh31": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-bh31-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "gaia-bh32": {
       "subtypes": [],
       "known_planets": null,
@@ -85547,6 +85659,20 @@
       "planetHosts": []
     },
     "gaia-bh33-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-bh34": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-bh34-b": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -85751,6 +85877,20 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "gaia-bh48": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-bh48-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "gaia-bh49": {
       "subtypes": [],
       "known_planets": null,
@@ -85779,6 +85919,20 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "gaia-bh50": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-bh50-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "gaia-bh51": {
       "subtypes": [],
       "known_planets": null,
@@ -85787,6 +85941,20 @@
       "planetHosts": []
     },
     "gaia-bh51-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-bh52": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-bh52-b": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -85843,6 +86011,20 @@
       "planetHosts": []
     },
     "gaia-bh9-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-dr4-4072369144058313216": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gaia-dr4-4072369144058313216-b": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -86027,6 +86209,65 @@
       "gcvs": "V0518 Per: XND+ELL:",
       "planetHosts": []
     },
+    "gro-j1655m40": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gro-j1655m40-b": {
+      "subtypes": [
+        "Eclipsing binary candidate",
+        "Subgiant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V1033 Sco: XND+E:",
+      "planetHosts": []
+    },
+    "grs-1009m45": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "grs-1009m45-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "MM Vel: XND",
+      "planetHosts": []
+    },
+    "grs-1124m684": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "grs-1124m684-b": {
+      "subtypes": [
+        "Ellipsoidal variable",
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "GU Mus: XND+ELL",
+      "planetHosts": []
+    },
     "grs-1915p105": {
       "subtypes": [
         "Low-mass X-ray binary"
@@ -86043,6 +86284,25 @@
       "simbadId": null,
       "sourceTypes": [],
       "gcvs": "V1487 Aql: XJ",
+      "planetHosts": []
+    },
+    "gs-1354m64": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gs-1354m64-b": {
+      "subtypes": [
+        "Giant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "BW Cir: XN",
       "planetHosts": []
     },
     "gs-2000p25": {
@@ -86086,6 +86346,44 @@
       "known_planets": null,
       "simbadId": null,
       "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gx-339m4": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "gx-339m4-b": {
+      "subtypes": [
+        "Subgiant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V0821 Ara: XF:",
+      "planetHosts": []
+    },
+    "h-1705m250": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "h-1705m250-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V2107 Oph: XND",
       "planetHosts": []
     },
     "hd-100203a": {
@@ -86942,6 +87240,31 @@
       ],
       "planetHosts": []
     },
+    "hd-149834-a": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "hd-149834-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "hd-150041": {
+      "subtypes": [
+        "Bright giant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "hd-150117": {
       "subtypes": [
         "Main-sequence"
@@ -86964,6 +87287,22 @@
         "*",
         "**"
       ],
+      "planetHosts": []
+    },
+    "hd-150135-aa": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "hd-150135-ab": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "hd-150248": {
@@ -221326,6 +221665,40 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "lmc-x-1": {
+      "subtypes": [
+        "High-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "lmc-x-1-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "lmc-x-3": {
+      "subtypes": [
+        "High-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "lmc-x-3-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "lobster-nebula": {
       "subtypes": [],
       "known_planets": null,
@@ -221587,6 +221960,15 @@
       "gcvs": "V0615 Cas: X",
       "planetHosts": []
     },
+    "ls-i-p67-9": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ls-v-p46-21": {
       "subtypes": [],
       "known_planets": null,
@@ -221709,6 +222091,40 @@
       "planetHosts": []
     },
     "m1-67": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "m33-x-7": {
+      "subtypes": [
+        "High-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "m33-x-7-b": {
+      "subtypes": [
+        "Bright giant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "maxi-j1305m704": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "maxi-j1305m704-b": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -222410,6 +222826,34 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "ngc-3201-bh1": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "ngc-3201-bh1-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "ngc-3201-bh2": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "ngc-3201-bh2-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ngc-3324": {
       "subtypes": [],
       "known_planets": null,
@@ -222537,6 +222981,13 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "ngc-6188": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "ngc-6397": {
       "subtypes": [],
       "known_planets": null,
@@ -222569,6 +223020,13 @@
       "planetHosts": []
     },
     "ngc-7793": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "ngc-7822": {
       "subtypes": [],
       "known_planets": null,
       "simbadId": null,
@@ -222642,6 +223100,20 @@
       "subtypes": [],
       "known_planets": null,
       "simbadId": "NGC  6618",
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "omegacat-bh-2": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "omegacat-bh-2-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
       "sourceTypes": [],
       "planetHosts": []
     },
@@ -228663,6 +229135,24 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "swift-j1727m1613": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "swift-j1727m1613-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "t-tauri-n": {
       "subtypes": [],
       "known_planets": null,
@@ -228925,6 +229415,15 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "tyc-4026-424-1": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "tyc-6514-1745-1": {
       "subtypes": [],
       "known_planets": 0,
@@ -229056,6 +229555,16 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "v399-cephei": {
+      "subtypes": [
+        "Orion variable"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V0399 Cep: INA",
+      "planetHosts": []
+    },
     "v404-cygni": {
       "subtypes": [
         "Low-mass X-ray binary"
@@ -229093,6 +229602,24 @@
       "sourceTypes": [],
       "planetHosts": []
     },
+    "v4641-sagittarii": {
+      "subtypes": [
+        "X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "v4641-sagittarii-b": {
+      "subtypes": [
+        "Giant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
     "v496-persei": {
       "subtypes": [
         "Alpha² CVn variable",
@@ -229102,6 +229629,24 @@
       "simbadId": null,
       "sourceTypes": [],
       "gcvs": "V0496 Per: ACV",
+      "planetHosts": []
+    },
+    "v747-cephei-a": {
+      "subtypes": [
+        "Eclipsing binary",
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V0747 Cep: EA",
+      "planetHosts": []
+    },
+    "v747-cephei-b": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
       "planetHosts": []
     },
     "v838-monocerotis": {
@@ -229414,6 +229959,22 @@
       "planetHosts": []
     },
     "vfts-102": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "vfts-243": {
+      "subtypes": [],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "vfts-243-b": {
       "subtypes": [
         "Main-sequence"
       ],
@@ -229970,6 +230531,62 @@
       "simbadId": null,
       "sourceTypes": [],
       "gcvs": "KV UMa: XND",
+      "planetHosts": []
+    },
+    "xte-j1550m564": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "xte-j1550m564-b": {
+      "subtypes": [
+        "Giant"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V0381 Nor: XND",
+      "planetHosts": []
+    },
+    "xte-j1650m500": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "xte-j1650m500-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "xte-j1859p226": {
+      "subtypes": [
+        "Low-mass X-ray binary"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "planetHosts": []
+    },
+    "xte-j1859p226-b": {
+      "subtypes": [
+        "Main-sequence"
+      ],
+      "known_planets": null,
+      "simbadId": null,
+      "sourceTypes": [],
+      "gcvs": "V0406 Vul: XND",
       "planetHosts": []
     },
     "xy-persei-a": {

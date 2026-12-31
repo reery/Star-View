@@ -14,6 +14,8 @@ from catalog_sources.classification import contradicted, gcvs_contradicted, gcvs
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "catalog-work/object-stats"
 OUTPUT = ROOT / "src/data/object-stats.json"
+# Planets of accepted papers that the archive does not list yet; author-nearby-planets.py builds their records.
+REVIEWED_PLANETS = ROOT / "catalog-work/nearby-planets/reviewed-planets.json"
 STELLAR = {"star", "white_dwarf", "brown_dwarf", "sub_brown_dwarf", "pulsar", "neutron_star", "black_hole"}
 # Physical and variability classes only: omit wavelength detections, proper
 # motion, catalog membership and the generic object types already on the card.
@@ -114,10 +116,10 @@ def build():
     host_matches = defaultdict(list)
     withheld_hosts = set()
     unmatched = []
-    for host in csv_rows(WORK / "planet-hosts.csv"):
+    for host in [*csv_rows(WORK / "planet-hosts.csv"), *json.loads(REVIEWED_PLANETS.read_text())["planets"]]:
         matches = set()
         for field in ["hostname", "gaia_dr3_id", "gaia_dr2_id", "hd_name", "hip_name", "tic_id"]:
-            candidates = aliases.get(key(host[field]), set()) if host[field] else set()
+            candidates = aliases.get(key(host[field]), set()) if host.get(field) else set()
             if len(candidates) == 1:
                 matches.update(candidates)
         if len(matches) != 1:
@@ -126,7 +128,7 @@ def build():
             continue
         main = next(iter(matches))
         # Circumbinary planets cannot be assigned to either individual star.
-        if host["cb_flag"] == "1":
+        if host.get("cb_flag") == "1":
             withheld_hosts.add(main)
             continue
         hosts[main].add(host["pl_name"])
@@ -178,7 +180,7 @@ def build():
                                "simbadId": main, "sourceTypes": codes, **({"gcvs": f"{variable[0]}: {variable[1]}"} if variable else {}),
                                "planetHosts": sorted(set(host_matches.get(key(main), []))) if main else []}
     return {"schemaVersion": 1, "retrieved": manifest["retrieved"],
-            "policy": "Exact reviewed SIMBAD identities and unique exact NASA host identifiers. SIMBAD classes contradicted by the record's own object type, single-star spectrum or luminosity are withheld from subtypes; sourceTypes keeps every SIMBAD code. GCVS 5.1 types of the exact GCVS name add variability classes; a SIMBAD pulsation class is withheld when GCVS lists the star as constant or gives it another pulsation class. Count distinct confirmed pscomppars planet rows per host, never system sy_pnum on stellar companions; circumbinary counts withheld. Zero means no confirmed host match in this archive snapshot, not absence of planets. Unresolved identities remain null. Apparent Johnson V is generated per row from reviewed absolute V and adopted distance; no blended flux substitution. Sun: eight planets and apparent V -26.74 (NASA Sun fact sheet).",
+            "policy": "Exact reviewed SIMBAD identities and unique exact NASA host identifiers. SIMBAD classes contradicted by the record's own object type, single-star spectrum or luminosity are withheld from subtypes; sourceTypes keeps every SIMBAD code. GCVS 5.1 types of the exact GCVS name add variability classes; a SIMBAD pulsation class is withheld when GCVS lists the star as constant or gives it another pulsation class. Count distinct confirmed pscomppars planet rows per host, plus reviewed planets of accepted papers that the archive does not list yet, never system sy_pnum on stellar companions; circumbinary counts withheld. Zero means no confirmed host match in this archive snapshot, not absence of planets. Unresolved identities remain null. Apparent Johnson V is generated per row from reviewed absolute V and adopted distance; no blended flux substitution. Sun: eight planets and apparent V -26.74 (NASA Sun fact sheet).",
             "sources": manifest["sources"], "sourceChecksumsSha256": manifest["checksumsSha256"],
             "unmatchedArchiveHosts": sorted(set(unmatched)), "objects": objects}
 

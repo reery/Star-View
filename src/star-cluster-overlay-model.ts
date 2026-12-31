@@ -36,7 +36,7 @@ function validOrbit(value: unknown): boolean {
     && ['nearest_error_pc', 'farthest_error_pc'].every((key) => finite(orbit[key]) && (orbit[key] as number) >= 0) && validSource(orbit.source)
 }
 
-// Open clusters count their Gaia members within a tidal radius; globular clusters have a core and a tidal radius; super
+// Open clusters count their Gaia members within a tidal radius, and may have a core radius with its own source; globular clusters have a core and a tidal radius; super
 // star clusters, from a compilation without errors, have a half-light radius, perhaps a core, and no tidal edge.
 function validDetails(value: unknown, type: StarClusterObjectType): value is StarClusterDetails {
   if (!value || typeof value !== 'object') return false
@@ -61,7 +61,8 @@ function validDetails(value: unknown, type: StarClusterObjectType): value is Sta
     && (type === 'globular_cluster' ? validOrbit(details.orbit) : details.orbit === undefined)
     && (type === 'open_cluster'
       ? count(details.members_within_tidal_radius) && count(details.members_total) && validSource(details.members_source)
-        && (details.members_within_tidal_radius as number) <= (details.members_total as number) && core === null
+        && (details.members_within_tidal_radius as number) <= (details.members_total as number)
+        && (core === null ? details.core_radius_source === undefined : positive(core) && (core as number) < half && validSource(details.core_radius_source))
       : details.members_within_tidal_radius === null && details.members_total === null && details.members_source === null
         && (superStar && core === null || positive(core) && (core as number) < half))
     && (superStar ? tidal === null : positive(tidal) && half < (tidal as number))

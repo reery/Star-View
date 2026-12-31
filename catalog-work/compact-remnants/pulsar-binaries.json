@@ -265,6 +265,15 @@
       "note": "Parallax 1.3(2) mas, 0.80 +0.18/-0.12 kpc, close to the 0.76 kpc model distance. Replaces ATNF's 2.0 kpc and supersedes the 4.4(12) mas, 230 pc of Spiewak et al. 2018, whose uncertainty is 6 times larger."
     }
   },
+  "dispersionMeasures": {
+    "J2238+5903": {
+      "value_pc_cm3": 247.5,
+      "error_pc_cm3": 3.0,
+      "source_label": "Zhang et al. 2026",
+      "source_url": "https://doi.org/10.3847/1538-4357/aebe13",
+      "note": "First radio detection, with FAST. Models of the electrons along the way turn it into 6.3 to 9.0 kpc, which the paper gives as 7.4 ± 3.9 kpc and does not hold against the nearer indirect estimates of 2.3 to 3.1 kpc."
+    }
+  },
   "modelledMasses": {
     "J1856-3754": {
       "value_solar": 1.4,

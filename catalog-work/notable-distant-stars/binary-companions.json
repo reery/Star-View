@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-26",
+  "reviewed": "2026-12-31",
   "policy": "The visible stars of X-ray and gamma-ray binaries, of Gaia BH2 and of pulsars with a recorded optical counterpart or a main-sequence companion in the compact-remnant overlay, with each value from the cited paper. A value stays empty when no individual measurement was verified; none is inferred from a mass ratio. Very low-mass, ablated black-widow companions are classed as brown dwarfs.",
   "companions": [
     {
@@ -668,6 +668,288 @@
       "spectral_type": null,
       "designations": [],
       "note": "A faint main-sequence star in Messier 28 that brightened by about two magnitudes during the 2013 outburst (Pallanca et al. 2013, https://arxiv.org/abs/1306.6416)."
+    },
+    {
+      "host": "omegacat-bh-2",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [],
+      "note": "An old, metal-poor star of Omega Centauri just leaving the main sequence (star 285597 of the oMEGACat catalog); its motion reveals the unseen companion. Mass from stellar-evolution models fitted to its brightness for an age of 12 billion years; 0.60 M_sun if it were rich in helium, which its colors disfavor.",
+      "mass_solar": 0.78,
+      "mass_source": {
+        "label": "Whitaker et al. 2026",
+        "url": "https://arxiv.org/abs/2606.18350"
+      }
+    },
+    {
+      "host": "xte-j1650m500",
+      "type": "star",
+      "spectral_type": "K4V",
+      "designations": [],
+      "note": "The orange dwarf that feeds the black hole; spectral type from Orosz et al. 2004, https://arxiv.org/abs/astro-ph/0404343."
+    },
+    {
+      "host": "gro-j1655m40",
+      "type": "star",
+      "spectral_type": "F6IV",
+      "designations": [
+        "V1033 Sco",
+        "Gaia DR3 5969790961312131456"
+      ],
+      "note": "The F-type subgiant that feeds the black hole; spectral type from Orosz & Bailyn 1997, as listed in BlackCAT.",
+      "mass_solar": 2.5,
+      "mass_error_solar": 0.2,
+      "mass_source": {
+        "label": "Accreting stellar-mass black holes (2026 review)",
+        "url": "https://arxiv.org/abs/2606.19952"
+      }
+    },
+    {
+      "host": "swift-j1727m1613",
+      "type": "star",
+      "spectral_type": "K4V",
+      "designations": [
+        "Gaia DR3 4136619720186379264"
+      ],
+      "note": "The orange dwarf that feeds the black hole; spectral type from Mata Sánchez et al. 2025, https://arxiv.org/abs/2408.13310."
+    },
+    {
+      "host": "grs-1009m45",
+      "type": "star",
+      "spectral_type": "K7V-M0V",
+      "designations": [
+        "MM Vel",
+        "Gaia DR3 5414249796406956928"
+      ],
+      "note": "The cool dwarf that feeds the black hole; spectral type from Filippenko et al. 1999, https://arxiv.org/abs/astro-ph/9904271."
+    },
+    {
+      "host": "xte-j1550m564",
+      "type": "star",
+      "spectral_type": "K3III",
+      "designations": [
+        "V381 Nor",
+        "Gaia DR3 5884099221246440064"
+      ],
+      "note": "The swollen orange star that feeds the black hole; spectral type from SIMBAD.",
+      "mass_solar": 0.3,
+      "mass_error_solar": 0.07,
+      "mass_source": {
+        "label": "Orosz et al. 2011",
+        "url": "https://arxiv.org/abs/1101.2499"
+      },
+      "radius_solar": 1.75,
+      "radius_note": "1.75 ± 0.12 R_sun",
+      "atmosphere_source": {
+        "label": "Orosz et al. 2011",
+        "url": "https://arxiv.org/abs/1101.2499"
+      }
+    },
+    {
+      "host": "v4641-sagittarii",
+      "type": "star",
+      "spectral_type": "B9III",
+      "designations": [
+        "SAX J1819.3-2525",
+        "Gaia DR3 4053096388919082368"
+      ],
+      "note": "The blue-white giant that feeds the black hole.",
+      "mass_solar": 2.9,
+      "mass_error_solar": 0.4,
+      "mass_source": {
+        "label": "MacDonald et al. 2014",
+        "url": "https://arxiv.org/abs/1401.4190"
+      }
+    },
+    {
+      "host": "grs-1124m684",
+      "type": "star",
+      "spectral_type": "K3V-K5V",
+      "designations": [
+        "GU Mus",
+        "Gaia DR3 5234956524083372544"
+      ],
+      "note": "The orange dwarf that feeds the black hole; spectral type as listed in BlackCAT."
+    },
+    {
+      "host": "gx-339m4",
+      "type": "star",
+      "spectral_type": "K1IV-K2IV",
+      "designations": [
+        "V821 Ara",
+        "Gaia DR3 5938658156448950528"
+      ],
+      "note": "The evolved orange star that feeds the black hole; spectral type as listed in BlackCAT."
+    },
+    {
+      "host": "maxi-j1305m704",
+      "type": "star",
+      "spectral_type": "K3-K5",
+      "designations": [],
+      "note": "The evolved orange star that feeds the black hole, much lighter than a normal star of its type.",
+      "mass_solar": 0.43,
+      "mass_error_solar": 0.16,
+      "mass_source": {
+        "label": "Mata Sánchez et al. 2021",
+        "url": "https://arxiv.org/abs/2104.07042"
+      },
+      "temperature_k": 4610,
+      "temperature_error_k": 160,
+      "temperature_source": {
+        "label": "Mata Sánchez et al. 2021",
+        "url": "https://arxiv.org/abs/2104.07042"
+      }
+    },
+    {
+      "host": "4u-1543m475",
+      "type": "star",
+      "spectral_type": "A2V",
+      "designations": [
+        "IL Lup",
+        "Gaia DR3 5986117923045619072"
+      ],
+      "note": "The white star that feeds the black hole; spectral type from Orosz et al. 1998, as listed in BlackCAT.",
+      "mass_solar": 2.7,
+      "mass_error_solar": 1.0,
+      "mass_source": {
+        "label": "Accreting stellar-mass black holes (2026 review)",
+        "url": "https://arxiv.org/abs/2606.19952"
+      }
+    },
+    {
+      "host": "h-1705m250",
+      "type": "star",
+      "spectral_type": "K3V-M0V",
+      "designations": [
+        "V2107 Oph",
+        "Gaia DR3 4112450294268643456"
+      ],
+      "note": "The cool dwarf that feeds the black hole; spectral type as listed in BlackCAT."
+    },
+    {
+      "host": "xte-j1859p226",
+      "type": "star",
+      "spectral_type": "K5V-K7V",
+      "designations": [
+        "V406 Vul"
+      ],
+      "note": "The orange dwarf that feeds the black hole.",
+      "mass_solar": 0.55,
+      "mass_error_solar": 0.16,
+      "mass_source": {
+        "label": "Yanes-Rizo et al. 2022",
+        "url": "https://arxiv.org/abs/2209.10395"
+      }
+    },
+    {
+      "host": "gs-1354m64",
+      "type": "star",
+      "spectral_type": "G0III-G5III",
+      "designations": [
+        "BW Cir",
+        "Gaia DR3 5852296053620905472"
+      ],
+      "note": "The yellow giant that feeds the black hole; spectral type from Casares et al. 2004, https://arxiv.org/abs/astro-ph/0408331."
+    },
+    {
+      "host": "ngc-3201-bh1",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [],
+      "note": "A star of the globular cluster NGC 3201 whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its brightness.",
+      "mass_solar": 0.81,
+      "mass_error_solar": 0.05,
+      "mass_source": {
+        "label": "Giesers et al. 2019",
+        "url": "https://arxiv.org/abs/1909.04050"
+      }
+    },
+    {
+      "host": "ngc-3201-bh2",
+      "type": "star",
+      "spectral_type": null,
+      "designations": [],
+      "note": "A star of the globular cluster NGC 3201 whose motion reveals the unseen black hole. Mass from stellar-evolution models fitted to its brightness.",
+      "mass_solar": 0.61,
+      "mass_error_solar": 0.05,
+      "mass_source": {
+        "label": "Giesers et al. 2019",
+        "url": "https://arxiv.org/abs/1909.04050"
+      }
+    },
+    {
+      "host": "lmc-x-1",
+      "type": "star",
+      "spectral_type": "O8(f)p",
+      "designations": [
+        "Gaia DR3 4657637156283982336"
+      ],
+      "note": "The hot blue star whose wind feeds the black hole; spectral type from SIMBAD.",
+      "mass_solar": 31.79,
+      "mass_error_solar": 3.48,
+      "mass_source": {
+        "label": "Orosz et al. 2009",
+        "url": "https://arxiv.org/abs/0810.3447"
+      },
+      "radius_solar": 17.0,
+      "radius_note": "17.0 ± 0.8 R_sun",
+      "atmosphere_source": {
+        "label": "Orosz et al. 2009",
+        "url": "https://arxiv.org/abs/0810.3447"
+      }
+    },
+    {
+      "host": "lmc-x-3",
+      "type": "star",
+      "spectral_type": "B3V-B5V",
+      "designations": [
+        "Gaia DR3 4757068874690668160"
+      ],
+      "note": "The blue star that feeds the black hole; its type seems to change with the side heated by X-rays (Orosz et al. 2014, https://arxiv.org/abs/1402.0085).",
+      "mass_solar": 3.63,
+      "mass_error_solar": 0.57,
+      "mass_source": {
+        "label": "Orosz et al. 2014",
+        "url": "https://arxiv.org/abs/1402.0085"
+      }
+    },
+    {
+      "host": "vfts-243",
+      "type": "star",
+      "spectral_type": "O7V",
+      "designations": [
+        "Gaia DR3 4657679968549413376"
+      ],
+      "note": "The hot blue star whose motion reveals the unseen black hole. The mass is a mean of estimates from its spectrum, its type and stellar-evolution models.",
+      "mass_solar": 25.0,
+      "mass_error_solar": 2.3,
+      "mass_source": {
+        "label": "Shenar et al. 2022",
+        "url": "https://arxiv.org/abs/2207.07675"
+      },
+      "temperature_k": 36000,
+      "temperature_error_k": 1000,
+      "radius_solar": 10.3,
+      "radius_note": "10.3 ± 0.8 R_sun",
+      "luminosity_solar": 158000,
+      "luminosity_note": "log(L/L_sun) = 5.20 ± 0.04",
+      "atmosphere_source": {
+        "label": "Shenar et al. 2022",
+        "url": "https://arxiv.org/abs/2207.07675"
+      }
+    },
+    {
+      "host": "m33-x-7",
+      "type": "star",
+      "spectral_type": "O9II",
+      "designations": [],
+      "note": "The hot blue star that feeds the black hole. The published mass interval is +22/-10 M_sun, and the larger side is stored.",
+      "mass_solar": 38,
+      "mass_error_solar": 22,
+      "mass_source": {
+        "label": "Ramachandran et al. 2022",
+        "url": "https://arxiv.org/abs/2208.07773"
+      }
     }
   ]
 }

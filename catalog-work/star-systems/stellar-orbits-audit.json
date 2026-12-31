@@ -33,14 +33,14 @@
     },
     {
       "frozenInput": "src/data/stellar-companions.json",
-      "sha256": "e539e0266efb612beb820849232a7fa8a3426daa349356389acb6783d3e26a01"
+      "sha256": "89bbddcc974b06284349480991b399f3c8a99d175c58cadc5921bb4f1232dbcb"
     },
     {
       "frozenInput": "src/data/object-designations.json",
-      "sha256": "5c2427352e5c3b299362ded17fc26d7518e5512c689f50c34ecdc6d8b8e0d2cd"
+      "sha256": "86976ddf097e6f3bd2a85565df748bd4daf1761a1b2c082024d5fcaa64fc4cea"
     }
   ],
-  "systemsReviewed": 1930,
+  "systemsReviewed": 1931,
   "systemsWithSolutions": 1108,
   "orbitCount": 1271,
   "reconciled": [
@@ -4509,6 +4509,10 @@
     {
       "systemId": "omega-lupi",
       "name": "Omega Lup"
+    },
+    {
+      "systemId": "lp-804-27",
+      "name": "LP 804-27"
     },
     {
       "systemId": "msc-00304-4813",

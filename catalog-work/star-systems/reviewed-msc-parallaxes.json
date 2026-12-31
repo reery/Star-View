@@ -509,6 +509,34 @@
         "reviewedOn": "2026-12-29",
         "evidence": "15 Monocerotis B, 2.9\" from A. Its Gaia DR3 parallax, 1.402 +/- 0.098 mas (RUWE 1.27), agrees with the cluster distance; taking the cluster's more precise value keeps the system together."
       }
+    },
+    "16413-4846": {
+      "A": {
+        "mscParallax": 0.84,
+        "source": {
+          "literature": {
+            "parallaxMas": 0.87108,
+            "errorMas": 0.0118,
+            "reference": "NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Maíz Apellániz et al. 2022, 2022A&A...657A.131M)"
+          }
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-31",
+        "evidence": "HD 150136, brightest star of NGC 6193, which lights NGC 6188. MSC's 0.84 mas is dynamical; Mahy et al. 2018 give 1096 +/- 274 pc for it. Gaia DR4: 0.855 +/- 0.037 mas (RUWE 1.76). HD 150135, 10\" away, has a clean bias-corrected Gaia DR4 parallax of 0.867 +/- 0.012 mas, which agrees with the cluster. The naked-eye row adopts the same distance (landmark-stars/distance-overrides.csv)."
+      },
+      "B": {
+        "mscParallax": 0.78,
+        "source": {
+          "literature": {
+            "parallaxMas": 0.87108,
+            "errorMas": 0.0118,
+            "reference": "NGC 6193 distance 1148 +16/-15 pc, Gaia EDR3 (Villafranca O-010; Maíz Apellániz et al. 2022, 2022A&A...657A.131M)"
+          }
+        },
+        "decision": "replace",
+        "reviewedOn": "2026-12-31",
+        "evidence": "HD 150136 B, 1.7\" from A. Its Gaia DR4 parallax, 0.821 +/- 0.035 mas bias-corrected (RUWE 1.22), agrees with the cluster within 1.4 sigma; the cluster's more precise value keeps the system beside the gas it lights."
+      }
     }
   }
 }

@@ -27,6 +27,8 @@ export interface ExtrasolarPlanet {
   readonly discoveryYear: number
   readonly discoveryFacility: string
   readonly discoverySource: { readonly label: string; readonly url: string | null }
+  /** The accepted paper behind a planet that the archive does not list yet. */
+  readonly reviewedSource?: { readonly label: string; readonly url: string; readonly reviewed: string }
   readonly metrics: Readonly<Record<string, ArchiveMeasurement | undefined>>
 }
 
@@ -46,7 +48,7 @@ function measurementSpec(planet: ExtrasolarPlanet, field: string, id: string, la
   return [{
     id, label, value: `${prefix}${unit === 'kg' ? scientificPlanetValue(value) : significant(value, 4)}${unit ? ` ${unit}` : ''}${qualifier}`,
     comparison: earthReference === undefined ? '' : `${prefix}${(value / earthReference).toLocaleString('en-US', { maximumSignificantDigits: 3 })}×Earth`,
-    detail: `${detail}${measurement.estimated ? ' Calculated estimate in the archive, not a measured value.' : ''}${errors} ${measurement.source.label || 'NASA Exoplanet Archive'}; snapshot ${nearby.retrieved}.`,
+    detail: `${detail}${measurement.estimated ? ' Calculated estimate in the archive, not a measured value.' : ''}${errors} ${measurement.source.label || 'NASA Exoplanet Archive'}; ${planet.reviewedSource ? `reviewed ${planet.reviewedSource.reviewed}` : `snapshot ${nearby.retrieved}`}.`,
     sourceUrl: measurement.source.url ?? undefined,
     ...(field === 'pl_eqt' ? { temperatureK: value } : {}),
   }]
@@ -98,8 +100,10 @@ export function extrasolarOrbitalSpecs(planet: ExtrasolarPlanet): PlanetSpec[] {
     ...measurementSpec(planet, 'pl_projobliq', 'projected-obliquity', 'Projected obliquity', '°', 'Sky-projected angle between stellar spin and orbital angular momentum.'),
     ...measurementSpec(planet, 'pl_trueobliq', 'true-obliquity', 'True obliquity', '°', 'Three-dimensional angle between stellar spin and orbital angular momentum.'),
     { id: 'discovery', label: 'Discovery', value: `${planet.discoveryYear} · ${planet.discoveryMethod}`, comparison: '', detail: planet.discoverySource.label, sourceUrl: planet.discoverySource.url ?? undefined },
-    { id: 'facility', label: 'Facility', value: planet.discoveryFacility, comparison: '', detail: 'Discovery facility recorded in the NASA Exoplanet Archive.' },
-    { id: 'source', label: 'Source', value: 'NASA Exoplanet Archive', comparison: '', detail: `Composite published parameters, retrieved ${nearby.retrieved}. Values may come from different studies.`, sourceUrl: `https://exoplanetarchive.ipac.caltech.edu/overview/${encodeURIComponent(planet.name)}` },
+    { id: 'facility', label: 'Facility', value: planet.discoveryFacility, comparison: '', detail: planet.reviewedSource ? '' : 'Discovery facility recorded in the NASA Exoplanet Archive.' },
+    planet.reviewedSource
+      ? { id: 'source', label: 'Source', value: planet.reviewedSource.label, comparison: '', detail: 'Not in the NASA Exoplanet Archive yet.', sourceUrl: planet.reviewedSource.url }
+      : { id: 'source', label: 'Source', value: 'NASA Exoplanet Archive', comparison: '', detail: `Composite published parameters, retrieved ${nearby.retrieved}. Values may come from different studies.`, sourceUrl: `https://exoplanetarchive.ipac.caltech.edu/overview/${encodeURIComponent(planet.name)}` },
   ]
   if (planet.controversial) specs.push({ id: 'status', label: 'Status', value: 'Confirmation questioned', comparison: '', detail: 'Archive controversial flag: confirmation has been questioned in published literature.' })
   return specs

@@ -406,6 +406,26 @@ ESO["chandra-rcw103"] = {"ra": 244.37, "dec": -51.03, "width": 23.87, "credit": 
                          "fit": [[-143.992239, 0.229203, 0.553749], [-0.253786, -144.302691, 0.472442]],
                          "url": "https://chandra.si.edu/photo/2016/rcw103/rcw103_xray.tif", "page": "https://chandra.si.edu/photo/2016/rcw103/more.html",
                          "sha256": "43a56fd71d0ee569947c9396651221bec5bbf32e108cdb681df086de859f1b29"}
+# Fitted to 601 stars of Gaia DR3, to 2.5 arcsec, one pixel.
+ESO["perez-ngc6188"] = {"ra": 249.98, "dec": -48.52, "width": 85.46, "credit": "ESO/J. Pérez",
+                        "fit": [[-40.166952, 2.034701, 0.499618], [-2.044734, -40.179603, 0.748923]],
+                        "url": "https://cdn.eso.org/images/large/perez-ngc6188.jpg",
+                        "sha256": "453bca42c0a33b6d91eb5484223f352be78eb00a9e8b250ecf8b7c49c9234b9a"}
+# Sulfur in red, hydrogen in green and oxygen in blue. Fitted to 372 stars of Gaia DR3, to 1.7 arcsec. Only its colors are used, for the card's invented ones.
+ESO["ngc6188-barba"] = {"ra": 249.98, "dec": -48.52, "width": 73.86, "credit": "R. Barbá", "license": "CC BY 3.0",
+                        "fit": [[-46.539187, -0.248882, 0.478055], [0.255969, -46.550703, 0.468153]],
+                        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Rgb-ngc6193.jpg", "page": "https://commons.wikimedia.org/wiki/File:Rgb-ngc6193.jpg",
+                        "sha256": "eded4a49b62dd0b3bea77d296ec6a3d7623d98a2ae68ed6b0dcc3ab397fef0a2"}
+# The whole nebula in natural colors. Fitted to 72 stars of Gaia DR3, to 1.9 arcsec, under a pixel.
+ESO["ngc7822-frenzl"] = {"ra": 0.76, "dec": 66.68, "width": 221.02, "credit": "Carsten Frenzl", "license": "CC BY 2.0",
+                         "fit": [[-15.542381, 0.595786, 0.48888], [-0.595905, -15.543087, 0.776824]],
+                         "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/NGC_7822_%2851650665542%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:NGC_7822_(51650665542).jpg",
+                         "sha256": "01af0e37c2c3b2a6cb92f007dffeff9a971e09938ce5500653a534594e2f0a74"}
+# Sulfur in red, hydrogen in green and oxygen in blue. Fitted to 223 stars of Gaia DR3, to 2.7 arcsec, under a pixel. Only its colors are used, for the card's invented ones.
+ESO["ngc7822-darko"] = {"ra": 0.62, "dec": 66.607, "width": 218.44, "credit": "Darko7411", "license": "CC BY-SA 4.0",
+                        "fit": [[-15.728233, 0.554258, 0.493593], [-0.556921, -15.734854, 0.694261]],
+                        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/NGC_7822_Cosmic_Question_Mark_in_SHO.jpg", "page": "https://commons.wikimedia.org/wiki/File:NGC_7822_Cosmic_Question_Mark_in_SHO.jpg",
+                        "sha256": "6e9bfff30b8e90d8091050e6c78d50cc5313bbfd99dfcd3e73e5735363e32549"}
 HALPHA = {"id": "CDS/P/Finkbeiner", "label": "Finkbeiner (2003), full-sky H-alpha map"}
 # Free radio light of the ionized gas, which dust cannot dim.
 PLANCK = {"id": "CDS/P/PLANCK/R3/LFI70", "label": "Planck 70 GHz map, 2018 release (ESA)"}
@@ -634,6 +654,11 @@ NEBULAE = {
     "cave-nebula": {"field": 66, "image": "noao-sh2-155", "photo_black": 15, "filaments": True, "surroundings": True, "around_only": [[0, 0], 18, 30], "stars": [[343.9954, 62.4329, 2.2], [344.1751, 62.6235, 0.8], [344.2029, 62.7291, 0.9], [344.9699, 62.7804, 1.3], [344.7423, 62.6682, 0.9], [343.9341, 62.3067, 0.9]]},
     "ngc-1491": {"field": 44, "image": "noao-ngc1491", "photo_black": 45, "filaments": True, "surroundings": True, "blue_lines": [0, 0.25], "glare": [0.44, 0.42], "around_only": [[2, 1.5], 10.5, 15],
                  "stars": [[60.7968, 51.4714, 1.2], [61.103, 51.4825, 1], [60.7208, 51.5448, 1.2]]},
+    "ngc-6188": {"field": 100, "image": "perez-ngc6188", "invented": "ngc6188-barba", "photo_black": 34, "glare": [0.5, 0.68], "filaments": True, "surroundings": True, "around_only": [[-3, 0], 32, 46],
+                 "stars": [[250.3351, -48.7629, 2.2], [250.1858, -48.7562, 1.2]]},
+    # Without HD 223274, HD 223128, HD 225216 and V398 Cephei, which stand in front.
+    "ngc-7822": {"field": 250, "image": "ngc7822-frenzl", "invented": "ngc7822-darko", "invented_power": 0.45, "photo_black": 35, "glare": [0.46, 0.5], "warm_black": 45, "filaments": True, "surroundings": True, "around_only": [[14, 8], 88, 116],
+                 "stars": [[356.9782, 67.8068, 15], [356.6531, 66.7822, 9], [1.1749, 67.1664, 4], [0.9652, 66.7122, 3.5]]},
     "ngc-3324": {"field": 40, "image": "eso1207a", "invented": "roman-ngc3324", "photo_black": 30, "filaments": True, "surroundings": True, "glare": [0.86, 0.72], "around_only": [[0, 2], 6.5, 14.5],
                  "stars": [[159.3627, -58.7333, 1.5], [159.3428, -58.623, 0.3], [159.3276, -58.6283, 0.25], [159.3089, -58.612, 0.15]]},
     "g292-0p1-8": {"field": 13, "lines": [[0.75, 0.04, 0], [0.08, 0.52, 0.36], [0.08, 0.42, 0.5]], "image": "chandra-g292", "pixels": 512, "photo_black": 45, "feather": 0.02, "warm": "light", "around_only": [[-0.3, 0], 5.5, 6.3], "stars": None},
@@ -1077,7 +1102,10 @@ def prepare(directory, name, nebula):
         image = image ** settings["power"]
     if invented := settings.get("invented"):
         # The gas has colors of its own. Those of the picture, or of another one, follow as three more channels, as for `lines` below.
-        image = np.concatenate([image, image if invented is True else developed(directory, name, nebula, invented, settings["photo_black"])[0]], axis=2)
+        colors = image if invented is True else developed(directory, name, nebula, invented, settings["photo_black"])[0]
+        # A darker picture than the one the gas follows: this lifts its faint light and keeps its hues.
+        colors = colors * np.maximum(colors.max(axis=2, keepdims=True), 1e-3) ** (settings.get("invented_power", 1) - 1)
+        image = np.concatenate([image, colors], axis=2)
     if "glare" in settings:
         image[..., 1:3] = np.minimum(image[..., 1:3], image[..., :1] * np.array(settings["glare"]))
     if "around_only" in settings and "tint" not in settings:

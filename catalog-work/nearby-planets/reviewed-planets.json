@@ -1,0 +1,25 @@
+{
+  "policy": "Planets from accepted papers that the NASA Exoplanet Archive does not list yet, in the archive's column names and units (masses in Earth masses). Remove an entry once a refreshed archive snapshot lists the planet; the build then stops until it is removed.",
+  "planets": [
+    {
+      "reviewed": "2026-12-31",
+      "source": {"label": "Binnenfeld et al. 2026", "url": "https://arxiv.org/abs/2612.26186"},
+      "note": "Accepted by A&A. Keck/HIRES velocities at 34 epochs over 12 years, tested against stellar activity and the aliases of one year. The minimum mass is 1.053 +/- 0.074 Jupiter masses (Table 3), converted with 317.83 Earth masses per Jupiter mass. The archive had no entry on 2026-12-31.",
+      "hostname": "HD 85488",
+      "hd_name": "HD 85488",
+      "hip_name": "HIP 48411",
+      "pl_name": "HD 85488 b",
+      "pl_bmassprov": "Msini",
+      "discoverymethod": "Radial Velocity",
+      "disc_year": "2026",
+      "disc_facility": "W. M. Keck Observatory",
+      "values": {
+        "pl_bmasse": [334.7, 23.5, -23.5],
+        "pl_orbper": [402.59, 0.90, -0.83],
+        "pl_orbsmax": [0.959, 0.024, -0.025],
+        "pl_orbeccen": [0.197, 0.038, -0.041],
+        "pl_rvamp": [36.8, 1.7, -1.8]
+      }
+    }
+  ]
+}

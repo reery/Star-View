@@ -313,5 +313,30 @@
     "reference": "El-Badry et al. 2026 (long-period black holes)",
     "source_url": "https://arxiv.org/abs/2612.41239",
     "scope": "Read from stellar-evolution models that match the star's colour and brightness."
+  },
+  "martins-2005": {
+    "reference": "Martins et al. 2005, A&A 436, 1049, as adopted by Trigueros Páez et al. 2021",
+    "source_url": "https://arxiv.org/abs/2106.08865",
+    "scope": "Midpoint of 27 to 30 M☉, typical of the star's spectral type in models of hot stars."
+  },
+  "trigueros-paez-2021": {
+    "reference": "Trigueros Páez et al. 2021, A&A 655, A4",
+    "source_url": "https://arxiv.org/abs/2106.08865",
+    "scope": "Midpoint of 8 to 11 M☉, from the orbit and a model mass of the brighter star."
+  },
+  "whitaker-2026": {
+    "reference": "Whitaker et al. 2026, ApJL 1006, L1",
+    "source_url": "https://arxiv.org/abs/2606.18350",
+    "scope": "Read from stellar-evolution models that match the star's brightness, for an age of 12 billion years."
+  },
+  "giesers-2019": {
+    "reference": "Giesers et al. 2019, A&A 632, A3",
+    "source_url": "https://arxiv.org/abs/1909.04050",
+    "scope": "Read from stellar-evolution models that match the star's colour and brightness."
+  },
+  "shenar-2022": {
+    "reference": "Shenar et al. 2022",
+    "source_url": "https://arxiv.org/abs/2207.07675",
+    "scope": "Mean of three estimates, from its spectral type, its spectrum and stellar-evolution models."
   }
 }

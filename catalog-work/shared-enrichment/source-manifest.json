@@ -27,7 +27,7 @@
     "catalog-work/shared-enrichment/literature/source-manifest.json": "6f2a78d2688ee3dc8108d1e9a2dcd9c710fddf79a8248227174ab750eacd0b26",
     "catalog-work/shared-enrichment/literature/spectroscopy.adql": "c75754a01ac2ba2c142ab399ed628e25ff9f9d5613429af4633ea4a5cd9b62b8",
     "catalog-work/shared-enrichment/literature/spectroscopy.csv": "85da8f4ab1bef2d73d791b9a72a804fe69173ac3ac84772ddda926759a4afc0e",
-    "catalog-work/shared-enrichment/reviewed-objects.json": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
+    "catalog-work/shared-enrichment/reviewed-objects.json": "0bec8c03263f02f98db32a77f1a5f4e75ba7697264b543bc7c02ac99f574dda3",
     "catalog-work/shared-enrichment/reviewed-ultracool.json": "540681df4cd2ea0390f3b73fcf4e0a91de90c0df7329fbb4493b6f940a7b5de9",
     "catalog-work/shared-enrichment/ultracool/source-manifest.json": "233e2e3b90041608423ffad8e356eb78950e69e7eec5f8a608eec396d668ed8b",
     "catalog-work/shared-enrichment/hot-star-temperature-review.json": "9ec2e6f712d7843d795014939901c165efc4449f16830f38155e93497fab14d2",
@@ -564,6 +564,10 @@
     {
       "name": "2004A&A...421..703W; reviewed missing-field additions for the frozen 151 bright/Western targets (2026-10-21)",
       "url": "https://arxiv.org/html/astro-ph/0404248"
+    },
+    {
+      "name": "Sutlieff et al. 2026, Beta Pictoris dynamical mass from its planets' orbits",
+      "url": "https://arxiv.org/abs/2606.23801"
     }
   ]
 }

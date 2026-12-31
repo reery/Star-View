@@ -44,6 +44,15 @@ describe('top lists', () => {
     }
   })
 
+  it('lists every black hole and marks the confirmed ones, leaving disputed masses blank', () => {
+    const entries = lists.find((list) => list.title === 'Black holes')!.entries!
+    expect(entries).toHaveLength(85)
+    expect(entries.filter((entry) => !entry.fields![0])).toHaveLength(13)
+    expect(entries.find((entry) => entry.name === 'oMEGACat BH-2')).toMatchObject({ value: 4.46, fields: ['', 'Astrometric binary orbit (Hubble and Webb)'] })
+    expect(entries.filter((entry) => entry.value === undefined).map((entry) => entry.name)).toEqual(
+      ['Swift J1727.8-1613', 'Gaia BH52', 'GRS 1009-45', 'NGC 3201 BH2', 'NGC 3201 BH1', 'SS 433', 'Gaia BH50', 'Cygnus X-3', 'GS 1354-64'])
+  })
+
   it('lists the brightest star systems once, with their combined light', () => {
     const entries = lists.find((list) => list.title === 'Brightest stars in the sky')!.entries!
     const value = (name: string) => entries.find((entry) => entry.name === name)?.value

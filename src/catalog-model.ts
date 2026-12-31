@@ -275,6 +275,8 @@ export interface GalaxyDetails {
   radial_velocity_source: GalaxySource | null
   half_light_diameter?: true
   black_hole_mass?: GalaxyDetails['total_mass']
+  /** Nova eruptions per year in the whole galaxy, corrected for missed ones; a pair is the range of surveys that disagree. */
+  nova_rate?: { per_year: number | [number, number]; lower_error: number | null; upper_error: number | null; scope: string; source: GalaxySource }
   /** Integrated and stellar-population measurements, from the Local Volume Database unless the source says otherwise. */
   population?: {
     absolute_v: number
@@ -339,8 +341,10 @@ export interface StarClusterDetails {
    * cluster; it also sets the drawn glow.
    */
   half_member_radius_pc: number
-  /** Core radius where measured; with the half-light radius it shapes the glow. Null for open clusters. */
+  /** Core radius where measured; with the half-light radius it shapes the glow, except for open clusters. */
   core_radius_pc: number | null
+  /** Where an open cluster's core radius comes from; the others' is part of `structure_source`. */
+  core_radius_source?: GalaxySource
   /**
    * Beyond it, the Milky Way's tides pull harder than the cluster holds; it bounds the drawn glow and its pick area.
    * Null for super star clusters, whose young halos show no tidal edge; `clusterExtentPc` bounds them instead.

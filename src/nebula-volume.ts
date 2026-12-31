@@ -211,6 +211,8 @@ const frames: Record<string, readonly [number, number, number]> = {
   'skull-nebula': [2.4, 0, 0.25],
   'ngc-1491': [13.5, 1.5, 1.5],
   'ngc-3324': [12.5, 0.5, 3],
+  'ngc-6188': [38, -2, 0],
+  'ngc-7822': [90, 8, 6],
   [DOLPHIN_ID]: [25, 2.5, -1],
   'g292-0p1-8': [5.3, -0.2, -0.3],
   'ic-432': [7, -0.8, 1.6],
@@ -272,7 +274,7 @@ export const VIEW_DISTANCE = 4.3
 
 // Clusters that lie beside the nebula's catalogued center: NGC 2244, HD 164492, NGC 6530, Trumpler 14 and 16, NGC 6618,
 // R136, the young stars in LDN 935, Cygnus OB2, NGC 2024, NGC 6611, Westerlund 2, W51 Main, the W40 cluster and the central cluster of W49A (offsets toward north and increasing longitude, arcmin).
-// NGC 6910 lies in the Sadr Region. The last nine: IC 1590, NGC 7380, the clusters of Sh 2-252, NGC 1893, Collinder 249, Canis Major R1, the cluster around BD+46 3474, Cepheus OB3b and the cluster around HD 92206.
+// NGC 6910 lies in the Sadr Region. The last eleven: IC 1590, NGC 7380, the clusters of Sh 2-252, NGC 1893, Collinder 249, Canis Major R1, the cluster around BD+46 3474, Cepheus OB3b, the cluster around HD 92206, NGC 6193 and Berkeley 59.
 const CLUSTER_OFFSETS: Record<string, readonly [number, number]> = {
   'rosette-nebula': [-2.9, -11.4], 'trifid-nebula': [2, -5.2], 'lagoon-nebula': [-6, 5], 'carina-nebula': [2, -5],
   'omega-nebula': [3.4, -2.34], 'tarantula-nebula': [0.7, 0.8], 'north-america-nebula': [5, -35],
@@ -280,7 +282,7 @@ const CLUSTER_OFFSETS: Record<string, readonly [number, number]> = {
   'rcw-49': [-0.2, -2.5], w51: [1.8, 11.4], 'sh-2-64': [-0.7, -1], w49a: [0.4, 0.05],
   'cone-nebula': [-2, 7], 'elephants-trunk-nebula': [0.5, -0.8], 'cats-paw-nebula': [-0.5, -2], 'lobster-nebula': [0, 0], 'ngc-3603-nebula': [-0.6, 1.5],
   'pacman-nebula': [3.8, 3.3], 'wizard-nebula': [4.2, -3.5], 'monkey-head-nebula': [0, -4], 'tadpole-nebula': [3, -1.4], 'running-chicken-nebula': [-11, 15],
-  'seagull-nebula': [1.6, -46], 'cocoon-nebula': [1, 0.7], 'cave-nebula': [5, 0], 'ngc-3324': [-0.2, -0.3],
+  'seagull-nebula': [1.6, -46], 'cocoon-nebula': [1, 0.7], 'cave-nebula': [5, 0], 'ngc-3324': [-0.2, -0.3], 'ngc-6188': [-20.4, -3.1], 'ngc-7822': [-0.7, 5.8],
 }
 /** Passing or widely scattered stars light these, not a cluster of their own (what the card says about their X-rays); the Pleiades are in the catalog. */
 const clusterless: Record<string, string> = {
@@ -522,6 +524,8 @@ const inventedColors: Record<string, string> = {
   'g292-0p1-8': 'X-rays, from low energies in red to high ones in blue',
   [DOLPHIN_ID]: 'ionized oxygen in blue and hydrogen in red',
   'ngc-3324': 'light from orange to near-infrared, with short waves in blue and long ones in red (Roman Space Telescope)',
+  'ngc-6188': 'sulfur in red, hydrogen in green and oxygen in blue',
+  'ngc-7822': 'sulfur in red, hydrogen in green and oxygen in blue',
 }
 export const hasInventedColors = (id: string) => id in inventedColors
 export const inventedNote = (id: string) => `The colors of a published image: ${inventedColors[id]}.`

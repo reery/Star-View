@@ -1,5 +1,5 @@
 {
- "reviewed": "2026-12-30",
+ "reviewed": "2026-12-31",
  "policy": "Stars that light, ionize or shaped a nebula of the nebula overlay, the central stars of its planetary nebulae and the other major stars of the clusters inside them. Each star takes the distance of its nebula, so star and gas stay together, and keeps its own Gaia DR4 parallax and proper motion where the solution is reliable. The distance of a nebula lit by a single star is that star's DR4 parallax where the fit is clean. Temperatures come from spectroscopy before Gaia's photometric fits. Luminosities and radii of O stars are derived from extinction-corrected V, temperature and distance, and are left out where several stars share the light. The combined V of a multiple star is not given to its components; it ships as the system's light.",
  "stars": [
   {
@@ -4482,6 +4482,355 @@
    "magnitude_v": 10.461,
    "magnitude_v_note": "Johnson V 10.461 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
    "note": "Hot supergiant far behind the supernova remnant W28. Its light passes through both sides of the remnant's shell, whose gas moves at 130 km/s away from us and 153 km/s toward us (Ritchey 2020, https://arxiv.org/abs/2005.09818). It has nothing else to do with the remnant. Gaia DR4's radial velocity, 48 ± 32 km/s, is too uncertain to use. Spectral type as listed by SIMBAD, https://ui.adsabs.harvard.edu/abs/2009A%26A...506.1055N."
+  },
+  {
+   "id": "hd-150041",
+   "type": "star",
+   "name": "HD 150041",
+   "designations": [
+    "HIP 81651",
+    "ALS 3695",
+    "CD-48 11056",
+    "CPD-48 8689",
+    "SAO 227038",
+    "Gaia DR4 5940956238844663552",
+    "Gaia DR3 5940956238844663552",
+    "2MASS J16404458-4845222"
+   ],
+   "spectral_type": "B0II",
+   "constellation": "Ara",
+   "distance_pc": 1148,
+   "distance_note": "1148 pc, the distance of NGC 6188 and its cluster NGC 6193. The star's own Gaia DR4 parallax is 0.8193 ± 0.0117 mas (single-star solution), 1141 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 250.18577323210235,
+    "dec_deg": -48.7561883651492,
+    "epoch": 2017.5,
+    "parallax_mas": 0.8193,
+    "parallax_error_mas": 0.0117,
+    "pm_ra_cosdec_masyr": 1.4861,
+    "pm_ra_error_masyr": 0.0059,
+    "pm_dec_masyr": -3.951,
+    "pm_dec_error_masyr": 0.0048,
+    "radial_velocity_kms": -26.3,
+    "radial_velocity_error_kms": 1.7,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Gontcharov 2006, https://ui.adsabs.harvard.edu/abs/2006AstL...32..759G; Gaia DR4 lists +5.6 ± 0.9 km/s, which does not fit the cluster and is unreliable for so hot a star"
+   },
+   "atmosphere_source": {
+    "label": "de Burgos et al. 2024",
+    "url": "https://arxiv.org/abs/2312.00241"
+   },
+   "temperature_k": 29800,
+   "temperature_note": "29,800 ± 200 K from a fit of its optical spectrum",
+   "luminosity_solar": 80100.0,
+   "luminosity_note": "80,100 L_sun, derived from V, an extinction of 1.44 mag (Gaia DR4 hot-star fit, whose temperature agrees), that temperature, the bolometric correction of Martins et al. 2005 and the adopted distance",
+   "radius_solar": 10.6,
+   "radius_note": "Radius from that luminosity and the temperature of",
+   "magnitude_v": 7.065,
+   "magnitude_v_note": "Johnson V 7.065 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+   "note": "Blue bright giant west of the center of NGC 6193, between the cluster's O stars and the glowing rim of NGC 6188. It may be older than the core of the cluster (Maíz Apellániz et al. 2022). Spectral type from the same paper, https://ui.adsabs.harvard.edu/abs/2022A%26A...657A.131M."
+  },
+  {
+   "id": "cpd-m48-8705",
+   "type": "star",
+   "name": "CPD-48 8705",
+   "designations": [
+    "CD-48 11071",
+    "SAO 227053",
+    "Gaia DR4 5940954280339192064",
+    "Gaia DR3 5940954280339192064",
+    "2MASS J16412586-4845142"
+   ],
+   "spectral_type": "B0V",
+   "constellation": "Ara",
+   "distance_pc": 1148,
+   "distance_note": "1148 pc, the distance of NGC 6188 and its cluster NGC 6193. The star's own Gaia DR4 parallax is 0.7977 ± 0.0132 mas (single-star solution), 1170 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 250.35775081733544,
+    "dec_deg": -48.75398126802623,
+    "epoch": 2017.5,
+    "parallax_mas": 0.7977,
+    "parallax_error_mas": 0.0132,
+    "pm_ra_cosdec_masyr": 1.5789,
+    "pm_ra_error_masyr": 0.007,
+    "pm_dec_masyr": -3.8792,
+    "pm_dec_error_masyr": 0.0058,
+    "radial_velocity_kms": -26.03,
+    "radial_velocity_error_kms": 1.01,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Mean Gaia velocity of its cluster NGC 6193, https://ui.adsabs.harvard.edu/abs/2023A%26A...674A..37G; approximation, because the star has no reliable velocity of its own"
+   },
+   "atmosphere_source": {
+    "label": "Gaia DR4 hot-star fit (ESP-HS)",
+    "url": "https://arxiv.org/abs/2612.06191"
+   },
+   "temperature_k": 29000,
+   "temperature_note": "29,000 ± 1,900 K from Gaia's spectra",
+   "luminosity_solar": 29500.0,
+   "luminosity_note": "29,500 L_sun, derived from V, an extinction of 1.84 mag (same fit), that temperature, the bolometric correction of Martins et al. 2005 and the adopted distance",
+   "radius_solar": 6.8,
+   "radius_note": "Radius from that luminosity and the temperature of",
+   "magnitude_v": 8.47,
+   "magnitude_v_note": "Johnson V 8.470 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+   "note": "Hot star in the core of the young cluster NGC 6193, which lights NGC 6188. SIMBAD lists it as a spectroscopic binary; no orbit is published. Spectral type from Maíz Apellániz et al. 2022, https://ui.adsabs.harvard.edu/abs/2022A%26A...657A.131M."
+  },
+  {
+   "id": "cpd-m48-8704",
+   "type": "star",
+   "name": "CPD-48 8704",
+   "designations": [
+    "CD-48 11069",
+    "ALS 3702",
+    "Gaia DR4 5940954280339207424",
+    "Gaia DR3 5940954280339207424",
+    "2MASS J16412210-4844570"
+   ],
+   "spectral_type": "B1V",
+   "constellation": "Ara",
+   "distance_pc": 1148,
+   "distance_note": "1148 pc, the distance of NGC 6188 and its cluster NGC 6193. The star's own Gaia DR4 parallax is 0.8057 ± 0.0119 mas (single-star solution), 1159 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 250.34206747230337,
+    "dec_deg": -48.749184960662895,
+    "epoch": 2017.5,
+    "parallax_mas": 0.8057,
+    "parallax_error_mas": 0.0119,
+    "pm_ra_cosdec_masyr": 1.2858,
+    "pm_ra_error_masyr": 0.006,
+    "pm_dec_masyr": -4.1918,
+    "pm_dec_error_masyr": 0.0054,
+    "radial_velocity_kms": -26.03,
+    "radial_velocity_error_kms": 1.01,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Mean Gaia velocity of its cluster NGC 6193, https://ui.adsabs.harvard.edu/abs/2023A%26A...674A..37G; approximation, because the star has no reliable velocity of its own"
+   },
+   "atmosphere_source": {
+    "label": "Gaia DR4 hot-star fit (ESP-HS)",
+    "url": "https://arxiv.org/abs/2612.06191"
+   },
+   "temperature_k": 25800,
+   "temperature_note": "25,800 ± 1,300 K from Gaia's spectra",
+   "luminosity_solar": 9010.0,
+   "luminosity_note": "9,010 L_sun, derived from V, an extinction of 2.02 mag (same fit), that temperature, the bolometric correction of Martins et al. 2005 and the adopted distance",
+   "radius_solar": 4.8,
+   "radius_note": "Radius from that luminosity and the temperature of",
+   "magnitude_v": 9.592,
+   "magnitude_v_note": "Johnson V 9.592 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+   "note": "Hot star in the core of the young cluster NGC 6193, which lights NGC 6188. Its measured velocities, −5.4 and −92 ± 6 km/s, disagree, as they would for a close pair. Spectral type from Maíz Apellániz et al. 2022, https://ui.adsabs.harvard.edu/abs/2022A%26A...657A.131M."
+  },
+  {
+   "id": "bd-p66-1661",
+   "type": "star",
+   "name": "BD+66 1661",
+   "designations": [
+    "HIP 118113",
+    "ALS 13323",
+    "LS I +67 4",
+    "SAO 20958",
+    "Gaia DR4 2210120763852980736",
+    "Gaia DR3 2210120763852980736",
+    "2MASS J23573260+6733153"
+   ],
+   "spectral_type": "O9.2V",
+   "constellation": "Cepheus",
+   "distance_pc": 1009,
+   "distance_note": "1009 pc, the distance of NGC 7822 and its cluster Berkeley 59. The star's own Gaia DR4 parallax is 0.9958 ± 0.0164 mas (single-star solution), 950 pc after the release's bias correction, but its RUWE of 1.7 shows an imperfect fit; Gaia DR3 gave 0.916 ± 0.021 mas",
+   "astrometry": {
+    "ra_deg": 359.38582828233706,
+    "dec_deg": 67.55424030868869,
+    "epoch": 2017.5,
+    "parallax_mas": 0.9958,
+    "parallax_error_mas": 0.0164,
+    "pm_ra_cosdec_masyr": -1.5559,
+    "pm_ra_error_masyr": 0.0098,
+    "pm_dec_masyr": -1.6337,
+    "pm_dec_error_masyr": 0.0089,
+    "radial_velocity_kms": -24.0,
+    "radial_velocity_error_kms": 10.0,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Kharchenko et al. 2007, https://ui.adsabs.harvard.edu/abs/2007AN....328..889K"
+   },
+   "atmosphere_source": {
+    "label": "Gaia DR4 hot-star fit (ESP-HS)",
+    "url": "https://arxiv.org/abs/2612.06191"
+   },
+   "temperature_k": 30800,
+   "temperature_note": "30,800 ± 3,500 K from Gaia's spectra",
+   "luminosity_solar": 74200.0,
+   "luminosity_note": "74,200 L_sun, derived from its extinction-corrected V of 5.53 (Maíz Apellániz & Barbá 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M), that temperature, the bolometric correction of Martins et al. 2005 and the adopted distance",
+   "radius_solar": 9.6,
+   "radius_note": "Radius from that luminosity and the temperature of",
+   "magnitude_v": 8.722,
+   "magnitude_v_note": "Johnson V 8.722 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+   "note": "Hot star of the Cepheus OB4 association, west of the cluster Berkeley 59. It helps to light NGC 7822. Spectral type from Maíz Apellániz et al. 2016, https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M."
+  },
+  {
+   "id": "tyc-4026-424-1",
+   "type": "star",
+   "name": "TYC 4026-424-1",
+   "designations": [
+    "NGC 7822 29",
+    "MacC 29",
+    "Gaia DR4 528592796334452352",
+    "Gaia DR3 528592796334452352",
+    "2MASS J00021911+6725382"
+   ],
+   "spectral_type": "O7V((f))z",
+   "constellation": "Cepheus",
+   "distance_pc": 1009,
+   "distance_note": "1009 pc, the distance of NGC 7822 and its cluster Berkeley 59. The star's own Gaia DR4 parallax is 0.9370 ± 0.0091 mas (single-star solution), 1005 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 0.5796357195818418,
+    "dec_deg": 67.42728450006926,
+    "epoch": 2017.5,
+    "parallax_mas": 0.937,
+    "parallax_error_mas": 0.0091,
+    "pm_ra_cosdec_masyr": -1.8397,
+    "pm_ra_error_masyr": 0.0051,
+    "pm_dec_masyr": -1.8802,
+    "pm_dec_error_masyr": 0.0052,
+    "radial_velocity_kms": -18.75,
+    "radial_velocity_error_kms": 3.3,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Mean velocity of its cluster Berkeley 59 (Gahm et al. 2022, https://arxiv.org/abs/2205.05372); approximation, because the star has no reliable velocity of its own"
+   },
+   "atmosphere_source": {
+    "label": "Maíz Apellániz et al. 2016",
+    "url": "https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M"
+   },
+   "magnitude_v": 11.806,
+   "magnitude_v_note": "V 11.806, Lata et al. 2011, https://arxiv.org/abs/1108.1014",
+   "note": "One of the hot stars in the core of Berkeley 59, which light NGC 7822. Dust dims it more than 800 times. Its spectrum shifts back and forth, perhaps every 13 days, so it has an unseen companion (Gahm et al. 2022, https://arxiv.org/abs/2205.05372). With an extinction-corrected V of 4.37 (Maíz Apellániz & Barbá 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M) it is too bright for a single star of its type, so no luminosity is given. Spectral type from Maíz Apellániz et al. 2016, https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M."
+  },
+  {
+   "id": "2mass-j00012663-p6723461",
+   "type": "star",
+   "name": "2MASS J00012663+6723461",
+   "designations": [
+    "UCAC4 787-000033",
+    "WISE J000126.63+672346.1",
+    "Gaia DR4 528572661526530048",
+    "Gaia DR3 528572661526530048"
+   ],
+   "spectral_type": "O9V",
+   "constellation": "Cepheus",
+   "distance_pc": 1009,
+   "distance_note": "1009 pc, the distance of NGC 7822 and its cluster Berkeley 59. The star's own Gaia DR4 parallax, 0.893 ± 0.032 mas, has a RUWE of 4.1, which shows a poor fit",
+   "astrometry": {
+    "ra_deg": 0.3610379766006456,
+    "dec_deg": 67.39617508375048,
+    "epoch": 2017.5,
+    "parallax_mas": 0.8925,
+    "parallax_error_mas": 0.0319,
+    "pm_ra_cosdec_masyr": -0.9043,
+    "pm_ra_error_masyr": 0.0177,
+    "pm_dec_masyr": -2.2615,
+    "pm_dec_error_masyr": 0.018,
+    "radial_velocity_kms": -18.75,
+    "radial_velocity_error_kms": 3.3,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Mean velocity of its cluster Berkeley 59 (Gahm et al. 2022, https://arxiv.org/abs/2205.05372); approximation, because the star has no reliable velocity of its own"
+   },
+   "atmosphere_source": {
+    "label": "Gahm et al. 2022",
+    "url": "https://arxiv.org/abs/2205.05372"
+   },
+   "magnitude_v": 14.79,
+   "magnitude_v_note": "Johnson V 14.790 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+   "note": "Hot star hidden in the dark clouds west of Berkeley 59. Dust dims its visible light by about 12 magnitudes. Its spectrum shifts every 9.5 days, so it has a close, unseen companion. Spectral type from Gahm et al. 2022, https://arxiv.org/abs/2205.05372."
+  },
+  {
+   "id": "ls-i-p67-9",
+   "type": "star",
+   "name": "LS I +67 9",
+   "designations": [
+    "ALS 13380",
+    "MacC 15",
+    "TYC 4026-110-1",
+    "Gaia DR4 528569294272172928",
+    "Gaia DR3 528569294272172928",
+    "2MASS J00021359+6725038"
+   ],
+   "spectral_type": "B0.5V",
+   "constellation": "Cepheus",
+   "distance_pc": 1009,
+   "distance_note": "1009 pc, the distance of NGC 7822 and its cluster Berkeley 59. The star's own Gaia DR4 parallax is 0.9293 ± 0.0060 mas (single-star solution), 1014 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 0.5566001288551046,
+    "dec_deg": 67.41773861013644,
+    "epoch": 2017.5,
+    "parallax_mas": 0.9293,
+    "parallax_error_mas": 0.006,
+    "pm_ra_cosdec_masyr": -1.6226,
+    "pm_ra_error_masyr": 0.0034,
+    "pm_dec_masyr": -1.9361,
+    "pm_dec_error_masyr": 0.0035,
+    "radial_velocity_kms": -14.4,
+    "radial_velocity_error_kms": 2.8,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Gahm et al. 2022, https://arxiv.org/abs/2205.05372"
+   },
+   "atmosphere_source": {
+    "label": "Gaia DR4 hot-star fit (ESP-HS)",
+    "url": "https://arxiv.org/abs/2612.06191"
+   },
+   "temperature_k": 24700,
+   "temperature_note": "24,700 ± 1,600 K from Gaia's spectra",
+   "luminosity_solar": 7590.0,
+   "luminosity_note": "7,590 L_sun, derived from V, an extinction of 3.92 mag (same fit), that temperature, the bolometric correction of Martins et al. 2005 and the adopted distance",
+   "radius_solar": 4.8,
+   "radius_note": "Radius from that luminosity and the temperature of",
+   "magnitude_v": 11.272,
+   "magnitude_v_note": "Johnson V 11.272 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+   "note": "Hot, fast-turning star in the core of Berkeley 59, the young cluster inside NGC 7822. Spectral type from Gahm et al. 2022, https://arxiv.org/abs/2205.05372."
+  },
+  {
+   "id": "v399-cephei",
+   "type": "star",
+   "name": "V399 Cephei",
+   "designations": [
+    "V399 Cep",
+    "HIP 386",
+    "BD+67 1598",
+    "ALS 6027",
+    "MacC 9",
+    "SAO 10957",
+    "Gaia DR4 529001333622762112",
+    "Gaia DR3 529001333622762112",
+    "2MASS J00044892+6811192"
+   ],
+   "spectral_type": "B2",
+   "constellation": "Cepheus",
+   "distance_pc": 1009,
+   "distance_note": "1009 pc, the distance of NGC 7822 and its cluster Berkeley 59. The star's own Gaia DR4 parallax is 0.9380 ± 0.0075 mas (single-star solution), 1006 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 1.2039204872052895,
+    "dec_deg": 68.18868983807144,
+    "epoch": 2017.5,
+    "parallax_mas": 0.938,
+    "parallax_error_mas": 0.0075,
+    "pm_ra_cosdec_masyr": -1.3734,
+    "pm_ra_error_masyr": 0.0044,
+    "pm_dec_masyr": -0.9886,
+    "pm_dec_error_masyr": 0.0045,
+    "radial_velocity_kms": -18.75,
+    "radial_velocity_error_kms": 3.3,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Mean velocity of the cluster Berkeley 59 (Gahm et al. 2022, https://arxiv.org/abs/2205.05372); approximation, because the star has no measured velocity of its own"
+   },
+   "atmosphere_source": {
+    "label": "Gaia DR4 hot-star fit (ESP-HS)",
+    "url": "https://arxiv.org/abs/2612.06191"
+   },
+   "temperature_k": 29400,
+   "temperature_note": "29,400 ± 2,800 K from Gaia's spectra",
+   "luminosity_solar": 23000.0,
+   "luminosity_note": "23,000 L_sun, derived from V, an extinction of 2.56 mag (same fit), that temperature, the bolometric correction of Martins et al. 2005 and the adopted distance",
+   "radius_solar": 5.8,
+   "radius_note": "Radius from that luminosity and the temperature of",
+   "magnitude_v": 9.223,
+   "magnitude_v_note": "Johnson V 9.223 from the Gaia DR3 XP spectrum (synthetic_photometry_gspc)",
+   "note": "Variable star of the Cepheus OB4 association, just south of the bright northern arc of NGC 7822. It adds little to the light of the arc, which comes mostly from the hotter stars of Berkeley 59 (Gahm et al. 2022, https://arxiv.org/abs/2205.05372, who also give the spectral type)."
   }
  ],
  "systems": [
@@ -8878,6 +9227,381 @@
       "url": "https://ui.adsabs.harvard.edu/abs/2021A%26A...646A..11M"
      },
      "note": "Close companion of HD 194649 A. Spectral type from Maíz Apellániz et al. 2021, https://ui.adsabs.harvard.edu/abs/2021A%26A...646A..11M."
+    }
+   ]
+  },
+  {
+   "id": "hd-150135",
+   "name": "HD 150135",
+   "constellation": "Ara",
+   "distance_pc": 1148,
+   "distance_note": "1148 pc, the distance of NGC 6188 and its cluster NGC 6193. The star's own Gaia DR4 parallax is 0.8097 ± 0.0118 mas (single-star solution), 1153 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 250.3310247842774,
+    "dec_deg": -48.763232180004664,
+    "epoch": 2017.5,
+    "parallax_mas": 0.8097,
+    "parallax_error_mas": 0.0118,
+    "pm_ra_cosdec_masyr": 1.0234,
+    "pm_ra_error_masyr": 0.0062,
+    "pm_dec_masyr": -3.8931,
+    "pm_dec_error_masyr": 0.0052,
+    "radial_velocity_kms": -21.53,
+    "radial_velocity_error_kms": 2.76,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191; approximation, because the star is a pair whose orbit is not published"
+   },
+   "orbits": [],
+   "components": [
+    {
+     "id": "hd-150135-aa",
+     "component": "Aa",
+     "type": "star",
+     "name": "HD 150135 Aa",
+     "designations": [
+      "HD 150135",
+      "HIP 81696",
+      "ALS 3700",
+      "CD-48 11070C",
+      "SAO 227048",
+      "Gaia DR4 5940954898814487168",
+      "Gaia DR3 5940954898814487168",
+      "2MASS J16411945-4845475"
+     ],
+     "spectral_type": "O6.5V((f))z",
+     "atmosphere_source": {
+      "label": "Maíz Apellániz et al. 2020",
+      "url": "https://arxiv.org/abs/2009.05773"
+     },
+     "note": "Second-brightest star of the young cluster NGC 6193, 10 arcsec from HD 150136. The two light and erode NGC 6188. Its spectrum shows two stars, which together give off about 240,000 times the light of the Sun: this follows from their extinction-corrected V of 5.08 (Maíz Apellániz & Barbá 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M) and a temperature of about 37,000 K, typical of the spectral type. How they share it is not known. Spectral type from Maíz Apellániz et al. 2020, https://arxiv.org/abs/2009.05773."
+    },
+    {
+     "id": "hd-150135-ab",
+     "component": "Ab",
+     "type": "star",
+     "name": "HD 150135 Ab",
+     "designations": [],
+     "spectral_type": "O8",
+     "atmosphere_source": {
+      "label": "Maíz Apellániz et al. 2020",
+      "url": "https://arxiv.org/abs/2009.05773"
+     },
+     "note": "Close companion of HD 150135 Aa, seen only in its spectrum. The spectral type is uncertain (Maíz Apellániz et al. 2020, https://arxiv.org/abs/2009.05773)."
+    }
+   ]
+  },
+  {
+   "id": "hd-149834",
+   "name": "HD 149834",
+   "constellation": "Ara",
+   "distance_pc": 1148,
+   "distance_note": "1148 pc, the distance of NGC 6188 and its cluster NGC 6193. The star's own Gaia DR4 parallax, 1.044 ± 0.066 mas, has a RUWE of 3.9, which shows a poor fit",
+   "astrometry": {
+    "ra_deg": 249.87782361417274,
+    "dec_deg": -48.85071306979308,
+    "epoch": 2017.5,
+    "parallax_mas": 1.0439,
+    "parallax_error_mas": 0.066,
+    "pm_ra_cosdec_masyr": 0.3982,
+    "pm_ra_error_masyr": 0.0317,
+    "pm_dec_masyr": -4.0914,
+    "pm_dec_error_masyr": 0.0276,
+    "radial_velocity_kms": -34.7,
+    "radial_velocity_error_kms": 1.8,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Stassun et al. 2021, https://arxiv.org/abs/2102.06151; shared systemic velocity approximation"
+   },
+   "orbits": [
+    {
+     "primary": "A",
+     "secondary": "B",
+     "period_days": 4.595701,
+     "eccentricity": 0.037,
+     "inclination_deg": 77.07,
+     "semi_major_axis_au": 0.1189,
+     "source": {
+      "label": "Stassun et al. 2021",
+      "url": "https://arxiv.org/abs/2102.06151"
+     },
+     "scope": "Eclipsing orbit from TESS and older velocities: period 4.595701 +0.000035/−0.000038 d, inclination 77.07 +1.02/−0.86°, axis 25.57 +0.97/−0.76 solar radii. The orientation on the sky is not known."
+    }
+   ],
+   "components": [
+    {
+     "id": "hd-149834-a",
+     "component": "A",
+     "type": "star",
+     "name": "HD 149834 A",
+     "designations": [
+      "HD 149834",
+      "ALS 16875",
+      "CD-48 11033",
+      "CPD-48 8660",
+      "SAO 227008",
+      "Gaia DR4 5940873564977644416",
+      "Gaia DR3 5940873564977644416",
+      "2MASS J16393068-4851025"
+     ],
+     "spectral_type": "B2V",
+     "atmosphere_source": {
+      "label": "Stassun et al. 2021",
+      "url": "https://arxiv.org/abs/2102.06151"
+     },
+     "temperature_k": 21500,
+     "temperature_note": "21,467 ± 246 K from its light at all wavelengths",
+     "mass_solar": 9.71,
+     "mass_note": "9.71 +1.22/−0.81 M_sun from its eclipses and orbit",
+     "radius_solar": 4.96,
+     "radius_note": "Radius 4.96 +0.12/−0.14 R_sun, for a distance of 1198 pc:",
+     "luminosity_solar": 4740,
+     "luminosity_note": "4,740 L_sun, derived from that radius and temperature",
+     "note": "Pulsating star of the cluster NGC 6193, in front of the dark cloud of NGC 6188. It swells and shrinks in two ways at once, like Beta Cephei and like the slowly pulsating B stars. Spectral type as adopted by Stassun et al. 2021, https://arxiv.org/abs/2102.06151."
+    },
+    {
+     "id": "hd-149834-b",
+     "component": "B",
+     "type": "star",
+     "name": "HD 149834 B",
+     "designations": [],
+     "spectral_type": null,
+     "atmosphere_source": {
+      "label": "Stassun et al. 2021",
+      "url": "https://arxiv.org/abs/2102.06151"
+     },
+     "temperature_k": 13000,
+     "temperature_note": "13,000 +7,500/−4,000 K from the depth of the eclipses, on the side that HD 149834 A heats",
+     "mass_solar": 0.858,
+     "mass_note": "0.858 +0.123/−0.096 M_sun from its eclipses and orbit",
+     "radius_solar": 1.16,
+     "radius_note": "Radius 1.16 +0.64/−0.13 R_sun:",
+     "note": "Young star of low mass that has not finished shrinking. It passes in front of HD 149834 A every 4.6 days, and that star heats it to more than twice its natural temperature."
+    }
+   ]
+  },
+  {
+   "id": "v747-cephei",
+   "name": "V747 Cephei",
+   "constellation": "Cepheus",
+   "distance_pc": 1009,
+   "distance_note": "1009 pc, the distance of NGC 7822 and its cluster Berkeley 59. The star's own Gaia DR4 parallax is 0.9308 ± 0.0065 mas (single-star solution), 1012 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 0.4452630779602862,
+    "dec_deg": 67.50696421418682,
+    "epoch": 2017.5,
+    "parallax_mas": 0.9308,
+    "parallax_error_mas": 0.0065,
+    "pm_ra_cosdec_masyr": -1.5061,
+    "pm_ra_error_masyr": 0.0036,
+    "pm_dec_masyr": -1.743,
+    "pm_dec_error_masyr": 0.0038,
+    "radial_velocity_kms": -10.7,
+    "radial_velocity_error_kms": 2.5,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Trigueros Páez et al. 2021, https://arxiv.org/abs/2106.08865; shared systemic velocity approximation"
+   },
+   "orbits": [
+    {
+     "primary": "A",
+     "secondary": "B",
+     "period_days": 5.33237,
+     "eccentricity": 0.37,
+     "source": {
+      "label": "Trigueros Páez et al. 2021",
+      "url": "https://arxiv.org/abs/2106.08865"
+     },
+     "scope": "Spectroscopic orbit of the primary in an eclipsing pair: period 5.33237 ± 0.00015 d, eccentricity 0.37 ± 0.03. Gaia DR4 agrees with 5.3294 ± 0.0012 d and 0.38 ± 0.13. The inclination is only known to be high, about 75° (Majaess et al. 2008); the axis follows from Kepler’s third law with the two estimated masses."
+    }
+   ],
+   "components": [
+    {
+     "id": "v747-cephei-a",
+     "component": "A",
+     "type": "star",
+     "name": "V747 Cephei A",
+     "designations": [
+      "V747 Cep",
+      "BD+66 1673",
+      "HIP 139",
+      "ALS 13375",
+      "LS I +67 6",
+      "Gaia DR4 528594342521399168",
+      "Gaia DR3 528594342521399168",
+      "2MASS J00014684+6730251"
+     ],
+     "spectral_type": "O5.5V(n)((f))",
+     "atmosphere_source": {
+      "label": "Martins et al. 2005",
+      "url": "https://arxiv.org/abs/astro-ph/0503346"
+     },
+     "temperature_k": 40000,
+     "temperature_note": "about 40,000 K, typical of its spectral type and not measured",
+     "luminosity_solar": 282000.0,
+     "luminosity_note": "282,000 L_sun, derived from its extinction-corrected V of 4.85 (Maíz Apellániz & Barbá 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M), that temperature, the bolometric correction of Martins et al. 2005 and the adopted distance",
+     "radius_solar": 11.1,
+     "radius_note": "Radius from that luminosity and the temperature of",
+     "mass_solar": 28.5,
+     "mass_note": "27 to 30 M_sun, typical of its spectral type and adopted by Trigueros Páez et al. 2021 (https://arxiv.org/abs/2106.08865)",
+     "note": "Hottest and brightest star of Berkeley 59, the young cluster that lights and shapes NGC 7822. A smaller star crosses it every 5.3 days. The luminosity counts all the light of the pair. Spectral type from Maíz Apellániz et al. 2016, https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M."
+    },
+    {
+     "id": "v747-cephei-b",
+     "component": "B",
+     "type": "star",
+     "name": "V747 Cephei B",
+     "designations": [],
+     "spectral_type": null,
+     "atmosphere_source": {
+      "label": "Trigueros Páez et al. 2021",
+      "url": "https://arxiv.org/abs/2106.08865"
+     },
+     "mass_solar": 9.5,
+     "mass_note": "8 to 11 M_sun, from the orbit and the estimated mass of V747 Cephei A",
+     "note": "Close companion of V747 Cephei A, known from the eclipses and from the motion of the brighter star. It is probably an early B star."
+    }
+   ]
+  },
+  {
+   "id": "bd-p66-1675",
+   "name": "BD+66 1675",
+   "constellation": "Cepheus",
+   "distance_pc": 1009,
+   "distance_note": "1009 pc, the distance of NGC 7822 and its cluster Berkeley 59. The star's own Gaia DR4 parallax is 0.9155 ± 0.0186 mas (single-star solution), 1028 pc after the release's bias correction, with a RUWE of 2.1",
+   "astrometry": {
+    "ra_deg": 0.5428488768698952,
+    "dec_deg": 67.40894248773033,
+    "epoch": 2017.5,
+    "parallax_mas": 0.9155,
+    "parallax_error_mas": 0.0186,
+    "pm_ra_cosdec_masyr": -1.6059,
+    "pm_ra_error_masyr": 0.0102,
+    "pm_dec_masyr": -2.0004,
+    "pm_dec_error_masyr": 0.0105,
+    "radial_velocity_kms": -10.0,
+    "radial_velocity_error_kms": null,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Gahm et al. 2022, https://arxiv.org/abs/2205.05372; shared systemic velocity approximation"
+   },
+   "orbits": [],
+   "components": [
+    {
+     "id": "bd-p66-1675-a",
+     "component": "A",
+     "type": "star",
+     "name": "BD+66 1675 A",
+     "designations": [
+      "BD+66 1675",
+      "HIP 172",
+      "ALS 13379",
+      "LS I +67 8",
+      "SAO 21019",
+      "Gaia DR4 528570015826682496",
+      "Gaia DR3 528570015826682496",
+      "2MASS J00021027+6724321"
+     ],
+     "spectral_type": "O6V",
+     "atmosphere_source": {
+      "label": "Gahm et al. 2022",
+      "url": "https://arxiv.org/abs/2205.05372"
+     },
+     "note": "Hottest of three stars whose light arrives as one point. They stand in the core of Berkeley 59 and help to light NGC 7822. Together they give off about 210,000 times the light of the Sun: this follows from their extinction-corrected V of 4.96 (Maíz Apellániz & Barbá 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M) and a temperature of about 37,000 K, typical of the spectral types. How they share it is not known. The spectrum as a whole is of type O7.5Vz (https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M). Spectral types of the three from Gahm et al. 2022, https://arxiv.org/abs/2205.05372."
+    },
+    {
+     "id": "bd-p66-1675-b",
+     "component": "B",
+     "type": "star",
+     "name": "BD+66 1675 B",
+     "designations": [],
+     "spectral_type": "O8V",
+     "atmosphere_source": {
+      "label": "Gahm et al. 2022",
+      "url": "https://arxiv.org/abs/2205.05372"
+     },
+     "note": "Second star of BD+66 1675, seen only in its spectrum. The published orbit is preliminary and not adopted (Gahm et al. 2022, https://arxiv.org/abs/2205.05372)."
+    },
+    {
+     "id": "bd-p66-1675-c",
+     "component": "C",
+     "type": "star",
+     "name": "BD+66 1675 C",
+     "designations": [],
+     "spectral_type": "B",
+     "atmosphere_source": {
+      "label": "Gahm et al. 2022",
+      "url": "https://arxiv.org/abs/2205.05372"
+     },
+     "note": "Faintest star of BD+66 1675, seen only in its spectrum (Gahm et al. 2022, https://arxiv.org/abs/2205.05372)."
+    }
+   ]
+  },
+  {
+   "id": "bd-p66-1674",
+   "name": "BD+66 1674",
+   "constellation": "Cepheus",
+   "distance_pc": 1009,
+   "distance_note": "1009 pc, the distance of NGC 7822 and its cluster Berkeley 59. The star's own Gaia DR4 parallax is 0.9333 ± 0.0091 mas (orbital solution), 1010 pc after the release's bias correction",
+   "astrometry": {
+    "ra_deg": 0.5426518879042075,
+    "dec_deg": 67.42920748920902,
+    "epoch": 2017.5,
+    "parallax_mas": 0.9333,
+    "parallax_error_mas": 0.0091,
+    "pm_ra_cosdec_masyr": -1.6861,
+    "pm_ra_error_masyr": 0.0052,
+    "pm_dec_masyr": -2.1998,
+    "pm_dec_error_masyr": 0.006,
+    "radial_velocity_kms": -18.75,
+    "radial_velocity_error_kms": 3.3,
+    "astrometry_ref": "Gaia DR4, https://arxiv.org/abs/2612.06191",
+    "radial_velocity_ref": "Mean velocity of its cluster Berkeley 59 (Gahm et al. 2022, https://arxiv.org/abs/2205.05372); approximation, because the star has no reliable velocity of its own"
+   },
+   "orbits": [
+    {
+     "primary": "A",
+     "secondary": "B",
+     "period_days": 589.36,
+     "eccentricity": 0.295,
+     "inclination_deg": 71.3,
+     "source": {
+      "label": "Gaia DR4 non-single-star solution",
+      "url": "https://arxiv.org/abs/2612.06191"
+     },
+     "scope": "Astrometric orbit: the blended light of the system moves with a semi-major axis of 0.484 ± 0.014 mas; period 589.4 ± 2.9 d, eccentricity 0.29 ± 0.05, inclination 71.3 ± 1.4°. The companion that causes it may be the second star of the spectrum or a third one, so no semi-major axis between the stars is given."
+    }
+   ],
+   "components": [
+    {
+     "id": "bd-p66-1674-a",
+     "component": "A",
+     "type": "star",
+     "name": "BD+66 1674 A",
+     "designations": [
+      "BD+66 1674",
+      "ALS 13378",
+      "LS I +67 7",
+      "TYC 4026-334-1",
+      "Gaia DR4 528593517887714560",
+      "Gaia DR3 528593517887714560",
+      "2MASS J00021023+6725451"
+     ],
+     "spectral_type": "B0III",
+     "atmosphere_source": {
+      "label": "Gahm et al. 2022",
+      "url": "https://arxiv.org/abs/2205.05372"
+     },
+     "note": "Hot star in the core of Berkeley 59. With its companions it gives off about 74,000 times the light of the Sun: this follows from their extinction-corrected V of 5.46 (Maíz Apellániz & Barbá 2018, https://ui.adsabs.harvard.edu/abs/2018A%26A...613A...9M) and a temperature of about 30,000 K, typical of the spectral type. The spectrum as a whole was classed as O9.7IV (https://ui.adsabs.harvard.edu/abs/2016ApJS..224....4M). Spectral type from Gahm et al. 2022, https://arxiv.org/abs/2205.05372."
+    },
+    {
+     "id": "bd-p66-1674-b",
+     "component": "B",
+     "type": "star",
+     "name": "BD+66 1674 B",
+     "designations": [],
+     "spectral_type": "B",
+     "atmosphere_source": {
+      "label": "Gahm et al. 2022",
+      "url": "https://arxiv.org/abs/2205.05372"
+     },
+     "note": "Companion of BD+66 1674 A, seen only in its spectrum, which may hide a third star (Gahm et al. 2022, https://arxiv.org/abs/2205.05372)."
     }
    ]
   }

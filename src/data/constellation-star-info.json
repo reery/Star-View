@@ -11473,6 +11473,41 @@
         }
       ],
       "reviewedAt": "2026-12-26"
+    },
+    "msc-16413-4846": {
+      "name": "HD 150136",
+      "wikipedia": "https://en.wikipedia.org/wiki/HD_150136",
+      "introduction": "is a trio of massive blue stars in Ara, about 3,700 light-years away, that the naked eye sees as one faint point. Together they shine almost 800,000 times as brightly as the Sun. Their light carves NGC 6188, the Fighting Dragons of Ara. The hottest of them, at about 46,000 °C, is one of the nearest stars of the rare type O3.",
+      "sections": [
+        {
+          "id": "1",
+          "title": "A year of less than three days",
+          "text": "The two heaviest stars circle each other every 2.7 days, separated by hardly more than their own diameters. Stars this hot blow fierce winds. The wind of the hottest one leaves at about 3,500 kilometers per second, fast enough to circle the Earth in 12 seconds.",
+          "source": {
+            "title": "Mahy et al. (2012) · Evidence for a physically bound third component in HD 150136",
+            "url": "https://arxiv.org/abs/1202.6215"
+          }
+        },
+        {
+          "id": "2",
+          "title": "The third star steps out",
+          "text": "For a long time astronomers knew only two stars here. Spectra then revealed a third, and in 2012 the four telescopes of the VLT Interferometer saw it beside the pair, only 9 thousandths of an arcsecond away. It needs more than 8 years for one stretched-out lap.",
+          "source": {
+            "title": "Sana et al. (2013) · Three-dimensional orbits of the triple-O stellar system HD 150136",
+            "url": "https://arxiv.org/abs/1304.3457"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Blazing in X-rays",
+          "text": "HD 150136 is one of the brightest O stars known in X-rays, four times as bright as its neighbor HD 150135. Part of that glow may come from the space between the close pair, where their winds crash into each other.",
+          "source": {
+            "title": "Skinner et al. (2005) · Chandra X-ray observations of the young stellar cluster NGC 6193",
+            "url": "https://arxiv.org/abs/astro-ph/0504559"
+          }
+        }
+      ],
+      "reviewedAt": "2026-12-31"
     }
   }
 }

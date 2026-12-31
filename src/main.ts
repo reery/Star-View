@@ -3639,6 +3639,13 @@ function renderGalaxyProperties(galaxy: GalaxyDetails): void {
     text(id, `${scaled(mass.value_solar)} (+${scaled(mass.upper_error_solar)}, −${scaled(mass.lower_error_solar)}) × ${exponent} M☉`)
     text(`${id}-term`, `${mass.scope}. ${mass.source.label}.`)
   }
+  const novae = galaxy.nova_rate
+  element('galaxy-novae-row').hidden = !novae
+  if (novae) {
+    const { per_year: rate, lower_error: lower, upper_error: upper } = novae
+    text('galaxy-novae', Array.isArray(rate) ? rate.join('–') : lower === upper ? `${rate} ± ${upper}` : `${rate} (+${upper}, −${lower})`)
+    text('galaxy-novae-term', `${novae.scope}. ${novae.source.label}.`)
+  }
   const velocity = galaxy.radial_velocity_kms
   element('galaxy-velocity-row').hidden = velocity === null
   text('galaxy-velocity', measurement(velocity, galaxy.radial_velocity_error_kms, 'km/s', 1))
@@ -3723,7 +3730,7 @@ function renderStarClusterProperties(star: Star, cluster: StarClusterDetails): v
   element('cluster-half-member-radius').title = cluster.structure_source.label
   element('cluster-core-radius-row').hidden = cluster.core_radius_pc === null
   text('cluster-core-radius', cluster.core_radius_pc === null ? '' : extent(cluster.core_radius_pc))
-  element('cluster-core-radius').title = cluster.structure_source.label
+  element('cluster-core-radius').title = (cluster.core_radius_source ?? cluster.structure_source).label
   const tidal = cluster.tidal_radius_pc
   element('cluster-tidal-radius-row').hidden = tidal === null
   text('cluster-tidal-radius', tidal === null ? '' : `${extent(tidal)} · ${formatNumber(2 * Math.atan(tidal / cluster.distance_pc) * 180 / Math.PI, 1)}° across the sky`)

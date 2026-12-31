@@ -224163,12 +224163,13 @@
         "bibcode": "2002yCat.2237....0D"
       },
       "adoptedDistance": {
-        "method": "Bailer-Jones EDR3 geometric posterior median",
-        "distancePc": 1427.7631,
-        "lowerPc": 1332.3767,
-        "upperPc": 1521.2725,
-        "source": "Bailer-Jones et al. 2021",
-        "sourceId": "5940954177259978880"
+        "method": "associated-cluster distance (NGC 6193)",
+        "distancePc": 1148.0,
+        "lowerPc": 1133.0,
+        "upperPc": 1164.0,
+        "source": "Maíz Apellániz et al. 2022",
+        "sourceId": "2022A&A...657A.131M",
+        "note": "HD 150136 is the brightest star of NGC 6193 and lights NGC 6188, and takes the Gaia EDR3 distance of that cluster, Villafranca O-010, which the nebula uses. Its own parallaxes are perturbed by its companions: Gaia DR3 0.693 +/- 0.048 mas and Gaia DR4 0.855 +/- 0.037 mas (RUWE 1.76, bias-corrected 1096 +/- 45 pc). HD 150135, 10 arcsec away, has a clean Gaia DR4 parallax of 0.867 +/- 0.012 mas (bias-corrected, 1153 +/- 16 pc)"
       },
       "radialVelocity": {
         "status": "simbad-compiled",
@@ -529633,7 +529634,7 @@
       "physicalObservations": {},
       "sharedObjectAdoption": {
         "recordId": "* ksi Aqr",
-        "reviewSha256": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
+        "reviewSha256": "0bec8c03263f02f98db32a77f1a5f4e75ba7697264b543bc7c02ac99f574dda3",
         "scope": "Exact named catalog object * ksi Aqr / HIP 106786 / HR 8264 (MSC 21378-0751 A); the spectroscopic companion B is a separate record.",
         "fields": [
           "spectral_type",
@@ -575257,7 +575258,7 @@
       "gaiaPhysical": "withheld: GSP-Phot temperature and the FLAME values derived from it are unreliable for O, B0-B4 and M spectral types",
       "sharedObjectAdoption": {
         "recordId": "* ups01 Pup",
-        "reviewSha256": "4cd8fd32c967485dfd953ed132f1cec2e518e565eb1c580cc1844eb9a43e9051",
+        "reviewSha256": "0bec8c03263f02f98db32a77f1a5f4e75ba7697264b543bc7c02ac99f574dda3",
         "scope": "Exact named catalog object * ups01 Pup / HIP 35363 / HR 2787 (WDS J07183-3644A); Upsilon2 Pup (WDS B) is a separate record.",
         "fields": [
           "spectral_type"

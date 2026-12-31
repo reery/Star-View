@@ -35,6 +35,39 @@
       ]
     },
     {
+      "systemId": "4u-1543m475-system",
+      "name": "4U 1543-475",
+      "orbits": [
+        {
+          "id": "4u-1543m475-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "4u-1543m475"
+          ],
+          "secondaryIds": [
+            "4u-1543m475-b"
+          ],
+          "periodYears": 0.0030565560574948663,
+          "semiMajorAxisAu": 0.04835,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Accreting stellar-mass black holes (2026 review)",
+          "sourceUrl": "https://arxiv.org/abs/2606.19952",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "a0535p26-system",
       "name": "A0535+26",
       "orbits": [
@@ -992,6 +1025,39 @@
       ]
     },
     {
+      "systemId": "gaia-bh31-system",
+      "name": "Gaia BH31",
+      "orbits": [
+        {
+          "id": "gaia-bh31-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh31"
+          ],
+          "secondaryIds": [
+            "gaia-bh31-b"
+          ],
+          "periodYears": 1.6506502395619438,
+          "semiMajorAxisAu": 3.265,
+          "eccentricity": 0.534,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "El-Badry et al. 2026 (OpenOrbit)",
+          "sourceUrl": "https://arxiv.org/abs/2612.30798",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "gaia-bh32-system",
       "name": "Gaia BH32",
       "orbits": [
@@ -1041,6 +1107,39 @@
           "periodYears": 2.642026009582478,
           "semiMajorAxisAu": 3.958,
           "eccentricity": 0.146,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "El-Badry et al. 2026 (OpenOrbit)",
+          "sourceUrl": "https://arxiv.org/abs/2612.30798",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh34-system",
+      "name": "Gaia BH34",
+      "orbits": [
+        {
+          "id": "gaia-bh34-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh34"
+          ],
+          "secondaryIds": [
+            "gaia-bh34-b"
+          ],
+          "periodYears": 2.9338809034907594,
+          "semiMajorAxisAu": 5.138,
+          "eccentricity": 0.622,
           "inclinationDeg": null,
           "nodeDeg": null,
           "argumentDeg": null,
@@ -1520,6 +1619,39 @@
       ]
     },
     {
+      "systemId": "gaia-bh48-system",
+      "name": "Gaia BH48",
+      "orbits": [
+        {
+          "id": "gaia-bh48-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh48"
+          ],
+          "secondaryIds": [
+            "gaia-bh48-b"
+          ],
+          "periodYears": 26.444900752908968,
+          "semiMajorAxisAu": 20.89,
+          "eccentricity": 0.81,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "El-Badry et al. 2026 (long-period black holes)",
+          "sourceUrl": "https://arxiv.org/abs/2612.41239",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "gaia-bh49-system",
       "name": "Gaia BH49",
       "orbits": [
@@ -1586,6 +1718,39 @@
       ]
     },
     {
+      "systemId": "gaia-bh50-system",
+      "name": "Gaia BH50",
+      "orbits": [
+        {
+          "id": "gaia-bh50-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh50"
+          ],
+          "secondaryIds": [
+            "gaia-bh50-b"
+          ],
+          "periodYears": 6.157426420260096,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.3,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "El-Badry et al. 2026 (long-period black holes)",
+          "sourceUrl": "https://arxiv.org/abs/2612.41239",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "gaia-bh51-system",
       "name": "Gaia BH51",
       "orbits": [
@@ -1614,6 +1779,39 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gaia-bh52-system",
+      "name": "Gaia BH52",
+      "orbits": [
+        {
+          "id": "gaia-bh52-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-bh52"
+          ],
+          "secondaryIds": [
+            "gaia-bh52-b"
+          ],
+          "periodYears": 4.498288843258043,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.85,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "El-Badry et al. 2026 (long-period black holes)",
+          "sourceUrl": "https://arxiv.org/abs/2612.41239",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -1751,6 +1949,39 @@
       ]
     },
     {
+      "systemId": "gaia-dr4-4072369144058313216-system",
+      "name": "Gaia DR4 4072369144058313216",
+      "orbits": [
+        {
+          "id": "gaia-dr4-4072369144058313216-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gaia-dr4-4072369144058313216"
+          ],
+          "secondaryIds": [
+            "gaia-dr4-4072369144058313216-b"
+          ],
+          "periodYears": 0.010845722108145106,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.03,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Tenachi et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2612.33435",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "gaia-ns1-system",
       "name": "Gaia NS1",
       "orbits": [
@@ -1817,6 +2048,105 @@
       ]
     },
     {
+      "systemId": "gro-j1655m40-system",
+      "name": "GRO J1655-40",
+      "orbits": [
+        {
+          "id": "gro-j1655m40-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gro-j1655m40"
+          ],
+          "secondaryIds": [
+            "gro-j1655m40-b"
+          ],
+          "periodYears": 0.007178447638603696,
+          "semiMajorAxisAu": 0.07594,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Accreting stellar-mass black holes (2026 review)",
+          "sourceUrl": "https://arxiv.org/abs/2606.19952",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "grs-1009m45-system",
+      "name": "GRS 1009-45",
+      "orbits": [
+        {
+          "id": "grs-1009m45-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "grs-1009m45"
+          ],
+          "secondaryIds": [
+            "grs-1009m45-b"
+          ],
+          "periodYears": 0.0007808514715947981,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Filippenko et al. 1999",
+          "sourceUrl": "https://arxiv.org/abs/astro-ph/9904271",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "grs-1124m684-system",
+      "name": "GRS 1124-684",
+      "orbits": [
+        {
+          "id": "grs-1124m684-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "grs-1124m684"
+          ],
+          "secondaryIds": [
+            "grs-1124m684-b"
+          ],
+          "periodYears": 0.0011844079397672828,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Wu et al. 2016",
+          "sourceUrl": "https://arxiv.org/abs/1601.00616",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "grs-1915p105-system",
       "name": "GRS 1915+105",
       "orbits": [
@@ -1850,6 +2180,39 @@
       ]
     },
     {
+      "systemId": "gs-1354m64-system",
+      "name": "GS 1354-64",
+      "orbits": [
+        {
+          "id": "gs-1354m64-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gs-1354m64"
+          ],
+          "secondaryIds": [
+            "gs-1354m64-b"
+          ],
+          "periodYears": 0.006966461327857633,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Casares et al. 2004",
+          "sourceUrl": "https://arxiv.org/abs/astro-ph/0408331",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "gs-2000p25-system",
       "name": "GS 2000+25",
       "orbits": [
@@ -1878,6 +2241,138 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "gx-339m4-system",
+      "name": "GX 339-4",
+      "orbits": [
+        {
+          "id": "gx-339m4-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "gx-339m4"
+          ],
+          "secondaryIds": [
+            "gx-339m4-b"
+          ],
+          "periodYears": 0.0048151950718685835,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Heida et al. 2017",
+          "sourceUrl": "https://arxiv.org/abs/1708.04667",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "h-1705m250-system",
+      "name": "H 1705-250",
+      "orbits": [
+        {
+          "id": "h-1705m250-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "h-1705m250"
+          ],
+          "secondaryIds": [
+            "h-1705m250-b"
+          ],
+          "periodYears": 0.0014271047227926079,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Harlaftis et al. 1997",
+          "sourceUrl": "https://arxiv.org/abs/astro-ph/9707242",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "lmc-x-1-system",
+      "name": "LMC X-1",
+      "orbits": [
+        {
+          "id": "lmc-x-1-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "lmc-x-1"
+          ],
+          "secondaryIds": [
+            "lmc-x-1-b"
+          ],
+          "periodYears": 0.010702724161533197,
+          "semiMajorAxisAu": 0.1697,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Orosz et al. 2009",
+          "sourceUrl": "https://arxiv.org/abs/0810.3447",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "lmc-x-3-system",
+      "name": "LMC X-3",
+      "orbits": [
+        {
+          "id": "lmc-x-3-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "lmc-x-3"
+          ],
+          "secondaryIds": [
+            "lmc-x-3-b"
+          ],
+          "periodYears": 0.004667512388774811,
+          "semiMajorAxisAu": 0.06137,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Orosz et al. 2014",
+          "sourceUrl": "https://arxiv.org/abs/1402.0085",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -1949,6 +2444,72 @@
       ]
     },
     {
+      "systemId": "m33-x-7-system",
+      "name": "M33 X-7",
+      "orbits": [
+        {
+          "id": "m33-x-7-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "m33-x-7"
+          ],
+          "secondaryIds": [
+            "m33-x-7-b"
+          ],
+          "periodYears": 0.009453837097878165,
+          "semiMajorAxisAu": 0.1641,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Ramachandran et al. 2022",
+          "sourceUrl": "https://arxiv.org/abs/2208.07773",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "maxi-j1305m704-system",
+      "name": "MAXI J1305-704",
+      "orbits": [
+        {
+          "id": "maxi-j1305m704-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "maxi-j1305m704"
+          ],
+          "secondaryIds": [
+            "maxi-j1305m704-b"
+          ],
+          "periodYears": 0.001078713210130048,
+          "semiMajorAxisAu": 0.02214,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Mata S\u00e1nchez et al. 2021",
+          "sourceUrl": "https://arxiv.org/abs/2104.07042",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "maxi-j1820p070-system",
       "name": "MAXI J1820+070",
       "orbits": [
@@ -1974,6 +2535,105 @@
           "catalog": "Reviewed literature",
           "reference": "Torres et al. 2020",
           "sourceUrl": "https://arxiv.org/abs/2003.02360",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "ngc-3201-bh1-system",
+      "name": "NGC 3201 BH1",
+      "orbits": [
+        {
+          "id": "ngc-3201-bh1-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "ngc-3201-bh1"
+          ],
+          "secondaryIds": [
+            "ngc-3201-bh1-b"
+          ],
+          "periodYears": 0.4572607802874743,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.61,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Giesers et al. 2019",
+          "sourceUrl": "https://arxiv.org/abs/1909.04050",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "ngc-3201-bh2-system",
+      "name": "NGC 3201 BH2",
+      "orbits": [
+        {
+          "id": "ngc-3201-bh2-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "ngc-3201-bh2"
+          ],
+          "secondaryIds": [
+            "ngc-3201-bh2-b"
+          ],
+          "periodYears": 0.006138836960985627,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.07,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Giesers et al. 2019",
+          "sourceUrl": "https://arxiv.org/abs/1909.04050",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "omegacat-bh-2-system",
+      "name": "oMEGACat BH-2",
+      "orbits": [
+        {
+          "id": "omegacat-bh-2-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "omegacat-bh-2"
+          ],
+          "secondaryIds": [
+            "omegacat-bh-2-b"
+          ],
+          "periodYears": 93.99863107460644,
+          "semiMajorAxisAu": 35.91,
+          "eccentricity": 0.72,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Whitaker et al. 2026",
+          "sourceUrl": "https://arxiv.org/abs/2606.18350",
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
@@ -3700,6 +4360,39 @@
       ]
     },
     {
+      "systemId": "swift-j1727m1613-system",
+      "name": "Swift J1727.8-1613",
+      "orbits": [
+        {
+          "id": "swift-j1727m1613-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "swift-j1727m1613"
+          ],
+          "secondaryIds": [
+            "swift-j1727m1613-b"
+          ],
+          "periodYears": 0.0012324654346338125,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Mata S\u00e1nchez et al. 2025",
+          "sourceUrl": "https://arxiv.org/abs/2408.13310",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "v404-cygni-system",
       "name": "V404 Cygni",
       "orbits": [
@@ -3733,6 +4426,39 @@
       ]
     },
     {
+      "systemId": "v4641-sagittarii-system",
+      "name": "V4641 Sagittarii",
+      "orbits": [
+        {
+          "id": "v4641-sagittarii-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "v4641-sagittarii"
+          ],
+          "secondaryIds": [
+            "v4641-sagittarii-b"
+          ],
+          "periodYears": 0.007713347022587269,
+          "semiMajorAxisAu": 0.0821,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "MacDonald et al. 2014",
+          "sourceUrl": "https://arxiv.org/abs/1401.4190",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
       "systemId": "vela-x-1-system",
       "name": "Vela X-1",
       "orbits": [
@@ -3761,6 +4487,39 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "vfts-243-system",
+      "name": "VFTS 243",
+      "orbits": [
+        {
+          "id": "vfts-243-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "vfts-243"
+          ],
+          "secondaryIds": [
+            "vfts-243-b"
+          ],
+          "periodYears": 0.028482135523613963,
+          "semiMajorAxisAu": 0.3054,
+          "eccentricity": 0.017,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Shenar et al. 2022",
+          "sourceUrl": "https://arxiv.org/abs/2207.07675",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -3827,6 +4586,105 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "xte-j1550m564-system",
+      "name": "XTE J1550-564",
+      "orbits": [
+        {
+          "id": "xte-j1550m564-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "xte-j1550m564"
+          ],
+          "secondaryIds": [
+            "xte-j1550m564-b"
+          ],
+          "periodYears": 0.004221857084188912,
+          "semiMajorAxisAu": 0.05513,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Orosz et al. 2011",
+          "sourceUrl": "https://arxiv.org/abs/1101.2499",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "xte-j1650m500-system",
+      "name": "XTE J1650-500",
+      "orbits": [
+        {
+          "id": "xte-j1650m500-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "xte-j1650m500"
+          ],
+          "secondaryIds": [
+            "xte-j1650m500-b"
+          ],
+          "periodYears": 0.0008774811772758385,
+          "semiMajorAxisAu": null,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Orosz et al. 2004",
+          "sourceUrl": "https://arxiv.org/abs/astro-ph/0404343",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the semi-major axis is not adopted because a component mass is unmeasured. The orbit's orientation on the sky is not adopted.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "xte-j1859p226-system",
+      "name": "XTE J1859+226",
+      "orbits": [
+        {
+          "id": "xte-j1859p226-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "xte-j1859p226"
+          ],
+          "secondaryIds": [
+            "xte-j1859p226-b"
+          ],
+          "periodYears": 0.00075564681724846,
+          "semiMajorAxisAu": 0.01683,
+          "eccentricity": null,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Yanes-Rizo et al. 2022",
+          "sourceUrl": "https://arxiv.org/abs/2209.10395",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Period and eccentricity from the published orbit; the relative semi-major axis follows from Kepler's third law with both measured masses. The orbit's orientation on the sky is not adopted.",
           "axisDerivation": null
         }
       ]
@@ -5269,6 +6127,115 @@
           "nodeAmbiguous": true,
           "argumentComponent": null,
           "scope": "Double-lined spectroscopic orbit: period 3.39294 \u00b1 0.00139 d, circular, mass ratio 2.52 \u00b1 0.13. The stars have at least 4.9 \u00b1 0.4 and 1.9 \u00b1 0.1 solar masses. The inclination is only estimated, so no semi-major axis is given.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "hd-150135-system",
+      "name": "HD 150135",
+      "orbits": []
+    },
+    {
+      "systemId": "hd-149834-system",
+      "name": "HD 149834",
+      "orbits": [
+        {
+          "id": "hd-149834-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "hd-149834-a"
+          ],
+          "secondaryIds": [
+            "hd-149834-b"
+          ],
+          "periodYears": 0.0125823,
+          "semiMajorAxisAu": 0.1189,
+          "eccentricity": 0.037,
+          "inclinationDeg": 77.07,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Stassun et al. 2021",
+          "sourceUrl": "https://arxiv.org/abs/2102.06151",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Eclipsing orbit from TESS and older velocities: period 4.595701 +0.000035/\u22120.000038 d, inclination 77.07 +1.02/\u22120.86\u00b0, axis 25.57 +0.97/\u22120.76 solar radii. The orientation on the sky is not known.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "v747-cephei-system",
+      "name": "V747 Cephei",
+      "orbits": [
+        {
+          "id": "v747-cephei-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "v747-cephei-a"
+          ],
+          "secondaryIds": [
+            "v747-cephei-b"
+          ],
+          "periodYears": 0.0145992,
+          "semiMajorAxisAu": 0.2008,
+          "eccentricity": 0.37,
+          "inclinationDeg": null,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Trigueros P\u00e1ez et al. 2021",
+          "sourceUrl": "https://arxiv.org/abs/2106.08865",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Spectroscopic orbit of the primary in an eclipsing pair: period 5.33237 \u00b1 0.00015 d, eccentricity 0.37 \u00b1 0.03. Gaia DR4 agrees with 5.3294 \u00b1 0.0012 d and 0.38 \u00b1 0.13. The inclination is only known to be high, about 75\u00b0 (Majaess et al. 2008); the axis follows from Kepler\u2019s third law with the two estimated masses.",
+          "axisDerivation": null
+        }
+      ]
+    },
+    {
+      "systemId": "bd-p66-1675-system",
+      "name": "BD+66 1675",
+      "orbits": []
+    },
+    {
+      "systemId": "bd-p66-1674-system",
+      "name": "BD+66 1674",
+      "orbits": [
+        {
+          "id": "bd-p66-1674-system-0",
+          "primary": "A",
+          "secondary": "B",
+          "primaryIds": [
+            "bd-p66-1674-a"
+          ],
+          "secondaryIds": [
+            "bd-p66-1674-b"
+          ],
+          "periodYears": 1.61358,
+          "semiMajorAxisAu": null,
+          "eccentricity": 0.295,
+          "inclinationDeg": 71.3,
+          "nodeDeg": null,
+          "argumentDeg": null,
+          "periastronEpoch": null,
+          "epochKind": null,
+          "grade": null,
+          "catalog": "Reviewed literature",
+          "reference": "Gaia DR4 non-single-star solution",
+          "sourceUrl": "https://arxiv.org/abs/2612.06191",
+          "nodeAmbiguous": true,
+          "argumentComponent": null,
+          "scope": "Astrometric orbit: the blended light of the system moves with a semi-major axis of 0.484 \u00b1 0.014 mas; period 589.4 \u00b1 2.9 d, eccentricity 0.29 \u00b1 0.05, inclination 71.3 \u00b1 1.4\u00b0. The companion that causes it may be the second star of the spectrum or a third one, so no semi-major axis between the stars is given.",
           "axisDerivation": null
         }
       ]
