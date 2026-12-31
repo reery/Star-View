@@ -269,6 +269,8 @@ DISTANCE_METHODS = {
 MONACO_2004 = source('Monaco et al. (2004)', 'https://arxiv.org/abs/astro-ph/0406350')
 # Old, dust-free stellar populations.
 DWARF_PALETTE = {'real': '#fff0e0', 'exaggerated': '#ffd49e'}
+# The metal-rich stars of giant ellipticals, as in the ESO and Legacy Survey images.
+GIANT_PALETTE = {'real': '#ffebd4', 'exaggerated': '#ffc98a'}
 
 # Curated fields; everything else comes from the Local Volume Database row `lvdb`. `size_arcmin` is the
 # Wikipedia apparent size in visible light of Andromeda's bright satellites. Dwarf spheroidals are fainter than
@@ -426,10 +428,12 @@ V_TOTAL = {
     'fireworks-galaxy': (8.81, .11), 'sunflower-galaxy': (8.59, .1), 'ngc-6744': None, 'sombrero-galaxy': (8, .06), 'messier-74': (9.39, .1),
     # NGC 4945 has no color in RC3. The Milky Way's dust in front of Circinus is too uncertain to correct its own.
     'ngc-4945': None, 'circinus-galaxy': None,
-    # RC3 has only its B magnitude, which contradicts the database's M_V.
-    'ngc-3109': 'conflicting',
+    # RC3 has only its B magnitude, which contradicts the database's M_V; NGC 1427A has no total magnitude there.
+    'ngc-3109': 'conflicting', 'ngc-1427a': 'conflicting',
+    'ngc-1365': (9.63, .07), 'ngc-1300': (10.43, .1), 'ngc-1532': (9.85, .1), 'ngc-1097': (9.48, .07), 'ngc-1433': (9.91, .04),
+    'ngc-1399': (9.59, .1), 'ngc-1404': (10, .13), 'ngc-1380': (9.93, .1), 'ngc-1316': (8.53, .08), 'ngc-1395': (9.59, .06),
     'messier-49': (8.41, .06), 'messier-58': (9.66, .08), 'messier-59': (9.63, .06), 'messier-60': (8.84, .05), 'messier-61': (9.65, .09),
-    'messier-85': (9.11, .07), 'messier-88': (9.63, .04), 'messier-89': (9.75, .05), 'messier-90': (9.54, .08), 'messier-91': (10.15, .07),
+    'messier-84': (9.11, .05), 'messier-85': (9.11, .07), 'messier-86': (8.9, .05), 'messier-87': (8.63, .04), 'messier-88': (9.63, .04), 'messier-89': (9.75, .05), 'messier-90': (9.54, .08), 'messier-91': (10.15, .07),
     'messier-95': (9.73, .1), 'messier-96': (9.25, .13), 'messier-98': (10.14, .08), 'messier-99': (9.87, .08), 'messier-105': (9.28, .03),
     'messier-108': (10.03, .1), 'messier-109': (9.83, .13), 'ngc-1313': (8.71, .2), 'ngc-247': (9.11, .1), 'ngc-7793': (9.09, .05),
     'ngc-4449': (9.58, .13), 'ngc-4214': (9.78, .15), 'ngc-4236': (9.63, .18), 'ngc-4244': (10.38, .16), 'sextans-a': (11.47, .11),
@@ -622,6 +626,36 @@ SHOWPIECES = [
     {'id': 'pegasus-dwarf', 'lvdb': 'pegasus_dirr', 'name': 'Pegasus Dwarf Irregular Galaxy',
      'designations': ['Pegasus Dwarf', 'Peg DIG', 'UGC 12613', 'DDO 216', 'PGC 71538'], 'constellation': 'Pegasus', 'morphology': 'dIrr/dSph', 'classification': 'Transition dwarf galaxy',
      'notes': 'A faint companion of the Andromeda Galaxy with a sprinkling of young stars.', 'axis_ratio': 10 ** .27, 'extinction_v': .182},
+    {'id': 'ngc-1365', 'name': 'NGC 1365',
+     'designations': ['Great Barred Spiral Galaxy', 'Fornax Propeller Galaxy', 'ESO 358-17', 'PGC 13179'], 'constellation': 'Fornax', 'morphology': 'SB(s)b', 'classification': 'Barred spiral galaxy',
+     'notes': 'A huge bar with one bold arm sweeping from each end.', 'axis_ratio': 10 ** .26, 'extinction_v': .054,
+     'center': (53.40152, -36.1404), 'velocity': (1638, 3, 'Koribalski2004AJ....128...16K'),
+     'distance': (18_860_000, 490_000, 'Cepheid variables', source('Riess et al. (2022)', 'https://doi.org/10.3847/2041-8213/ac5c5b'))},
+    {'id': 'ngc-1300', 'name': 'NGC 1300',
+     'designations': ['ESO 547-31', 'UGCA 66', 'PGC 12412'], 'constellation': 'Eridanus', 'morphology': 'SB(s)bc', 'classification': 'Barred spiral galaxy',
+     'notes': 'A textbook barred spiral with a long, straight bar.', 'axis_ratio': 10 ** .18, 'extinction_v': .081,
+     'center': (49.92081, -19.41111), 'velocity': (1577, 4, 'Koribalski2004AJ....128...16K'),
+     'distance': (18_990_000, 2_850_000, 'Its speed, in a model of the motions of nearby galaxies', PHANGS)},
+    {'id': 'ngc-1532', 'name': 'NGC 1532',
+     'designations': ['Haley’s Coronet', 'ESO 359-27', 'PGC 14638'], 'constellation': 'Eridanus', 'morphology': 'SB(s)b pec', 'classification': 'Interacting barred spiral galaxy',
+     'notes': 'A steeply tilted spiral, disturbed by its small companion NGC 1531.', 'axis_ratio': 10 ** .58, 'extinction_v': .041,
+     'center': (63.01806, -32.8741), 'velocity': (1037, 10, 'Koribalski2004AJ....128...16K'),
+     'distance': (19_190_000, 3_530_000, TULLY_FISHER, COSMICFLOWS)},
+    {'id': 'ngc-1097', 'name': 'NGC 1097',
+     'designations': ['Caldwell 67', 'Arp 77', 'ESO 416-20', 'PGC 10488'], 'constellation': 'Fornax', 'morphology': 'SB(s)b', 'classification': 'Active barred spiral galaxy',
+     'notes': 'A barred spiral with a brilliant ring of newborn stars around its center.', 'axis_ratio': 10 ** .17, 'extinction_v': .071,
+     'center': (41.57896, -30.27467), 'velocity': (1271, 3, 'Koribalski2004AJ....128...16K'),
+     'distance': (13_580_000, 2_040_000, 'Its speed, in a model of the motions of nearby galaxies', PHANGS)},
+    {'id': 'ngc-1433', 'name': 'NGC 1433',
+     'designations': ['ESO 249-14', 'PGC 13586'], 'constellation': 'Horologium', 'morphology': '(R’)SB(r)ab', 'classification': 'Active barred spiral galaxy',
+     'notes': 'A strong bar inside an oval ring of young stars.', 'axis_ratio': 10 ** .04, 'extinction_v': .024,
+     'center': (55.50619, -47.22194), 'velocity': (1075, 3, 'Koribalski2004AJ....128...16K'),
+     'distance': (18_630_000, 1_860_000, 'Brightness of its planetary nebulae', PHANGS)},
+    {'id': 'ngc-1427a', 'name': 'NGC 1427A',
+     'designations': ['ESO 358-49', 'PGC 13500'], 'constellation': 'Eridanus', 'morphology': 'IB(s)m', 'classification': 'Barred irregular galaxy',
+     'notes': 'A blue, arrow-shaped galaxy speeding through the Fornax Cluster.', 'axis_ratio': 10 ** .20, 'extinction_v': .033,
+     'center': (55.03875, -35.62444), 'velocity': (2029, 4, 'Koribalski2004AJ....128...16K'),
+     'distance': (19_300_000, 700_000, 'That of the Fornax Cluster, to which it belongs', source('Anand et al. (2024)', 'https://arxiv.org/abs/2405.03743'))},
     {'id': 'antennae-galaxies', 'name': 'Antennae Galaxies',
      'designations': ['NGC 4038', 'NGC 4039', 'Ringtail Galaxy', 'Arp 244', 'Caldwell 60', 'Caldwell 61', 'PGC 37967', 'PGC 37969'], 'constellation': 'Corvus', 'morphology': 'SB(s)m pec + SA(s)m pec', 'classification': 'Merging peculiar galaxies',
      'notes': 'Two spirals in collision, trailing long tails of stars.', 'axis_ratio': 20 / 6, 'extinction_v': .123,
@@ -643,22 +677,46 @@ for showpiece in SHOWPIECES:
 ELLIPTICALS = [
     {'id': 'messier-49', 'name': 'Messier 49', 'designations': ['M49', 'NGC 4472', 'Arp 134', 'UGC 7629', 'PGC 41220'], 'constellation': 'Virgo', 'morphology': 'E2', 'classification': 'Giant elliptical galaxy',
      'notes': 'The brightest galaxy of the Virgo Cluster, a smooth swarm of old stars.', 'log_d25': 2.01, 'log_r25': 0.09, 'log_ae': 1.54, 'position_angle_2mass': 163, 'extinction_v': .060,
-     'center': (187.444841, 8.000476), 'velocity': (981, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (16_700_000, 600_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
+     'center': (187.444841, 8.000476), 'palette': GIANT_PALETTE, 'velocity': (981, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (16_700_000, 600_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
     {'id': 'messier-59', 'name': 'Messier 59', 'designations': ['M59', 'NGC 4621', 'UGC 7858', 'PGC 42628'], 'constellation': 'Virgo', 'morphology': 'E5', 'classification': 'Elliptical galaxy',
      'notes': 'An elongated elliptical whose innermost stars turn against the rest.', 'log_d25': 1.73, 'log_r25': 0.16, 'log_ae': 1.13, 'position_angle_2mass': 165, 'extinction_v': .084,
-     'center': (190.509397, 11.646952), 'velocity': (467, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (14_900_000, 500_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
+     'center': (190.509397, 11.646952), 'palette': GIANT_PALETTE, 'velocity': (467, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (14_900_000, 500_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
     {'id': 'messier-60', 'name': 'Messier 60', 'designations': ['M60', 'NGC 4649', 'UGC 7898', 'PGC 42831'], 'constellation': 'Virgo', 'morphology': 'E2', 'classification': 'Giant elliptical galaxy',
      'notes': 'A massive elliptical with one of the heaviest black holes measured.', 'log_d25': 1.87, 'log_r25': 0.09, 'log_ae': 1.36, 'position_angle_2mass': 108, 'extinction_v': .070,
-     'center': (190.916645, 11.552612), 'velocity': (1110, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (16_500_000, 600_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
+     'center': (190.916645, 11.552612), 'palette': GIANT_PALETTE, 'velocity': (1110, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (16_500_000, 600_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
     {'id': 'messier-85', 'name': 'Messier 85', 'designations': ['M85', 'NGC 4382', 'UGC 7508', 'PGC 40515'], 'constellation': 'Coma Berenices', 'morphology': 'SA0+(s) pec', 'classification': 'Lenticular galaxy',
      'notes': 'A lenticular galaxy with faint ripples left by a merger.', 'log_d25': 1.85, 'log_r25': 0.11, 'log_ae': 1.26, 'position_angle_2mass': 12, 'extinction_v': .080,
-     'center': (186.35022, 18.19108), 'velocity': (729, 2, 'Smith2000MNRAS.313..469S'), 'distance': (17_900_000, 500_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
+     'center': (186.35022, 18.19108), 'palette': GIANT_PALETTE, 'velocity': (729, 2, 'Smith2000MNRAS.313..469S'), 'distance': (17_900_000, 500_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
+    {'id': 'messier-84', 'name': 'Messier 84', 'designations': ['M84', 'NGC 4374', '3C 272.1', 'UGC 7494', 'PGC 40455'], 'constellation': 'Virgo', 'morphology': 'E1', 'classification': 'Giant elliptical galaxy',
+     'notes': 'A round elliptical with two dark lanes of dust across its bright center.', 'log_d25': 1.81, 'log_r25': 0.06, 'log_ae': 1.23, 'position_angle_2mass': 123, 'extinction_v': .107,
+     'center': (186.265747, 12.886960), 'palette': GIANT_PALETTE, 'velocity': (1017, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (18_500_000, 600_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
+    {'id': 'messier-86', 'name': 'Messier 86', 'designations': ['M86', 'NGC 4406', 'UGC 7532', 'PGC 40653'], 'constellation': 'Virgo', 'morphology': 'E3', 'classification': 'Giant elliptical galaxy',
+     'notes': 'An elongated elliptical that races through the Virgo Cluster toward us.', 'log_d25': 1.95, 'log_r25': 0.19, 'log_ae': 1.54, 'position_angle_2mass': 125, 'extinction_v': .078,
+     'center': (186.549225, 12.945970), 'palette': GIANT_PALETTE, 'velocity': (-224, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (17_900_000, 600_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
+    {'id': 'messier-87', 'name': 'Messier 87', 'designations': ['M87', 'NGC 4486', 'Virgo A', '3C 274', 'Arp 152', 'UGC 7654', 'PGC 41361'], 'constellation': 'Virgo', 'morphology': 'E+0-1 pec', 'classification': 'Active giant elliptical galaxy',
+     'notes': 'The giant at the heart of the Virgo Cluster, whose black hole drives a bright jet.', 'log_d25': 1.92, 'log_r25': 0.10, 'log_ae': 1.50, 'position_angle_2mass': 153, 'extinction_v': .061,
+     'center': (187.705933, 12.391100), 'palette': GIANT_PALETTE, 'velocity': (1284, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (16_700_000, 600_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
     {'id': 'messier-89', 'name': 'Messier 89', 'designations': ['M89', 'NGC 4552', 'UGC 7760', 'PGC 41968'], 'constellation': 'Virgo', 'morphology': 'E0', 'classification': 'Elliptical galaxy',
      'notes': 'An almost perfectly round elliptical inside faint shells of stars.', 'log_d25': 1.71, 'log_r25': 0.04, 'log_ae': 0.99, 'position_angle_2mass': 150, 'extinction_v': .109,
-     'center': (188.915863, 12.556342), 'velocity': (340, 4, 'Smith2000MNRAS.313..469S'), 'distance': (16_000_000, 500_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
+     'center': (188.915863, 12.556342), 'palette': GIANT_PALETTE, 'velocity': (340, 4, 'Smith2000MNRAS.313..469S'), 'distance': (16_000_000, 500_000, SBF, source('Blakeslee et al. (2009)', 'https://doi.org/10.1088/0004-637X/694/1/556'))},
     {'id': 'messier-105', 'name': 'Messier 105', 'designations': ['M105', 'NGC 3379', 'UGC 5902', 'PGC 32256'], 'constellation': 'Leo', 'morphology': 'E1', 'classification': 'Elliptical galaxy',
      'notes': 'A round, regular elliptical, the largest in the M96 Group.', 'log_d25': 1.73, 'log_r25': 0.05, 'log_ae': 1.07, 'position_angle_2mass': 67, 'extinction_v': .065,
-     'center': (161.956667, 12.581667), 'velocity': (918, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (11_070_000, 100_000, 'Tip of the red giant branch', COSMICFLOWS)},
+     'center': (161.956667, 12.581667), 'palette': GIANT_PALETTE, 'velocity': (918, 5, 'Cappellari2011MNRAS.413..813C'), 'distance': (11_070_000, 100_000, 'Tip of the red giant branch', COSMICFLOWS)},
+    {'id': 'ngc-1399', 'name': 'NGC 1399', 'designations': ['ESO 358-45', 'PGC 13418'], 'constellation': 'Fornax', 'morphology': 'E1 pec', 'classification': 'Giant elliptical galaxy',
+     'notes': 'The giant at the center of the Fornax Cluster.', 'log_d25': 1.84, 'log_r25': 0.03, 'log_ae': 1.13, 'position_angle_2mass': 150, 'extinction_v': 0.034,
+     'center': (54.621181, -35.450741), 'palette': GIANT_PALETTE, 'velocity': (1447, 12, 'deVaucouleurs1991'), 'distance': (20_050_000, 630_000, 'Tip of the red giant branch', source('Anand et al. (2024)', 'https://arxiv.org/abs/2405.03743'))},
+    {'id': 'ngc-1404', 'name': 'NGC 1404', 'designations': ['ESO 358-46', 'PGC 13433'], 'constellation': 'Eridanus', 'morphology': 'E1', 'classification': 'Elliptical galaxy',
+     'notes': 'An elliptical that loses its gas as it falls toward NGC 1399.', 'log_d25': 1.52, 'log_r25': 0.05, 'log_ae': 0.9, 'position_angle_2mass': 163, 'extinction_v': 0.03,
+     'center': (54.71632, -35.594391), 'palette': GIANT_PALETTE, 'velocity': (1929, 14, 'deVaucouleurs1991'), 'distance': (18_740_000, 580_000, 'Tip of the red giant branch', source('Anand et al. (2024)', 'https://arxiv.org/abs/2405.03743'))},
+    {'id': 'ngc-1380', 'name': 'NGC 1380', 'designations': ['ESO 358-28', 'PGC 13318'], 'constellation': 'Fornax', 'morphology': 'SA0', 'classification': 'Lenticular galaxy',
+     'notes': 'A disk of old stars without arms, seen nearly from the side.', 'log_d25': 1.68, 'log_r25': 0.32, 'log_ae': 1.12, 'position_angle_2mass': 7, 'extinction_v': 0.045,
+     'center': (54.11496, -34.976299), 'palette': GIANT_PALETTE, 'velocity': (1841, 15, 'deVaucouleurs1991'), 'distance': (19_030_000, 580_000, 'Tip of the red giant branch', source('Anand et al. (2024)', 'https://arxiv.org/abs/2405.03743'))},
+    {'id': 'ngc-1316', 'name': 'Fornax A', 'designations': ['NGC 1316', 'Arp 154', 'ESO 357-22', 'PGC 12651'], 'constellation': 'Fornax', 'morphology': '(R’)SAB(s)0', 'classification': 'Active lenticular galaxy',
+     'notes': 'A giant built by mergers, with torn lanes of dust and vast radio lobes.', 'log_d25': 2.08, 'log_r25': 0.15, 'log_ae': 1.43, 'position_angle_2mass': 47, 'extinction_v': 0.056,
+     'center': (50.674122, -37.208199), 'palette': GIANT_PALETTE, 'velocity': (1793, 12, 'deVaucouleurs1991'), 'distance': (18_620_000, 860_000, 'Tip of the red giant branch', COSMICFLOWS)},
+    {'id': 'ngc-1395', 'name': 'NGC 1395', 'designations': ['ESO 482-19', 'PGC 13419'], 'constellation': 'Eridanus', 'morphology': 'E2', 'classification': 'Giant elliptical galaxy',
+     'notes': 'The brightest galaxy of its group in Eridanus, inside faint shells of stars.', 'log_d25': 1.77, 'log_r25': 0.12, 'log_ae': 1.21, 'position_angle_2mass': 93, 'extinction_v': 0.062,
+     'center': (54.624119, -23.027691), 'palette': GIANT_PALETTE, 'velocity': (1699, 19, 'deVaucouleurs1991'), 'distance': (24_360_000, 1_800_000, SBF, COSMICFLOWS)},
     {'id': 'spindle-galaxy', 'name': 'Spindle Galaxy', 'designations': ['NGC 3115', 'Caldwell 53', 'UGCA 199', 'PGC 29265'], 'constellation': 'Sextans', 'morphology': 'S0−', 'classification': 'Lenticular galaxy',
      'notes': 'A thin disk of old stars inside a bright, flattened halo, seen from the side.', 'log_d25': 1.86, 'log_r25': 0.47, 'log_ae': 1.03, 'position_angle_2mass': 42, 'extinction_v': .125,
      # Statistical and systematic errors (0.2 and 0.5 Mpc) combined. Surface brightness fluctuations give 9.7 ± 0.4 Mpc (Tonry et al. 2001).
@@ -764,6 +822,18 @@ def nearby_galaxy(spec: dict, row: dict) -> dict:
                 'scope': 'Central black hole from stellar motions',
                 'source': source('Jardel et al. (2011)', 'https://arxiv.org/abs/1107.1238'),
             }
+        if spec['id'] == 'ngc-1300':
+            galaxy['black_hole_mass'] = {
+                'value_solar': 6.6e7, 'lower_error_solar': 3.2e7, 'upper_error_solar': 6.3e7,
+                'scope': 'Central black hole from the gas that orbits it, 95% uncertainties',
+                'source': source('Atkinson et al. (2005)', 'https://arxiv.org/abs/astro-ph/0502573'),
+            }
+        if spec['id'] == 'ngc-1097':
+            galaxy['black_hole_mass'] = {
+                'value_solar': 1.4e8, 'lower_error_solar': 3.2e7, 'upper_error_solar': 2.7e7,
+                'scope': 'Central black hole from the motions of cold gas',
+                'source': source('Onishi et al. (2015)', 'https://arxiv.org/abs/1506.05917'),
+            }
         if spec['id'] == 'circinus-galaxy':
             galaxy['black_hole_mass'] = {
                 'value_solar': 1.7e6, 'lower_error_solar': 3e5, 'upper_error_solar': 3e5,
@@ -786,7 +856,7 @@ def nearby_galaxy(spec: dict, row: dict) -> dict:
     galaxy.update({
         # The drawn spheroid reaches three half-light radii, or the isophotal size where that is larger.
         'model_radius_pc': round(max(3 * half_light, diameter / 2), -1),
-        'palette': DWARF_PALETTE,
+        'palette': spec.get('palette', DWARF_PALETTE),
         'spheroid': {
             'half_light_radius_pc': round(half_light, 1), 'ellipticity': ellipticity,
             'position_angle_deg': position_angle, 'surface_brightness_v': value('surface_brightness_rhalf'),
@@ -800,6 +870,40 @@ def nearby_galaxy(spec: dict, row: dict) -> dict:
             'value_solar': 4.5e9, 'lower_error_solar': 1e9, 'upper_error_solar': 1e9,
             'scope': 'Central black hole from stellar motions',
             'source': source('Shen & Gebhardt (2010)', 'https://arxiv.org/abs/0910.4168'),
+        }
+    if spec['id'] == 'messier-84':
+        galaxy['model_note'] += ' The dust lanes follow a Hubble image; their depth is illustrative.'
+        galaxy['black_hole_mass'] = {
+            'value_solar': 8.5e8, 'lower_error_solar': 8e7, 'upper_error_solar': 9e7,
+            'scope': 'Central black hole from the gas that orbits it',
+            'source': source('Walsh, Barth & Sarzi (2010)', 'https://arxiv.org/abs/1008.0005'),
+        }
+    if spec['id'] == 'messier-87':
+        galaxy['model_note'] += ' The jet follows its measured knots and points within about 17° of the direction to the Sun, so it is longer than it looks from there.'
+        galaxy['black_hole_mass'] = {
+            # Statistical and systematic errors (0.2 and 0.7) combined.
+            'value_solar': 6.5e9, 'lower_error_solar': 7.3e8, 'upper_error_solar': 7.3e8,
+            'scope': 'Central black hole from the size of the ring around its shadow',
+            'source': source('Event Horizon Telescope Collaboration (2019)', 'https://arxiv.org/abs/1906.11243'),
+        }
+    if spec['id'] == 'ngc-1399':
+        galaxy['black_hole_mass'] = {
+            'value_solar': 5.1e8, 'lower_error_solar': 7e7, 'upper_error_solar': 7e7,
+            'scope': 'Central black hole from stellar motions',
+            'source': source('Gebhardt et al. (2007)', 'https://arxiv.org/abs/0709.0585'),
+        }
+    if spec['id'] == 'ngc-1316':
+        galaxy['black_hole_mass'] = {
+            'value_solar': 1.3e8, 'lower_error_solar': 4e7, 'upper_error_solar': 4e7,
+            'scope': 'Central black hole from stellar motions',
+            'source': source('Nowak et al. (2008)', 'https://arxiv.org/abs/0809.0696'),
+        }
+        galaxy['model_note'] += ' The dust follows a Hubble image; its depth is illustrative.'
+    if spec['id'] == 'ngc-1380':
+        galaxy['black_hole_mass'] = {
+            'value_solar': 1.47e8, 'lower_error_solar': 5.9e7, 'upper_error_solar': 5.9e7,
+            'scope': 'Central black hole from the motions of cold gas',
+            'source': source('Kabasares et al. (2022)', 'https://arxiv.org/abs/2206.09043'),
         }
     if spec['id'] == 'spindle-galaxy':
         galaxy['black_hole_mass'] = {
@@ -829,6 +933,48 @@ def nearby_galaxies() -> list[dict]:
     return [nearby_galaxy(spec, rows[spec['lvdb']] if 'lvdb' in spec else reviewed_row(spec)) for spec in DWARFS + NEARBY + SHOWPIECES + ELLIPTICALS]
 
 
+EVCC = source('Kim et al. (2014), Extended Virgo Cluster Catalog', 'https://doi.org/10.1088/0067-0049/215/2/22')
+KOURKCHI = source('Kourkchi & Tully (2017), groups of galaxies within 3500 km/s', 'https://doi.org/10.3847/1538-4357/aa76db')
+MCCONNACHIE = source('McConnachie (2012), galaxies in and around the Local Group', 'https://doi.org/10.1088/0004-6256/144/1/4')
+FERGUSON = source('Ferguson (1989), Fornax Cluster Catalog', 'https://doi.org/10.1086/115152')
+messier = lambda *numbers: [f'messier-{number}' for number in numbers]
+# The group or cluster of galaxies each one belongs to. Virgo's are the certain members in both the Extended Virgo Cluster Catalog and its
+# predecessor, the VCC; both list M61 only as a possible one. Other groups have at least five members in Kourkchi & Tully (2017), who
+# name them after their brightest galaxy, and take their usual name where they have one. The rest have no entry. Satellites of the Milky
+# Way found after 2012 belong to the Local Group with it. NGC 3109, Sextans A and Sextans B lie just outside it.
+GROUPS = {galaxy: {'name': name, 'source': reference} for name, reference, members in (
+    ('Local Group', MCCONNACHIE, [
+        'milky-way', 'large-magellanic-cloud', 'small-magellanic-cloud', 'andromeda-galaxy', 'triangulum-galaxy', *(dwarf['id'] for dwarf in DWARFS),
+        'barnards-galaxy', 'ic-10', 'ic-1613', 'wlm', 'leo-a', 'leo-t', 'segue-1', 'reticulum-ii', 'pegasus-dwarf']),
+    ('Virgo Cluster', EVCC, messier(49, 58, 59, 60, 84, 85, 86, 87, 88, 89, 90, 91, 98, 99)),
+    ('Fornax Cluster', FERGUSON, ['ngc-1399', 'ngc-1365', 'ngc-1316', 'ngc-1404', 'ngc-1380', 'ngc-1427a']),
+    ('Eridanus Group', KOURKCHI, ['ngc-1395']),
+    ('M81 Group', KOURKCHI, messier(81, 82)),
+    ('Centaurus A Group', KOURKCHI, ['centaurus-a', 'ngc-4945']),
+    ('M83 Group', KOURKCHI, messier(83)),
+    ('IC 342 Group', KOURKCHI, ['ic-342', 'ngc-1569']),
+    ('M96 Group', KOURKCHI, messier(95, 96, 105)),
+    ('Leo Triplet', KOURKCHI, [*messier(65, 66), 'ngc-3628']),
+    ('M106 Group', KOURKCHI, messier(106)),
+    ('M109 Group', KOURKCHI, messier(109)),
+    ('M94 Group', KOURKCHI, [*messier(94), 'ngc-4449']),
+    ('M51 Group', KOURKCHI, ['whirlpool-galaxy', 'ngc-5195']),
+    ('M101 Group', KOURKCHI, ['pinwheel-galaxy']),
+    ('M104 Group', KOURKCHI, ['sombrero-galaxy']),
+    ('M61 Group', KOURKCHI, messier(61)),
+    ('M63 Group', KOURKCHI, ['sunflower-galaxy']),
+    ('NGC 1097 Group', KOURKCHI, ['ngc-1097']),
+    ('NGC 1532 Group', KOURKCHI, ['ngc-1532']),
+    ('NGC 2403 Group', KOURKCHI, ['ngc-2403']),
+    ('NGC 3115 Group', KOURKCHI, ['spindle-galaxy']),
+    ('NGC 4038 Group', KOURKCHI, ['antennae-galaxies']),
+    ('NGC 4565 Group', KOURKCHI, ['needle-galaxy']),
+    ('NGC 4631 Group', KOURKCHI, ['whale-galaxy']),
+    ('NGC 6744 Group', KOURKCHI, ['ngc-6744']),
+    ('NGC 6946 Group', KOURKCHI, ['fireworks-galaxy']),
+) for galaxy in members}
+
+
 SOURCES = [
     {'name': OPEN_NGC['label'], 'url': OPEN_NGC['url']},
     {'name': 'de Vaucouleurs et al. (1991), RC3; sizes and V magnitudes of the showpiece spirals and the Messier galaxies', 'url': RC3['url']},
@@ -841,6 +987,7 @@ SOURCES = [
     {'name': 'Reid et al. (2019); spiral-arm fits of the Milky Way', 'url': 'https://doi.org/10.3847/1538-4357/ab4a11'},
     {'name': 'NASA/IPAC Extragalactic Database; centers and heliocentric velocities', 'url': 'https://ned.ipac.caltech.edu/'},
     {'name': 'Pace (2025), Local Volume Database v1.1.2; dwarf galaxy centers, distances, structure, velocities and masses', 'url': 'https://doi.org/10.33232/001c.144859'},
+    *({'name': f'{reference["label"]}; group membership', 'url': reference['url']} for reference in (MCCONNACHIE, EVCC, FERGUSON, KOURKCHI)),
     {'name': 'Monaco et al. (2004); red giant branch tip distance to the Sagittarius Dwarf Galaxy', 'url': 'https://arxiv.org/abs/astro-ph/0406350'},
 ]
 
@@ -867,6 +1014,9 @@ NOVA_RATES = {
     'messier-94': nova_rate('From 4 likely novae found between 2005 and 2007', 'Güth et al. (2010)', 'https://doi.org/10.1088/0004-637X/720/2/1155', 5, 1.4, 1.8),
     'ngc-2403': nova_rate('From 9 likely novae found between 2001 and 2012', 'Franck et al. (2012)', 'https://doi.org/10.1088/0004-637X/760/1/13', 2, .3, .5),
     'messier-49': nova_rate('From 37 novae found in 14 months', 'Curtin et al. (2015)', 'https://doi.org/10.1088/0004-637X/811/1/34', 189, 22, 26),
+    'messier-84': nova_rate('From 19 novae found in 14 months', 'Curtin et al. (2015)', 'https://doi.org/10.1088/0004-637X/811/1/34', 95, 14, 15),
+    'messier-87': nova_rate('Surveys disagree: 154 from the ground, 352 from Hubble images, which show fainter and faster novae',
+                            'Curtin et al. (2015); Shara et al. (2023)', 'https://arxiv.org/abs/2308.15599', [154, 352]),
 }
 
 
@@ -907,8 +1057,10 @@ def record(galaxy: dict) -> dict:
         galaxy = {**galaxy, 'apparent_v': seen}
     if rate := NOVA_RATES.get(galaxy['id']):
         galaxy = {**galaxy, 'nova_rate': rate}
+    if group := GROUPS.get(galaxy['id']):
+        galaxy = {**galaxy, 'galaxy_group': group}
     details = {key: galaxy[key] for key in (
-        'morphology', 'classification', 'ra_deg', 'dec_deg', 'distance_pc', 'distance_error_pc', 'distance_method',
+        'morphology', 'classification', 'galaxy_group', 'ra_deg', 'dec_deg', 'distance_pc', 'distance_error_pc', 'distance_method',
         'distance_source', 'diameter_pc', 'angular_size_deg', 'size_source', 'star_count', 'star_count_source', 'total_mass',
         'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source', 'model_radius_pc', 'palette',
         'half_light_diameter', 'black_hole_mass', 'nova_rate', 'disk', 'population', 'apparent_v', 'spheroid', 'model_note') if key in galaxy}
@@ -916,7 +1068,7 @@ def record(galaxy: dict) -> dict:
         # Isophotal major axis at the adopted distance.
         details['diameter_pc'] = round(2 * galaxy['distance_pc'] * math.tan(math.radians(galaxy['angular_size_deg'][0]) / 2), -1)
     details = {key: details[key] for key in [
-        'morphology', 'classification', 'ra_deg', 'dec_deg', 'distance_pc', 'distance_error_pc', 'distance_method',
+        'morphology', 'classification', *(['galaxy_group'] if 'galaxy_group' in galaxy else []), 'ra_deg', 'dec_deg', 'distance_pc', 'distance_error_pc', 'distance_method',
         'distance_source', 'diameter_pc', 'angular_size_deg', 'size_source', 'star_count', 'star_count_source',
         *(['total_mass'] if 'total_mass' in galaxy else []),
         'radial_velocity_kms', 'radial_velocity_error_kms', 'radial_velocity_source', 'model_radius_pc', 'palette',
@@ -950,8 +1102,8 @@ def files() -> dict[str, str]:
         'counts': {'galaxy': len(objects)},
         'sources': SOURCES + [{'name': f'{rate["label"]}; nova rates', 'url': rate['url']}
                               for rate in {rate['source']['url']: rate['source'] for rate in NOVA_RATES.values()}.values()],
-        'cutoffPolicy': 'Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, the Spindle and Antennae Galaxies, and the Messier galaxies of Leo, Ursa Major and the Virgo Cluster.',
-        'snapshot': 'J2000 Galactic frame; values reviewed 2026-12-26.',
+        'cutoffPolicy': 'Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, the Spindle and Antennae Galaxies, the Messier galaxies of Leo, Ursa Major and the Virgo Cluster, and the brightest galaxies of the Fornax Cluster and Eridanus.',
+        'snapshot': 'J2000 Galactic frame; values reviewed 2026-12-31.',
     }
     dump = lambda value: json.dumps(value, indent=2, ensure_ascii=False) + '\n'
     return {

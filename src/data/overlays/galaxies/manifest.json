@@ -4,9 +4,9 @@
   "label": "Galaxies",
   "description": "The Milky Way, Local Group satellites and field galaxies, and nearby spirals, starbursts and active galaxies.",
   "epoch": 2000,
-  "objectCount": 88,
+  "objectCount": 102,
   "counts": {
-    "galaxy": 88
+    "galaxy": 102
   },
   "sources": [
     {
@@ -52,6 +52,22 @@
     {
       "name": "Pace (2025), Local Volume Database v1.1.2; dwarf galaxy centers, distances, structure, velocities and masses",
       "url": "https://doi.org/10.33232/001c.144859"
+    },
+    {
+      "name": "McConnachie (2012), galaxies in and around the Local Group; group membership",
+      "url": "https://doi.org/10.1088/0004-6256/144/1/4"
+    },
+    {
+      "name": "Kim et al. (2014), Extended Virgo Cluster Catalog; group membership",
+      "url": "https://doi.org/10.1088/0067-0049/215/2/22"
+    },
+    {
+      "name": "Ferguson (1989), Fornax Cluster Catalog; group membership",
+      "url": "https://doi.org/10.1086/115152"
+    },
+    {
+      "name": "Kourkchi & Tully (2017), groups of galaxies within 3500 km/s; group membership",
+      "url": "https://doi.org/10.3847/1538-4357/aa76db"
     },
     {
       "name": "Monaco et al. (2004); red giant branch tip distance to the Sagittarius Dwarf Galaxy",
@@ -104,8 +120,12 @@
     {
       "name": "Curtin et al. (2015); nova rates",
       "url": "https://doi.org/10.1088/0004-637X/811/1/34"
+    },
+    {
+      "name": "Curtin et al. (2015); Shara et al. (2023); nova rates",
+      "url": "https://arxiv.org/abs/2308.15599"
     }
   ],
-  "cutoffPolicy": "Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, the Spindle and Antennae Galaxies, and the Messier galaxies of Leo, Ursa Major and the Virgo Cluster.",
-  "snapshot": "J2000 Galactic frame; values reviewed 2026-12-26."
+  "cutoffPolicy": "Selected galaxies within 85 million light-years: the Local Group, its neighbours in Sculptor, the IC 342 group, the M81 group and Centaurus, the showpiece spirals out to the Needle Galaxy, the Spindle and Antennae Galaxies, the Messier galaxies of Leo, Ursa Major and the Virgo Cluster, and the brightest galaxies of the Fornax Cluster and Eridanus.",
+  "snapshot": "J2000 Galactic frame; values reviewed 2026-12-31."
 }

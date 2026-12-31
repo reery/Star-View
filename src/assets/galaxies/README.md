@@ -47,6 +47,18 @@ Thirty-three more were added on the same day (562,243 bytes), 600 px wide, Lancz
 - ESO: M98 (potw1636a), NGC 247 (eso1107a), NGC 1313 (eso0643a), NGC 4945 (eso0931a), Circinus Galaxy (eso0832b), Phoenix Dwarf (ann11075a, ESA/Hubble and NASA).
 - [SDSS](https://www.sdss.org) DR18: NGC 4244. Wikimedia Commons: NGC 4236 (Matt Smith). [Legacy Surveys](https://www.legacysurvey.org/acknowledgment/) DR10: the field of Crater II.
 
+## Virgo Cluster giants added on 2026-12-31
+
+600 px wide, Lanczos-3 resize, AVIF quality 75 (56,587 bytes together), all CC BY 4.0. Messier 84: [potw1522a](https://esahubble.org/images/potw1522a/) (ESA/Hubble & NASA). Messier 86: [potw1938a](https://esahubble.org/images/potw1938a/) (ESA/Hubble & NASA, P. Cote et al.). Messier 87: [eso1907b](https://www.eso.org/public/images/eso1907b/) (ESO).
+
+## Fornax and Eridanus galaxies added on 2026-12-31
+
+600 px wide, Lanczos-3 resize, AVIF at or below 45 KB each. The image entries in `src/data/galaxy-info.json` carry the full credits.
+
+- CC BY 4.0: NGC 1365 ([iotw2127a](https://noirlab.edu/public/images/iotw2127a/), NOIRLab), NGC 1300 (opo0501a), NGC 1433 (potw1427a) and Fornax A (opo0511a, ESA/Hubble), NGC 1097 (eso0438d) and NGC 1532 (ESO/IDA/Danish 1.5 m/R. Gendler and J.-E. Ovaldsen, via Wikimedia Commons).
+- CC BY 2.0: NGC 1380 (Judy Schmidt, via Wikimedia Commons). Public domain: NGC 1427A (NASA, ESA, Hubble Heritage Team).
+- [Legacy Surveys](https://www.legacysurvey.org/acknowledgment/) DR10 fields: NGC 1395, NGC 1399 and NGC 1404.
+
 ## Spindle and Antennae Galaxies added on 2026-12-26
 
 Both 600 px wide, Lanczos-3 resize, encoded with sips. NGC 3115: a 1000 × 670 crop of the 1280 px rendition of [Caldwell 53](https://commons.wikimedia.org/wiki/File:Caldwell_53_(50291843072).jpg) (NASA, ESA, and J. Erwin; processing Gladys Kober; CC BY 2.0; 7,151 bytes). Antennae Galaxies: [potw1345a](https://esahubble.org/images/potw1345a/) (ESA/Hubble & NASA, CC BY 4.0; 38,355 bytes).

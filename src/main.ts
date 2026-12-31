@@ -3609,6 +3609,8 @@ function renderGalaxyProperties(galaxy: GalaxyDetails): void {
     text(`galaxy-${id}`, value ?? '')
     element(`galaxy-${id}`).title = source ?? ''
   }
+  property('group', galaxy.galaxy_group?.name, galaxy.galaxy_group?.source.label)
+  text('galaxy-group-label', galaxy.galaxy_group?.name.endsWith('Cluster') ? 'Galaxy cluster' : 'Galaxy group')
   const apparent = galaxy.apparent_v
   element('galaxy-magnitude-row').hidden = !apparent && !population
   for (const [id, value, source] of [['apparent', apparent && measurement(apparent.value, apparent.error, 'mag', 2), apparent?.source],

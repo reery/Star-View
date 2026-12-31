@@ -345,7 +345,7 @@ type GalaxyModelSource = Pick<Star, 'id'> & { galaxy: Pick<GalaxyDetails, 'ra_de
 
 function dwarfModel(galaxy: GalaxyModelSource): GalaxyModel {
   const { half_light_radius_pc: halfLight } = galaxy.galaxy.spheroid!
-  const { bodies, shares, blue: blueShare, clusters, gain } = dwarfStars(galaxy)
+  const { bodies, shares, blue: blueShare, clusters, gain, grain } = dwarfStars(galaxy)
   const appearance = dwarfAppearance(galaxy)
   const blue = color('#c9dcff'), vividBlue = color('#86b0ff')
   const red = color('#ffd9b0'), vividRed = color('#ffb066')
@@ -376,7 +376,7 @@ function dwarfModel(galaxy: GalaxyModelSource): GalaxyModel {
         const along = [across * Math.cos(phi) * sizes[0], across * Math.sin(phi) * sizes[1], radius * z * sizes[2]]
         const at = center.map((value, axis) => value + axes.reduce((sum, direction, index) => sum + direction[axis]! * along[index]!, 0)) as Vec3
         if (!(Math.hypot(...at) <= galaxy.galaxy.model_radius_pc)) continue
-        const size = halfLight * (0.004 + 0.008 * random())
+        const size = grain * halfLight * (0.004 + 0.008 * random())
         const bright = shine * (0.08 + 0.92 * random() ** 4)
         return hot ? sample(at, size, knots * bright, blue, vividBlue) : sample(at, size, field * bright, red, vividRed)
       }

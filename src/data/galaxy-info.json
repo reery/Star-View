@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-26",
+  "reviewedAt": "2026-12-31",
   "articles": {
     "milky-way": {
       "name": "Milky Way",
@@ -2416,6 +2416,167 @@
         }
       ]
     },
+    "messier-84": {
+      "name": "Messier 84",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_84",
+      "introduction": "is a giant elliptical galaxy about 60 million light-years away in Virgo, near the heart of the Virgo Cluster. Galaxies of this kind are usually smooth and featureless, but two dark lanes of dust cross its bright core. At the very center sits a black hole as heavy as 850 million Suns.",
+      "image": {
+        "width": 600,
+        "height": 637,
+        "credit": "ESA/Hubble & NASA. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "A fascinating core | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw1522a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-84.avif",
+        "alt": "A soft white glow crossed by two ragged brown lanes of dust, one of them running through the bright center.",
+        "caption": "ESA/Hubble & NASA · The core of Messier 84"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Three tries on one scale",
+          "text": "A small disk of glowing gas circles the black hole, and its speed reveals the mass. Yet two teams who studied the same Hubble observations disagreed: one found 1.5 billion Suns, the other 400 million. In 2010, a third team modeled the restless gas in more detail and arrived at 850 million.",
+          "source": {
+            "title": "Walsh, Barth & Sarzi (2010)",
+            "url": "https://arxiv.org/abs/1008.0005"
+          }
+        },
+        {
+          "id": "2",
+          "title": "Jets across the dust",
+          "text": "Radio telescopes see two jets leaving the center, one to the north and one to the south. The dust lies almost at right angles to them, running from east to west. Hubble also found a cone of glowing gas that opens along the southern jet.",
+          "source": {
+            "title": "Bower et al. (1997)",
+            "url": "https://arxiv.org/abs/astro-ph/9704105"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A supernova that fell short",
+          "text": "In December 1991, the astronomer Reiki Kushida found a new star in M84. Supernova 1991bg was a Type Ia, the kind used to measure cosmic distances because its explosions are so alike. This one was unusually faint. It became the model for a whole class of dim explosions named after it."
+        }
+      ]
+    },
+    "messier-86": {
+      "name": "Messier 86",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_86",
+      "introduction": "is a giant elliptical galaxy about 58 million light-years away in Virgo. The expanding universe carries almost every galaxy away from us, but this one comes closer by 224 km every second. Some astronomers class it as lenticular, halfway between an elliptical and a spiral.",
+      "image": {
+        "width": 600,
+        "height": 535,
+        "credit": "ESA/Hubble & NASA, P. Cote et al. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Beacon of Light: Messier 86 | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw1938a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-86.avif",
+        "alt": "A large oval glow with a brilliant center, sprinkled with tiny points of light, and a small faint galaxy at the left edge.",
+        "caption": "ESA/Hubble & NASA, P. Cote et al. · The center of Messier 86"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Falling our way",
+          "text": "M86 lies on the far side of the Virgo Cluster. The gravity of the cluster pulls it toward the center, which happens to be in our direction. Its fall is fast enough to beat the expansion of the universe, so its light reaches us shifted to the blue.",
+          "source": {
+            "title": "Messier 86 | NASA Science",
+            "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-86/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A tail of a million light-years",
+          "text": "Thin, hot gas fills the space between the galaxies of the cluster. M86 plows through it at more than 1,500 km/s relative to Messier 87, and the headwind strips away its own gas. X-ray images show the lost gas trailing behind for at least 1.2 million light-years. When it was measured in 2008, no longer tail of this kind was known.",
+          "source": {
+            "title": "Randall et al. (2008)",
+            "url": "https://arxiv.org/abs/0806.0866"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Dust from a neighbor",
+          "text": "An old elliptical should hold little dust, but the Herschel space telescope found about a million Suns’ worth. Much of it lies in a lane from north to south and in a patch 30,000 light-years from the center. It was probably torn out of the spiral galaxy NGC 4438 when the two passed each other.",
+          "source": {
+            "title": "Gomez et al. (2010)",
+            "url": "https://arxiv.org/abs/1005.1597"
+          }
+        },
+        {
+          "id": "4",
+          "title": "Remains of smaller galaxies",
+          "text": "Faint streams of stars run through the halo of M86. They are the remains of dwarf galaxies that came too close and were pulled apart. About 3,800 globular clusters surround the galaxy, many times more than the Milky Way has."
+        }
+      ]
+    },
+    "messier-87": {
+      "name": "Messier 87",
+      "wikipedia": "https://en.wikipedia.org/wiki/Messier_87",
+      "introduction": "is the giant at the heart of the Virgo Cluster, an elliptical galaxy about 54 million light-years away in Virgo. The black hole in its center was the first one ever seen in an image. Radio astronomers also know the galaxy as Virgo A.",
+      "image": {
+        "width": 600,
+        "height": 608,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Messier 87 Captured by ESO’s Very Large Telescope | ESO",
+          "url": "https://www.eso.org/public/images/eso1907b/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "messier-87.avif",
+        "alt": "A huge round glow among many small points of light, with a short bluish jet leaving its brilliant center toward the upper right.",
+        "caption": "ESO · Messier 87 and its jet, seen by the Very Large Telescope"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The first picture of a black hole",
+          "text": "On 10 April 2019, the world saw a dark shadow inside a glowing ring: the black hole of M87. Eight radio telescopes across the planet had worked together as one telescope the size of Earth. The black hole weighs as much as 6.5 billion Suns, about 1,500 times more than Sagittarius A* in the Milky Way.",
+          "source": {
+            "title": "First Image of a Black Hole | ESO",
+            "url": "https://www.eso.org/public/news/eso1907/"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A curious straight ray",
+          "text": "In 1918, the astronomer Heber Curtis noticed a “curious straight ray” that seemed to be tied to the center of M87. It is a jet of particles, fired off by the black hole at nearly the speed of light. From Earth it looks about 5,000 light-years long, and large amateur telescopes can show it under excellent skies."
+        },
+        {
+          "id": "3",
+          "title": "Exploding stars along the jet",
+          "text": "White dwarfs that steal gas from a companion star can flare up as novae. Hubble found 135 of them in M87, and they crowd along the jet far more than chance allows. No explanation tried so far fits: the jet seems too weak to feed the white dwarfs faster. The cause is still unknown.",
+          "source": {
+            "title": "Lessing et al. (2023)",
+            "url": "https://arxiv.org/abs/2309.16856"
+          }
+        },
+        {
+          "id": "4",
+          "title": "A hoard of star clusters",
+          "text": "About 15,000 globular clusters swarm around M87. The Milky Way has about 150. The galaxy may have collected many of them from small neighbors: some dwarf galaxies near it have hardly any left. Its stars number several trillion.",
+          "source": {
+            "title": "Messier 87 | NASA Science",
+            "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/"
+          }
+        },
+        {
+          "id": "5",
+          "title": "The spiral it swallowed",
+          "text": "M87 looks calm, but it has eaten recently. Astronomers followed the motions of about 300 planetary nebulae in its halo and found the traces of a whole spiral galaxy. M87 absorbed it within the last billion years, which left it with some younger, bluer stars."
+        }
+      ]
+    },
     "messier-89": {
       "name": "Messier 89",
       "wikipedia": "https://en.wikipedia.org/wiki/Messier_89",
@@ -3486,6 +3647,440 @@
           "id": "5",
           "title": "A preview of our future?",
           "text": "The two centers will probably join within 400 million years, leaving a single elliptical galaxy. The Milky Way may meet the same fate: it has about a 50 percent chance of colliding with the Andromeda Galaxy."
+        }
+      ]
+    },
+    "ngc-1365": {
+      "name": "NGC 1365",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1365",
+      "introduction": "is a giant barred spiral about 62 million light-years away in Fornax, also called the Great Barred Spiral Galaxy. It is about 200,000 light-years across, more than twice as wide as the Milky Way, and belongs to the Fornax Cluster.",
+      "image": {
+        "width": 600,
+        "height": 579,
+        "credit": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA; image processing: Travis Rector (University of Alaska Anchorage/NSF’s NOIRLab), Jen Miller (Gemini Observatory/NSF’s NOIRLab), Mahdi Zamani & Davide de Martin (NSF’s NOIRLab). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Portrait of the Great Barred Spiral | NOIRLab",
+          "url": "https://noirlab.edu/public/images/iotw2127a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-1365.avif",
+        "alt": "A bright horizontal bar crosses a galaxy, with one long blue arm sweeping up from its right end and one down from its left.",
+        "caption": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA · NGC 1365"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A bar that takes its time",
+          "text": "A long bar of stars crosses the center, and an arm sweeps out from each end. The outer parts of the bar need about 350 million years for one turn. Gas and dust slide along the bar toward the center, where they form new stars and feed a black hole. A second, smaller bar hides inside the big one."
+        },
+        {
+          "id": "2",
+          "title": "A black hole in a whirl",
+          "text": "Gas falling toward the central black hole shines in X-rays, and the hole’s gravity distorts that light. In 2013, astronomers read from it that the black hole spins rapidly. Others disagreed: gas around the hole could scatter the X-rays and look much the same.",
+          "source": {
+            "title": "Risaliti et al. (2013)",
+            "url": "https://arxiv.org/abs/1302.7002"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Four supernovae",
+          "text": "Four supernovae have been seen here since 1957. Robert Evans found two of them. The latest, Supernova 2012fr, was a Type Ia, the kind that serves to measure distances across the universe."
+        }
+      ]
+    },
+    "ngc-1300": {
+      "name": "NGC 1300",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1300",
+      "introduction": "is a barred spiral about 62 million light-years away in Eridanus, and one of the finest examples of its kind. Its arms do not start at the center: they leave from the two ends of a long, straight bar.",
+      "image": {
+        "width": 600,
+        "height": 342,
+        "credit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Barred Spiral Galaxy NGC 1300 | ESA/Hubble",
+          "url": "https://esahubble.org/images/opo0501a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-1300.avif",
+        "alt": "A golden bar with thin dust lanes, and two blue spiral arms that curl away from its ends around the whole galaxy.",
+        "caption": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA) · NGC 1300"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A spiral within the spiral",
+          "text": "At the very center, Hubble found a second spiral, only about 3,300 light-years long. Only galaxies with large bars seem to have one. The bar funnels gas inward, and the small spiral carries it on toward the middle."
+        },
+        {
+          "id": "2",
+          "title": "A black hole on a diet",
+          "text": "The black hole in the center holds about 66 million times the mass of the Sun, 15 times as much as Sagittarius A* in the Milky Way. Astronomers weighed it by the speed of the gas around it. No sign shows that it is swallowing anything today.",
+          "source": {
+            "title": "Atkinson et al. (2005)",
+            "url": "https://arxiv.org/abs/astro-ph/0502573"
+          }
+        },
+        {
+          "id": "3",
+          "title": "The star before the blast",
+          "text": "Supernova 2022acko exploded here in December 2022. Astronomers searched older Hubble and Webb images of the same spot and found what was probably the star itself: a red supergiant with almost 8 times the mass of the Sun."
+        }
+      ]
+    },
+    "ngc-1532": {
+      "name": "NGC 1532",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1532",
+      "introduction": "is a barred spiral about 63 million light-years away in Eridanus, seen almost from the side. It is locked in a dance with a small companion, NGC 1531, whose gravity raises strange plumes above its disk.",
+      "image": {
+        "width": 600,
+        "height": 545,
+        "credit": "ESO/IDA/Danish 1.5 m/R. Gendler and J.-E. Ovaldsen. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Wikimedia Commons: Ballet of Interacting Galaxies",
+          "url": "https://commons.wikimedia.org/wiki/File:ESO_-_Ngc1532_gendler_(by).jpg"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-1532.avif",
+        "alt": "A long, dusty spiral seen almost from the side, with a small bright galaxy close above its center.",
+        "caption": "ESO/IDA/Danish 1.5 m/R. Gendler and J.-E. Ovaldsen · NGC 1532 and its companion NGC 1531"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Drawn out by a dwarf",
+          "text": "NGC 1531 is far smaller, yet it leaves clear marks. Unusual plumes rise above the disk of the large galaxy, raised by the tides between the two. NGC 1532 may have several more dwarf companions."
+        },
+        {
+          "id": "2",
+          "title": "A bar in disguise",
+          "text": "The bulge looks like a box rather than a ball. That shape gives away a bar: from above it would stretch across the center, but from the side it only shows as a boxy bulge."
+        },
+        {
+          "id": "3",
+          "title": "Two supernovae in a month",
+          "text": "Three supernovae have been seen in this galaxy. The first came in 1981. In November 2016, two more were found only 15 days apart."
+        }
+      ]
+    },
+    "ngc-1097": {
+      "name": "NGC 1097",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1097",
+      "introduction": "is an active barred spiral about 44 million light-years away in Fornax. A brilliant ring of newborn stars, 5,000 light-years wide, circles the black hole at its center. It is also known as Caldwell 67.",
+      "image": {
+        "width": 600,
+        "height": 703,
+        "credit": "ESO. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Spiral galaxy NGC 1097 | ESO",
+          "url": "https://www.eso.org/public/images/eso0438d/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-1097.avif",
+        "alt": "A barred spiral with two wide arms, a small bright ring at its center and a little elliptical galaxy between the arms.",
+        "caption": "ESO · NGC 1097 with its companion NGC 1097A"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "The ring of fire",
+          "text": "Gas streams inward along the bar and piles up in a ring, where it turns into stars. Threads of dust and gas spiral on from the ring to the center. There sits a black hole of about 140 million times the mass of the Sun."
+        },
+        {
+          "id": "2",
+          "title": "Jets that were not jets",
+          "text": "Deep photographs show four thin, straight streaks that seem to shoot out of the center. Astronomers first took them for jets from the black hole. They are made of stars: the shattered remains of a dwarf galaxy that NGC 1097 tore apart."
+        },
+        {
+          "id": "3",
+          "title": "The next in line",
+          "text": "A small elliptical galaxy, NGC 1097A, circles only 42,000 light-years from the center. The pair is already pulling on each other, and the disk of NGC 1097 is distorted. For this reason it also appears in Halton Arp’s atlas of peculiar galaxies, as Arp 77."
+        }
+      ]
+    },
+    "ngc-1433": {
+      "name": "NGC 1433",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1433",
+      "introduction": "is a barred spiral about 61 million light-years away in Horologium. Rings of stars surround its bar, and in its core a black hole pushes out one of the smallest streams of gas ever seen leaving a galaxy’s center.",
+      "image": {
+        "width": 600,
+        "height": 512,
+        "credit": "ESA/Hubble & NASA; acknowledgements: D. Calzetti (UMass) and the LEGUS Team. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "A galaxy with a glowing heart | ESA/Hubble",
+          "url": "https://esahubble.org/images/potw1427a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-1433.avif",
+        "alt": "A bright golden core with fine spiral threads of dust, surrounded by scattered blue star clusters.",
+        "caption": "ESA/Hubble & NASA; D. Calzetti (UMass) and the LEGUS Team · The center of NGC 1433"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A small breath of gas",
+          "text": "The ALMA telescope found cold gas flowing away from the central black hole, over a distance of only 150 light-years. When it was discovered in 2013, no smaller molecular outflow was known in any other galaxy."
+        },
+        {
+          "id": "2",
+          "title": "Rings inside rings",
+          "text": "The bar has sorted the galaxy into rings. A small one with a radius of about 1,000 light-years forms stars around the nucleus. A wide oval one runs around the ends of the bar, and a faint one lies outside. The bar itself makes hardly any new stars."
+        },
+        {
+          "id": "3",
+          "title": "A bright visitor in 2026",
+          "text": "On 2 November 2026, the ATLAS survey discovered Supernova 2026ahvu here. It is a Type Ia, and one of the nearest seen since 2011."
+        }
+      ]
+    },
+    "ngc-1427a": {
+      "name": "NGC 1427A",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1427A",
+      "introduction": "is an irregular galaxy shaped like an arrowhead, about 63 million light-years away in Eridanus. It races toward the center of the Fornax Cluster at about 600 km/s, and it will probably not survive the trip.",
+      "image": {
+        "width": 600,
+        "height": 676,
+        "credit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "NGC 1427A | HubbleSite",
+          "url": "https://hubblesite.org/contents/news-releases/2005/news-2005-09.html"
+        },
+        "file": "ngc-1427a.avif",
+        "alt": "A ragged blue galaxy shaped like an arrowhead, full of bright young star clusters, with a distant spiral at its upper left.",
+        "caption": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA) · NGC 1427A"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "What bent the arrow?",
+          "text": "Hot gas fills the cluster, and at first it seemed clear that the headwind had pressed the galaxy into shape. Later images told another story: NGC 1427A is probably two small galaxies in the last stage of a merger.",
+          "source": {
+            "title": "Lee-Waddell et al. (2018)",
+            "url": "https://arxiv.org/abs/1710.09947"
+          }
+        },
+        {
+          "id": "2",
+          "title": "A tail without stars",
+          "text": "The wind does play a part. A stream of hydrogen 230,000 light-years long trails behind the galaxy and points away from the center of the cluster. It holds no stars at all. The merger loosened the gas, and the wind carried it off.",
+          "source": {
+            "title": "Serra et al. (2024)",
+            "url": "https://arxiv.org/abs/2407.09082"
+          }
+        },
+        {
+          "id": "3",
+          "title": "A twin of our neighbor",
+          "text": "In size and appearance it resembles the Large Magellanic Cloud. Unlike the cloud, it has fallen into a crowd. Within the next billion years, the gravity of the cluster and its galaxies is expected to tear it apart."
+        }
+      ]
+    },
+    "ngc-1399": {
+      "name": "NGC 1399",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1399",
+      "introduction": "is the giant elliptical at the center of the Fornax Cluster, about 65 million light-years away in Fornax. It is surrounded by about 6,000 globular clusters, some of them probably stolen from its neighbors.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "DESI Legacy Imaging Surveys DR10",
+          "url": "https://www.legacysurvey.org/viewer/cutout.jpg?layer=ls-dr10&pixscale=0.9&size=800&ra=54.62118&dec=-35.45074"
+        },
+        "file": "ngc-1399.avif",
+        "alt": "A large, round, yellow glow that fades into a wide halo, among faint stars and small galaxies.",
+        "caption": "DESI Legacy Imaging Surveys · NGC 1399"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A thief of star clusters",
+          "text": "The swarm of globular clusters reaches more than 700,000 light-years from the center. Many may once have belonged to the smaller NGC 1404, which today has strikingly few. Another neighbor, NGC 1387, seems to have lost some as well."
+        },
+        {
+          "id": "2",
+          "title": "Circles around a black hole",
+          "text": "The central black hole holds about 510 million times the mass of the Sun, less than half of what astronomers expected for a galaxy like this. The stars close to it move mostly in circles, more so than in any galaxy measured before.",
+          "source": {
+            "title": "Gebhardt et al. (2007)",
+            "url": "https://arxiv.org/abs/0709.0585"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Nothing left to build with",
+          "text": "Most giant ellipticals still hold cold gas that could form stars, as the Herschel telescope found to general surprise. NGC 1399 was one of only two in the study with hardly any."
+        }
+      ]
+    },
+    "ngc-1404": {
+      "name": "NGC 1404",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1404",
+      "introduction": "is an elliptical galaxy about 61 million light-years away in Eridanus, one of the brightest members of the Fornax Cluster. It is falling through the cluster, and the hot gas there strips it bare.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "DESI Legacy Imaging Surveys DR10",
+          "url": "https://www.legacysurvey.org/viewer/cutout.jpg?layer=ls-dr10&pixscale=0.6&size=800&ra=54.71632&dec=-35.59439"
+        },
+        "file": "ngc-1404.avif",
+        "alt": "A small, bright, nearly round yellow galaxy with a bright star close beside it.",
+        "caption": "DESI Legacy Imaging Surveys · NGC 1404"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Losing its breath",
+          "text": "The space around the giant NGC 1399 is filled with thin, hot gas. As NGC 1404 rushes through, the pressure blows its own gas away. X-ray images of the Chandra telescope show the lost gas as a long trail behind the galaxy."
+        },
+        {
+          "id": "2",
+          "title": "Robbed by its neighbor",
+          "text": "About 725 globular clusters surround NGC 1404, few for an elliptical of its size. NGC 1399 may have pulled most of them over to its own collection."
+        },
+        {
+          "id": "3",
+          "title": "A pair of measuring candles",
+          "text": "Two Type Ia supernovae have exploded here in just over four years: Supernova 2007on and Supernova 2011iv. Such explosions are nearly equally bright, which makes them a yardstick for distances across the universe."
+        }
+      ]
+    },
+    "ngc-1380": {
+      "name": "NGC 1380",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1380",
+      "introduction": "is a lenticular galaxy in the Fornax Cluster, about 62 million light-years away in Fornax. It has the flat disk of a spiral but neither arms nor newborn stars, and it still carries the memory of an ancient collision.",
+      "image": {
+        "width": 600,
+        "height": 551,
+        "credit": "Judy Schmidt. Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "Wikimedia Commons: NGC1380",
+          "url": "https://commons.wikimedia.org/wiki/File:NGC1380.jpg"
+        },
+        "license": {
+          "title": "CC BY 2.0",
+          "url": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        "file": "ngc-1380.avif",
+        "alt": "A smooth, elongated golden galaxy with a tiny ring of dark dust around its bright center.",
+        "caption": "Judy Schmidt, from Hubble data · NGC 1380"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "A meal ten billion years ago",
+          "text": "The stars in the inner halo point to a great merger about 10 billion years ago. NGC 1380 swallowed a galaxy that made up about a fifth of its present mass."
+        },
+        {
+          "id": "2",
+          "title": "Weighed with cold gas",
+          "text": "A small, steeply tilted disk of cold gas turns around the center at 300 km/s. The ALMA telescope followed that motion and found a black hole of about 150 million solar masses.",
+          "source": {
+            "title": "Kabasares et al. (2022)",
+            "url": "https://arxiv.org/abs/2206.09043"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Two kinds of star clusters",
+          "text": "Roughly 560 globular clusters surround the galaxy, in two populations. The blue ones resemble those in the halo of the Milky Way. The red ones are more numerous and follow the disk."
+        }
+      ]
+    },
+    "ngc-1316": {
+      "name": "Fornax A",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1316",
+      "introduction": "is a giant lenticular galaxy at the edge of the Fornax Cluster, about 61 million light-years away in Fornax. Also known as NGC 1316, it is the fourth-brightest radio source in the sky at a frequency of 1,400 MHz.",
+      "image": {
+        "width": 600,
+        "height": 610,
+        "credit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "NGC 1316 | ESA/Hubble",
+          "url": "https://esahubble.org/images/opo0511a/"
+        },
+        "license": {
+          "title": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "file": "ngc-1316.avif",
+        "alt": "A glowing galaxy with ragged, reddish-brown patches and lanes of dust scattered around its bright center.",
+        "caption": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA) · The dusty heart of Fornax A"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Built from wreckage",
+          "text": "In the late 1970s, François Schweizer noticed that this seemingly plain galaxy is a mess: lanes of dust in the center, and ripples, loops and arcs of stars far outside. They are the scars of several smaller galaxies that it swallowed. The largest merger took place about 3 billion years ago."
+        },
+        {
+          "id": "2",
+          "title": "Fuel for a radio giant",
+          "text": "The collisions probably also sent gas to the central black hole, which holds about 130 million times the mass of the Sun. It fired out particles that now fill two giant lobes. They glow in radio waves on both sides of the galaxy.",
+          "source": {
+            "title": "Nowak et al. (2008)",
+            "url": "https://arxiv.org/abs/0809.0696"
+          }
+        },
+        {
+          "id": "3",
+          "title": "Two supernovae at once",
+          "text": "Four Type Ia supernovae have appeared in this galaxy since 1980. For a short time in November 2006, two of them could be seen together. One had been the brightest supernova of that year."
+        }
+      ]
+    },
+    "ngc-1395": {
+      "name": "NGC 1395",
+      "wikipedia": "https://en.wikipedia.org/wiki/NGC_1395",
+      "introduction": "is a giant elliptical about 79 million light-years away in Eridanus, the most massive galaxy of the Eridanus Group. Faint shells of stars in its halo give away the small galaxies it has eaten.",
+      "image": {
+        "width": 600,
+        "height": 600,
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute). Resized to 600 px wide and converted to AVIF.",
+        "source": {
+          "title": "DESI Legacy Imaging Surveys DR10",
+          "url": "https://www.legacysurvey.org/viewer/cutout.jpg?layer=ls-dr10&pixscale=0.8&size=800&ra=54.62412&dec=-23.02769"
+        },
+        "file": "ngc-1395.avif",
+        "alt": "A smooth, slightly oval yellow glow with a bright center, among many small stars and galaxies.",
+        "caption": "DESI Legacy Imaging Surveys · NGC 1395"
+      },
+      "sections": [
+        {
+          "id": "1",
+          "title": "Shells in the glow",
+          "text": "In 1983, David Malin and Dave Carter found faint arcs in the outer light of the galaxy. Such shells are a sign that it swallowed a smaller galaxy not long ago. The brightest lies 3 arcminutes from the center."
+        },
+        {
+          "id": "2",
+          "title": "Six thousand clusters",
+          "text": "About 6,000 globular clusters surround NGC 1395, compared with 150–200 around the Milky Way. The red ones stay near the center, the blue ones fill the halo. Many of the blue ones probably arrived with swallowed dwarf galaxies."
+        },
+        {
+          "id": "3",
+          "title": "Dark clouds next door",
+          "text": "Radio telescopes found two clouds of hydrogen near the galaxy, each with a few hundred million times the mass of the Sun. No stars are visible in either of them.",
+          "source": {
+            "title": "Wong et al. (2021)",
+            "url": "https://arxiv.org/abs/2108.04412"
+          }
         }
       ]
     }

@@ -252,6 +252,8 @@ export interface GalaxyDetails {
   morphology: string
   /** Plain-language form of the morphological class. */
   classification: string
+  /** The group or cluster of galaxies it belongs to; absent for loners and unsure members. */
+  galaxy_group?: { name: string; source: GalaxySource }
   /** Center, J2000. */
   ra_deg: number
   dec_deg: number

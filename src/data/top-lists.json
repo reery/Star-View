@@ -18780,6 +18780,21 @@
      }
     },
     {
+     "name": "NGC 1097",
+     "value": 36740,
+     "distance_pc": 13580000.0,
+     "fields": [
+      "Active barred spiral galaxy",
+      "−21.26"
+     ],
+     "constellation": "Fornax",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1097",
+      "designation": null
+     }
+    },
+    {
      "name": "Messier 59",
      "value": 23400,
      "distance_pc": 14900000.0,
@@ -18885,6 +18900,21 @@
      }
     },
     {
+     "name": "Messier 87",
+     "value": 40310,
+     "distance_pc": 16700000.0,
+     "fields": [
+      "Active giant elliptical galaxy",
+      "−22.54"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-87",
+      "designation": null
+     }
+    },
+    {
      "name": "Messier 49",
      "value": 49550,
      "distance_pc": 16700000.0,
@@ -18915,6 +18945,21 @@
      }
     },
     {
+     "name": "Messier 86",
+     "value": 46330,
+     "distance_pc": 17900000.0,
+     "fields": [
+      "Giant elliptical galaxy",
+      "−22.44"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-86",
+      "designation": null
+     }
+    },
+    {
      "name": "Messier 85",
      "value": 36960,
      "distance_pc": 17900000.0,
@@ -18926,6 +18971,156 @@
      "object": {
       "catalog": "galaxies",
       "id": "messier-85",
+      "designation": null
+     }
+    },
+    {
+     "name": "Messier 84",
+     "value": 34970,
+     "distance_pc": 18500000.0,
+     "fields": [
+      "Giant elliptical galaxy",
+      "−22.33"
+     ],
+     "constellation": "Virgo",
+     "object": {
+      "catalog": "galaxies",
+      "id": "messier-84",
+      "designation": null
+     }
+    },
+    {
+     "name": "Fornax A",
+     "value": 65000,
+     "distance_pc": 18620000.0,
+     "fields": [
+      "Active lenticular galaxy",
+      "−22.88"
+     ],
+     "constellation": "Fornax",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1316",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1433",
+     "value": 35210,
+     "distance_pc": 18630000.0,
+     "fields": [
+      "Active barred spiral galaxy",
+      "−21.47"
+     ],
+     "constellation": "Horologium",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1433",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1404",
+     "value": 17990,
+     "distance_pc": 18740000.0,
+     "fields": [
+      "Elliptical galaxy",
+      "−21.39"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1404",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1365",
+     "value": 61460,
+     "distance_pc": 18860000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−21.80"
+     ],
+     "constellation": "Fornax",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1365",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1300",
+     "value": 34240,
+     "distance_pc": 18990000.0,
+     "fields": [
+      "Barred spiral galaxy",
+      "−21.04"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1300",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1380",
+     "value": 26570,
+     "distance_pc": 19030000.0,
+     "fields": [
+      "Lenticular galaxy",
+      "−21.51"
+     ],
+     "constellation": "Fornax",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1380",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1532",
+     "value": 70340,
+     "distance_pc": 19190000.0,
+     "fields": [
+      "Interacting barred spiral galaxy",
+      "−21.61"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1532",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1427A",
+     "value": 12900,
+     "distance_pc": 19300000.0,
+     "fields": [
+      "Barred irregular galaxy",
+      ""
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1427a",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1399",
+     "value": 40240,
+     "distance_pc": 20050000.0,
+     "fields": [
+      "Giant elliptical galaxy",
+      "−21.95"
+     ],
+     "constellation": "Fornax",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1399",
       "designation": null
      }
     },
@@ -18956,6 +19151,21 @@
      "object": {
       "catalog": "galaxies",
       "id": "antennae-galaxies",
+      "designation": null
+     }
+    },
+    {
+     "name": "NGC 1395",
+     "value": 41790,
+     "distance_pc": 24360000.0,
+     "fields": [
+      "Giant elliptical galaxy",
+      "−22.41"
+     ],
+     "constellation": "Eridanus",
+     "object": {
+      "catalog": "galaxies",
+      "id": "ngc-1395",
       "designation": null
      }
     },

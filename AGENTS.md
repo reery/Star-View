@@ -9,6 +9,8 @@
 
 - Read `docs/info-writing-guide.md` before writing or editing any Info article text.
 
+- Dust and gas that a shader marches through must keep its shape while the camera turns. Keep the steps shorter than half the finest noise thread and derive them from the noise (`dustStep` in `src/dwarf-galaxies.ts`). Check it as described under “Dust that holds still” in `docs/development.md`; separate stills do not show the fault.
+
 - Reuse existing UI styles and font sizes wherever possible. Keep new cards consistent with established cards and controls.
 - Lay out multiple collapsible sections in a card side by side, wrapping them below each other when the card is too narrow.
 - Use the separator below the first mass bar consistently for metric divider lines: `1px dashed var(--line)`. Reuse the shared `--mass-metric-divider` style; do not introduce dotted or other separator variants.
